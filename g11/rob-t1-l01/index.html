@@ -68,6 +68,20 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--li
 footer{color:var(--mute);font-size:14px}
 code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
+.maxbar{display:none}
+body.maxed{overflow:hidden}
+.work.max{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.work.max .maxbar{display:flex;align-items:center;gap:6px;grid-column:1/-1;font-size:17px}
+.work.max .maxbar .num{width:32px;height:32px;font-size:15px}
+.work.max .cell{display:flex;flex-direction:column;min-height:0}
+.work.max textarea{flex:1;resize:none;font-size:16px;min-height:0;height:auto}
+.work.max .res{overflow:auto;min-height:0}
+.work.max .outs{grid-template-columns:minmax(0,1fr);margin-top:0}
+.work.max .out{font-size:15px}
+.work.max .match{display:none}
+.maxbtn{margin-left:auto}
+@media(max-width:520px){.work.max textarea{font-size:14px}.work.max .out{font-size:13.5px}}
+@media(max-width:860px){.work.max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}}
 @media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}textarea{font-size:13px}}
 @media print{nav,.tools,button{display:none}header.band{background:#fff;color:#000}.hero p,.chip{color:#000}textarea{color:#000;background:#fff;border:1px solid #ccc}.cell{background:#fff}}
 </style>
@@ -166,10 +180,10 @@ for (const k of Object.keys(DATA.code)) {
    <div><h3><span class="num">${k}</span>${esc(m.title)}</h3><div class="when">Video ${m.v} · pause when the banner says "Task ${k}"</div>
     <p class="goal">${esc(m.goal)}</p><p>${esc(m.why)}</p><p class="try"><b>Try this.</b> ${esc(m.try)}</p>
     <p><b>Question.</b> ${esc(m.q)}</p><details><summary>Show the answer</summary><p>${esc(m.a)}</p></details></div>
-   <div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea>
-     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><span class="status" id="s${k}"></span></div></div>
-    <div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
-    <div class="plot" id="p${k}" hidden style="position:relative;height:300px"></div>
+   <div class="work" id="w${k}"><div class="maxbar"><span class="num">${k}</span><b>${esc(m.title)}</b></div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea>
+     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><button class="maxbtn" data-max="${k}" aria-pressed="false" title="Maximise the code and output">⤢ Maximise</button><span class="status" id="s${k}"></span></div></div>
+    <div class="res"><div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
+    <div class="plot" id="p${k}" hidden style="position:relative;height:300px"></div></div>
     <label class="match"><input type="checkbox" id="m${k}" ${store['t' + k] ? 'checked' : ''}> My output matches</label></div>
   </article>`);
 }
@@ -180,8 +194,21 @@ box.addEventListener('click', async e => {
   const t = e.target;
   if (t.dataset.reset) { $('#c' + t.dataset.reset).value = DATA.code[t.dataset.reset]; return; }
   if (t.dataset.copy) { try { await navigator.clipboard.writeText($('#c' + t.dataset.copy).value); t.textContent = 'Copied'; } catch (err) { t.textContent = 'Select and copy'; } setTimeout(() => t.textContent = 'Copy', 1500); return; }
+  if (t.dataset.max) { toggleMax(t.dataset.max); return; }
   if (t.dataset.k) run(t.dataset.k, t);
 });
+let maxK = null;
+function toggleMax(k, force) {
+  const w = $('#w' + k), on = force !== undefined ? force : !w.classList.contains('max'), b = w.querySelector('.maxbtn');
+  if (on && maxK && maxK !== k) toggleMax(maxK, false);
+  w.classList.toggle('max', on); document.body.classList.toggle('maxed', on);
+  b.textContent = on ? '⤡ Close' : '⤢ Maximise'; b.setAttribute('aria-pressed', on); maxK = on ? k : null;
+  try { if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
+  if (on) $('#c' + k).focus({ preventScroll: true }); else w.closest('.task').scrollIntoView({ block: 'start' });
+  const pl = $('#p' + k); if (!pl.hidden && window.__lastPlot && window.__lastPlot[k]) diagram(pl, window.__lastPlot[k]);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && maxK) toggleMax(maxK, false); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && maxK) toggleMax(maxK, false); });
 box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id.startsWith('c')) { e.preventDefault(); run(e.target.id.slice(1), $(`button[data-k="${e.target.id.slice(1)}"]`)); } if (e.key === 'Tab' && e.target.tagName === 'TEXTAREA') { e.preventDefault(); const a = e.target, s = a.selectionStart; a.setRangeText('    ', s, a.selectionEnd, 'end'); } });
 
 // Python in the browser (Pyodide)
@@ -209,12 +236,12 @@ async function run(k, btn) {
     p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
     await p.runPythonAsync($('#c' + k).value);
     st.textContent = '';
-  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L01_LabPage_v01.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
+  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L01_LabPage_v02.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
   btn.disabled = false;
   const mine = out.replace(/\n+$/, ''), exp = DATA.out[k];
   o.innerHTML = '<b>Your output</b>' + esc(mine || '(nothing printed)') + (mine === exp ? '<div class="ok">✓ Matches the expected output</div>' : '<div class="no">Different from the expected output (fine if you changed the code)</div>');
   if (mine === exp) { $('#m' + k).checked = true; store['t' + k] = true; save(); $('#n' + k).className = 'done'; }
-  if (window.__plot) { pl.hidden = false; diagram(pl, window.__plot.map(a => Array.from(a))); } else pl.hidden = true;
+  if (window.__plot) { pl.hidden = false; const v = window.__plot.map(a => Array.from(a)); (window.__lastPlot = window.__lastPlot || {})[k] = v; diagram(pl, v); } else pl.hidden = true;
 }
 if (location.protocol === 'file:') $('#dlpy').addEventListener('click', e => { e.preventDefault(); const a = document.createElement('a'); a.href = 'data:text/x-python;charset=utf-8,' + encodeURIComponent(PLOTTER); a.download = 'vector_plotter.py'; document.body.appendChild(a); a.click(); a.remove(); });
 }
