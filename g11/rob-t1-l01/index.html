@@ -69,6 +69,26 @@ footer{color:var(--mute);font-size:14px}
 code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
 .maxbar{display:none}
+.dcode{background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:8px 0;max-height:520px;overflow:auto;outline:none}
+.dcode:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dl{display:flex;white-space:pre;padding:0 10px 0 0;border-left:4px solid transparent}
+.dl .ln{display:inline-block;min-width:2.6em;padding-right:10px;text-align:right;color:#6d7a90;user-select:none}
+.dl.cur{background:rgba(242,182,50,.22);border-left-color:var(--gold)}
+.dl.was{background:rgba(255,255,255,.05)}
+.dctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:light-dark(#1a2436,#121a28)}
+.dctl input[type=range]{flex:1;min-width:110px;accent-color:var(--gold)}
+.dpos{color:#cfd5e0;font-size:14px;min-width:8.5em}
+.dvars{border-radius:10px;border:1px solid var(--gold);background:var(--card);padding:10px 12px;margin-bottom:10px;font-size:14px}
+.dvars b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin:8px 0 2px}
+.dwhat{font-weight:700;color:var(--ink)}.dwhat.bad{color:var(--red)}
+.dt{width:100%;border-collapse:collapse;font:13.5px/1.45 'JetBrains Mono',monospace}
+.dt td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.dt td:first-child{width:34%;color:var(--blue);font-weight:600}
+.dt tr.chg td{background:rgba(242,182,50,.25)}.dt tr.new td{background:rgba(29,138,78,.18)}
+.dm{color:var(--mute)}
+.dso{margin:0;white-space:pre-wrap;font:13.5px/1.45 'JetBrains Mono',monospace;max-height:160px;overflow:auto}
+.work.max .dcode{flex:1;max-height:none;min-height:0;font-size:16px}
+.work.max .dvars{font-size:15px}
 body.maxed{overflow:hidden}
 .work.max{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 .work.max .maxbar{display:flex;align-items:center;gap:6px;grid-column:1/-1;font-size:17px}
@@ -79,7 +99,8 @@ body.maxed{overflow:hidden}
 .work.max .outs{grid-template-columns:minmax(0,1fr);margin-top:0}
 .work.max .out{font-size:15px}
 .work.max .match{display:none}
-.maxbtn{margin-left:auto}
+.tools .maxbtn{margin-left:auto}
+.stepbtn{background:#5b3fa0;border-color:#5b3fa0}
 @media(max-width:520px){.work.max textarea{font-size:14px}.work.max .out{font-size:13.5px}}
 @media(max-width:860px){.work.max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}}
 @media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}textarea{font-size:13px}}
@@ -111,7 +132,7 @@ body.maxed{overflow:hidden}
   <div class="box"><h3>Route B: your own computer</h3><p>Install Python 3 from python.org, then <code>pip install matplotlib</code>. Copy each task's code into a file and run it. <a href="vector_plotter.py" download id="dlpy">Download vector_plotter.py</a> (or copy Task 9: it is the whole program; on your computer it draws with matplotlib).</p></div>
   <div class="box"><h3>Check first</h3><p>Resolve 400 N at 60° from east by hand: F<sub>x</sub> = 400 cos 60° = <b>200 N</b>, F<sub>y</sub> = 400 sin 60° = <b>346.4 N</b>. If this is shaky, watch Physical Sciences T1 Week 2, Video 1 first.</p></div>
  </div>
- <p style="margin-top:14px">How each task works: read the goal, press <b>Run</b>, compare your output with the expected output, tick the box, then do the <b>Try this</b> change. Angles are always measured <b>anticlockwise from east</b> (the positive x-axis).</p>
+ <p style="margin-top:14px">How each task works: read the goal, press <b>Run</b>, compare your output with the expected output, tick the box, then do the <b>Try this</b> change. Stuck, or want to see how the code works? Press <b>Step through</b>: the program runs one line at a time, the yellow bar shows the line about to run, and the variables update as you press <b>Next</b> (or the arrow keys). <b>⤢ Maximise</b> gives the code and output the whole screen. Angles are always measured <b>anticlockwise from east</b> (the positive x-axis).</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap" id="tasks"></div></section>
@@ -180,9 +201,10 @@ for (const k of Object.keys(DATA.code)) {
    <div><h3><span class="num">${k}</span>${esc(m.title)}</h3><div class="when">Video ${m.v} · pause when the banner says "Task ${k}"</div>
     <p class="goal">${esc(m.goal)}</p><p>${esc(m.why)}</p><p class="try"><b>Try this.</b> ${esc(m.try)}</p>
     <p><b>Question.</b> ${esc(m.q)}</p><details><summary>Show the answer</summary><p>${esc(m.a)}</p></details></div>
-   <div class="work" id="w${k}"><div class="maxbar"><span class="num">${k}</span><b>${esc(m.title)}</b></div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea>
-     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><button class="maxbtn" data-max="${k}" aria-pressed="false" title="Maximise the code and output">⤢ Maximise</button><span class="status" id="s${k}"></span></div></div>
-    <div class="res"><div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
+   <div class="work" id="w${k}"><div class="maxbar"><span class="num">${k}</span><b>${esc(m.title)}</b></div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea><div class="dcode" id="dc${k}" tabindex="0" hidden aria-label="Step-through view of task ${k}"></div>
+     <div class="dctl" id="dt${k}" hidden><button data-dgo="first" data-k2="${k}" title="First step">⏮</button><button data-dgo="prev" data-k2="${k}">◀ Back</button><button class="run" data-dgo="next" data-k2="${k}">Next ▶</button><button data-dgo="last" data-k2="${k}" title="Last step">⏭</button><input type="range" min="0" value="0" id="dr${k}" aria-label="Step"><span class="dpos" id="dp${k}"></span><button data-dgo="exit" data-k2="${k}">Exit</button><button class="maxbtn" data-max="${k}" aria-pressed="false">⤢ Maximise</button></div>
+     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><button class="stepbtn" data-step="${k}" title="Run one line at a time and watch the variables">Step through</button><button class="maxbtn" data-max="${k}" aria-pressed="false" title="Maximise the code and output">⤢ Maximise</button><span class="status" id="s${k}"></span></div></div>
+    <div class="res"><div class="dvars" id="dv${k}" hidden></div><div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
     <div class="plot" id="p${k}" hidden style="position:relative;height:300px"></div></div>
     <label class="match"><input type="checkbox" id="m${k}" ${store['t' + k] ? 'checked' : ''}> My output matches</label></div>
   </article>`);
@@ -195,6 +217,8 @@ box.addEventListener('click', async e => {
   if (t.dataset.reset) { $('#c' + t.dataset.reset).value = DATA.code[t.dataset.reset]; return; }
   if (t.dataset.copy) { try { await navigator.clipboard.writeText($('#c' + t.dataset.copy).value); t.textContent = 'Copied'; } catch (err) { t.textContent = 'Select and copy'; } setTimeout(() => t.textContent = 'Copy', 1500); return; }
   if (t.dataset.max) { toggleMax(t.dataset.max); return; }
+  if (t.dataset.step) { stepStart(t.dataset.step, t); return; }
+  if (t.dataset.dgo) { const k = t.dataset.k2, d = DBG[k]; if (!d) return; const g = t.dataset.dgo; if (g === 'exit') return stepExit(k); stepShow(k, g === 'first' ? 0 : g === 'last' ? d.steps.length - 1 : d.i + (g === 'next' ? 1 : -1)); return; }
   if (t.dataset.k) run(t.dataset.k, t);
 });
 let maxK = null;
@@ -202,12 +226,14 @@ function toggleMax(k, force) {
   const w = $('#w' + k), on = force !== undefined ? force : !w.classList.contains('max'), b = w.querySelector('.maxbtn');
   if (on && maxK && maxK !== k) toggleMax(maxK, false);
   w.classList.toggle('max', on); document.body.classList.toggle('maxed', on);
-  b.textContent = on ? '⤡ Close' : '⤢ Maximise'; b.setAttribute('aria-pressed', on); maxK = on ? k : null;
+  w.querySelectorAll('.maxbtn').forEach(x => { x.textContent = on ? '⤡ Close' : '⤢ Maximise'; x.setAttribute('aria-pressed', on); }); maxK = on ? k : null;
   try { if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
   if (on) $('#c' + k).focus({ preventScroll: true }); else w.closest('.task').scrollIntoView({ block: 'start' });
   const pl = $('#p' + k); if (!pl.hidden && window.__lastPlot && window.__lastPlot[k]) diagram(pl, window.__lastPlot[k]);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && maxK) toggleMax(maxK, false); });
+box.addEventListener('input', e => { const m = e.target.id.match(/^dr(\d+)$/); if (m) stepShow(m[1], +e.target.value); });
+box.addEventListener('keydown', e => { const m = e.target.id && e.target.id.match(/^dc(\d+)$/); if (!m || !DBG[m[1]]) return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i - 1); } });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && maxK) toggleMax(maxK, false); });
 box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id.startsWith('c')) { e.preventDefault(); run(e.target.id.slice(1), $(`button[data-k="${e.target.id.slice(1)}"]`)); } if (e.key === 'Tab' && e.target.tagName === 'TEXTAREA') { e.preventDefault(); const a = e.target, s = a.selectionStart; a.setRangeText('    ', s, a.selectionEnd, 'end'); } });
 
@@ -236,12 +262,89 @@ async function run(k, btn) {
     p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
     await p.runPythonAsync($('#c' + k).value);
     st.textContent = '';
-  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L01_LabPage_v02.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
+  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L01_LabPage_v03.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
   btn.disabled = false;
+  showResult(k, out);
+}
+function showResult(k, out) {
+  const o = $('#o' + k), pl = $('#p' + k);
   const mine = out.replace(/\n+$/, ''), exp = DATA.out[k];
   o.innerHTML = '<b>Your output</b>' + esc(mine || '(nothing printed)') + (mine === exp ? '<div class="ok">✓ Matches the expected output</div>' : '<div class="no">Different from the expected output (fine if you changed the code)</div>');
   if (mine === exp) { $('#m' + k).checked = true; store['t' + k] = true; save(); $('#n' + k).className = 'done'; }
   if (window.__plot) { pl.hidden = false; const v = window.__plot.map(a => Array.from(a)); (window.__lastPlot = window.__lastPlot || {})[k] = v; diagram(pl, v); } else pl.hidden = true;
+}
+// Step-through debugger: Python's sys.settrace records every line before it runs, with the variables at that moment
+const DBG = {};
+const TRACER = `
+import sys, json
+_steps, _out = [], []
+class _W:
+    def write(self, s): _out.append(s); return len(s)
+    def flush(self): pass
+def _rep(v):
+    try: r = repr(v)
+    except Exception: r = '?'
+    if isinstance(v, float): r = repr(round(v, 6) + 0.0)
+    return r if len(r) <= 90 else r[:87] + '...'
+def _vars(d):
+    return {k: _rep(v) for k, v in d.items() if not k.startswith('_') and not callable(v) and type(v).__name__ != 'module'}
+def _tr(frame, ev, arg):
+    if frame.f_code.co_filename != '<lab>': return None
+    if len(_steps) >= 2000: raise RuntimeError('Stopped after 2000 steps (is there an endless loop?)')
+    fn = frame.f_code.co_name
+    if fn == '<module>' and ev in ('call', 'return'): return _tr
+    _steps.append({'line': frame.f_lineno, 'ev': ev, 'fn': 'main program' if fn == '<module>' else fn + '()',
+                   'loc': _vars(frame.f_locals), 'glb': _vars(frame.f_globals) if fn != '<module>' else None,
+                   'out': ''.join(_out), 'ret': _rep(arg) if ev == 'return' and fn != '<module>' else None})
+    return _tr
+_g = {'__name__': '__main__'}
+_err = ''
+_old = sys.stdout
+sys.stdout = _W()
+try:
+    _c = compile(USER_CODE, '<lab>', 'exec')
+    sys.settrace(_tr)
+    exec(_c, _g)
+except BaseException as e:
+    _err = type(e).__name__ + ': ' + str(e)
+    if isinstance(e, SyntaxError): _err += ' (line ' + str(e.lineno) + ')'
+finally:
+    sys.settrace(None); sys.stdout = _old
+_steps.append({'line': 0, 'ev': 'end', 'fn': 'main program', 'loc': (_steps[-1]['loc'] if _steps else {}), 'glb': None, 'out': ''.join(_out), 'ret': None})
+json.dumps({'steps': _steps, 'err': _err, 'out': ''.join(_out)})
+`;
+async function stepStart(k, btn) {
+  const st = $('#s' + k); btn.disabled = true;
+  try {
+    const p = await getPy(st); st.textContent = 'Tracing…'; window.__plot = null;
+    p.globals.set('USER_CODE', $('#c' + k).value);
+    const r = JSON.parse(await p.runPythonAsync(TRACER)); st.textContent = '';
+    DBG[k] = { steps: r.steps, err: r.err, src: $('#c' + k).value.split('\n'), i: 0 };
+    $('#c' + k).hidden = true; $('#dc' + k).hidden = false; $('#dt' + k).hidden = false; $('#dv' + k).hidden = false;
+    $('#w' + k).querySelector('.tools').hidden = true;
+    const rg = $('#dr' + k); rg.max = r.steps.length - 1;
+    stepShow(k, 0); $('#dc' + k).focus({ preventScroll: true });
+    showResult(k, r.out + (r.err ? r.err + '\n' : ''));
+  } catch (x) { st.textContent = py ? 'Could not trace: ' + String(x.message || x).split('\n').pop() : 'No connection'; if (!py) loading = null; }
+  btn.disabled = false;
+}
+function stepExit(k) {
+  delete DBG[k]; $('#c' + k).hidden = false; $('#dc' + k).hidden = true; $('#dt' + k).hidden = true; $('#dv' + k).hidden = true;
+  $('#w' + k).querySelector('.tools').hidden = false; $('#c' + k).focus({ preventScroll: true });
+}
+function stepShow(k, i) {
+  const d = DBG[k]; if (!d) return; i = Math.max(0, Math.min(d.steps.length - 1, i)); d.i = i;
+  const s = d.steps[i], prev = i > 0 ? d.steps[i - 1] : null, end = s.ev === 'end';
+  const lastLine = prev && prev.line ? prev.line : 0;
+  $('#dc' + k).innerHTML = d.src.map((l, j) => `<div class="dl${j + 1 === s.line ? ' cur' : ''}${j + 1 === lastLine && j + 1 !== s.line ? ' was' : ''}"><span class="ln">${j + 1}</span><span class="dtx">${esc(l) || ' '}</span></div>`).join('');
+  const cur = $('#dc' + k).querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  $('#dr' + k).value = i; $('#dp' + k).textContent = `Step ${i + 1} of ${d.steps.length}`;
+  const what = end ? (d.err ? 'Stopped with an error' : 'Program finished') : s.ev === 'call' ? `Entering ${s.fn}` : s.ev === 'return' ? `Leaving ${s.fn}` + (s.ret !== null ? `, returns ${s.ret}` : '') : s.ev === 'exception' ? `Error raised on line ${s.line}` : `About to run line ${s.line}`;
+  const pv = prev && prev.fn === s.fn ? prev.loc : {};
+  const rows = o => Object.entries(o).map(([n, v]) => `<tr class="${pv[n] !== undefined && pv[n] !== v ? 'chg' : pv[n] === undefined && i > 0 && o === s.loc ? 'new' : ''}"><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dm">(none yet)</td></tr>';
+  $('#dv' + k).innerHTML = `<div class="dwhat${end && d.err ? ' bad' : ''}">${esc(what)}${end && d.err ? ': ' + esc(d.err) : ''}</div>
+    <b>Variables in ${esc(s.fn)}</b><table class="dt">${rows(s.loc)}</table>` + (s.glb ? `<b>Variables in main program</b><table class="dt">${rows(s.glb)}</table>` : '') +
+    `<b>Output so far</b><pre class="dso">${esc(s.out.replace(/\n+$/, '')) || '(nothing printed yet)'}</pre>`;
 }
 if (location.protocol === 'file:') $('#dlpy').addEventListener('click', e => { e.preventDefault(); const a = document.createElement('a'); a.href = 'data:text/x-python;charset=utf-8,' + encodeURIComponent(PLOTTER); a.download = 'vector_plotter.py'; document.body.appendChild(a); a.click(); a.remove(); });
 }
