@@ -1,0 +1,424 @@
+<title>Trolley logger lab</title>
+<meta name="claude:search" content="A follow-along lab for Grade 11 Robotics and Coding Lab 2: an Arduino accelerometer logger for the Newton&#39;s second law practical, with nine numbered tasks that run Python in the browser, expected outputs, a step-through debugger, the full Arduino sketch to copy, and a memo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a lab worksheet learners work through on a phone
+   IDEA a printed lab sheet with live code cells: task number, goal, code, run, check
+   PICTURE the a-F graph the practical produces, large in the header
+   COLOUR navy ground band, white sheet, gold for the task numbers, red for the best-fit line
+   TYPE Inter 800 titles + Inter text, JetBrains Mono for code
+   LAYOUT header band with title + diagram; then a sticky task bar; tasks stacked one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--code:light-dark(#0f1726,#0b1019);--codeink:#e6edf7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.25em 0 .35em}
+.hero p{color:#d6deeb;margin:.4em 0;max-width:60ch}
+.fig{position:relative;min-height:300px;background:#fff;border-radius:16px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:14px;color:#fff;text-decoration:none}
+a.chip:hover{background:rgba(255,255,255,.2)}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav a.done{background:var(--green);border-color:var(--green);color:#fff}
+nav .lbl{font-size:13px;color:var(--mute);margin-right:4px}
+@media(max-width:520px){nav a{min-width:32px;height:34px}}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 6px;font-size:17px}
+.vhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--navy);padding-top:14px;margin-top:8px}
+:root[data-theme=dark] .vhead{border-color:var(--gold)}
+.vhead span{color:var(--mute);font-size:15px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding-block:26px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gold);color:#13203a;font-weight:800;font-size:18px;margin-right:10px;vertical-align:middle}
+.task h3{display:flex;align-items:center;font-size:20px;line-height:1.2;margin:0 0 8px}
+.when{font-size:13px;color:var(--mute);font-weight:600}
+.goal{font-weight:600;margin:.3em 0}
+.task p{margin:.45em 0}
+.try{border-left:4px solid var(--gold);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.cell{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--code)}
+textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:14px;tab-size:4;white-space:pre;overflow-x:auto;min-height:120px}
+textarea:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:light-dark(#1a2436,#121a28)}
+button{font:600 15px Inter,sans-serif;border-radius:10px;padding:9px 16px;min-height:40px;border:1px solid #3a4a66;background:#22304a;color:#fff;cursor:pointer}
+button.run{background:var(--green);border-color:var(--green)}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}
+.outs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.out{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:13.5px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
+.out b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.out.err{border-color:var(--red)}
+.match{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}
+.match input{width:20px;height:20px}
+.ok{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}
+.plot{margin-top:10px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.status{font-size:14px;color:var(--mute);padding:4px 8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:14px}
+code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
+[hidden]{display:none!important}
+.maxbar{display:none}
+.dcode{background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:8px 0;max-height:520px;overflow:auto;outline:none}
+.dcode:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dl{display:flex;white-space:pre;padding:0 10px 0 0;border-left:4px solid transparent}
+.dl .ln{display:inline-block;min-width:2.6em;padding-right:10px;text-align:right;color:#6d7a90;user-select:none}
+.dl.cur{background:rgba(242,182,50,.22);border-left-color:var(--gold)}
+.dl.was{background:rgba(255,255,255,.05)}
+.dctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:light-dark(#1a2436,#121a28)}
+.dctl input[type=range]{flex:1;min-width:110px;accent-color:var(--gold)}
+.dpos{color:#cfd5e0;font-size:14px;min-width:8.5em}
+.dvars{border-radius:10px;border:1px solid var(--gold);background:var(--card);padding:10px 12px;margin-bottom:10px;font-size:14px}
+.dvars b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin:8px 0 2px}
+.dwhat{font-weight:700;color:var(--ink)}.dwhat.bad{color:var(--red)}
+.dt{width:100%;border-collapse:collapse;font:13.5px/1.45 'JetBrains Mono',monospace}
+.dt td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.dt td:first-child{width:34%;color:var(--blue);font-weight:600}
+.dt tr.chg td{background:rgba(242,182,50,.25)}.dt tr.new td{background:rgba(29,138,78,.18)}
+.dm{color:var(--mute)}
+.dso{margin:0;white-space:pre-wrap;font:13.5px/1.45 'JetBrains Mono',monospace;max-height:160px;overflow:auto}
+.work.max .dcode{flex:1;max-height:none;min-height:0;font-size:16px}
+.work.max .dvars{font-size:15px}
+body.maxed{overflow:hidden}
+.work.max{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.work.max .maxbar{display:flex;align-items:center;gap:6px;grid-column:1/-1;font-size:17px}
+.work.max .maxbar .num{width:32px;height:32px;font-size:15px}
+.work.max .cell{display:flex;flex-direction:column;min-height:0}
+.work.max textarea{flex:1;resize:none;font-size:16px;min-height:0;height:auto}
+.work.max .res{overflow:auto;min-height:0}
+.work.max .outs{grid-template-columns:minmax(0,1fr);margin-top:0}
+.work.max .out{font-size:15px}
+.work.max .match{display:none}
+.tools .maxbtn{margin-left:auto}
+.stepbtn{background:#5b3fa0;border-color:#5b3fa0}
+@media(max-width:520px){.work.max textarea{font-size:14px}.work.max .out{font-size:13.5px}}
+@media(max-width:860px){.work.max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}}
+@media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}textarea{font-size:13px}}
+@media print{nav,.tools,button{display:none}header.band{background:#fff;color:#000}.hero p,.chip{color:#000}textarea{color:#000;background:#fff;border:1px solid #ccc}.cell{background:#fff}}
+</style>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <div class="brand">CAPS Revealed · Grade 11 Robotics &amp; Coding · Lab 2</div>
+  <h1>Arduino trolley logger</h1>
+  <p>Follow along with the two lab videos. Every task has Python code you can edit and <b>Run</b> right here, on a phone or a computer, to check the physics the Arduino measures. The full Arduino sketch is at the bottom of the page.</p>
+  <p>Supports the Physical Sciences Term 1 formal practical: Newton's second law (acceleration and net force at constant mass), and the component of weight on a slope (Week 4).</p>
+  <div class="meta">
+   <span class="chip">Video 1: Tasks 1–4</span>
+   <span class="chip">Video 2: Tasks 5–9</span><a class="chip" href="#sketch">The Arduino sketch</a>
+   <a class="chip" href="#check">Check yourself + memo</a>
+  </div>
+ </div>
+ <div class="fig" id="hdr" aria-label="Graph of acceleration against net force: five points on a straight line through the origin"></div>
+</div></header>
+
+<nav class="bar"><div class="wrap" id="nav"><span class="lbl">Tasks</span></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+ <h2>Before you start</h2>
+ <div class="setup">
+  <div class="box"><h3>Route A: this page</h3><p>Press <b>Run</b> under any code box. The first Run downloads Python into your browser once (about 10 MB, 10–30 s); after that every Run is instant. You need internet for the first Run.</p></div>
+  <div class="box"><h3>Route B: the real practical</h3><p>Arduino Uno (or compatible), USB cable and the free Arduino IDE; an MPU-6050 module (GY-521) and four jumper wires; the usual trolley, ramp, pulley, string, hanger and 5 × 20 g slotted masses. Wiring and the sketch are <a href="#sketch">below</a>.</p></div>
+  <div class="box"><h3>Check first</h3><p>A 40 g hanger: F = 0.040 × 9.8 = <b>0.392 N</b>. Everything that moves has a mass of 0.600 kg, so a = 0.392 ÷ 0.600 = <b>0.65 m·s⁻²</b>. If this is shaky, revise Newton's second law (F<sub>net</sub> = ma) first.</p></div>
+ </div>
+ <p style="margin-top:14px">How each task works: read the goal, press <b>Run</b>, compare your output with the expected output, tick the box, then do the <b>Try this</b> change. Stuck, or want to see how the code works? Press <b>Step through</b>: the program runs one line at a time, the yellow bar shows the line about to run, and the variables update as you press <b>Next</b> (or the arrow keys). <b>⤢ Maximise</b> gives the code and output the whole screen. Angles are always measured <b>anticlockwise from east</b> (the positive x-axis).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="tasks"></div></section>
+
+<section class="band" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <div class="scroll"><table id="checks"></table></div>
+ <h2 style="margin-top:28px">How this links to CAPS</h2>
+ <div class="scroll"><table>
+  <tr><th>Tasks</th><th>Physical Sciences / Mathematics (CAPS)</th></tr>
+  <tr><td>1, 4, 7</td><td>PS T1 formal practical: Newton's second law, the relationship between net force and acceleration at constant mass (DBE ATP Week 5); F<sub>net</sub> = ma</td></tr>
+  <tr><td>3</td><td>PS T1: components of weight on an inclined plane, mg sin θ (DBE ATP Week 4)</td></tr>
+  <tr><td>6, 8, 9</td><td>PS specific aim 2: record and plot data, determine and interpret a gradient, identify errors and draw a conclusion</td></tr>
+  <tr><td>2, 5</td><td>Extension: the sensor and the Arduino sketch (programming and electronics), not CAPS content</td></tr>
+ </table></div>
+</div></section>
+<section class="band" id="sketch"><div class="wrap">
+ <h2>The Arduino sketch: trolley_logger.ino</h2>
+ <div class="setup">
+  <div class="box"><h3>Wiring (GY-521 → Uno)</h3><p>VCC → 5V · GND → GND · SDA → A4 · SCL → A5. Mount the module flat on the trolley with its x-arrow pointing <b>down</b> the ramp.</p></div>
+  <div class="box"><h3>Use</h3><p>Compensate friction first. Put the trolley at rest <b>on the ramp</b>, press RESET (the sketch tares for 1 s), then release. Open the Serial Monitor at 115200 baud, or the Serial Plotter, and copy the lines into Excel.</p></div>
+  <div class="box" style="border-color:#c0392b"><h3>Safety</h3><p>Stop the trolley with a buffer (a sponge) before the pulley. Keep the USB cable clear of the wheels. Do not let the hanger drop onto feet.</p></div>
+ </div>
+ <div class="cell" style="margin-top:14px"><textarea id="ino" spellcheck="false" readonly aria-label="Arduino sketch trolley_logger.ino" rows="30">// CAPS Revealed · Robotics &amp; Coding Lab 2 · Trolley accelerometer logger
+// SVD STEM Institute · Grade 11 · data for the Newton&#x27;s second law formal practical
+//
+// Hardware: Arduino Uno (or compatible) + MPU-6050 accelerometer module (GY-521).
+// Wiring:   GY-521 VCC -&gt; 5V (the module has its own 3.3 V regulator)
+//           GY-521 GND -&gt; GND
+//           GY-521 SDA -&gt; A4
+//           GY-521 SCL -&gt; A5
+// Mounting: x-arrow on the module pointing DOWN the ramp, module flat on the trolley.
+// Use:      place the trolley at rest on the friction-compensated ramp, press RESET
+//           (the sketch tares for 1 s), then release the trolley. Open the Serial Monitor
+//           at 115200 baud, or the Serial Plotter, and copy the lines into Excel.
+
+#include &lt;Wire.h&gt;
+
+const int   MPU = 0x68;          // I2C address of the MPU-6050 (AD0 pin low)
+const float LSB_PER_G = 16384.0; // sensitivity in the default ±2 g range
+const float G = 9.8;             // m/s^2, the CAPS value
+const unsigned long DT_MS = 20;  // 20 ms between samples = 50 samples per second
+
+float offset = 0;                // tare value: removes g sin(theta) and the sensor bias
+unsigned long t0;
+
+int16_t readAx() {               // raw x acceleration, registers 0x3B (high) and 0x3C (low)
+  Wire.beginTransmission(MPU);
+  Wire.write(0x3B);
+  Wire.endTransmission(false);
+  Wire.requestFrom(MPU, 2, true);
+  int16_t hi = Wire.read();      // read the bytes in two statements: the order is then guaranteed
+  int16_t lo = Wire.read();
+  return (hi &lt;&lt; 8) | lo;
+}
+
+float accel() {                  // acceleration along the track in m/s^2
+  return readAx() / LSB_PER_G * G;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+  Wire.beginTransmission(MPU);   // wake the sensor (it starts in sleep mode)
+  Wire.write(0x6B);
+  Wire.write(0);
+  Wire.endTransmission(true);
+  delay(100);
+
+  float sum = 0;                 // tare: average 200 readings with the trolley at rest on the ramp
+  for (int i = 0; i &lt; 200; i++) {
+    sum += accel();
+    delay(5);
+  }
+  offset = sum / 200;
+
+  Serial.println(&quot;t_ms,a_ms2&quot;);  // CSV header
+  t0 = millis();
+}
+
+void loop() {
+  static unsigned long next = 0;
+  unsigned long now = millis();
+  if (now &gt;= next) {             // one sample every 20 ms
+    next = now + DT_MS;
+    Serial.print(now - t0);
+    Serial.print(&#x27;,&#x27;);
+    Serial.println(accel() - offset, 3);
+  }
+}
+</textarea>
+ <div class="tools"><button id="inocopy">Copy the sketch</button><a href="trolley_logger.ino" download id="dlino"><button type="button">Download .ino</button></a><span class="status" id="inost">This sketch runs on a real Arduino. The Python tasks above check its physics.</span></div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · ROB-T1-L02 lab page v01 (13-12-2026). Free to use in class. Python runs in your browser with Pyodide.</div></footer>
+
+<script>
+{
+const DATA = {"code": {"1": "g = 9.8          # m/s^2, the CAPS value\nm_h = 0.040      # hanger mass in kg (40 g)\nM = 0.600        # everything that moves: trolley, sensor, slotted masses and hanger (kg)\n\nF = m_h * g      # the net force is the weight of the hanger\na = F / M        # Newton's second law: a = F / M\nprint(\"F =\", round(F, 3), \"N\")\nprint(\"a =\", round(a, 2), \"m/s^2\")", "2": "LSB_PER_G = 16384    # counts for 1 g in the default +-2 g range\nG = 9.8\n\ndef accel(raw):      # the same line as accel() in trolley_logger.ino\n    return raw / LSB_PER_G * G\n\nfor raw in [0, 1092, 16384, -16384]:\n    print(raw, \"counts ->\", round(accel(raw), 3), \"m/s^2\")", "3": "import math\ng = 9.8\ntheta = 1.2                                   # ramp tilt in degrees\nrest = -g * math.sin(math.radians(theta))     # at rest, the springs feel gravity up the slope\nprint(\"at rest on the ramp:\", round(rest, 3), \"m/s^2\")\n\na_true = 0.653                                # the trolley's real acceleration\nreading = a_true + rest                       # what the sensor reports while it runs\nprint(\"tared on the bench :\", round(reading - 0.0, 3), \"m/s^2\")\nprint(\"tared on the ramp  :\", round(reading - rest, 3), \"m/s^2\")", "4": "g = 9.8\nM = 0.600\nF = 0.040 * g          # 40 g hanger\nfriction = 0.12        # N: pulley and axles\n\nprint(\"flat ramp       : a =\", round((F - friction) / M, 3), \"m/s^2\")\nprint(\"compensated ramp: a =\", round(F / M, 3), \"m/s^2\")", "5": "import random\nrandom.seed(2)\nG = 9.8\nLSB = 16384\n\ndef readAx(t_ms):    # stand-in for the MPU-6050: released at 1000 ms, then 0.653 m/s^2, plus noise\n    a = 0.653 if t_ms >= 1000 else 0.0\n    a = a + random.gauss(0, 0.025)\n    return round(a / G * LSB)          # the sensor gives whole counts\n\nprint(\"t_ms,a_ms2\")                    # the CSV header, as in setup()\nfor t in range(940, 1100, 20):         # one line every 20 ms, as in loop()\n    print(f\"{t},{readAx(t) / LSB * G:.3f}\")", "6": "import random, statistics\nrandom.seed(7)\nreadings = [0.653 + random.gauss(0, 0.025) for i in range(100)]   # 2 s of the steady part\n\nprint(f\"one reading : {readings[0]:.3f} m/s^2\")\nprint(f\"lowest      : {min(readings):.3f} m/s^2\")\nprint(f\"highest     : {max(readings):.3f} m/s^2\")\nprint(f\"mean of 100 : {statistics.mean(readings):.3f} m/s^2\")", "7": "from labplot import plot     # on this page: draws the a-F graph below\ng = 9.8\nM = 0.600\npoints = []\nfor m_h in [0.020, 0.040, 0.060, 0.080, 0.100]:   # move 20 g at a time from trolley to hanger\n    F = m_h * g\n    a = F / M\n    points.append((F, a))\n    print(f\"{F:.3f} N -> {a:.3f} m/s^2\")\nplot(points)", "8": "F1, a1 = 0.0, 0.0         # two points ON the line, far apart\nF2, a2 = 0.980, 1.633\n\ngradient = (a2 - a1) / (F2 - F1)\nprint(f\"gradient = {gradient:.2f} per kg\")\nprint(f\"M = 1 / gradient = {1 / gradient:.3f} kg\")", "9": "from labplot import plot\ng = 9.8\nM = 0.600\nfriction = 0.12          # the ramp was NOT tilted\npoints = []\nfor m_h in [0.020, 0.040, 0.060, 0.080, 0.100]:\n    F = m_h * g\n    a = max(0.0, (F - friction) / M)\n    points.append((F, a))\n    print(f\"{F:.3f} N -> {a:.3f} m/s^2\")\nprint(f\"the line cuts the F axis at {friction:.2f} N\")\nplot(points)"}, "out": {"1": "F = 0.392 N\na = 0.65 m/s^2", "2": "0 counts -> 0.0 m/s^2\n1092 counts -> 0.653 m/s^2\n16384 counts -> 9.8 m/s^2\n-16384 counts -> -9.8 m/s^2", "3": "at rest on the ramp: -0.205 m/s^2\ntared on the bench : 0.448 m/s^2\ntared on the ramp  : 0.653 m/s^2", "4": "flat ramp       : a = 0.453 m/s^2\ncompensated ramp: a = 0.653 m/s^2", "5": "t_ms,a_ms2\n940,0.059\n960,-0.017\n980,0.010\n1000,0.657\n1020,0.674\n1040,0.618\n1060,0.642\n1080,0.634", "6": "one reading : 0.647 m/s^2\nlowest      : 0.590 m/s^2\nhighest     : 0.696 m/s^2\nmean of 100 : 0.652 m/s^2", "7": "0.196 N -> 0.327 m/s^2\n0.392 N -> 0.653 m/s^2\n0.588 N -> 0.980 m/s^2\n0.784 N -> 1.307 m/s^2\n0.980 N -> 1.633 m/s^2", "8": "gradient = 1.67 per kg\nM = 1 / gradient = 0.600 kg", "9": "0.196 N -> 0.127 m/s^2\n0.392 N -> 0.453 m/s^2\n0.588 N -> 0.780 m/s^2\n0.784 N -> 1.107 m/s^2\n0.980 N -> 1.433 m/s^2\nthe line cuts the F axis at 0.12 N"}};
+const META = {"tasks": {"1": {"v": 1, "title": "Predict before you measure", "goal": "Predict the acceleration for a 40 g hanger when everything that moves has a mass of 0.600 kg.", "why": "The net force is the weight of the hanger, F = m_h g. The mass being accelerated is everything that moves: trolley, sensor, slotted masses and the hanger itself. Then a = F / M.", "try": "Change m_h to 0.100 (100 g). You should get F = 0.98 N and a = 1.63 m/s^2.", "q": "Why does the hanger's own mass belong in M?", "a": "It accelerates too, at the same rate as the trolley, because the string stays taut."}, "2": {"v": 1, "title": "What the sensor actually reports", "goal": "Turn raw sensor counts into metres per second squared, exactly as the sketch does.", "why": "The MPU-6050 reports whole numbers (counts). In the default ±2 g range, 16 384 counts mean 1 g. So a = counts ÷ 16 384 × 9.8.", "try": "Find the counts for 0.327 m/s^2 (a 20 g hanger): try raw = 547.", "q": "What does a reading of 16 384 counts mean if the sensor lies flat on the bench with its x-axis pointing up?", "a": "9.8 m/s^2: the springs hold the little mass up against gravity, so the sensor reports 1 g even at rest."}, "3": {"v": 1, "title": "The tilt: tare on the ramp", "goal": "See why the sensor must be tared at rest on the ramp, not on the bench.", "why": "An accelerometer cannot tell gravity from acceleration. On a ramp tilted by 1.2° it feels g sin θ = 0.205 m/s^2 up the slope even at rest. Taring on the ramp removes it; taring on the bench leaves every reading 0.205 m/s^2 too low.", "try": "Change theta to 0 (a flat track). Do the two tare results still differ?", "q": "Which tare gives the trolley's true acceleration, and why?", "a": "Tared on the ramp (0.653 m/s^2): the offset then includes the g sin θ the sensor feels at rest."}, "4": {"v": 1, "title": "Compensate for friction", "goal": "Compare the acceleration on a flat ramp with a friction-compensated ramp.", "why": "Friction in the pulley and axles (0.12 N here) opposes the motion. Tilt the ramp until a nudged trolley runs at constant speed: then the slope cancels the friction and the net force is the hanger's weight alone.", "try": "Change friction to 0.20. How far does the flat-ramp result fall?", "q": "How do you know the ramp is tilted just enough?", "a": "A gently nudged trolley (no hanger) runs at constant speed: equal spacing on a ticker tape, or a reading near zero on the sensor."}, "5": {"v": 2, "title": "The sketch: one CSV line every 20 ms", "goal": "See what trolley_logger.ino prints, using a Python stand-in for the sensor.", "why": "setup() runs once: it wakes the sensor, tares it and prints the header t_ms,a_ms2. loop() runs forever and prints one line every 20 ms: the time and the acceleration. Released at 1 000 ms, the readings jump to about 0.65 m/s^2.", "try": "Change the seed to 3. The numbers change, but they still sit around 0.65 after 1 000 ms.", "q": "How many readings per second does the logger take?", "a": "50: one every 20 ms (1000 ÷ 20)."}, "6": {"v": 2, "title": "One reading is not a result", "goal": "Compare one noisy reading with the mean of 100 readings from the steady part of the run.", "why": "Every reading carries noise (here about ±0.05 m/s^2). The mean of N readings is √N times steadier: 100 readings make the mean 10 times steadier than one reading.", "try": "Change range(100) to range(25). Is the mean further from 0.653?", "q": "Which part of the run do you average?", "a": "Only the steady (flat) part while the trolley runs: not the rest before release, and not the stop at the buffer."}, "7": {"v": 2, "title": "Five runs, one graph", "goal": "Work out the five (F, a) points and draw a against F.", "why": "Move 20 g at a time from the trolley to the hanger, so M stays 0.600 kg. F goes on the x-axis (independent), a on the y-axis (dependent). A straight line through the origin means a ∝ F.", "try": "Change M to 0.800. Is the line steeper or flatter?", "q": "Why move the slotted masses instead of adding new ones to the hanger?", "a": "Adding masses changes M between runs, so a ∝ F would not be a fair test (the graph curves)."}, "8": {"v": 2, "title": "The gradient is 1/M", "goal": "Find the gradient from two points on the line, and turn it into the total mass.", "why": "a = F / M, so the gradient of a against F is 1/M. Its unit: (m/s^2) ÷ N = kg⁻¹. The inverse of the gradient is the mass you already know: the check on your method.", "try": "Use the points (0.196, 0.327) and (0.784, 1.307). Same gradient?", "q": "Why use points on the line rather than data points?", "a": "The line averages out the scatter in the data; single data points carry their own error."}, "9": {"v": 2, "title": "The friction error on the graph", "goal": "See what an uncompensated (flat) ramp does to the graph.", "why": "Every point drops by friction ÷ M. The line is still straight, with the same gradient, but it cuts the F axis at the friction force (0.12 N) instead of passing through the origin.", "try": "Change friction to 0.05. Where does the line cut the F axis now?", "q": "A learner's graph cuts the F axis at 0.10 N. What went wrong, and how do they fix it?", "a": "Friction (about 0.10 N) was not compensated. Tilt the ramp until a nudged trolley runs at constant speed, then repeat the runs."}}, "checks": [["A 60 g hanger, total moving mass 0.600 kg. Predict a.", "F = 0.060 × 9.8 = 0.588 N; a = 0.588 ÷ 0.600 = 0.98 m/s^2."], ["The sensor reads 2 184 counts. What is the acceleration?", "2184 ÷ 16384 × 9.8 = 1.306 m/s^2 (about 1.31 m/s^2)."], ["The sensor was tared on the bench; the ramp is tilted 1.2°. Are the readings too high or too low, and by how much?", "Too low, by g sin 1.2° = 0.205 m/s^2."], ["A gradient of 2.0 kg⁻¹. What is the total mass?", "M = 1 ÷ 2.0 = 0.50 kg."]]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store = {}; try { store = JSON.parse(localStorage.getItem('rob-l02') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('rob-l02', JSON.stringify(store)); } catch (e) {} };
+
+// a-F graph (SVG), used in the header and for plot() in Tasks 7 and 9
+function diagram(el, pts) {
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight, L = 58, B = 46, T = 20, Rm = 20;
+    const xm = 1.1, ym = 1.8, X = f => L + f / xm * (W - L - Rm), Y = a => H - B - a / ym * (H - B - T);
+    let s = `<line x1="${L}" y1="${H-B}" x2="${W-Rm}" y2="${H-B}" stroke="#13203a" stroke-width="2"/><line x1="${L}" y1="${H-B}" x2="${L}" y2="${T}" stroke="#13203a" stroke-width="2"/>`;
+    for (const f of [0.2, 0.4, 0.6, 0.8, 1.0]) s += `<line x1="${X(f)}" y1="${H-B}" x2="${X(f)}" y2="${H-B+5}" stroke="#13203a"/><text x="${X(f)}" y="${H-B+20}" text-anchor="middle" font-size="12" fill="#5b667a">${f.toFixed(1)}</text>`;
+    for (const a of [0.5, 1.0, 1.5]) s += `<line x1="${L-5}" y1="${Y(a)}" x2="${L}" y2="${Y(a)}" stroke="#13203a"/><text x="${L-8}" y="${Y(a)+4}" text-anchor="end" font-size="12" fill="#5b667a">${a.toFixed(1)}</text>`;
+    s += `<text x="${W-Rm}" y="${H-8}" text-anchor="end" font-size="13" fill="#13203a">F (N)</text><text x="${L+6}" y="${T+4}" font-size="13" fill="#13203a">a (m·s⁻²)</text>`;
+    const n = pts.length, sx = pts.reduce((t, p) => t + p[0], 0) / n, sy = pts.reduce((t, p) => t + p[1], 0) / n;
+    const m = pts.reduce((t, p) => t + (p[0] - sx) * (p[1] - sy), 0) / pts.reduce((t, p) => t + (p[0] - sx) ** 2, 0), c = sy - m * sx;
+    const f0 = Math.max(0, -c / m), f1 = 1.05;
+    s += `<line x1="${X(f0)}" y1="${Y(m*f0+c)}" x2="${X(f1)}" y2="${Y(m*f1+c)}" stroke="#c0392b" stroke-width="3"/>`;
+    for (const [f, a] of pts) s += `<circle cx="${X(f)}" cy="${Y(a)}" r="6" fill="#1f6fb2"/>`;
+    s += `<text x="${X(0.5)}" y="${Y(m*0.5+c)-16}" text-anchor="end" font-size="13" font-weight="700" fill="#c0392b" style="paint-order:stroke;stroke:#fff;stroke-width:4px">gradient ${m.toFixed(2)} kg⁻¹</text>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(el);
+}
+diagram($('#hdr'), [[0.196, 0.327], [0.392, 0.653], [0.588, 0.98], [0.784, 1.307], [0.98, 1.633]]);
+
+// tasks
+const nav = $('#nav'), box = $('#tasks');
+let lastV = 0;
+for (const k of Object.keys(DATA.code)) {
+  const m = META.tasks[k];
+  if (m.v !== lastV) { lastV = m.v; box.insertAdjacentHTML('beforeend', `<div class="vhead"><h2>Video ${m.v}: ${m.v === 1 ? 'the practical, done properly' : 'the sketch, the data and the graph'}</h2><span>${m.v === 1 ? 'Tasks 1–4' : 'Tasks 5–9'}</span></div>`); }
+  nav.insertAdjacentHTML('beforeend', `<a href="#task${k}" id="n${k}" class="${store['t' + k] ? 'done' : ''}">${k}</a>`);
+  box.insertAdjacentHTML('beforeend', `<article class="task" id="task${k}">
+   <div><h3><span class="num">${k}</span>${esc(m.title)}</h3><div class="when">Video ${m.v} · pause when the banner says "Task ${k}"</div>
+    <p class="goal">${esc(m.goal)}</p><p>${esc(m.why)}</p><p class="try"><b>Try this.</b> ${esc(m.try)}</p>
+    <p><b>Question.</b> ${esc(m.q)}</p><details><summary>Show the answer</summary><p>${esc(m.a)}</p></details></div>
+   <div class="work" id="w${k}"><div class="maxbar"><span class="num">${k}</span><b>${esc(m.title)}</b></div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea><div class="dcode" id="dc${k}" tabindex="0" hidden aria-label="Step-through view of task ${k}"></div>
+     <div class="dctl" id="dt${k}" hidden><button data-dgo="first" data-k2="${k}" title="First step">⏮</button><button data-dgo="prev" data-k2="${k}">◀ Back</button><button class="run" data-dgo="next" data-k2="${k}">Next ▶</button><button data-dgo="last" data-k2="${k}" title="Last step">⏭</button><input type="range" min="0" value="0" id="dr${k}" aria-label="Step"><span class="dpos" id="dp${k}"></span><button data-dgo="exit" data-k2="${k}">Exit</button><button class="maxbtn" data-max="${k}" aria-pressed="false">⤢ Maximise</button></div>
+     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><button class="stepbtn" data-step="${k}" title="Run one line at a time and watch the variables">Step through</button><button class="maxbtn" data-max="${k}" aria-pressed="false" title="Maximise the code and output">⤢ Maximise</button><span class="status" id="s${k}"></span></div></div>
+    <div class="res"><div class="dvars" id="dv${k}" hidden></div><div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
+    <div class="plot" id="p${k}" hidden style="position:relative;height:300px"></div></div>
+    <label class="match"><input type="checkbox" id="m${k}" ${store['t' + k] ? 'checked' : ''}> My output matches</label></div>
+  </article>`);
+}
+$('#checks').innerHTML = '<tr><th>Question</th><th>Memo</th></tr>' + META.checks.map(([q, a]) => `<tr><td>${esc(q)}</td><td><details><summary>Show</summary>${esc(a)}</details></td></tr>`).join('');
+
+box.addEventListener('change', e => { const m = e.target.id.match(/^m(\d+)$/); if (m) { store['t' + m[1]] = e.target.checked; save(); $('#n' + m[1]).className = e.target.checked ? 'done' : ''; } });
+box.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.dataset.reset) { $('#c' + t.dataset.reset).value = DATA.code[t.dataset.reset]; return; }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText($('#c' + t.dataset.copy).value); t.textContent = 'Copied'; } catch (err) { t.textContent = 'Select and copy'; } setTimeout(() => t.textContent = 'Copy', 1500); return; }
+  if (t.dataset.max) { toggleMax(t.dataset.max); return; }
+  if (t.dataset.step) { stepStart(t.dataset.step, t); return; }
+  if (t.dataset.dgo) { const k = t.dataset.k2, d = DBG[k]; if (!d) return; const g = t.dataset.dgo; if (g === 'exit') return stepExit(k); stepShow(k, g === 'first' ? 0 : g === 'last' ? d.steps.length - 1 : d.i + (g === 'next' ? 1 : -1)); return; }
+  if (t.dataset.k) run(t.dataset.k, t);
+});
+let maxK = null;
+function toggleMax(k, force) {
+  const w = $('#w' + k), on = force !== undefined ? force : !w.classList.contains('max'), b = w.querySelector('.maxbtn');
+  if (on && maxK && maxK !== k) toggleMax(maxK, false);
+  w.classList.toggle('max', on); document.body.classList.toggle('maxed', on);
+  w.querySelectorAll('.maxbtn').forEach(x => { x.textContent = on ? '⤡ Close' : '⤢ Maximise'; x.setAttribute('aria-pressed', on); }); maxK = on ? k : null;
+  try { if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
+  if (on) $('#c' + k).focus({ preventScroll: true }); else w.closest('.task').scrollIntoView({ block: 'start' });
+  const pl = $('#p' + k); if (!pl.hidden && window.__lastPlot && window.__lastPlot[k]) diagram(pl, window.__lastPlot[k]);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && maxK) toggleMax(maxK, false); });
+box.addEventListener('input', e => { const m = e.target.id.match(/^dr(\d+)$/); if (m) stepShow(m[1], +e.target.value); });
+box.addEventListener('keydown', e => { const m = e.target.id && e.target.id.match(/^dc(\d+)$/); if (!m || !DBG[m[1]]) return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i - 1); } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && maxK) toggleMax(maxK, false); });
+box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id.startsWith('c')) { e.preventDefault(); run(e.target.id.slice(1), $(`button[data-k="${e.target.id.slice(1)}"]`)); } if (e.key === 'Tab' && e.target.tagName === 'TEXTAREA') { e.preventDefault(); const a = e.target, s = a.selectionStart; a.setRangeText('    ', s, a.selectionEnd, 'end'); } });
+
+// Python in the browser (Pyodide)
+let py = null, loading = null;
+const PYV = '0.26.4';
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function getPy(st) {
+  if (py) return py;
+  if (!loading) loading = (async () => {
+    st.textContent = 'Loading Python (first time only)…';
+    const bases = [`https://cdn.jsdelivr.net/npm/pyodide@${PYV}/`, `https://cdn.jsdelivr.net/pyodide/v${PYV}/full/`];
+    let err;
+    for (const b of bases) { try { if (!window.loadPyodide) await loadScript(b + 'pyodide.js'); const p = await loadPyodide({ indexURL: b }); return p; } catch (x) { err = x; } }
+    throw err;
+  })();
+  py = await Promise.race([loading, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 45000))]);
+  py.registerJsModule('labplot', { plot: v => { window.__plot = v.toJs ? v.toJs() : v; } });
+  return py;
+}
+async function run(k, btn) {
+  const st = $('#s' + k), o = $('#o' + k), pl = $('#p' + k); btn.disabled = true; o.classList.remove('err');
+  let out = '';
+  try {
+    const p = await getPy(st); st.textContent = 'Running…'; window.__plot = null;
+    p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
+    await p.runPythonAsync($('#c' + k).value);
+    st.textContent = '';
+  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L02_LabPage_v01.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
+  btn.disabled = false;
+  showResult(k, out);
+}
+function showResult(k, out) {
+  const o = $('#o' + k), pl = $('#p' + k);
+  const mine = out.replace(/\n+$/, ''), exp = DATA.out[k];
+  o.innerHTML = '<b>Your output</b>' + esc(mine || '(nothing printed)') + (mine === exp ? '<div class="ok">✓ Matches the expected output</div>' : '<div class="no">Different from the expected output (fine if you changed the code)</div>');
+  if (mine === exp) { $('#m' + k).checked = true; store['t' + k] = true; save(); $('#n' + k).className = 'done'; }
+  if (window.__plot) { pl.hidden = false; const v = window.__plot.map(a => Array.from(a)); (window.__lastPlot = window.__lastPlot || {})[k] = v; diagram(pl, v); } else pl.hidden = true;
+}
+// Step-through debugger: Python's sys.settrace records every line before it runs, with the variables at that moment
+const DBG = {};
+const TRACER = `
+import sys, json
+_steps, _out = [], []
+class _W:
+    def write(self, s): _out.append(s); return len(s)
+    def flush(self): pass
+def _rep(v):
+    try: r = repr(v)
+    except Exception: r = '?'
+    if isinstance(v, float): r = repr(round(v, 6) + 0.0)
+    return r if len(r) <= 90 else r[:87] + '...'
+def _vars(d):
+    return {k: _rep(v) for k, v in d.items() if not k.startswith('_') and not callable(v) and type(v).__name__ != 'module'}
+def _tr(frame, ev, arg):
+    if frame.f_code.co_filename != '<lab>': return None
+    if len(_steps) >= 2000: raise RuntimeError('Stopped after 2000 steps (is there an endless loop?)')
+    fn = frame.f_code.co_name
+    if fn == '<module>' and ev in ('call', 'return'): return _tr
+    _steps.append({'line': frame.f_lineno, 'ev': ev, 'fn': 'main program' if fn == '<module>' else fn + '()',
+                   'loc': _vars(frame.f_locals), 'glb': _vars(frame.f_globals) if fn != '<module>' else None,
+                   'out': ''.join(_out), 'ret': _rep(arg) if ev == 'return' and fn != '<module>' else None})
+    return _tr
+_g = {'__name__': '__main__'}
+_err = ''
+_old = sys.stdout
+sys.stdout = _W()
+try:
+    _c = compile(USER_CODE, '<lab>', 'exec')
+    sys.settrace(_tr)
+    exec(_c, _g)
+except BaseException as e:
+    _err = type(e).__name__ + ': ' + str(e)
+    if isinstance(e, SyntaxError): _err += ' (line ' + str(e.lineno) + ')'
+finally:
+    sys.settrace(None); sys.stdout = _old
+_steps.append({'line': 0, 'ev': 'end', 'fn': 'main program', 'loc': (_steps[-1]['loc'] if _steps else {}), 'glb': None, 'out': ''.join(_out), 'ret': None})
+json.dumps({'steps': _steps, 'err': _err, 'out': ''.join(_out)})
+`;
+async function stepStart(k, btn) {
+  const st = $('#s' + k); btn.disabled = true;
+  try {
+    const p = await getPy(st); st.textContent = 'Tracing…'; window.__plot = null;
+    p.globals.set('USER_CODE', $('#c' + k).value);
+    const r = JSON.parse(await p.runPythonAsync(TRACER)); st.textContent = '';
+    DBG[k] = { steps: r.steps, err: r.err, src: $('#c' + k).value.split('\n'), i: 0 };
+    $('#c' + k).hidden = true; $('#dc' + k).hidden = false; $('#dt' + k).hidden = false; $('#dv' + k).hidden = false;
+    $('#w' + k).querySelector('.tools').hidden = true;
+    const rg = $('#dr' + k); rg.max = r.steps.length - 1;
+    stepShow(k, 0); $('#dc' + k).focus({ preventScroll: true });
+    showResult(k, r.out + (r.err ? r.err + '\n' : ''));
+  } catch (x) { st.textContent = py ? 'Could not trace: ' + String(x.message || x).split('\n').pop() : 'No connection'; if (!py) loading = null; }
+  btn.disabled = false;
+}
+function stepExit(k) {
+  delete DBG[k]; $('#c' + k).hidden = false; $('#dc' + k).hidden = true; $('#dt' + k).hidden = true; $('#dv' + k).hidden = true;
+  $('#w' + k).querySelector('.tools').hidden = false; $('#c' + k).focus({ preventScroll: true });
+}
+function stepShow(k, i) {
+  const d = DBG[k]; if (!d) return; i = Math.max(0, Math.min(d.steps.length - 1, i)); d.i = i;
+  const s = d.steps[i], prev = i > 0 ? d.steps[i - 1] : null, end = s.ev === 'end';
+  const lastLine = prev && prev.line ? prev.line : 0;
+  $('#dc' + k).innerHTML = d.src.map((l, j) => `<div class="dl${j + 1 === s.line ? ' cur' : ''}${j + 1 === lastLine && j + 1 !== s.line ? ' was' : ''}"><span class="ln">${j + 1}</span><span class="dtx">${esc(l) || ' '}</span></div>`).join('');
+  const cur = $('#dc' + k).querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  $('#dr' + k).value = i; $('#dp' + k).textContent = `Step ${i + 1} of ${d.steps.length}`;
+  const what = end ? (d.err ? 'Stopped with an error' : 'Program finished') : s.ev === 'call' ? `Entering ${s.fn}` : s.ev === 'return' ? `Leaving ${s.fn}` + (s.ret !== null ? `, returns ${s.ret}` : '') : s.ev === 'exception' ? `Error raised on line ${s.line}` : `About to run line ${s.line}`;
+  let pv = null; for (let j = i - 1; j >= 0; j--) if (d.steps[j].fn === s.fn) { pv = d.steps[j].loc; break; } if (s.ev === 'call') pv = null;
+  const rows = o => Object.entries(o).map(([n, v]) => `<tr class="${o !== s.loc || !pv ? '' : pv[n] === undefined ? 'new' : pv[n] !== v ? 'chg' : ''}"><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dm">(none yet)</td></tr>';
+  $('#dv' + k).innerHTML = `<div class="dwhat${end && d.err ? ' bad' : ''}">${esc(what)}${end && d.err ? ': ' + esc(d.err) : ''}</div>
+    <b>Variables in ${esc(s.fn)}</b><table class="dt">${rows(s.loc)}</table>` + (s.glb ? `<b>Variables in main program</b><table class="dt">${rows(s.glb)}</table>` : '') +
+    `<b>Output so far</b><pre class="dso">${esc(s.out.replace(/\n+$/, '')) || '(nothing printed yet)'}</pre>`;
+}
+const INO = "// CAPS Revealed · Robotics & Coding Lab 2 · Trolley accelerometer logger\n// SVD STEM Institute · Grade 11 · data for the Newton's second law formal practical\n//\n// Hardware: Arduino Uno (or compatible) + MPU-6050 accelerometer module (GY-521).\n// Wiring:   GY-521 VCC -> 5V (the module has its own 3.3 V regulator)\n//           GY-521 GND -> GND\n//           GY-521 SDA -> A4\n//           GY-521 SCL -> A5\n// Mounting: x-arrow on the module pointing DOWN the ramp, module flat on the trolley.\n// Use:      place the trolley at rest on the friction-compensated ramp, press RESET\n//           (the sketch tares for 1 s), then release the trolley. Open the Serial Monitor\n//           at 115200 baud, or the Serial Plotter, and copy the lines into Excel.\n\n#include <Wire.h>\n\nconst int   MPU = 0x68;          // I2C address of the MPU-6050 (AD0 pin low)\nconst float LSB_PER_G = 16384.0; // sensitivity in the default ±2 g range\nconst float G = 9.8;             // m/s^2, the CAPS value\nconst unsigned long DT_MS = 20;  // 20 ms between samples = 50 samples per second\n\nfloat offset = 0;                // tare value: removes g sin(theta) and the sensor bias\nunsigned long t0;\n\nint16_t readAx() {               // raw x acceleration, registers 0x3B (high) and 0x3C (low)\n  Wire.beginTransmission(MPU);\n  Wire.write(0x3B);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 2, true);\n  int16_t hi = Wire.read();      // read the bytes in two statements: the order is then guaranteed\n  int16_t lo = Wire.read();\n  return (hi << 8) | lo;\n}\n\nfloat accel() {                  // acceleration along the track in m/s^2\n  return readAx() / LSB_PER_G * G;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  Wire.beginTransmission(MPU);   // wake the sensor (it starts in sleep mode)\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission(true);\n  delay(100);\n\n  float sum = 0;                 // tare: average 200 readings with the trolley at rest on the ramp\n  for (int i = 0; i < 200; i++) {\n    sum += accel();\n    delay(5);\n  }\n  offset = sum / 200;\n\n  Serial.println(\"t_ms,a_ms2\");  // CSV header\n  t0 = millis();\n}\n\nvoid loop() {\n  static unsigned long next = 0;\n  unsigned long now = millis();\n  if (now >= next) {             // one sample every 20 ms\n    next = now + DT_MS;\n    Serial.print(now - t0);\n    Serial.print(',');\n    Serial.println(accel() - offset, 3);\n  }\n}\n";
+$('#inocopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(INO); $('#inost').textContent = 'Copied. Paste it into a new sketch in the Arduino IDE.'; } catch (e) { $('#ino').select(); $('#inost').textContent = 'Selected: press Ctrl+C (or Cmd+C) to copy.'; } });
+if (location.protocol === 'file:') $('#dlino').addEventListener('click', e => { e.preventDefault(); const a = document.createElement('a'); a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(INO); a.download = 'trolley_logger.ino'; document.body.appendChild(a); a.click(); a.remove(); });
+}
+</script>
