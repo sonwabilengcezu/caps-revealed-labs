@@ -341,8 +341,8 @@ function stepShow(k, i) {
   const cur = $('#dc' + k).querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
   $('#dr' + k).value = i; $('#dp' + k).textContent = `Step ${i + 1} of ${d.steps.length}`;
   const what = end ? (d.err ? 'Stopped with an error' : 'Program finished') : s.ev === 'call' ? `Entering ${s.fn}` : s.ev === 'return' ? `Leaving ${s.fn}` + (s.ret !== null ? `, returns ${s.ret}` : '') : s.ev === 'exception' ? `Error raised on line ${s.line}` : `About to run line ${s.line}`;
-  const pv = prev && prev.fn === s.fn ? prev.loc : {};
-  const rows = o => Object.entries(o).map(([n, v]) => `<tr class="${pv[n] !== undefined && pv[n] !== v ? 'chg' : pv[n] === undefined && i > 0 && o === s.loc ? 'new' : ''}"><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dm">(none yet)</td></tr>';
+  let pv = null; for (let j = i - 1; j >= 0; j--) if (d.steps[j].fn === s.fn) { pv = d.steps[j].loc; break; } if (s.ev === 'call') pv = null;
+  const rows = o => Object.entries(o).map(([n, v]) => `<tr class="${o !== s.loc || !pv ? '' : pv[n] === undefined ? 'new' : pv[n] !== v ? 'chg' : ''}"><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dm">(none yet)</td></tr>';
   $('#dv' + k).innerHTML = `<div class="dwhat${end && d.err ? ' bad' : ''}">${esc(what)}${end && d.err ? ': ' + esc(d.err) : ''}</div>
     <b>Variables in ${esc(s.fn)}</b><table class="dt">${rows(s.loc)}</table>` + (s.glb ? `<b>Variables in main program</b><table class="dt">${rows(s.glb)}</table>` : '') +
     `<b>Output so far</b><pre class="dso">${esc(s.out.replace(/\n+$/, '')) || '(nothing printed yet)'}</pre>`;
