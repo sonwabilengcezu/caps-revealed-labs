@@ -229,7 +229,7 @@ void loop() {
 </div></section>
 </main>
 
-<footer class="band"><div class="wrap">CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · ROB-T1-L02 lab page v01 (13-12-2026). Free to use in class. Python runs in your browser with Pyodide.</div></footer>
+<footer class="band"><div class="wrap">CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · ROB-T1-L02 lab page v02 (13-12-2026). Free to use in class. Python runs in your browser with Pyodide.</div></footer>
 
 <script>
 {
@@ -325,17 +325,22 @@ async function getPy(st) {
   py.registerJsModule('labplot', { plot: v => { window.__plot = v.toJs ? v.toJs() : v; } });
   return py;
 }
+// one Python run at a time: each run keeps its own output and plot (two quick Run clicks used to mix outputs)
+let LOCK = Promise.resolve();
+function locked(f) { const r = LOCK.then(f, f); LOCK = r.catch(() => {}); return r; }
 async function run(k, btn) {
   const st = $('#s' + k), o = $('#o' + k), pl = $('#p' + k); btn.disabled = true; o.classList.remove('err');
-  let out = '';
+  let out = '', myPlot = null;
   try {
-    const p = await getPy(st); st.textContent = 'Running…'; window.__plot = null;
-    p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
-    await p.runPythonAsync($('#c' + k).value);
+    const p = await getPy(st); st.textContent = 'Running…';
+    myPlot = await locked(async () => { window.__plot = null;
+      p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
+      try { await p.runPythonAsync($('#c' + k).value); } finally { p.setStdout({}); p.setStderr({}); }
+      return window.__plot; });
     st.textContent = '';
   } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L02_LabPage_v01.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
   btn.disabled = false;
-  showResult(k, out);
+  window.__plot = myPlot; showResult(k, out);
 }
 function showResult(k, out) {
   const o = $('#o' + k), pl = $('#p' + k);
@@ -389,7 +394,7 @@ async function stepStart(k, btn) {
   try {
     const p = await getPy(st); st.textContent = 'Tracing…'; window.__plot = null;
     p.globals.set('USER_CODE', $('#c' + k).value);
-    const r = JSON.parse(await p.runPythonAsync(TRACER)); st.textContent = '';
+    const r = JSON.parse(await locked(() => p.runPythonAsync(TRACER))); st.textContent = '';
     DBG[k] = { steps: r.steps, err: r.err, src: $('#c' + k).value.split('\n'), i: 0 };
     $('#c' + k).hidden = true; $('#dc' + k).hidden = false; $('#dt' + k).hidden = false; $('#dv' + k).hidden = false;
     $('#w' + k).querySelector('.tools').hidden = true;
