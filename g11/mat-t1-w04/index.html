@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 4 practice: inequalities</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 1 Week 4 practice page: quadratic inequalities and simultaneous equations. Step-checked practice, a number-line shader, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 1 · Week 4</div>
+  <h1>Quadratic inequalities and simultaneous equations</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the number line shades what you choose, and you get new numbers every time.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a><a href="#media">Simulation</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Quadratic inequalities: read the sign from the parabola</li><li><b>Video 2</b> · Negative a, and the square-root trap</li><li><b>Video 3</b> · Where a line meets a parabola</li><li><b>Start here</b> · How to learn with CAPS Revealed</li></ul>
+<div class="warn"><b>Method:</b> standard form → factorise → critical values → sketch → read the answer. Sketch every time, even when you think you don't need to.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first. <b>Check</b> marks one step, <b>Hint</b> gives the next idea, and the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Read the sign from the parabola</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Negative a, and the traps</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Where a line meets a parabola</h2><div id="items-v3"></div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why is the answer "between the roots" or "outside the roots"? If you can't say it, sketch it again.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 1 to 3. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<section id="media">
+<h2>Simulation</h2>
+<ul><li><a href="https://phet.colorado.edu/en/simulations/graphing-quadratics" target="_blank" rel="noopener">Graphing Quadratics</a>: change a, b and c and watch where the parabola is above or below the x-axis. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li></ul>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 14-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const sg = n => n < 0 ? '− ' + (-n) : '+ ' + n;
+const term = (c, v) => c === 0 ? '' : ` ${c < 0 ? '−' : '+'} ${Math.abs(c) === 1 && v ? '' : Math.abs(c)}${v}`;
+const poly = (a, b, c) => `${a === 1 ? '' : a === -1 ? '−' : a}x²${term(b, 'x')}${term(c, '')}`;
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const SIGNS = { '<': '<', '<=': '≤', '>': '>', '>=': '≥' };
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number">${st.unit ? `<select class="u"><option value="">unit…</option><option value="rand">rand (R)</option><option value="none">no unit</option></select>` : ''}<button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseFloat(d.querySelector('.num').value.replace('−', '-').replace(',', '.'));
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back one line and check the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${neg(st.ans)}${st.unit ? ' rand' : ''}.` : '')); }
+    if (st.unit) { const u = d.querySelector('.u').value; if (u !== 'rand') return say(fb, 'bad', u ? 'Number right, unit wrong: x is a price in rand.' : 'Number right, <b>unit missing</b>: x is a price, in rand.'); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = (v, u) => { d.querySelector('.num').value = v; if (st.unit) d.querySelector('.u').value = u || ''; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.opts.map((o, i) => i).sort(() => Math.random() - .5);
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+// inequality answer options for roots p<q, region 'between'|'outside', incl
+function ineqOpts(p, q, region, incl) {
+  const s = incl ? '≤' : '<', g = incl ? '≥' : '>', S = incl ? '<' : '≤', Gs = incl ? '>' : '≥';
+  const P = neg(p), Q = neg(q);
+  const right = region === 'between' ? `${P} ${s} x ${s} ${Q}` : `x ${s} ${P} or x ${g} ${Q}`;
+  return [
+    { t: right, ok: true, m: region === 'between' ? 'Correct: between the roots, one double inequality.' : 'Correct: outside the roots, two parts joined by "or".' },
+    { t: region === 'between' ? `x ${s} ${P} or x ${g} ${Q}` : `${P} ${s} x ${s} ${Q}`, m: 'Wrong region. Sketch the parabola: where is it below the axis, and where above?' },
+    { t: region === 'between' ? `${P} ${S} x ${S} ${Q}` : `x ${S} ${P} or x ${Gs} ${Q}`, m: incl ? 'Right region, wrong end points: "or equal to" includes the critical values (closed circles).' : 'Right region, wrong end points: a strict inequality excludes the critical values, because there the expression is 0 (open circles).' },
+    { t: region === 'between' ? `${Q} ${s} x ${s} ${P}` : `x ${s} ${P} and x ${g} ${Q}`, m: region === 'between' ? 'No number is bigger than the larger root and smaller than the smaller root. Write the smaller value on the left.' : '"And" asks for one number in both regions at once: impossible. Use "or".' }];
+}
+// number-line shader
+function shader(p, q, region, incl) {
+  const c = document.createElement('div'); c.className = 'step';
+  const W = 560, X = v => 40 + (v - (p - 3)) / ((q + 3) - (p - 3)) * (W - 80);
+  const st = { L: false, M: false, R: false, ep: null };
+  c.innerHTML = `<div class="lab">4. Shade your answer: tap the regions, then choose the end points.</div><div class="nl"></div><div class="row"><select class="ep"><option value="">end points…</option><option value="open">open circles (excluded)</option><option value="closed">closed circles (included)</option></select><button class="go small chk">Check my number line</button></div><div class="fb"></div>`;
+  const draw = () => { const sh = (a, b, on) => on ? `<rect x="${a}" y="38" width="${b - a}" height="16" fill="#1f6fb2" opacity=".75"/>` : `<rect x="${a}" y="38" width="${b - a}" height="16" fill="#cfd6e4" opacity=".5"/>`;
+    const cir = v => `<circle cx="${X(v)}" cy="46" r="9" fill="${st.ep === 'closed' ? '#1f6fb2' : '#fff'}" stroke="#13203a" stroke-width="3"/>`;
+    c.querySelector('.nl').innerHTML = `<svg viewBox="0 0 ${W} 96"><line x1="20" y1="46" x2="${W - 20}" y2="46" stroke="#13203a" stroke-width="2"/>
+    <g data-r="L" style="cursor:pointer">${sh(20, X(p), st.L)}<rect x="20" y="20" width="${X(p) - 20}" height="52" fill="transparent"/></g>
+    <g data-r="M" style="cursor:pointer">${sh(X(p), X(q), st.M)}<rect x="${X(p)}" y="20" width="${X(q) - X(p)}" height="52" fill="transparent"/></g>
+    <g data-r="R" style="cursor:pointer">${sh(X(q), W - 20, st.R)}<rect x="${X(q)}" y="20" width="${W - 20 - X(q)}" height="52" fill="transparent"/></g>
+    ${cir(p)}${cir(q)}<text x="${X(p)}" y="86" text-anchor="middle" font-size="18" font-family="Inter" fill="#13203a">${neg(p)}</text><text x="${X(q)}" y="86" text-anchor="middle" font-size="18" font-family="Inter" fill="#13203a">${neg(q)}</text></svg>`;
+    c.querySelectorAll('[data-r]').forEach(g => g.onclick = () => { st[g.dataset.r] = !st[g.dataset.r]; draw(); }); };
+  draw(); c.querySelector('.ep').onchange = e => { st.ep = e.target.value; draw(); };
+  c.querySelector('.chk').onclick = () => { const fb = c.querySelector('.fb'); const want = region === 'between' ? { L: false, M: true, R: false } : { L: true, M: false, R: true };
+    if (['L', 'M', 'R'].some(k => st[k] !== want[k])) return say(fb, 'bad', 'Not those regions. Below the axis means "< 0"; above means "> 0". Which regions is the parabola in?');
+    if (!st.ep) return say(fb, 'bad', 'Now choose the end points.');
+    if ((st.ep === 'closed') !== incl) return say(fb, 'bad', incl ? '"Or equal to": the critical values are included. Closed circles.' : 'Strict inequality: at the critical values the expression equals 0, which does not satisfy it. Open circles.');
+    say(fb, 'ok', 'Correct number line.'); c.dataset.ok = 1; checkDone(c.closest('.item')); };
+  c.__fill = () => { const want = region === 'between' ? { L: false, M: true, R: false } : { L: true, M: false, R: true }; Object.assign(st, want, { ep: incl ? 'closed' : 'open' }); c.querySelector('.ep').value = st.ep; draw(); };
+  return c;
+}
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : s.kind === 'shade' ? s.el : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+const roots = () => { let p, q; do { p = rnd(-7, 6); q = rnd(-6, 8); } while (q <= p || p === 0 || q === 0 || q - p > 11); return [p, q]; };
+const sgnName = s => ({ '<': 'less than zero', '<=': 'less than or equal to zero', '>': 'greater than zero', '>=': 'greater than or equal to zero' })[s];
+
+// ---- Video 1
+mount({ id: 'm1', v: 'V 1', title: 'Solve and shade', gen() {
+  const [p, q] = roots(), b = -(p + q), c = p * q, s = pick(['<', '<=', '>', '>=']), incl = s.length === 2, region = s[0] === '<' ? 'between' : 'outside';
+  return { q: `Solve <span class="ex">${poly(1, b, c)} ${SIGNS[s]} 0</span>.`, steps: [
+    { label: 'The smaller critical value: x =', ans: p, errs: [{ v: -p, m: 'Sign slip: if (x − r) = 0 then x = r. Check your factors.' }], hint: `Factorise: two numbers that multiply to ${c} and add to ${b}.` },
+    { label: 'The larger critical value: x =', ans: q, errs: [{ v: -q, m: 'Sign slip: if (x − r) = 0 then x = r.' }], hint: 'Set each factor equal to zero.' },
+    { kind: 'choice', label: 'a > 0, so the parabola opens upwards. The inequality asks where it is…', opts: [{ t: region === 'between' ? 'below the x-axis (between the roots)' : 'above the x-axis (outside the roots)', ok: true }, { t: region === 'between' ? 'above the x-axis (outside the roots)' : 'below the x-axis (between the roots)', m: `"${sgnName(s)}" means ${s[0] === '<' ? 'below' : 'above'} the x-axis.` }] },
+    { kind: 'shade', el: shader(p, q, region, incl) },
+    { kind: 'choice', label: 'The answer:', opts: ineqOpts(p, q, region, incl) }] };
+} });
+mount({ id: 'm2', v: 'V 1', title: 'Standard form first', gen() {
+  const [p, q] = roots(), b = -(p + q), c = p * q, s = pick(['<', '>']), region = s === '<' ? 'between' : 'outside';
+  return { q: `Solve <span class="ex">x²${term(b, 'x')} ${SIGNS[s]} ${neg(-c)}</span>.`, steps: [
+    { label: `Standard form: x²${term(b, 'x')} + c ${SIGNS[s]} 0. What is c?`, ans: c, errs: [{ v: -c, m: 'Moving a term across changes its sign: subtract it from both sides.' }], hint: `Subtract ${neg(-c)} from both sides.` },
+    { label: 'Smaller critical value: x =', ans: p, errs: [{ v: -p, m: 'Sign slip: if (x − r) = 0 then x = r.' }], hint: 'Factorise the standard form.' },
+    { label: 'Larger critical value: x =', ans: q, errs: [{ v: -q, m: 'Sign slip: if (x − r) = 0 then x = r.' }], hint: 'Set each factor equal to zero.' },
+    { kind: 'choice', label: 'The answer:', opts: ineqOpts(p, q, region, false) }] };
+} });
+
+// ---- Video 2
+mount({ id: 'm3', v: 'V 2', title: 'Negative x² term', gen() {
+  const [p, q] = roots(), b = p + q, c = -p * q, s = pick(['>', '>=', '<']), incl = s.length === 2, flipped = s[0] === '>' ? '<' : '>', region = flipped === '<' ? 'between' : 'outside';
+  return { q: `Solve <span class="ex">${poly(-1, b, c)} ${SIGNS[s]} 0</span>.`, steps: [
+    { kind: 'choice', label: 'Multiply both sides by −1. The inequality becomes:', opts: [{ t: `${poly(1, -b, -c)} ${SIGNS[flipped + (incl ? '=' : '')]} 0`, ok: true, m: 'Correct: multiplying by a negative number reverses the sign.' }, { t: `${poly(1, -b, -c)} ${SIGNS[s]} 0`, m: 'You multiplied by −1 but kept the sign. Multiplying by a negative reverses it: 2 < 5 but −2 > −5.' }, { t: `${poly(1, b, c)} ${SIGNS[flipped + (incl ? '=' : '')]} 0`, m: 'Multiply every term by −1, not only the x² term.' }] },
+    { label: 'Smaller critical value: x =', ans: p, hint: 'Factorise the new standard form.' },
+    { label: 'Larger critical value: x =', ans: q, hint: 'Set each factor equal to zero.' },
+    { kind: 'choice', label: 'The answer:', opts: ineqOpts(p, q, region, incl) }] };
+} });
+mount({ id: 'm4', v: 'V 2', title: 'The tuck shop', gen() {
+  let lo, hi; do { lo = rnd(3, 8); hi = rnd(9, 16); } while (hi - lo < 4);
+  const b = lo + hi, c = -lo * hi;
+  return { q: `A tuck shop's profit is <span class="ex">P = ${poly(-1, b, c)}</span>, where x is the price of a pie in rand. For which prices does the shop make a profit?`, steps: [
+    { kind: 'choice', label: 'A profit means:', opts: [{ t: 'P > 0', ok: true }, { t: 'P ≥ 0', m: 'P = 0 is break-even, not a profit. The inequality is strict.' }, { t: 'P < 0', m: 'P < 0 is a loss.' }] },
+    { label: 'The lower break-even price:', ans: lo, unit: true, hint: `Multiply by −1 and reverse: x² − ${b}x + ${-c} < 0. Factorise.` },
+    { label: 'The upper break-even price:', ans: hi, unit: true, hint: 'The other factor.' },
+    { kind: 'choice', label: 'The prices that make a profit:', opts: [{ t: `R${lo} < x < R${hi}`, ok: true, m: 'Correct: an interval of prices, end points excluded (zero profit there).' }, { t: `R${lo} ≤ x ≤ R${hi}`, m: 'At the break-even prices the profit is zero, which is not a profit. Exclude them.' }, { t: `x < R${lo} or x > R${hi}`, m: 'Those prices make a loss. The downward parabola is above the axis between its roots.' }, { t: `x = R${(lo + hi) / 2}`, m: `That is the best single price, but the question asks for every price that makes a profit: an interval.` }] }] };
+} });
+mount({ id: 'm5', v: 'V 2', title: 'Traps: square roots and no real roots', gen() {
+  const k = pick([4, 9, 16, 25, 36, 49]), r = Math.sqrt(k), s = pick(['<', '>']), m = rnd(1, 20), t = pick(['>', '<']);
+  return { q: `Two short ones.`, steps: [
+    { kind: 'choice', label: `Solve x² ${SIGNS[s]} ${k}.`, opts: s === '<' ? [{ t: `−${r} < x < ${r}`, ok: true, m: `Correct: x² − ${k} < 0, (x + ${r})(x − ${r}) < 0, between the roots.` }, { t: `x < ±${r}`, m: `"x < ±${r}" has no meaning. Test x = −${r + 1}: (−${r + 1})² = ${(r + 1) ** 2}, not less than ${k}. Use standard form and factorise.` }, { t: `x < ${r}`, m: `x = −${r + 1} is less than ${r}, but (−${r + 1})² = ${(r + 1) ** 2} is not less than ${k}.` }] : [{ t: `x < −${r} or x > ${r}`, ok: true, m: `Correct: (x + ${r})(x − ${r}) > 0, outside the roots.` }, { t: `x > ±${r}`, m: 'Never take a square root of an inequality. Standard form, factorise, sketch.' }, { t: `x > ${r}`, m: `x = −${r + 1} also works: (−${r + 1})² = ${(r + 1) ** 2} > ${k}. You lost the left region.` }] },
+    { kind: 'choice', label: `Solve x² + ${m} ${SIGNS[t]} 0.`, opts: [{ t: 'every real x', ok: t === '>', m: t === '>' ? `Correct: x² ≥ 0, so x² + ${m} ≥ ${m} > 0 always. The parabola never reaches the axis.` : 'x² + ' + m + ' is never negative: its lowest value is ' + m + '.' }, { t: 'no real x', ok: t === '<', m: t === '<' ? `Correct: x² + ${m} is at least ${m}, so it is never less than 0.` : `It is always greater than 0: every x works.` }, { t: `−√${m} < x < √${m}`, m: `x² + ${m} = 0 has no real roots, so there are no critical values. Sketch it: the whole parabola is above the axis.` }] }] };
+} });
+
+// ---- Video 3
+mount({ id: 'm6', v: 'V 3', title: 'Line and parabola', gen() {
+  let x1, x2, k, b, c, p;
+  do { x1 = rnd(-4, 3); x2 = rnd(-3, 5); p = rnd(-3, 4); k = rnd(-3, 3); } while (x2 <= x1);
+  // parabola y = x² + bx + c through the two points of y = x + p:  x² + (b−1)x + (c−p) = (x−x1)(x−x2)
+  b = 1 - (x1 + x2); c = p + x1 * x2;
+  return { q: `Solve simultaneously: <span class="ex">y = x${term(p, '')}</span> and <span class="ex">y = ${poly(1, b, c)}</span>. Give the points with the smaller x first.`, steps: [
+    { label: 'x of the first point:', ans: x1, hint: `Substitute y = x${term(p, '')} into the quadratic and get standard form.` },
+    { label: 'y of the first point (from the linear equation):', ans: x1 + p, errs: [{ v: x1 - p, m: 'Sign slip in the linear equation.' }], hint: 'Use y = x + … : it gives exactly one y for each x.' },
+    { label: 'x of the second point:', ans: x2, hint: 'The other root of the substituted quadratic.' },
+    { label: 'y of the second point:', ans: x2 + p, errs: [{ v: x2 - p, m: 'Sign slip in the linear equation.' }], hint: 'Substitute into the linear equation.' },
+    { kind: 'choice', label: 'Write the answer:', opts: [{ t: `(${neg(x1)}; ${neg(x1 + p)}) and (${neg(x2)}; ${neg(x2 + p)})`, ok: true, m: 'Correct: coordinate pairs, the points where the graphs cross.' }, { t: `x = ${neg(x1)} or x = ${neg(x2)}`, m: 'Only the x-values: every solution is a coordinate pair (x; y).' }] }] };
+} });
+mount({ id: 'm7', v: 'V 3', title: 'How many meeting points?', gen() {
+  const c = pick([1, 0, -1, -1.25, -2, -3]), D = 1 + 4 * (1 + c), n = Math.abs(D) < 1e-9 ? 1 : D > 0 ? 2 : 0;
+  return { q: `The line <span class="ex">y = x ${c < 0 ? '− ' + (c === -1.25 ? '5/4' : -c) : '+ ' + c}</span> and the parabola <span class="ex">y = x² − 1</span>.`, steps: [
+    { kind: 'choice', label: 'After substituting, x² − x − (1 + c) = 0. How many points of intersection?', hint: 'Solve the quadratic, or count its real roots: two, one repeated, or none.', opts: [{ t: 'two', ok: n === 2, m: n === 2 ? 'Correct: two real roots, two crossings.' : 'Check: does the substituted quadratic really have two different real roots?' }, { t: 'one (a tangent)', ok: n === 1, m: n === 1 ? 'Correct: x² − x + ¼ = (x − ½)² = 0, one repeated root. The line touches at (½; −¾).' : 'One point needs a repeated root. Is it a perfect square?' }, { t: 'none', ok: n === 0, m: n === 0 ? 'Correct: no real x, so no point on both graphs. The line passes below the parabola.' : 'It does have real roots. Try solving it.' }] }] };
+} });
+
+// ---- tutor card
+$('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 1 Week 4: quadratic inequalities, and simultaneous equations (one linear, one quadratic).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+For inequalities, make me: write standard form, find the critical values, sketch the parabola, then read the answer with correct end points. For simultaneous equations, make me give coordinate pairs (x; y), with y from the linear equation.
+When I finish, ask me to explain in one sentence why the answer is between or outside the roots.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. x² − x − 6 < 0: (x − 3)(x + 2) < 0, critical values −2 and 3, parabola opens up, below the axis: −2 < x < 3.
+2. x² − x − 6 ≥ 0: x ≤ −2 or x ≥ 3 (closed end points, "or").
+3. Tuck shop, price x in rand: −x² + 14x − 40 > 0. Multiply by −1 and reverse: x² − 14x + 40 < 0, (x − 4)(x − 10) < 0, so R4 < x < R10.
+4. x² < 9: x² − 9 < 0, (x + 3)(x − 3) < 0, −3 < x < 3. Never "x < ±3".
+5. y = x + 1 and y = x² − 1: x² − x − 2 = 0, x = 2 or x = −1; points (2; 3) and (−1; 0).
+6. xy = 6 and y = x + 1: x² + x − 6 = 0, x = 2 or x = −3; points (2; 3) and (−3; −2).
+7. y = 2x and y = x²: x² − 2x = 0, x(x − 2) = 0; points (0; 0) and (2; 4). Never divide by x.
+8. y = x + c and y = x² − 1 touch when c = −5/4, at (½; −¾).
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+
+// ---- mastery
+const MQ = [
+  () => { const [p, q] = roots(); const b = -(p + q), c = p * q; return { t: `W04 · Solve x²${term(b, 'x')}${term(c, '')} < 0. Enter the larger end point of the interval.`, ans: q }; },
+  () => { const [p, q] = roots(); const b = -(p + q), c = p * q; return { t: `W04 · Solve x²${term(b, 'x')}${term(c, '')} ≥ 0. The answer is x ≤ a or x ≥ b. Enter a.`, ans: p }; },
+  () => { const k = rnd(1, 5); return { t: `W04 · Solve y = ${k}x and y = x². Enter the x-value of the point that is not the origin.`, ans: k }; },
+  () => { const r1 = rnd(-5, -1), r2 = rnd(1, 6); const b = -(r1 + r2), c = r1 * r2; return { t: `W03 · Solve x²${term(b, 'x')}${term(c, '')} = 0. Enter the positive root.`, ans: r2 }; },
+  () => { const k = pick([[8, '2/3', 4], [27, '2/3', 9], [16, '3/4', 8], [32, '3/5', 8], [81, '3/4', 27]]); return { t: `W01 · Simplify ${k[0]}^(${k[1]}) without a calculator.`, ans: k[2] }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat-w04') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace('−', '-').replace(',', '.')), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${neg(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 4 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat-w04', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near };
+</script>
+</body>
+</html>
