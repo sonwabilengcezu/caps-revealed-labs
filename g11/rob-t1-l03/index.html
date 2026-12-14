@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best-fit line lab</title>
+<meta name="description" content="Grade 11 Robotics and Coding Lab 3: fit the best straight line to the Newton&#39;s second law results by least squares, with ten Python tasks that run in the browser, expected outputs, a step-through debugger, the full fit_line.py, a tutor card and a mastery check.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a lab worksheet learners work through on a phone
+   IDEA a printed lab sheet with live code cells: task number, goal, code, run, check
+   PICTURE the a-F graph the practical produces, large in the header
+   COLOUR navy ground band, white sheet, gold for the task numbers, red for the best-fit line
+   TYPE Inter 800 titles + Inter text, JetBrains Mono for code
+   LAYOUT header band with title + diagram; then a sticky task bar; tasks stacked one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--code:light-dark(#0f1726,#0b1019);--codeink:#e6edf7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.25em 0 .35em}
+.hero p{color:#d6deeb;margin:.4em 0;max-width:60ch}
+.fig{position:relative;min-height:300px;background:#fff;border-radius:16px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:14px;color:#fff;text-decoration:none}
+a.chip:hover{background:rgba(255,255,255,.2)}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav a{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav a.done{background:var(--green);border-color:var(--green);color:#fff}
+nav .lbl{font-size:13px;color:var(--mute);margin-right:4px}
+@media(max-width:520px){nav a{min-width:32px;height:34px}}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 .5em}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{margin:0 0 6px;font-size:17px}
+.vhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:3px solid var(--navy);padding-top:14px;margin-top:8px}
+:root[data-theme=dark] .vhead{border-color:var(--gold)}
+.vhead span{color:var(--mute);font-size:15px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;padding-block:26px;border-bottom:1px solid var(--line);scroll-margin-top:64px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--gold);color:#13203a;font-weight:800;font-size:18px;margin-right:10px;vertical-align:middle}
+.task h3{display:flex;align-items:center;font-size:20px;line-height:1.2;margin:0 0 8px}
+.when{font-size:13px;color:var(--mute);font-weight:600}
+.goal{font-weight:600;margin:.3em 0}
+.task p{margin:.45em 0}
+.try{border-left:4px solid var(--gold);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.cell{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--code)}
+textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:14px;tab-size:4;white-space:pre;overflow-x:auto;min-height:120px}
+textarea:focus{outline:2px solid var(--gold);outline-offset:-2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:light-dark(#1a2436,#121a28)}
+button{font:600 15px Inter,sans-serif;border-radius:10px;padding:9px 16px;min-height:40px;border:1px solid #3a4a66;background:#22304a;color:#fff;cursor:pointer}
+button.run{background:var(--green);border-color:var(--green)}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}
+.outs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.out{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:13.5px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
+.out b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.out.err{border-color:var(--red)}
+.match{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}
+.match input{width:20px;height:20px}
+.ok{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}
+.plot{margin-top:10px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.status{font-size:14px;color:var(--mute);padding:4px 8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:14px}
+code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
+[hidden]{display:none!important}
+.maxbar{display:none}
+.dcode{background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:8px 0;max-height:520px;overflow:auto;outline:none}
+.dcode:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dl{display:flex;white-space:pre;padding:0 10px 0 0;border-left:4px solid transparent}
+.dl .ln{display:inline-block;min-width:2.6em;padding-right:10px;text-align:right;color:#6d7a90;user-select:none}
+.dl.cur{background:rgba(242,182,50,.22);border-left-color:var(--gold)}
+.dl.was{background:rgba(255,255,255,.05)}
+.dctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;background:light-dark(#1a2436,#121a28)}
+.dctl input[type=range]{flex:1;min-width:110px;accent-color:var(--gold)}
+.dpos{color:#cfd5e0;font-size:14px;min-width:8.5em}
+.dvars{border-radius:10px;border:1px solid var(--gold);background:var(--card);padding:10px 12px;margin-bottom:10px;font-size:14px}
+.dvars b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin:8px 0 2px}
+.dwhat{font-weight:700;color:var(--ink)}.dwhat.bad{color:var(--red)}
+.dt{width:100%;border-collapse:collapse;font:13.5px/1.45 'JetBrains Mono',monospace}
+.dt td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.dt td:first-child{width:34%;color:var(--blue);font-weight:600}
+.dt tr.chg td{background:rgba(242,182,50,.25)}.dt tr.new td{background:rgba(29,138,78,.18)}
+.dm{color:var(--mute)}
+.dso{margin:0;white-space:pre-wrap;font:13.5px/1.45 'JetBrains Mono',monospace;max-height:160px;overflow:auto}
+.work.max .dcode{flex:1;max-height:none;min-height:0;font-size:16px}
+.work.max .dvars{font-size:15px}
+body.maxed{overflow:hidden}
+.work.max{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.work.max .maxbar{display:flex;align-items:center;gap:6px;grid-column:1/-1;font-size:17px}
+.work.max .maxbar .num{width:32px;height:32px;font-size:15px}
+.work.max .cell{display:flex;flex-direction:column;min-height:0}
+.work.max textarea{flex:1;resize:none;font-size:16px;min-height:0;height:auto}
+.work.max .res{overflow:auto;min-height:0}
+.work.max .outs{grid-template-columns:minmax(0,1fr);margin-top:0}
+.work.max .out{font-size:15px}
+.work.max .match{display:none}
+.tools .maxbtn{margin-left:auto}
+.stepbtn{background:#5b3fa0;border-color:#5b3fa0}
+@media(max-width:520px){.work.max textarea{font-size:14px}.work.max .out{font-size:13.5px}}
+@media(max-width:860px){.work.max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}}
+@media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}textarea{font-size:13px}}
+@media print{nav,.tools,button{display:none}header.band{background:#fff;color:#000}.hero p,.chip{color:#000}textarea{color:#000;background:#fff;border:1px solid #ccc}.cell{background:#fff}}
+</style>
+
+<header class="band"><div class="wrap hero">
+ <div>
+  <div class="brand">CAPS Revealed · Grade 11 Robotics &amp; Coding · Lab 3</div>
+  <h1>Fit the best straight line</h1>
+  <p>Follow along with the two lab videos. Every task has Python code you can edit and <b>Run</b> right here, on a phone or a computer. One rule turns a judgement (the line drawn by eye) into a calculation everyone agrees on: least squares.</p>
+  <p>Supports the Physical Sciences Term 1 formal practical, Newton's second law (Parts 1 and 2). Least squares is enrichment: your report still needs a hand-drawn line of best fit. This lab checks it.</p>
+  <div class="meta">
+   <span class="chip">Video 1: Tasks 1–5</span>
+   <span class="chip">Video 2: Tasks 6–10</span><a class="chip" href="#files">Data files</a><a class="chip" href="#program">fit_line.py</a><a class="chip" href="#tutor">Tutor card</a><a class="chip" href="#mastery">Mastery check</a>
+   <a class="chip" href="#check">Check yourself + memo</a>
+  </div>
+ </div>
+ <div class="fig" id="hdr" aria-label="Graph of acceleration against net force: five results, the least-squares line and the residuals"></div>
+</div></header>
+
+<nav class="bar"><div class="wrap" id="nav"><span class="lbl">Tasks</span></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+ <h2>Before you start</h2>
+ <div class="setup">
+  <div class="box"><h3>Route A: this page</h3><p>Press <b>Run</b> under any code box. The first Run downloads Python into your browser once (about 10 MB, 10–30 s); after that every Run is instant. You need internet for the first Run.</p></div>
+  <div class="box"><h3>Route B: your own computer</h3><p>Python 3 and matplotlib (<code>pip install matplotlib</code>). Download <a href="fit_line.py" download>fit_line.py</a> and <a href="trolley_run.csv" download>trolley_run.csv</a>, then run <code>python fit_line.py results.csv</code> on your own five runs.</p></div>
+  <div class="box"><h3>Check first</h3><p>The gradient of a against F has the unit (m·s⁻²) ÷ N = <b>kg⁻¹</b>, because a = F ÷ M: the gradient is 1/M. For M = 0.600 kg it should be about 1/0.600 = <b>1.67 kg⁻¹</b>. If this is shaky, revise Lab 2 first.</p></div>
+ </div>
+ <p style="margin-top:14px">How each task works: read the goal, press <b>Run</b>, compare your output with the expected output, tick the box, then do the <b>Try this</b> change. Stuck, or want to see how the code works? Press <b>Step through</b>: the program runs one line at a time, the yellow bar shows the line about to run, and the variables update as you press <b>Next</b> (or the arrow keys). <b>⤢ Maximise</b> gives the code and output the whole screen. Angles are always measured <b>anticlockwise from east</b> (the positive x-axis).</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" id="tasks"></div></section>
+
+<section class="band" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <div class="scroll"><table id="checks"></table></div>
+ <h2 style="margin-top:28px">How this links to CAPS</h2>
+ <div class="scroll"><table>
+  <tr><th>Tasks</th><th>Physical Sciences / Mathematics (CAPS)</th></tr>
+  <tr><td>1, 2</td><td>PS specific aim 2: record and present data in tables and graphs; independent variable on the x-axis (formal practical, DBE ATP Week 5)</td></tr>
+  <tr><td>3, 4, 5</td><td>PS specific aim 2: draw a line of best fit (enrichment: the least-squares method, beyond Grade 11 CAPS Mathematics)</td></tr>
+  <tr><td>6, 7, 8</td><td>Newton's second law practical Part 1: a ∝ F at constant mass; gradient = 1/M; sources of error</td></tr>
+  <tr><td>9, 10</td><td>Newton's second law practical Part 2: a ∝ 1/M at constant net force (linearise the graph)</td></tr>
+ </table></div>
+</div></section>
+<section class="band" id="files"><div class="wrap">
+ <h2>Data files</h2>
+ <p>Tasks 1 and 2 read these files. Paste your own Lab 2 data over them, then press Run again. Edits stay in this page until you reload.</p>
+ <div class="setup">
+  <div class="box"><h3>trolley_run.csv</h3><p>One logged 40 g run from Lab 2: time in ms, acceleration in m/s^2.</p><textarea id="f_trolley" spellcheck="false" rows="8" aria-label="trolley_run.csv">t_ms,a_ms2
+0,0.059
+20,-0.017
+40,0.010
+60,0.004
+80,0.021
+100,-0.035
+120,-0.010
+140,-0.019
+160,-0.027
+180,-0.021
+200,-0.013
+220,-0.007
+240,-0.023
+260,0.011
+280,-0.014
+300,-0.080
+320,0.030
+340,-0.010
+360,-0.019
+380,0.007
+400,0.006
+420,0.001
+440,-0.022
+460,0.005
+480,-0.038
+500,0.036
+520,-0.032
+540,-0.005
+560,0.001
+580,0.005
+600,-0.006
+620,0.012
+640,-0.091
+660,-0.006
+680,-0.007
+700,-0.014
+720,0.035
+740,-0.028
+760,-0.005
+780,-0.054
+800,0.004
+820,-0.044
+840,-0.042
+860,0.056
+880,0.014
+900,-0.004
+920,0.001
+940,-0.039
+960,-0.030
+980,0.007
+1000,0.596
+1020,0.657
+1040,0.606
+1060,0.653
+1080,0.622
+1100,0.694
+1120,0.676
+1140,0.637
+1160,0.602
+1180,0.630
+1200,0.648
+1220,0.625
+1240,0.657
+1260,0.675
+1280,0.648
+1300,0.639
+1320,0.670
+1340,0.642
+1360,0.672
+1380,0.642
+1400,0.691
+1420,0.643
+1440,0.623
+1460,0.653
+1480,0.634
+1500,0.626
+1520,0.647
+1540,0.669
+1560,0.595
+1580,0.649
+1600,0.646
+1620,0.647
+1640,0.671
+1660,0.617
+1680,0.667
+1700,0.644
+1720,0.653
+1740,0.645
+1760,0.642
+1780,0.637
+1800,0.661
+1820,0.704
+1840,0.677
+1860,0.672
+1880,0.665
+1900,0.638
+1920,0.666
+1940,0.703
+1960,0.618
+1980,0.672
+2000,0.677
+2020,0.658
+2040,0.671
+2060,0.686
+2080,0.707
+2100,0.684
+2120,0.693
+2140,0.660
+2160,0.672
+2180,0.656
+2200,0.659
+2220,0.640
+2240,0.669
+2260,0.688
+2280,0.648
+2300,0.658
+2320,0.668
+2340,0.653
+2360,0.676
+2380,0.659
+2400,0.623
+2420,0.626
+2440,0.671
+2460,0.668
+2480,0.680
+2500,0.659
+2520,0.657
+2540,0.613
+2560,0.688
+2580,-2.945
+2600,-2.896
+2620,-2.951
+2640,-2.939
+2660,-2.918
+2680,-2.933
+2700,-2.940
+2720,-2.899
+2740,-2.905
+2760,-2.912
+2780,-2.930
+2800,-2.943
+2820,-2.934
+2840,-2.935
+2860,-2.923
+2880,-2.902
+2900,-2.926
+2920,-0.020
+2940,-0.016
+2960,0.032
+2980,0.004
+3000,0.005
+3020,0.007
+3040,0.014
+3060,0.003
+3080,0.029
+3100,0.020
+3120,-0.072
+3140,-0.004
+3160,0.074
+3180,-0.032
+3200,0.003
+3220,0.027
+3240,0.000
+3260,0.033
+3280,-0.032
+3300,-0.032
+3320,-0.005
+3340,-0.019
+3360,-0.027
+3380,0.014
+3400,0.007
+3420,0.000
+3440,-0.010
+3460,0.007
+3480,-0.003
+3500,-0.019
+3520,0.013
+3540,0.010
+3560,0.002
+3580,0.017
+3600,-0.028
+3620,-0.004
+3640,-0.013
+3660,0.033
+3680,0.013
+3700,0.053
+3720,0.039
+3740,-0.010
+3760,-0.028
+3780,0.012
+3800,-0.007
+3820,-0.004
+3840,-0.026
+3860,0.015
+3880,0.005
+3900,0.010
+3920,0.008
+3940,-0.023
+3960,-0.056
+3980,-0.007
+4000,-0.016
+4020,-0.013
+4040,0.024
+4060,-0.002
+4080,0.038
+4100,0.005
+4120,0.017
+4140,0.013
+4160,0.020
+4180,-0.032
+4200,0.028
+4220,0.003
+4240,-0.025
+4260,0.016
+4280,0.008
+4300,0.032
+4320,0.019
+4340,0.009
+4360,-0.041
+4380,0.042
+4400,0.037
+4420,0.019
+4440,0.011
+4460,0.031
+4480,-0.022
+4500,0.017
+4520,0.001
+4540,-0.025
+4560,0.009
+4580,0.009
+4600,0.042
+4620,0.023
+4640,-0.040
+4660,-0.049
+4680,-0.002
+4700,-0.005
+4720,-0.023
+4740,-0.036
+4760,-0.005
+4780,-0.029
+4800,-0.017
+</textarea></div>
+  <div class="box"><h3>results.csv</h3><p>Your five runs: F in N, a in m/s^2, one line per run, with the header line.</p><textarea id="f_results" spellcheck="false" rows="8" aria-label="results.csv">F,a
+0.196,0.315
+0.392,0.642
+0.588,0.968
+0.784,1.292
+0.980,1.599
+</textarea></div>
+ </div>
+</div></section>
+<section class="band" id="program"><div class="wrap">
+ <h2>The whole program: fit_line.py</h2>
+ <p>The complete program from the lesson folder. Tasks 5 to 10 run its parts on this page. On your own computer, <code>python fit_line.py results.csv</code> prints the full report and draws both graphs with matplotlib.</p>
+ <div class="cell"><textarea id="fitpy" spellcheck="false" readonly rows="30" aria-label="fit_line.py">&quot;&quot;&quot;CAPS Revealed · Robotics &amp; Coding Lab 3 · Fit the best straight line
+SVD STEM Institute · Grade 11 · Newton&#x27;s second law formal practical, Parts 1 and 2
+
+Reads a CSV of (x, y) results, fits y = m x + c by least squares, reports the gradient
+with its uncertainty, and draws the graph with the residuals.
+Run:  python fit_line.py              (uses the built-in example data)
+      python fit_line.py results.csv  (two columns with a header row: x, y)
+&quot;&quot;&quot;
+import csv, math, sys
+
+# Part 1: constant total mass 0.600 kg; x = net force F (N), y = acceleration a (m/s^2)
+PART1 = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.292), (0.980, 1.599)]
+# Part 2: constant force 0.392 N; x = total mass M (kg), y = acceleration a (m/s^2)
+PART2 = [(0.600, 0.648), (0.800, 0.494), (1.000, 0.389), (1.200, 0.329), (1.400, 0.278)]
+
+def read_csv(path):
+    with open(path, newline=&quot;&quot;) as f:
+        rows = list(csv.reader(f))
+    return [(float(r[0]), float(r[1])) for r in rows[1:] if len(r) &gt;= 2]
+
+def fit(points):
+    &quot;&quot;&quot;Least-squares line y = m x + c. Returns m, c and the standard error of m.&quot;&quot;&quot;
+    n = len(points)
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    xbar, ybar = sum(xs) / n, sum(ys) / n
+    sxx = sum((x - xbar) ** 2 for x in xs)
+    sxy = sum((x - xbar) * (y - ybar) for x, y in points)
+    m = sxy / sxx
+    c = ybar - m * xbar                          # the line passes through (xbar, ybar)
+    res = [y - (m * x + c) for x, y in points]   # residuals: vertical gaps to the line
+    se_m = math.sqrt(sum(r * r for r in res) / (n - 2) / sxx) if n &gt; 2 else float(&quot;nan&quot;)
+    return m, c, se_m, res
+
+def report(points, xname, yname):
+    m, c, se, res = fit(points)
+    print(f&quot;{yname} = {m:.3f} {xname} {c:+.3f}    gradient = {m:.3f} ± {se:.3f}&quot;)
+    print(&quot;residuals:&quot;, &quot;, &quot;.join(f&quot;{r:+.3f}&quot; for r in res))
+    return m, c, se
+
+def plot(points, m, c, xlab, ylab, fname):
+    import matplotlib.pyplot as plt
+    xs, ys = zip(*points)
+    fig, ax = plt.subplots(figsize=(6, 4.5))
+    ax.plot(xs, ys, &quot;o&quot;, label=&quot;results&quot;)
+    x0, x1 = 0, max(xs) * 1.08
+    ax.plot([x0, x1], [m * x0 + c, m * x1 + c], &quot;-&quot;, label=f&quot;best fit: gradient {m:.3f}&quot;)
+    for x, y in points:
+        ax.plot([x, x], [y, m * x + c], &quot;r:&quot;, lw=1)   # residuals
+    ax.set_xlim(left=0); ax.set_ylim(bottom=0); ax.grid(alpha=0.3)
+    ax.set_xlabel(xlab); ax.set_ylabel(ylab); ax.legend()
+    fig.savefig(fname, dpi=120, bbox_inches=&quot;tight&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    data = read_csv(sys.argv[1]) if len(sys.argv) &gt; 1 else PART1
+    print(&quot;Part 1: a against F (constant mass)&quot;)
+    m, c, se = report(data, &quot;F&quot;, &quot;a&quot;)
+    print(f&quot;total mass M = 1/gradient = {1/m:.3f} ± {se/m**2:.3f} kg&quot;)
+
+    print(&quot;\nPart 2: a against 1/M (constant force)&quot;)
+    lin = [(1 / M, a) for M, a in PART2]          # linearise: a = F x (1/M)
+    m2, c2, se2 = report(lin, &quot;(1/M)&quot;, &quot;a&quot;)
+    print(f&quot;net force F = gradient = {m2:.3f} ± {se2:.3f} N&quot;)
+    try:
+        plot(data, m, c, &quot;F (N)&quot;, &quot;a (m/s²)&quot;, &quot;part1_a_vs_F.png&quot;)
+        plot(lin, m2, c2, &quot;1/M (kg⁻¹)&quot;, &quot;a (m/s²)&quot;, &quot;part2_a_vs_invM.png&quot;)
+        print(&quot;\ngraphs saved: part1_a_vs_F.png, part2_a_vs_invM.png&quot;)
+    except ImportError:
+        print(&quot;install matplotlib to draw the graphs: pip install matplotlib&quot;)
+</textarea>
+ <div class="tools"><button id="fitcopy">Copy</button><a href="fit_line.py" download><button type="button">Download fit_line.py</button></a><span class="status" id="fitst"></span></div></div>
+</div></section>
+<section class="band" id="tutor"><div class="wrap">
+ <h2>Tutor card</h2>
+ <p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which task you are on. It is set to give hints, not answers.</p>
+ <p class="try"><b>AI can be wrong.</b> The verified outputs on this page win. Never use AI in a test.</p>
+ <div class="tools"><button id="tutcopy">Copy the tutor card</button><span class="status" id="tutst"></span></div>
+ <textarea id="tutor_t" readonly rows="14" aria-label="Tutor card text" style="width:100%"></textarea>
+</div></section>
+<section class="band" id="mastery"><div class="wrap">
+ <h2>Mastery check</h2>
+ <p>Five questions with new numbers each time: three from this lab, two from Weeks 3 and 4 of Physical Sciences. Pass mark 4 out of 5. Your result stays only on this device.</p>
+ <div id="mq"></div>
+</div></section>
+<footer class="band"><div class="wrap">CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · ROB-T1-L03 lab page v01 (14-12-2026). Free to use in class. Python runs in your browser with Pyodide.</div></footer>
+
+<script>
+{
+const DATA = {"code": {"1": "import csv, math\n\nF = 0.040 * 9.8                     # this run: 40 g on the hanger, in N\n\nwith open(\"trolley_run.csv\", newline=\"\") as f:\n    rows = list(csv.reader(f))[1:]          # skip the header line\na = [float(r[1]) for r in rows if len(r) == 2]\n\ntop = max(a)\nsteady = [x for x in a if x > 0.5 * top]    # after release, before the buffer\nn = len(steady)\nmean = sum(steady) / n\nsd = math.sqrt(sum((x - mean) ** 2 for x in steady) / (n - 1))\n\nprint(f\"{len(a)} readings, {n} in the steady part\")\nprint(f\"one reading scatters by about {sd:.3f} m/s^2\")\nprint(f\"mean a = {mean:.3f} +/- {sd / math.sqrt(n):.3f} m/s^2\")\nprint(f\"point for the graph: F = {F:.3f} N, a = {mean:.3f} m/s^2\")\nprint(f\"prediction F/M = {F / 0.600:.3f} m/s^2\")\n", "2": "import csv\nfrom labplot import plot     # on this page: draws the graph below\n\nwith open(\"results.csv\", newline=\"\") as f:      # your five Lab 2 runs: F in N, a in m/s^2\n    rows = list(csv.reader(f))\n\nprint(rows[1])                                  # still text: '0.196' is a string\npoints = [(float(r[0]), float(r[1])) for r in rows[1:]]\nprint(points[1])                                # now numbers\nprint(len(points), \"points; F (independent) on x, a (dependent) on y\")\nplot(points, None, \"F (N)\", \"a (m/s^2)\")", "3": "points = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.292), (0.980, 1.599)]\n\n# three lines drawn by eye, all through the origin: a = m F\nfor m in [1.55, 1.64, 1.75]:                        # gradients in kg^-1\n    res = [a - m * F for F, a in points]            # residual = measured a - the line's a (m/s^2)\n    S = sum(r * r for r in res)                     # sum of squared residuals, (m/s^2)^2\n    print(f\"gradient {m:.2f} kg^-1: sum of squares = {S:.5f} (m/s^2)^2\")", "4": "points = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.292), (0.980, 1.599)]\nxbar = sum(F for F, a in points) / 5            # N\nybar = sum(a for F, a in points) / 5            # m/s^2\n\nm = 1.20                                        # a badly tilted line through the mean point\nc = ybar - m * xbar\nres = [a - (m * F + c) for F, a in points]\nprint(f\"sum of residuals         = {sum(res):+.3f} m/s^2   (looks perfect)\")\nprint(f\"sum of squared residuals = {sum(r * r for r in res):.4f} (m/s^2)^2   (it is not)\")", "5": "from labplot import plot\npoints = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.292), (0.980, 1.599)]\nn = len(points)\nxbar = sum(F for F, a in points) / n                      # N\nybar = sum(a for F, a in points) / n                      # m/s^2\nsxx = sum((F - xbar) ** 2 for F, a in points)             # N^2\nsxy = sum((F - xbar) * (a - ybar) for F, a in points)     # N m/s^2\n\nm = sxy / sxx                 # (N m/s^2) / N^2 = (m/s^2)/N = kg^-1\nc = ybar - m * xbar           # m/s^2\nprint(f\"mean point: ({xbar:.3f} N; {ybar:.3f} m/s^2)\")\nprint(f\"sxx = {sxx:.4f} N^2,  sxy = {sxy:.4f} N m/s^2\")\nprint(f\"gradient m = {m:.3f} kg^-1,  intercept c = {c:+.3f} m/s^2\")\nprint(f\"line at the mean point: {m * xbar + c:.3f} m/s^2\")\nplot(points, (m, c), \"F (N)\", \"a (m/s^2)\")", "6": "import math\n\ndef fit(points):\n    \"\"\"Least-squares line y = m x + c, with the standard error of m.\"\"\"\n    n = len(points)\n    xs, ys = [p[0] for p in points], [p[1] for p in points]\n    xbar, ybar = sum(xs) / n, sum(ys) / n\n    sxx = sum((x - xbar) ** 2 for x in xs)\n    sxy = sum((x - xbar) * (y - ybar) for x, y in points)\n    m = sxy / sxx\n    c = ybar - m * xbar\n    res = [y - (m * x + c) for x, y in points]\n    se_m = math.sqrt(sum(r * r for r in res) / (n - 2) / sxx)\n    return m, c, se_m, res\n\npoints = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.292), (0.980, 1.599)]\nm, c, se, res = fit(points)\nprint(f\"gradient = {m:.3f} +/- {se:.3f} kg^-1\")\nprint(f\"intercept = {c:+.3f} m/s^2\")\nprint(\"residuals (m/s^2):\", \", \".join(f\"{r:+.3f}\" for r in res))", "7": "m, se = 1.642, 0.012          # kg^-1, from Task 6\nM = 1 / m                     # a = F / M, so the gradient is 1/M\ndM = se / m ** 2              # the uncertainty carried to M\nprint(f\"M = {M:.3f} +/- {dM:.3f} kg\")\nprint(f\"report: gradient {m:.2f} +/- {round(se, 2):.2f} kg^-1, M = {M:.3f} +/- {dM:.3f} kg\")\n\nscale = 0.600                 # kg, read on the scale\nprint(f\"difference from the scale: {M - scale:.3f} kg = {(M - scale) / dM:.1f} uncertainties\")", "8": "import math\n\ndef fit(points):\n    \"\"\"Least-squares line y = m x + c, with the standard error of m.\"\"\"\n    n = len(points)\n    xs, ys = [p[0] for p in points], [p[1] for p in points]\n    xbar, ybar = sum(xs) / n, sum(ys) / n\n    sxx = sum((x - xbar) ** 2 for x in xs)\n    sxy = sum((x - xbar) * (y - ybar) for x, y in points)\n    m = sxy / sxx\n    c = ybar - m * xbar\n    res = [y - (m * x + c) for x, y in points]\n    se_m = math.sqrt(sum(r * r for r in res) / (n - 2) / sxx)\n    return m, c, se_m, res\nfrom labplot import plot\n\npoints = [(0.196, 0.315), (0.392, 0.642), (0.588, 0.968), (0.784, 1.10), (0.980, 1.599)]   # run 4: the string slipped\nm, c, se, res = fit(points)\nprint(f\"gradient = {m:.3f} +/- {se:.3f} kg^-1\")\nprint(\"residuals (m/s^2):\", \", \".join(f\"{r:+.3f}\" for r in res))\nplot(points, (m, c), \"F (N)\", \"a (m/s^2)\")", "9": "from labplot import plot\nF = 0.392                     # N: 40 g on the hanger, kept constant\npart2 = [(0.600, 0.648), (0.800, 0.494), (1.000, 0.389), (1.200, 0.329), (1.400, 0.278)]   # (M in kg, a in m/s^2)\n\nfor M, a in part2:\n    print(f\"M = {M:.3f} kg   a = {a:.3f} m/s^2   a x M = {a * M:.3f} N\")\nplot(part2, None, \"M (kg)\", \"a (m/s^2)\")", "10": "import math\n\ndef fit(points):\n    \"\"\"Least-squares line y = m x + c, with the standard error of m.\"\"\"\n    n = len(points)\n    xs, ys = [p[0] for p in points], [p[1] for p in points]\n    xbar, ybar = sum(xs) / n, sum(ys) / n\n    sxx = sum((x - xbar) ** 2 for x in xs)\n    sxy = sum((x - xbar) * (y - ybar) for x, y in points)\n    m = sxy / sxx\n    c = ybar - m * xbar\n    res = [y - (m * x + c) for x, y in points]\n    se_m = math.sqrt(sum(r * r for r in res) / (n - 2) / sxx)\n    return m, c, se_m, res\nfrom labplot import plot\n\npart2 = [(0.600, 0.648), (0.800, 0.494), (1.000, 0.389), (1.200, 0.329), (1.400, 0.278)]\nlin = [(1 / M, a) for M, a in part2]          # linearise: a = F x (1/M)\nm, c, se, res = fit(lin)\nprint(f\"gradient = {m:.3f} +/- {se:.3f} N     expected F = 0.040 x 9.8 = {0.040 * 9.8:.3f} N\")\nprint(f\"intercept = {c:+.3f} m/s^2\")\nplot(lin, (m, c), \"1/M (kg^-1)\", \"a (m/s^2)\")"}, "out": {"1": "241 readings, 79 in the steady part\none reading scatters by about 0.025 m/s^2\nmean a = 0.655 +/- 0.003 m/s^2\npoint for the graph: F = 0.392 N, a = 0.655 m/s^2\nprediction F/M = 0.653 m/s^2", "2": "['0.196', '0.315']\n(0.392, 0.642)\n5 points; F (independent) on x, a (dependent) on y", "3": "gradient 1.55 kg^-1: sum of squares = 0.01681 (m/s^2)^2\ngradient 1.64 kg^-1: sum of squares = 0.00016 (m/s^2)^2\ngradient 1.75 kg^-1: sum of squares = 0.02630 (m/s^2)^2", "4": "sum of residuals         = +0.000 m/s^2   (looks perfect)\nsum of squared residuals = 0.0752 (m/s^2)^2   (it is not)", "5": "mean point: (0.588 N; 0.963 m/s^2)\nsxx = 0.3842 N^2,  sxy = 0.6307 N m/s^2\ngradient m = 1.642 kg^-1,  intercept c = -0.002 m/s^2\nline at the mean point: 0.963 m/s^2", "6": "gradient = 1.642 +/- 0.012 kg^-1\nintercept = -0.002 m/s^2\nresiduals (m/s^2): -0.005, +0.001, +0.005, +0.007, -0.008", "7": "M = 0.609 +/- 0.004 kg\nreport: gradient 1.64 +/- 0.01 kg^-1, M = 0.609 +/- 0.004 kg\ndifference from the scale: 0.009 kg = 2.0 uncertainties", "8": "gradient = 1.544 +/- 0.142 kg^-1\nresiduals (m/s^2): -0.005, +0.020, +0.043, -0.127, +0.069", "9": "M = 0.600 kg   a = 0.648 m/s^2   a x M = 0.389 N\nM = 0.800 kg   a = 0.494 m/s^2   a x M = 0.395 N\nM = 1.000 kg   a = 0.389 m/s^2   a x M = 0.389 N\nM = 1.200 kg   a = 0.329 m/s^2   a x M = 0.395 N\nM = 1.400 kg   a = 0.278 m/s^2   a x M = 0.389 N", "10": "gradient = 0.389 +/- 0.006 N     expected F = 0.040 x 9.8 = 0.392 N\nintercept = +0.003 m/s^2"}};
+const META = {"tasks": {"1": {"v": 1, "title": "One run becomes one point", "goal": "Turn a logged Lab 2 run (241 readings) into one point for the graph: the mean acceleration of the steady part, with its uncertainty.", "why": "The logger records about 50 readings a second. Keep only the steady part (after release, before the buffer: readings above half the peak) and average it. One reading scatters by about 0.025 m/s^2, but the mean of 79 readings is uncertain by only 0.003 m/s^2: the uncertainty falls as 1/√N.", "q": "Why is the mean so much more certain than one reading?", "a": "Random scatter partly cancels when you average: the standard error is the scatter divided by √N (0.025 ÷ √79 ≈ 0.003 m/s^2).", "try": "Paste your own Lab 2 CSV into the trolley_run.csv box below, change F to match your hanger, and run again."}, "2": {"v": 1, "title": "Five runs: text first, then numbers", "goal": "Read the five-run results table from a CSV file and turn it into (F, a) points.", "why": "csv.reader gives every value as text ('0.196'). float() turns it into a number. A header row or a comma used as a decimal sign stops the program here: this is where real programs fail. F, the variable you changed, goes on the x-axis; a, the one you measured, on the y-axis.", "q": "Which variable is independent, and which axis does it go on?", "a": "The net force F (you set it with the hanger): x-axis. The acceleration a is dependent: y-axis.", "try": "Put a comma as the decimal sign in one value in results.csv (0,196). What error do you get, and on which line?"}, "3": {"v": 1, "title": "Three lines by eye", "goal": "Score three lines drawn by eye through the same five points.", "why": "A residual is the measured a minus the line's a at the same F: a vertical gap, because the error is in the measured quantity. Square each one and add them up: the smaller the total, the better the line fits.", "q": "Why vertical gaps, not the shortest distance to the line?", "a": "The measured quantity, a, carries the error, and it is plotted vertically.", "try": "Add 1.60 and 1.68 to the list. Which gradient gives the smallest total?"}, "4": {"v": 1, "title": "Why squares, not just gaps", "goal": "See why least squares squares the residuals instead of adding them.", "why": "Any line through the mean point has residuals that add up to zero: positive and negative gaps cancel. Squaring makes every gap count as positive and punishes big gaps most.", "q": "A learner says the line is perfect because its residuals add to zero. What do you say?", "a": "Every line through the mean point does that. Look at the sum of the squared residuals instead.", "try": "Change m to 2.00. The sum of residuals is still zero. What happens to the sum of squares?"}, "5": {"v": 1, "title": "Least squares by hand: two sums and a division", "goal": "Compute the least-squares gradient and intercept from the formula, with units at every step.", "why": "m = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)², and c = ȳ − m x̄. The units work out: (N·m/s^2) ÷ N^2 = kg^-1, the unit of 1/M. The line always passes through the mean point (x̄; ȳ), a check you can use on a hand-drawn line too.", "q": "Through which point does every least-squares line pass?", "a": "The mean point (x̄; ȳ), here (0.588 N; 0.963 m/s^2).", "try": "Change the third point to (0.588, 1.000). How far do m and c move?"}, "6": {"v": 2, "title": "Gradient with its uncertainty", "goal": "Fit the line with fit() from fit_line.py and report the gradient ± its uncertainty.", "why": "The scatter of the residuals sets the uncertainty of the gradient (its standard error). A result without an uncertainty cannot be compared with anything.", "q": "All the residuals of a line are positive. What does that tell you?", "a": "The line is too low everywhere: it is not the best fit.", "try": "Print the residuals with more decimals ({r:+.4f}). Do they have mixed signs?"}, "7": {"v": 2, "title": "From gradient to mass, and a real finding", "goal": "Turn the gradient into the total mass with its uncertainty, round properly and compare with the scale.", "why": "a = F/M, so the gradient is 1/M: M = 1/1.642 = 0.609 kg, ± 0.004 kg. Round the uncertainty to one significant figure and the value to the same decimal place. The scale says 0.600 kg: two uncertainties away, so look for a systematic effect (for example friction compensation that changes as masses move to the hanger).", "q": "Is the experiment wrong because M is not 0.600 kg?", "a": "No: it has found something. A difference of about two uncertainties points to a systematic effect worth reporting.", "try": "Change se to 0.030. Is the difference from the scale still significant?"}, "8": {"v": 2, "title": "One bad run", "goal": "See how one slipped-string run changes the fit.", "why": "Run 4 read 1.10 m/s^2 instead of about 1.29. The gradient drops from 1.642 to 1.544 kg^-1 and its uncertainty grows from 0.012 to 0.142: twelve times bigger. Its residual, −0.127 m/s^2, stands out. Repeat that run, and say so in the report. Never delete a point silently.", "q": "How do you spot the bad run without a graph?", "a": "Its residual is far bigger than the others (−0.127 against a few thousandths).", "try": "Put 1.29 back for run 4. Does the uncertainty return to 0.012?"}, "9": {"v": 2, "title": "Part 2 is a curve", "goal": "Look at Part 2 (constant force, changing mass): a against M is a curve.", "why": "Doubling M halves a. A curve is hard to judge by eye, but a × M stays close to the force (0.389 to 0.395 N), which is what a = F/M predicts.", "q": "Why can't you test inverse proportion on the a–M graph by eye?", "a": "It is a curve; you cannot tell an inverse proportion from any other decreasing curve without a calculation.", "try": "Compute a × M for your own Part 2 runs. Is it constant?"}, "10": {"v": 2, "title": "Linearise: a against 1/M", "goal": "Plot a against 1/M, fit the straight line, and compare the gradient with the force.", "why": "a = F × (1/M): a against 1/M is a straight line through the origin with gradient F. The fit gives 0.389 ± 0.006 N; the hanger's weight is 0.040 × 9.8 = 0.392 N, inside the uncertainty. In code, linearising is one line.", "q": "What is the gradient of a against 1/M, and its unit?", "a": "The net force F, in newtons (m/s^2 ÷ kg^-1 = kg·m/s^2 = N).", "try": "Fit a against M (not 1/M) with fit(). Look at the pattern of the residuals."}}, "checks": [["Five residuals are +0.02, +0.03, +0.01, +0.04 and +0.02 m/s^2. Is this the least-squares line?", "No. Least-squares residuals have mixed signs; all positive means the line is too low."], ["The gradient of a against F is 2.10 ± 0.03 kg^-1. Find M with its uncertainty.", "M = 1/2.10 = 0.476 kg; uncertainty 0.03/2.10² = 0.007 kg, so M = 0.476 ± 0.007 kg."], ["Part 2 gradient of a against 1/M is 0.585 N. What hanger mass was used?", "F = m_h g, so m_h = 0.585 ÷ 9.8 = 0.0597 kg ≈ 60 g."], ["Write 1.641796 ± 0.0123 properly.", "1.64 ± 0.01 (uncertainty to one significant figure, value to the same decimal place)."]]};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store = {}; try { store = JSON.parse(localStorage.getItem('rob-l03') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('rob-l03', JSON.stringify(store)); } catch (e) {} };
+
+// graph (SVG): points, optional least-squares line with its residuals as red dotted lines; used in the header and for plot()
+function diagram(el, P) {
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight, L = 62, B = 46, T = 20, Rm = 22;
+    const xs = P.pts.map(p => p[0]), ys = P.pts.map(p => p[1]);
+    const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; };
+    const xm = Math.max(...xs) * 1.12, ym = Math.max(...ys, P.line ? P.line[0] * xm + P.line[1] : 0) * 1.12;
+    const X = f => L + f / xm * (W - L - Rm), Y = a => H - B - a / ym * (H - B - T);
+    const dx = nice(xm / 5), dy = nice(ym / 4), fx = dx < 0.1 ? 2 : 1, fy = dy < 0.1 ? 2 : 1;
+    let s = `<line x1="${L}" y1="${H - B}" x2="${W - Rm}" y2="${H - B}" stroke="#13203a" stroke-width="2"/><line x1="${L}" y1="${H - B}" x2="${L}" y2="${T}" stroke="#13203a" stroke-width="2"/>`;
+    for (let f = dx; f < xm; f += dx) s += `<line x1="${X(f)}" y1="${H - B}" x2="${X(f)}" y2="${H - B + 5}" stroke="#13203a"/><text x="${X(f)}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="#5b667a">${f.toFixed(fx)}</text>`;
+    for (let a = dy; a < ym; a += dy) s += `<line x1="${L - 5}" y1="${Y(a)}" x2="${L}" y2="${Y(a)}" stroke="#13203a"/><text x="${L - 8}" y="${Y(a) + 4}" text-anchor="end" font-size="12" fill="#5b667a">${a.toFixed(fy)}</text>`;
+    s += `<text x="${W - Rm}" y="${H - 8}" text-anchor="end" font-size="13" fill="#13203a">${P.xl}</text><text x="${L + 6}" y="${T + 4}" font-size="13" fill="#13203a">${P.yl}</text>`;
+    if (P.line) { const [m, c] = P.line;
+      s += `<line x1="${X(0)}" y1="${Y(c)}" x2="${X(xm * 0.97)}" y2="${Y(m * xm * 0.97 + c)}" stroke="#1f6fb2" stroke-width="3"/>`;
+      for (const [f, a] of P.pts) s += `<line x1="${X(f)}" y1="${Y(a)}" x2="${X(f)}" y2="${Y(m * f + c)}" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 3"/>`;
+      s += `<text x="${X(xm * 0.55)}" y="${Y(m * xm * 0.55 + c) - 16}" text-anchor="end" font-size="13" font-weight="700" fill="#1f6fb2" style="paint-order:stroke;stroke:#fff;stroke-width:4px">gradient ${m.toFixed(3)}</text>`; }
+    for (const [f, a] of P.pts) s += `<circle cx="${X(f)}" cy="${Y(a)}" r="6" fill="#13203a"/>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(el);
+}
+diagram($('#hdr'), { pts: [[0.196, 0.315], [0.392, 0.642], [0.588, 0.968], [0.784, 1.292], [0.98, 1.599]], line: [1.642, -0.002], xl: 'F (N)', yl: 'a (m·s⁻²)' });
+
+// tasks
+const nav = $('#nav'), box = $('#tasks');
+let lastV = 0;
+for (const k of Object.keys(DATA.code)) {
+  const m = META.tasks[k];
+  if (m.v !== lastV) { lastV = m.v; box.insertAdjacentHTML('beforeend', `<div class="vhead"><h2>Video ${m.v}: ${m.v === 1 ? 'from a CSV to the least-squares line' : 'trust the fit, then linearise'}</h2><span>${m.v === 1 ? 'Tasks 1–5' : 'Tasks 6–10'}</span></div>`); }
+  nav.insertAdjacentHTML('beforeend', `<a href="#task${k}" id="n${k}" class="${store['t' + k] ? 'done' : ''}">${k}</a>`);
+  box.insertAdjacentHTML('beforeend', `<article class="task" id="task${k}">
+   <div><h3><span class="num">${k}</span>${esc(m.title)}</h3><div class="when">Video ${m.v} · pause when the banner says "Task ${k}"</div>
+    <p class="goal">${esc(m.goal)}</p><p>${esc(m.why)}</p><p class="try"><b>Try this.</b> ${esc(m.try)}</p>
+    <p><b>Question.</b> ${esc(m.q)}</p><details><summary>Show the answer</summary><p>${esc(m.a)}</p></details></div>
+   <div class="work" id="w${k}"><div class="maxbar"><span class="num">${k}</span><b>${esc(m.title)}</b></div><div class="cell"><textarea id="c${k}" spellcheck="false" aria-label="Code for task ${k}" rows="${Math.min(DATA.code[k].split('\n').length + 1, 22)}">${esc(DATA.code[k])}</textarea><div class="dcode" id="dc${k}" tabindex="0" hidden aria-label="Step-through view of task ${k}"></div>
+     <div class="dctl" id="dt${k}" hidden><button data-dgo="first" data-k2="${k}" title="First step">⏮</button><button data-dgo="prev" data-k2="${k}">◀ Back</button><button class="run" data-dgo="next" data-k2="${k}">Next ▶</button><button data-dgo="last" data-k2="${k}" title="Last step">⏭</button><input type="range" min="0" value="0" id="dr${k}" aria-label="Step"><span class="dpos" id="dp${k}"></span><button data-dgo="exit" data-k2="${k}">Exit</button><button class="maxbtn" data-max="${k}" aria-pressed="false">⤢ Maximise</button></div>
+     <div class="tools"><button class="run" data-k="${k}">Run</button><button data-reset="${k}">Reset</button><button data-copy="${k}">Copy</button><button class="stepbtn" data-step="${k}" title="Run one line at a time and watch the variables">Step through</button><button class="maxbtn" data-max="${k}" aria-pressed="false" title="Maximise the code and output">⤢ Maximise</button><span class="status" id="s${k}"></span></div></div>
+    <div class="res"><div class="dvars" id="dv${k}" hidden></div><div class="outs"><div class="out" id="o${k}"><b>Your output</b><span>Press Run.</span></div><div class="out"><b>Expected output</b>${esc(DATA.out[k])}</div></div>
+    <div class="plot" id="p${k}" hidden style="position:relative;height:300px"></div></div>
+    <label class="match"><input type="checkbox" id="m${k}" ${store['t' + k] ? 'checked' : ''}> My output matches</label></div>
+  </article>`);
+}
+$('#checks').innerHTML = '<tr><th>Question</th><th>Memo</th></tr>' + META.checks.map(([q, a]) => `<tr><td>${esc(q)}</td><td><details><summary>Show</summary>${esc(a)}</details></td></tr>`).join('');
+
+box.addEventListener('change', e => { const m = e.target.id.match(/^m(\d+)$/); if (m) { store['t' + m[1]] = e.target.checked; save(); $('#n' + m[1]).className = e.target.checked ? 'done' : ''; } });
+box.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.dataset.reset) { $('#c' + t.dataset.reset).value = DATA.code[t.dataset.reset]; return; }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText($('#c' + t.dataset.copy).value); t.textContent = 'Copied'; } catch (err) { t.textContent = 'Select and copy'; } setTimeout(() => t.textContent = 'Copy', 1500); return; }
+  if (t.dataset.max) { toggleMax(t.dataset.max); return; }
+  if (t.dataset.step) { stepStart(t.dataset.step, t); return; }
+  if (t.dataset.dgo) { const k = t.dataset.k2, d = DBG[k]; if (!d) return; const g = t.dataset.dgo; if (g === 'exit') return stepExit(k); stepShow(k, g === 'first' ? 0 : g === 'last' ? d.steps.length - 1 : d.i + (g === 'next' ? 1 : -1)); return; }
+  if (t.dataset.k) run(t.dataset.k, t);
+});
+let maxK = null;
+function toggleMax(k, force) {
+  const w = $('#w' + k), on = force !== undefined ? force : !w.classList.contains('max'), b = w.querySelector('.maxbtn');
+  if (on && maxK && maxK !== k) toggleMax(maxK, false);
+  w.classList.toggle('max', on); document.body.classList.toggle('maxed', on);
+  w.querySelectorAll('.maxbtn').forEach(x => { x.textContent = on ? '⤡ Close' : '⤢ Maximise'; x.setAttribute('aria-pressed', on); }); maxK = on ? k : null;
+  try { if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (x) {}
+  if (on) $('#c' + k).focus({ preventScroll: true }); else w.closest('.task').scrollIntoView({ block: 'start' });
+  const pl = $('#p' + k); if (!pl.hidden && window.__lastPlot && window.__lastPlot[k]) diagram(pl, window.__lastPlot[k]);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && maxK) toggleMax(maxK, false); });
+box.addEventListener('input', e => { const m = e.target.id.match(/^dr(\d+)$/); if (m) stepShow(m[1], +e.target.value); });
+box.addEventListener('keydown', e => { const m = e.target.id && e.target.id.match(/^dc(\d+)$/); if (!m || !DBG[m[1]]) return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stepShow(m[1], DBG[m[1]].i - 1); } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && maxK) toggleMax(maxK, false); });
+box.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id.startsWith('c')) { e.preventDefault(); run(e.target.id.slice(1), $(`button[data-k="${e.target.id.slice(1)}"]`)); } if (e.key === 'Tab' && e.target.tagName === 'TEXTAREA') { e.preventDefault(); const a = e.target, s = a.selectionStart; a.setRangeText('    ', s, a.selectionEnd, 'end'); } });
+
+// Python in the browser (Pyodide)
+let py = null, loading = null;
+const PYV = '0.26.4';
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function getPy(st) {
+  if (py) return py;
+  if (!loading) loading = (async () => {
+    st.textContent = 'Loading Python (first time only)…';
+    const bases = [`https://cdn.jsdelivr.net/npm/pyodide@${PYV}/`, `https://cdn.jsdelivr.net/pyodide/v${PYV}/full/`];
+    let err;
+    for (const b of bases) { try { if (!window.loadPyodide) await loadScript(b + 'pyodide.js'); const p = await loadPyodide({ indexURL: b }); return p; } catch (x) { err = x; } }
+    throw err;
+  })();
+  py = await Promise.race([loading, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 45000))]);
+  py.registerJsModule('labplot', { plot: (pts, line, xl, yl) => { const J = v => v && v.toJs ? v.toJs() : v; window.__plot = { pts: J(pts).map(a => Array.from(a)), line: line == null ? null : Array.from(J(line)), xl: xl || 'x', yl: yl || 'y' }; } });
+  return py;
+}
+// one Python run at a time: each run keeps its own output and plot (two quick Run clicks used to mix outputs)
+let LOCK = Promise.resolve();
+function locked(f) { const r = LOCK.then(f, f); LOCK = r.catch(() => {}); return r; }
+async function run(k, btn) {
+  const st = $('#s' + k), o = $('#o' + k), pl = $('#p' + k); btn.disabled = true; o.classList.remove('err');
+  let out = '', myPlot = null;
+  try {
+    const p = await getPy(st); st.textContent = 'Running…';
+    myPlot = await locked(async () => { window.__plot = null;
+      p.setStdout({ batched: s => out += s + '\n' }); p.setStderr({ batched: s => out += s + '\n' });
+      try { writeFiles(p); await p.runPythonAsync($('#c' + k).value); } finally { p.setStdout({}); p.setStderr({}); }
+      return window.__plot; });
+    st.textContent = '';
+  } catch (x) { const net = !py; out += net ? 'Python could not start here. Check your internet connection and press Run again. If it still does not start, this viewer blocks Python: open the lab page file (ROB-T1-L03_LabPage_v01.html) in Chrome or Edge, or use the class link from the video description.' : String(x.message || x).split('\n').slice(-4).join('\n'); o.classList.add('err'); st.textContent = net ? 'No connection' : 'Error: read the last line'; if (net) loading = null; }
+  btn.disabled = false;
+  window.__plot = myPlot; showResult(k, out);
+}
+function showResult(k, out) {
+  const o = $('#o' + k), pl = $('#p' + k);
+  const mine = out.replace(/\n+$/, ''), exp = DATA.out[k];
+  o.innerHTML = '<b>Your output</b>' + esc(mine || '(nothing printed)') + (mine === exp ? '<div class="ok">✓ Matches the expected output</div>' : '<div class="no">Different from the expected output (fine if you changed the code)</div>');
+  if (mine === exp) { $('#m' + k).checked = true; store['t' + k] = true; save(); $('#n' + k).className = 'done'; }
+  if (window.__plot) { pl.hidden = false; const v = window.__plot; (window.__lastPlot = window.__lastPlot || {})[k] = v; diagram(pl, v); } else pl.hidden = true;
+}
+// Step-through debugger: Python's sys.settrace records every line before it runs, with the variables at that moment
+const DBG = {};
+const TRACER = `
+import sys, json
+_steps, _out = [], []
+class _W:
+    def write(self, s): _out.append(s); return len(s)
+    def flush(self): pass
+def _rep(v):
+    try: r = repr(v)
+    except Exception: r = '?'
+    if isinstance(v, float): r = repr(round(v, 6) + 0.0)
+    return r if len(r) <= 90 else r[:87] + '...'
+def _vars(d):
+    return {k: _rep(v) for k, v in d.items() if not k.startswith('_') and not callable(v) and type(v).__name__ != 'module'}
+def _tr(frame, ev, arg):
+    if frame.f_code.co_filename != '<lab>': return None
+    if len(_steps) >= 2000: raise RuntimeError('Stopped after 2000 steps (is there an endless loop?)')
+    fn = frame.f_code.co_name
+    if fn == '<module>' and ev in ('call', 'return'): return _tr
+    _steps.append({'line': frame.f_lineno, 'ev': ev, 'fn': 'main program' if fn == '<module>' else fn + '()',
+                   'loc': _vars(frame.f_locals), 'glb': _vars(frame.f_globals) if fn != '<module>' else None,
+                   'out': ''.join(_out), 'ret': _rep(arg) if ev == 'return' and fn != '<module>' else None})
+    return _tr
+_g = {'__name__': '__main__'}
+_err = ''
+_old = sys.stdout
+sys.stdout = _W()
+try:
+    _c = compile(USER_CODE, '<lab>', 'exec')
+    sys.settrace(_tr)
+    exec(_c, _g)
+except BaseException as e:
+    _err = type(e).__name__ + ': ' + str(e)
+    if isinstance(e, SyntaxError): _err += ' (line ' + str(e.lineno) + ')'
+finally:
+    sys.settrace(None); sys.stdout = _old
+_steps.append({'line': 0, 'ev': 'end', 'fn': 'main program', 'loc': (_steps[-1]['loc'] if _steps else {}), 'glb': None, 'out': ''.join(_out), 'ret': None})
+json.dumps({'steps': _steps, 'err': _err, 'out': ''.join(_out)})
+`;
+async function stepStart(k, btn) {
+  const st = $('#s' + k); btn.disabled = true;
+  try {
+    const p = await getPy(st); st.textContent = 'Tracing…'; window.__plot = null;
+    p.globals.set('USER_CODE', $('#c' + k).value);
+    const r = JSON.parse(await locked(() => { writeFiles(p); return p.runPythonAsync(TRACER); })); st.textContent = '';
+    DBG[k] = { steps: r.steps, err: r.err, src: $('#c' + k).value.split('\n'), i: 0 };
+    $('#c' + k).hidden = true; $('#dc' + k).hidden = false; $('#dt' + k).hidden = false; $('#dv' + k).hidden = false;
+    $('#w' + k).querySelector('.tools').hidden = true;
+    const rg = $('#dr' + k); rg.max = r.steps.length - 1;
+    stepShow(k, 0); $('#dc' + k).focus({ preventScroll: true });
+    showResult(k, r.out + (r.err ? r.err + '\n' : ''));
+  } catch (x) { st.textContent = py ? 'Could not trace: ' + String(x.message || x).split('\n').pop() : 'No connection'; if (!py) loading = null; }
+  btn.disabled = false;
+}
+function stepExit(k) {
+  delete DBG[k]; $('#c' + k).hidden = false; $('#dc' + k).hidden = true; $('#dt' + k).hidden = true; $('#dv' + k).hidden = true;
+  $('#w' + k).querySelector('.tools').hidden = false; $('#c' + k).focus({ preventScroll: true });
+}
+function stepShow(k, i) {
+  const d = DBG[k]; if (!d) return; i = Math.max(0, Math.min(d.steps.length - 1, i)); d.i = i;
+  const s = d.steps[i], prev = i > 0 ? d.steps[i - 1] : null, end = s.ev === 'end';
+  const lastLine = prev && prev.line ? prev.line : 0;
+  $('#dc' + k).innerHTML = d.src.map((l, j) => `<div class="dl${j + 1 === s.line ? ' cur' : ''}${j + 1 === lastLine && j + 1 !== s.line ? ' was' : ''}"><span class="ln">${j + 1}</span><span class="dtx">${esc(l) || ' '}</span></div>`).join('');
+  const cur = $('#dc' + k).querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
+  $('#dr' + k).value = i; $('#dp' + k).textContent = `Step ${i + 1} of ${d.steps.length}`;
+  const what = end ? (d.err ? 'Stopped with an error' : 'Program finished') : s.ev === 'call' ? `Entering ${s.fn}` : s.ev === 'return' ? `Leaving ${s.fn}` + (s.ret !== null ? `, returns ${s.ret}` : '') : s.ev === 'exception' ? `Error raised on line ${s.line}` : `About to run line ${s.line}`;
+  let pv = null; for (let j = i - 1; j >= 0; j--) if (d.steps[j].fn === s.fn) { pv = d.steps[j].loc; break; } if (s.ev === 'call') pv = null;
+  const rows = o => Object.entries(o).map(([n, v]) => `<tr class="${o !== s.loc || !pv ? '' : pv[n] === undefined ? 'new' : pv[n] !== v ? 'chg' : ''}"><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2" class="dm">(none yet)</td></tr>';
+  $('#dv' + k).innerHTML = `<div class="dwhat${end && d.err ? ' bad' : ''}">${esc(what)}${end && d.err ? ': ' + esc(d.err) : ''}</div>
+    <b>Variables in ${esc(s.fn)}</b><table class="dt">${rows(s.loc)}</table>` + (s.glb ? `<b>Variables in main program</b><table class="dt">${rows(s.glb)}</table>` : '') +
+    `<b>Output so far</b><pre class="dso">${esc(s.out.replace(/\n+$/, '')) || '(nothing printed yet)'}</pre>`;
+}
+function writeFiles(p) { p.FS.writeFile('trolley_run.csv', $('#f_trolley').value); p.FS.writeFile('results.csv', $('#f_results').value); }
+$('#fitcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#fitpy').value); $('#fitst').textContent = 'Copied.'; } catch (e) { $('#fitst').textContent = 'Select the code and copy it.'; } });
+$('#tutor_t').value = `You are my Grade 11 tutor for CAPS Revealed Robotics & Coding Lab 3: fitting the best straight line (least squares) to the Newton's second law practical results.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me write the unit with every number (F in N, a in m/s^2, gradient of a against F in kg^-1, gradient of a against 1/M in N).
+When I finish a task, ask me to explain in one sentence why the method works.
+If my output differs from the verified outputs below, trust the outputs, not yourself.
+Verified outputs:
+- Data, Part 1 (M = 0.600 kg): F = 0.196, 0.392, 0.588, 0.784, 0.980 N; a = 0.315, 0.642, 0.968, 1.292, 1.599 m/s^2.
+- Mean point (0.588 N; 0.963 m/s^2). sxx = 0.3842 N^2, sxy = 0.6307 N m/s^2. m = sxy/sxx = 1.642 kg^-1, c = ybar - m xbar = -0.002 m/s^2.
+- Gradient 1.642 +/- 0.012 kg^-1, reported 1.64 +/- 0.01 kg^-1. M = 1/m = 0.609 +/- 0.004 kg; scale 0.600 kg is about 2 uncertainties away: look for a systematic effect.
+- Slipped string (run 4 = 1.10 m/s^2): gradient 1.544 +/- 0.142 kg^-1, residual of run 4 = -0.127 m/s^2. Repeat the run and report it; never delete silently.
+- Part 2 (F = 0.392 N): plot a against 1/M; gradient 0.389 +/- 0.006 N, expected 0.040 x 9.8 = 0.392 N.
+- Least squares is enrichment; the formal practical is marked on the hand-drawn line of best fit.
+Start by asking which task I am on.`;
+$('#tutcopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#tutor_t').value); $('#tutst').textContent = 'Copied.'; } catch (e) { $('#tutst').textContent = 'Select the text and copy it.'; } });
+// mastery check
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[Math.floor(Math.random() * a.length)];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.0006);
+const MQ = [
+  () => { const m = pick([1.25, 1.43, 1.82, 2.05, 2.50]); return { t: `L03 · The gradient of a against F is ${m} kg⁻¹. Calculate the total mass M (in kg).`, ans: 1 / m, u: 'kg' }; },
+  () => { const mh = pick([20, 30, 50, 60]); return { t: `L03 · Part 2 used a ${mh} g hanger. What gradient do you expect for a against 1/M (in N)?`, ans: mh / 1000 * 9.8, u: 'N' }; },
+  () => { const x = [1, 2, 3, 4], b = rnd(2, 4), y = x.map((v, i) => b * v + [0.1, -0.1, -0.1, 0.1][i]); const ym = y.reduce((s, v) => s + v) / 4; return { t: `L03 · Points (1; ${y[0].toFixed(1)}), (2; ${y[1].toFixed(1)}), (3; ${y[2].toFixed(1)}), (4; ${y[3].toFixed(1)}). The least-squares line passes through the mean point. Give ȳ.`, ans: ym, u: '' }; },
+  () => { const m = rnd(5, 30), th = pick([20, 30, 35]); return { t: `PHY W04 · A ${m} kg box rests on a ${th}° slope. Calculate the component of its weight down the slope (in N).`, ans: m * 9.8 * Math.sin(th * Math.PI / 180), u: 'N' }; },
+  () => { const m = rnd(10, 40), mu = pick([0.2, 0.3, 0.4]); return { t: `PHY W03 · A ${m} kg crate slides on a horizontal floor, μk = ${mu}. Calculate the kinetic friction (in N).`, ans: mu * m * 9.8, u: 'N' }; }];
+function mastery() {
+  const box = $('#mq'), Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-rob-l03-m') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p style="color:#1d8a4e;font-weight:700">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="mqi" style="margin:12px 0"><div><b>${i + 1}.</b> ${Q.t}</div><input type="text" inputmode="decimal" placeholder="number" style="font:inherit;padding:6px 10px;border:1px solid #ccd;border-radius:8px;width:9em;margin-top:6px"> <span class="mfb"></span></div>`).join('') + '<div class="tools"><button class="run" id="mmark">Mark my answers</button><button id="mretry">New questions</button><span class="status" id="mscore" style="font-weight:800"></span></div>';
+  $('#mretry').onclick = mastery;
+  $('#mmark').onclick = () => { let sc = 0; box.querySelectorAll('.mqi').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('input').value.replace(',', '.')), fb = d.querySelector('.mfb');
+      if (!isNaN(x) && near(x, Q.ans)) { sc++; fb.innerHTML = '<span style="color:#1d8a4e">✓ Correct</span>'; } else fb.innerHTML = `<span style="color:#c0392b">✗ Answer: ${Q.ans.toFixed(Q.ans < 1 ? 3 : 2)} ${Q.u}</span>`; });
+    $('#mscore').textContent = `${sc} / 5 · ${sc >= 4 ? 'Lab 3 mastered.' : 'Not yet: redo the tasks you missed, then New questions.'}`;
+    if (sc >= 4) { const d = new Date(); try { localStorage.setItem('capsrev-rob-l03-m', `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+}
+</script>
