@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 4 practice: forces</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 4 practice page: free-body diagrams, Newton's first law, weight on a slope. Step-checked practice with units, a hints-only tutor card, a phone lab and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 4</div>
+  <h1>Forces: free-body diagrams, the first law, slopes</h1>
+  <p>Watched a video? Now do the work. Every step you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#tutor">Tutor card</a><a href="#phone">Phone lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Units at every step, and the free-body diagram</li>
+<li><b>Video 2</b> · Newton's first law and inertia</li>
+<li><b>Video 3</b> · Weight on a slope</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rule:</b> write the unit with every number, at every step, and the direction with every force. The DBE only requires units in the final answer, but this page checks them everywhere: it is the habit that stops mistakes. Use g = 9.8 m·s⁻².</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Units and the free-body diagram</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Newton's first law and inertia</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Weight on a slope</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the method works. If you can't, you are not done.</p>
+</div>
+<div class="card" id="phone">
+<h3>Phone lab: measure inertia yourself</h3>
+<p>Your phone has an accelerometer. The free app <b>phyphox</b> (RWTH Aachen University, Android and iPhone) shows its readings.</p>
+<div class="warn"><b>Safety:</b> only as a passenger, never the driver. Hold the phone firmly or keep it flat on your lap. Do not do this on stairs or while walking in traffic.</div>
+<ol>
+<li>Open phyphox → <b>Acceleration (without g)</b>. Hold the phone flat, screen up, its top pointing to the front of the taxi or car.</li>
+<li>Press ▶ as the vehicle stands still. Keep recording while it pulls away, drives at a steady speed, and stops.</li>
+<li>Press ⏸ and look at the <b>y</b> graph (along the phone's length).</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>While the vehicle pulls away, which way does your body seem to be pushed? Which way is the vehicle's acceleration (the sign of the y reading)?</li>
+<li>During the steady-speed part, what is the reading close to? What does that tell you about the net force on you?</li>
+<li>Use Newton's first law to explain why you lurch forward when the vehicle brakes.</li>
+</ol>
+<p>A lift works too: stand still with the phone flat and watch the <b>z</b> reading as the lift starts, moves steadily and stops.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 2 and 3. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations and real-world video</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener">Forces and Motion: Basics</a>: balance and unbalance the forces on a cart. With zero net force, does it stop? <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li><a href="https://www.youtube.com/watch?v=-luKN6mad5w" target="_blank" rel="noopener">STEMonstrations: Newton's First Law of Motion</a> (NASA, on board the International Space Station, about 4 min). If YouTube is blocked: <a href="https://plus.nasa.gov/video/stemonstrations-newtons-first-law-of-motion" target="_blank" rel="noopener">the same video on NASA+</a>.</li>
+</ul>
+<h3 style="margin-top:1.4em">Phone lab answers</h3>
+<ol>
+<li>You seem to be pushed backwards; the vehicle accelerates forwards (positive y if the phone's top points forwards). Your body tends to stay where it was: inertia.</li>
+<li>Close to 0 m·s⁻². At constant velocity the net force on you is zero (Newton's first law).</li>
+<li>When the vehicle brakes, a net backward force acts on the vehicle. Your body continues to move forward at the same velocity until the seatbelt or seat exerts a net force on you, so you seem to lurch forward.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 14-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+
+<script>
+const G = 9.8;
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'g', 'm·s⁻²', '°', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseFloat(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (!near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a coefficient of friction is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+// ---------- drawings ----------
+function crateFig(theta, label) {
+  const L = 150, a = rad(theta), x0 = 250, y0 = 120, x1 = x0 + L * Math.cos(a), y1 = y0 - L * Math.sin(a);
+  return `<svg viewBox="0 0 520 220"><rect x="0" y="170" width="520" height="50" fill="#e9e4d6"/><line x1="0" y1="170" x2="520" y2="170" stroke="#8a7f66" stroke-width="3"/>
+  <rect x="150" y="80" width="110" height="90" rx="6" fill="#c99a5b" stroke="#7a5a2e" stroke-width="3"/><line x1="150" y1="80" x2="260" y2="170" stroke="#7a5a2e" stroke-width="2"/><line x1="260" y1="80" x2="150" y2="170" stroke="#7a5a2e" stroke-width="2"/>
+  <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#13203a" stroke-width="3"/><path d="M${x0 + 60} ${y0} A60 60 0 0 0 ${x0 + 60 * Math.cos(a)} ${y0 - 60 * Math.sin(a)}" fill="none" stroke="#7a4cc4" stroke-width="2"/>
+  <line x1="${x0}" y1="${y0}" x2="${x0 + 90}" y2="${y0}" stroke="#7a4cc4" stroke-dasharray="5 4"/><text x="${x0 + 68}" y="${y0 - 8}" font-size="16" fill="#7a4cc4" font-family="Inter">${theta}°</text>
+  <text x="${x1 + 6}" y="${y1}" font-size="17" fill="#13203a" font-family="Inter" font-weight="700">${label}</text></svg>`;
+}
+function slopeFig(theta) {
+  const a = rad(theta), W = 440, H = W * Math.tan(a), y0 = 200, ox = 40, s = Math.min(1, 170 / H), Hs = H * s;
+  const bx = ox + W * 0.55, by = y0 - W * 0.55 * Math.tan(a) * s;
+  return `<svg viewBox="0 0 520 220"><polygon points="${ox},${y0} ${ox + W},${y0} ${ox + W},${y0 - Hs}" fill="#e9e4d6" stroke="#8a7f66" stroke-width="3"/>
+  <g transform="translate(${bx},${by}) rotate(${-Math.atan(Math.tan(a) * s) * 180 / Math.PI})"><rect x="-35" y="-50" width="70" height="50" rx="5" fill="#c99a5b" stroke="#7a5a2e" stroke-width="3"/></g>
+  <path d="M${ox + 70} ${y0} A70 70 0 0 0 ${ox + 70 * Math.cos(Math.atan(Math.tan(a) * s))} ${y0 - 70 * Math.sin(Math.atan(Math.tan(a) * s))}" fill="none" stroke="#7a4cc4" stroke-width="2"/>
+  <text x="${ox + 80}" y="${y0 - 10}" font-size="16" fill="#7a4cc4" font-family="Inter">${theta}°</text></svg>`;
+}
+
+// ---------- Video 1 ----------
+mount({ id: 'd1', v: 'V 1', title: 'Weight, with units at every step', gen() {
+  const grams = Math.random() < 0.5; const m = grams ? pick([150, 250, 340, 400, 450, 620, 750, 850]) : rnd(2, 60); const kg = grams ? m / 1000 : m, w = kg * G;
+  return { q: `An object has a mass of <b>${m} ${grams ? 'g' : 'kg'}</b>. Calculate its weight.`,
+    steps: [{ label: 'Mass in SI units: m =', ans: kg, unit: 'kg', fmt: x => String(+x.toFixed(3)), errs: grams ? [{ v: m, m: 'That is the mass in grams. Convert first: divide by 1 000 to get kilograms.' }] : [], hint: grams ? '1 kg = 1 000 g. Divide the grams by 1 000.' : 'It is already in kilograms.' },
+      { label: 'w = mg = (m in kg)(9.8 m·s⁻²) =', ans: w, unit: 'N', dir: 'downwards', fmt: x => x < 10 ? f2(x) : f1(x), errs: [{ v: kg * 10, m: 'You used g = 10. CAPS uses g = 9.8 m·s⁻².' }, ...(grams ? [{ v: m * G, m: 'You multiplied the mass in grams. Weight needs the mass in kilograms.' }] : []), { v: kg, m: 'That is the mass, not the weight. Weight = mg.' }], hint: 'kg × m·s⁻² = kg·m·s⁻² = N. Weight points towards the centre of the Earth.' }] };
+} });
+mount({ id: 'd2', v: 'V 1', title: 'Normal force when you pull at an angle', gen() {
+  const m = rnd(10, 40), F = rnd(40, 160, 10), th = pick([20, 25, 30, 35, 40]), w = m * G, Fy = F * Math.sin(rad(th)), N = w - Fy;
+  return { fig: crateFig(th, F + ' N'), q: `A <b>${m} kg</b> box rests on a horizontal floor. A rope pulls on it with <b>${F} N</b> at <b>${th}°</b> above the horizontal; the box does not lift off. Calculate the normal force. Take upwards as positive.`,
+    steps: [{ label: 'Weight: w = mg =', ans: w, unit: 'N', dir: 'downwards', errs: [{ v: m * 10, m: 'g = 9.8 m·s⁻², not 10.' }], hint: 'w = m × 9.8 m·s⁻².' },
+      { label: 'Vertical component of the pull: F<sub>y</sub> = F sin θ =', ans: Fy, unit: 'N', dir: 'upwards', errs: [{ v: F * Math.cos(rad(th)), m: 'F cos θ is the horizontal component (next to the angle). The vertical component is opposite the angle: F sin θ.' }], hint: 'The angle is measured from the horizontal. The vertical side is opposite it.' },
+      { label: 'Vertical forces balance: N + F<sub>y</sub> − w = 0, so N =', ans: N, unit: 'N', dir: 'upwards', errs: [{ v: w, m: 'N is not always mg. The rope lifts part of the weight, so the floor pushes up less.' }, { v: w + Fy, m: 'The pull is upwards, so it reduces N. Check your signs: N = w − F<sub>y</sub>.' }], hint: 'Up is positive: N + F<sub>y</sub> − w = 0.' }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Build the free-body diagram', gen() {
+  const th = pick([20, 25, 30, 35]);
+  const forces = [
+    { k: 'w', t: 'Weight (by the Earth)', ok: true },
+    { k: 'N', t: 'Normal force (by the floor)', ok: true },
+    { k: 'F', t: 'Applied force (by the rope)', ok: true },
+    { k: 'f', t: 'Kinetic friction (by the floor)', ok: true },
+    { k: 'x1', t: 'Force of motion', ok: false, m: '"Force of motion" is not a force. A moving object needs no force to keep moving (Newton\'s first law).' },
+    { k: 'x2', t: 'Force of the box on the floor', ok: false, m: 'That force acts <b>on the floor</b>, not on the box. A free-body diagram shows only forces acting on the chosen object.' },
+    { k: 'x3', t: 'Inertia', ok: false, m: 'Inertia is a property of the box, not a force.' },
+    { k: 'x4', t: 'Pull of the box on the Earth', ok: false, m: 'That acts <b>on the Earth</b>. Only forces acting on the box belong in its diagram.' }].sort(() => Math.random() - .5);
+  const c = document.createElement('div');
+  c.innerHTML = `<div class="palette">${forces.map(f => `<button class="small" data-k="${f.k}">${f.t}</button>`).join('')}</div>
+   <div class="row"><span>Friction acts</span><select class="fd"><option></option><option>to the right (direction of motion)</option><option>to the left (opposite to motion)</option></select><button class="go small fbchk">Check my diagram</button></div><div class="fb"></div>`;
+  c.querySelectorAll('.palette button').forEach(b => b.onclick = () => b.classList.toggle('on'));
+  c.querySelector('.fbchk').onclick = () => {
+    const on = new Set([...c.querySelectorAll('.palette .on')].map(b => b.dataset.k)), fb = c.querySelector('.fb');
+    const bad = forces.find(f => !f.ok && on.has(f.k)); const miss = forces.filter(f => f.ok && !on.has(f.k));
+    const say = (cls, m) => { fb.className = 'fb ' + cls; fb.innerHTML = m; };
+    if (bad) return say('bad', bad.m);
+    if (miss.length) return say('bad', `${miss.length} force${miss.length > 1 ? 's are' : ' is'} missing. Ask: what touches the box, and is it in the Earth's gravitational field?`);
+    const fd = c.querySelector('.fd').value;
+    if (!fd) return say('bad', 'Now give the direction of the friction.');
+    if (!fd.startsWith('to the left')) return say('bad', 'Kinetic friction opposes the motion: it points opposite to the direction the box slides.');
+    say('ok', `Correct: four forces on the box. Weight down, normal force up (perpendicular to the floor), applied force at ${th}° above the horizontal, kinetic friction opposite to the motion. Draw them from the dot that represents the box.`);
+    c.dataset.ok = 1; c.closest('.item').querySelector('.done').style.display = 'inline';
+  };
+  return { fig: crateFig(th, 'F'), q: `A rope pulls a crate to the right across a rough floor at ${th}° above the horizontal. Select <b>every force acting on the crate</b>, and nothing else.`, custom: c };
+} });
+
+// ---------- Video 2 ----------
+mount({ id: 'd4', v: 'V 2', title: 'Constant velocity: find μ<sub>k</sub>', gen() {
+  let m, F, th, w, Fx, Fy, N, mu;
+  do { m = rnd(20, 50, 5); F = rnd(100, 250, 10); th = pick([20, 25, 30]); w = m * G; Fx = F * Math.cos(rad(th)); Fy = F * Math.sin(rad(th)); N = w - Fy; mu = Fx / N; } while (N < 50 || mu > 0.95 || mu < 0.15);
+  return { fig: crateFig(th, F + ' N'), q: `A <b>${m} kg</b> crate is pulled across a floor at <b>constant velocity</b> by a force of <b>${F} N</b> at <b>${th}°</b> above the horizontal. Calculate the coefficient of kinetic friction. Take the direction of motion and upwards as positive.`,
+    steps: [{ label: 'Weight: w = mg =', ans: w, unit: 'N', dir: 'downwards', errs: [{ v: m * 10, m: 'g = 9.8 m·s⁻², not 10.' }], hint: 'w = m × 9.8 m·s⁻².' },
+      { label: 'F<sub>y</sub> = F sin θ =', ans: Fy, unit: 'N', dir: 'upwards', errs: [{ v: Fx, m: 'That is F cos θ, the horizontal component.' }], hint: 'Vertical = opposite the angle = sin.' },
+      { label: 'N = w − F<sub>y</sub> =', ans: N, unit: 'N', dir: 'upwards', errs: [{ v: w, m: 'The pull lifts part of the weight: N = w − F<sub>y</sub>.' }, { v: w + Fy, m: 'The vertical component points up, so subtract it.' }], hint: 'Vertical forces balance: N + F<sub>y</sub> − w = 0.' },
+      { label: 'Constant velocity, so F<sub>net</sub> = 0 horizontally: f<sub>k</sub> = F<sub>x</sub> = F cos θ =', ans: Fx, unit: 'N', dir: 'backwards (opposite to motion)', errs: [{ v: F, m: 'Only the horizontal component balances friction: F cos θ.' }], hint: 'Constant velocity means zero net force (Newton\'s first law).' },
+      { label: 'μ<sub>k</sub> = f<sub>k</sub> ÷ N =', ans: mu, unit: 'no unit', fmt: f2, errs: [{ v: Fx / w, m: 'You divided by mg. Divide by the normal force N you found in step 3: this is the trap answer examiners look for.' }], hint: 'N ÷ N: the units cancel.' }] };
+} });
+const MCQ2 = [
+  { q: 'A taxi drives at a constant 60 km/h on a straight road. The net force on the taxi is…', a: ['zero', 'forwards', 'backwards'], c: 0, m: 'Constant velocity means zero acceleration, so the net force is zero (Newton\'s first law). The engine force is balanced by friction and air resistance.' },
+  { q: 'A full taxi and an empty taxi move at the same speed. Which is harder to stop?', a: ['the full taxi', 'the empty taxi', 'they are equally hard'], c: 0, m: 'Mass is a measure of inertia. More mass, more inertia, so the full taxi is harder to stop.' },
+  { q: 'Which statement is Newton\'s first law?', a: ['A body will remain in its state of rest or motion at constant velocity unless a non-zero resultant/net force acts on it.', 'A moving object needs a constant force to keep moving.', 'The net force on an object equals its mass times its velocity.'], c: 0, m: 'Learn it word for word. The other two are classic misconceptions.' },
+  { q: 'A lift moves upwards at constant velocity. Compared with the weight of the lift, the tension in the cable is…', a: ['equal', 'greater', 'smaller'], c: 0, m: 'Constant velocity, so the net force is zero: tension and weight are equal in magnitude.' },
+  { q: 'A passenger in a braking taxi lurches forward because…', a: ['the passenger tends to continue moving forward (inertia)', 'a forward force pushes the passenger', 'the taxi pulls the passenger forward'], c: 0, m: 'No forward force acts. The passenger keeps moving while the taxi slows: inertia.' }];
+mount({ id: 'd5', v: 'V 2', title: 'Inertia and the first law', gen() {
+  const set = [...MCQ2].sort(() => Math.random() - .5).slice(0, 3); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = 'Not that one. Think about what the net force is, and what mass has to do with inertia.'; } });
+    c.appendChild(d); });
+  return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: c };
+} });
+
+// ---------- Video 3 ----------
+mount({ id: 'd6', v: 'V 3', title: 'Weight on a slope', gen() {
+  const m = rnd(5, 30), th = pick([15, 20, 25, 30, 35, 40]), w = m * G, par = w * Math.sin(rad(th)), per = w * Math.cos(rad(th));
+  return { fig: slopeFig(th), q: `A <b>${m} kg</b> box rests on a ramp inclined at <b>${th}°</b>. Resolve its weight and find the static friction and the normal force. Take up the slope and out of the slope as positive.`,
+    steps: [{ label: 'w = mg =', ans: w, unit: 'N', dir: 'downwards', errs: [{ v: m * 10, m: 'g = 9.8 m·s⁻², not 10.' }], hint: 'w = m × 9.8 m·s⁻².' },
+      { label: 'Along the slope: w<sub>∥</sub> = mg sin θ =', ans: par, unit: 'N', dir: 'down the slope', errs: [{ v: per, m: 'You swapped sin and cos. Flat-slope test: at 0° nothing pulls along the slope, and sin 0° = 0, so along is sin.' }], hint: 'Flat-slope test: which of sin 0° and cos 0° is zero?' },
+      { label: 'Into the slope: w<sub>⊥</sub> = mg cos θ =', ans: per, unit: 'N', dir: 'into the slope', errs: [{ v: par, m: 'You swapped sin and cos. On a flat surface the whole weight presses in, and cos 0° = 1, so into is cos.' }], hint: 'Check: √(w<sub>∥</sub>² + w<sub>⊥</sub>²) must give back w.' },
+      { label: 'At rest, along the slope: f<sub>s</sub> − w<sub>∥</sub> = 0, so f<sub>s</sub> =', ans: par, unit: 'N', dir: 'up the slope', errs: [{ v: per, m: 'Friction balances the pull along the slope, mg sin θ.' }], hint: 'The box tends to slide down, so static friction acts up the slope.' },
+      { label: 'Perpendicular: N − w<sub>⊥</sub> = 0, so N =', ans: per, unit: 'N', dir: 'perpendicular to the slope, outwards', errs: [{ v: w, m: 'N on a slope is not mg. Only the perpendicular component presses into the slope: N = mg cos θ.' }], hint: 'N balances the component into the slope.' }] };
+} });
+mount({ id: 'd7', v: 'V 3', title: 'When does it slip?', gen() {
+  const mu = pick([0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8]), th = Math.atan(mu) * 180 / Math.PI;
+  return { fig: slopeFig(Math.round(th)), q: `The coefficient of static friction between a block and a plank is <b>${mu}</b>. The plank is tilted slowly. At what angle does the block start to slide?`,
+    steps: [{ label: 'At slipping, mg sin θ = μ<sub>s</sub> mg cos θ, so tan θ = μ<sub>s</sub>. θ = tan⁻¹(μ<sub>s</sub>) =', ans: th, unit: '°', errs: [{ v: Math.asin(mu) * 180 / Math.PI, m: 'You used sin⁻¹. Dividing sin θ by cos θ gives tan θ, so use tan⁻¹.' }, { v: Math.atan(mu), m: 'Your calculator is in radians. Switch to degrees (DEG).' }], hint: 'Divide both sides by mg cos θ: the mass cancels.' }] };
+} });
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 4: free-body diagrams, Newton's first law, weight on a slope.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me write the unit with every number at every step, and the direction for every force; point out any missing unit or direction.
+Ask me to state my sign convention before I add forces. When I finish, ask me to explain in one sentence why the method works.
+Use g = 9.8 m·s⁻². Use these CAPS definitions word for word:
+- Newton's first law: A body will remain in its state of rest or motion at constant velocity unless a non-zero resultant/net force acts on it.
+- Inertia: the property of a body that causes it to resist a change in its state of rest or uniform motion. Mass is the measure of inertia.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. 20 kg box, 100 N pull at 30° above horizontal, at rest. w = (20 kg)(9.8 m·s⁻²) = 196 N down. F_y = (100 N)(sin 30°) = 50 N up. Up positive: N + 50 N − 196 N = 0, N = 146 N upwards.
+2. 40 kg crate, 200 N at 25° above horizontal, constant velocity. w = 392 N down. F_y = (200 N)(sin 25°) = 84.5 N up. N = 392 N − 84.5 N = 307.5 N up. f_k = F_x = (200 N)(cos 25°) = 181.3 N opposite to motion. μ_k = 181.3 N ÷ 307.5 N = 0.59 (no unit). Trap: 181.3 N ÷ 392 N = 0.46 is wrong.
+3. 10 kg box at rest on a 30° slope. w = 98 N down. Along: (98 N)(sin 30°) = 49 N down the slope. Into: (98 N)(cos 30°) = 84.9 N into the slope. f_s = 49 N up the slope; N = 84.9 N perpendicular to the slope, outwards. Check: √(49² + 84.9²) N = 98 N.
+4. Slipping: mg sin θ = μ_s mg cos θ, so tan θ = μ_s. μ_s = 0.6 gives θ = 31.0°; μ_s = 0.45 gives 24.2°. The mass cancels.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+
+// ---------- mastery check ----------
+const MQ = [
+  () => { const m = rnd(4, 25), th = pick([20, 25, 30, 35]); return { t: `W04 · A ${m} kg box rests on a ${th}° slope. Calculate the component of its weight down the slope.`, ans: m * G * Math.sin(rad(th)), unit: 'N' }; },
+  () => { const m = rnd(10, 30), F = rnd(50, 120, 10), th = pick([25, 30, 40]); return { t: `W04 · A ${m} kg box on a horizontal floor is pulled by ${F} N at ${th}° above the horizontal. Calculate the normal force on the box.`, ans: m * G - F * Math.sin(rad(th)), unit: 'N' }; },
+  () => { const mu = pick([0.35, 0.5, 0.65, 0.75]); return { t: `W04 · A block just starts to slide when the plank is tilted. μ_s = ${mu}. Calculate the angle of the plank.`, ans: Math.atan(mu) * 180 / Math.PI, unit: '°' }; },
+  () => { const m = rnd(10, 40), mu = pick([0.2, 0.3, 0.4, 0.5]); return { t: `W03 · A ${m} kg crate rests on a horizontal floor (no other vertical forces). μ_s = ${mu}. Calculate the maximum static friction.`, ans: mu * m * G, unit: 'N' }; },
+  () => { const F = rnd(50, 300, 10), th = pick([30, 40, 50, 60]); return { t: `W02 · A force of ${F} N acts at ${th}° above the positive x-axis. Calculate its x-component.`, ans: F * Math.cos(rad(th)), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w04') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${f1(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 4 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w04', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ };
+</script>
+</body>
+</html>
