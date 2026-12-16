@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 5 practice: second law</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 5 practice page: Newton's second law on the flat, in a lift and on a slope, and the formal practical. Step-checked practice with units, a hints-only tutor card, a phone lab and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 5</div>
+  <h1>Newton's second law: on the flat, in a lift, on a slope</h1>
+  <p>Watched a video? Now do the work. Every step you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#tutor">Tutor card</a><a href="#phone">Phone lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Newton's second law on the flat</li>
+<li><b>Video 2</b> · Lifts and slopes</li>
+<li><b>Video 3</b> · The formal practical: ticker tape and two graphs</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rule:</b> write the unit with every number, at every step, and the direction with every force and every acceleration. Choose a positive direction before you add forces, and keep it. The DBE only requires units in the final answer, but this page checks them everywhere: it is the habit that stops mistakes. Use g = 9.8 m·s⁻².</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Newton's second law on the flat</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Lifts and slopes</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · The formal practical</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the method works. If you can't, you are not done.</p>
+</div>
+<div class="card" id="phone">
+<h3>Phone lab: weigh yourself in a lift</h3>
+<p>Your phone has an accelerometer. The free app <b>phyphox</b> (RWTH Aachen University, Android and iPhone) shows its readings.</p>
+<div class="warn"><b>Safety:</b> stand still in the lift and hold the phone flat. Do not jump. Ask permission if the lift is in a shop or office building.</div>
+<ol>
+<li>Open phyphox → <b>Acceleration (without g)</b>. Hold the phone flat, screen up.</li>
+<li>Press ▶ while the lift stands still. Keep recording while it starts upwards, moves steadily, and stops. Then repeat going down.</li>
+<li>Press ⏸ and look at the <b>z</b> graph (up and down through the screen). Read the largest positive and the largest negative value.</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>As the lift starts upwards, what is the sign of the z reading? Which way does the net force on you point?</li>
+<li>Your mass is m. A bathroom scale in the lift reads the normal force N. Use N − mg = ma (up positive) to calculate what a 60 kg learner's scale would read with your largest positive a.</li>
+<li>During the steady part, z is close to zero. What does the scale read then, and why?</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 3 and 4. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener">Forces and Motion: Basics</a>, the <b>Acceleration</b> screen: apply a force, add friction, double the mass, and watch the acceleration. Predict first. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li><a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener">Same simulation</a>, two runs at the same force with one and two crates: does a halve? That is Part 2 of the practical.</li>
+</ul>
+<h3 style="margin-top:1.4em">Phone lab answers</h3>
+<ol>
+<li>Positive: the lift (and you) accelerate upwards, so the net force on you points upwards. The scale pushes up harder than your weight.</li>
+<li>N = m(g + a). For example, with a = 1.2 m·s⁻²: N = (60 kg)(9.8 m·s⁻² + 1.2 m·s⁻²) = (60 kg)(11.0 m·s⁻²) = 660 N upwards. The scale shows 660 N ÷ 9.8 m·s⁻² ≈ 67 kg.</li>
+<li>At constant velocity a = 0, so N = mg: the scale reads your true weight (Newton's first law: zero net force).</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 16-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const G = 9.8;
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseFloat(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (!near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a coefficient of friction is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+// ---------- drawings ----------
+function crateFig(theta, label) {
+  const L = 150, a = rad(theta), x0 = 250, y0 = 120, x1 = x0 + L * Math.cos(a), y1 = y0 - L * Math.sin(a);
+  return `<svg viewBox="0 0 520 220"><rect x="0" y="170" width="520" height="50" fill="#e9e4d6"/><line x1="0" y1="170" x2="520" y2="170" stroke="#8a7f66" stroke-width="3"/>
+  <rect x="150" y="80" width="110" height="90" rx="6" fill="#c99a5b" stroke="#7a5a2e" stroke-width="3"/><line x1="150" y1="80" x2="260" y2="170" stroke="#7a5a2e" stroke-width="2"/><line x1="260" y1="80" x2="150" y2="170" stroke="#7a5a2e" stroke-width="2"/>
+  <line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#13203a" stroke-width="3"/><path d="M${x0 + 60} ${y0} A60 60 0 0 0 ${x0 + 60 * Math.cos(a)} ${y0 - 60 * Math.sin(a)}" fill="none" stroke="#7a4cc4" stroke-width="2"/>
+  <line x1="${x0}" y1="${y0}" x2="${x0 + 90}" y2="${y0}" stroke="#7a4cc4" stroke-dasharray="5 4"/><text x="${x0 + 68}" y="${y0 - 8}" font-size="16" fill="#7a4cc4" font-family="Inter">${theta}°</text>
+  <text x="${x1 + 6}" y="${y1}" font-size="17" fill="#13203a" font-family="Inter" font-weight="700">${label}</text></svg>`;
+}
+function slopeFig(theta) {
+  const a = rad(theta), W = 440, H = W * Math.tan(a), y0 = 200, ox = 40, s = Math.min(1, 170 / H), Hs = H * s;
+  const bx = ox + W * 0.55, by = y0 - W * 0.55 * Math.tan(a) * s;
+  return `<svg viewBox="0 0 520 220"><polygon points="${ox},${y0} ${ox + W},${y0} ${ox + W},${y0 - Hs}" fill="#e9e4d6" stroke="#8a7f66" stroke-width="3"/>
+  <g transform="translate(${bx},${by}) rotate(${-Math.atan(Math.tan(a) * s) * 180 / Math.PI})"><rect x="-35" y="-50" width="70" height="50" rx="5" fill="#c99a5b" stroke="#7a5a2e" stroke-width="3"/></g>
+  <path d="M${ox + 70} ${y0} A70 70 0 0 0 ${ox + 70 * Math.cos(Math.atan(Math.tan(a) * s))} ${y0 - 70 * Math.sin(Math.atan(Math.tan(a) * s))}" fill="none" stroke="#7a4cc4" stroke-width="2"/>
+  <text x="${ox + 80}" y="${y0 - 10}" font-size="16" fill="#7a4cc4" font-family="Inter">${theta}°</text></svg>`;
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+const FWD = 'forwards (direction of motion)', BACK = 'backwards (opposite to motion)';
+
+// ---------- Video 1 ----------
+mount({ id: 'd1', v: 'V 1', title: 'Net force first, then the acceleration', gen() {
+  const m = rnd(2, 12), F = rnd(20, 80, 5), f = rnd(4, Math.floor(F * 0.6)), Fn = F - f, a = Fn / m;
+  return { q: `A <b>${m} kg</b> box is pushed across a floor with a horizontal force of <b>${F} N</b>. Kinetic friction on the box is <b>${f} N</b>. Calculate its acceleration. Take the direction of motion as positive.`,
+    steps: [{ label: 'F<sub>net</sub> = F − f<sub>k</sub> =', ans: Fn, unit: 'N', dir: FWD, errs: [{ v: F + f, m: 'Friction opposes the motion: subtract it, do not add it.' }, { v: F, m: 'That is the applied force. F<sub>net</sub> includes friction.' }], hint: 'Forward forces minus backward forces.' },
+      { label: 'a = F<sub>net</sub> ÷ m =', ans: a, unit: 'm·s⁻²', dir: FWD, fmt: f2, errs: [{ v: F / m, m: 'You used the applied force. Newton\'s second law uses the <b>net</b> force: this is the classic mark lost.' }, { v: (F + f) / m, m: 'Friction was added instead of subtracted.' }, { v: Fn * m, m: 'Divide by the mass: a = F<sub>net</sub> ÷ m.' }], hint: 'N ÷ kg = (kg·m·s⁻²) ÷ kg = m·s⁻². The acceleration points along the net force.' }] };
+} });
+mount({ id: 'd2', v: 'V 1', title: 'Pulled at an angle, with friction', gen() {
+  let m, F, th, mu, w, Fx, Fy, N, fk, Fn, a;
+  do { m = rnd(10, 40, 5); F = rnd(60, 200, 10); th = pick([20, 25, 30, 35, 40]); mu = pick([0.1, 0.2, 0.25, 0.3, 0.35, 0.4]); w = m * G; Fx = F * Math.cos(rad(th)); Fy = F * Math.sin(rad(th)); N = w - Fy; fk = mu * N; Fn = Fx - fk; a = Fn / m; } while (N < 30 || a < 0.3 || a > 8);
+  return { fig: crateFig(th, F + ' N'), q: `A <b>${m} kg</b> box is pulled across a horizontal floor by a force of <b>${F} N</b> at <b>${th}°</b> above the horizontal. μ<sub>k</sub> = <b>${mu}</b>. Calculate the acceleration of the box. Take upwards and the direction of motion as positive.`,
+    steps: [{ label: 'w = mg =', ans: w, unit: 'N', dir: 'downwards', errs: [{ v: m * 10, m: 'g = 9.8 m·s⁻², not 10.' }], hint: 'w = m × 9.8 m·s⁻².' },
+      { label: 'F<sub>y</sub> = F sin θ =', ans: Fy, unit: 'N', dir: 'upwards', errs: [{ v: Fx, m: 'F cos θ is the horizontal component. Vertical is opposite the angle: sin.' }], hint: 'Vertical = opposite the angle = sin.' },
+      { label: 'No vertical acceleration: N + F<sub>y</sub> − w = 0, so N =', ans: N, unit: 'N', dir: 'upwards', errs: [{ v: w, m: 'N is not mg here: the rope lifts part of the weight.' }, { v: w + Fy, m: 'The pull points up, so it reduces N.' }], hint: 'Perpendicular forces set N.' },
+      { label: 'f<sub>k</sub> = μ<sub>k</sub>N =', ans: fk, unit: 'N', dir: BACK, errs: [{ v: mu * w, m: 'You used N = mg. Use the N from step 3: this single error changes the answer a lot.' }], hint: 'Friction opposes the motion.' },
+      { label: 'F<sub>x</sub> = F cos θ =', ans: Fx, unit: 'N', dir: FWD, errs: [{ v: Fy, m: 'That is F sin θ. Horizontal is next to the angle: cos.' }], hint: 'Horizontal = adjacent to the angle = cos.' },
+      { label: 'F<sub>net</sub> = F<sub>x</sub> − f<sub>k</sub> =', ans: Fn, unit: 'N', dir: FWD, errs: [{ v: Fx - mu * w, m: 'Your friction used N = mg. Go back to step 4.' }, { v: Fx + fk, m: 'Friction is backwards: subtract it.' }], hint: 'Only the forces along the motion go into F<sub>net</sub>.' },
+      { label: 'a = F<sub>net</sub> ÷ m =', ans: a, unit: 'm·s⁻²', dir: FWD, fmt: f2, errs: [{ v: Fx / m, m: 'You left out friction: use the net force.' }, { v: F / m, m: 'You used the whole applied force. Use F<sub>net</sub> along the motion.' }], hint: 'a points the same way as F<sub>net</sub>.' }] };
+} });
+const MCQ1 = [
+  { q: 'A car brakes while still moving forward. Its acceleration points…', a: ['backwards, the same way as the net force', 'forwards, the way it is moving', 'nowhere: it is slowing down, not accelerating'], c: 0, m: 'The acceleration always points along the net force, not necessarily along the motion.' },
+  { q: 'The net force on a trolley doubles; its mass stays the same. Its acceleration…', a: ['doubles', 'halves', 'stays the same'], c: 0, m: 'At constant mass, a is directly proportional to F<sub>net</sub>.' },
+  { q: 'The same net force acts on a trolley of twice the mass. Its acceleration…', a: ['halves', 'doubles', 'stays the same'], c: 0, m: 'At constant net force, a is inversely proportional to the mass.' },
+  { q: 'One newton is…', a: ['the net force that gives a 1 kg mass an acceleration of 1 m·s⁻²', 'the weight of a 1 kg mass', 'the force that moves 1 kg at 1 m·s⁻¹'], c: 0, m: '1 N = 1 kg·m·s⁻². The weight of 1 kg is 9.8 N.' },
+  { q: 'For a box on a horizontal floor, which forces go into F<sub>net</sub> along the motion?', a: ['only the horizontal forces (and components)', 'all the forces, including the weight and the normal force', 'only the applied force'], c: 0, m: 'N and w act perpendicular to the motion. They set N and friction, but they are not part of F<sub>net</sub> along the motion.' }];
+mount({ id: 'd3', v: 'V 1', title: 'The law in words', gen() { return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: mcqItem(MCQ1, 3) }; } });
+
+// ---------- Video 2 ----------
+mount({ id: 'd4', v: 'V 2', title: 'The lift cable', gen() {
+  const m = rnd(500, 1200, 50), a = pick([0.5, 1, 1.5, 2, 2.5]), k = pick(['up-speeding', 'down-speeding', 'up-slowing', 'down-slowing', 'steady']);
+  const sa = { 'up-speeding': a, 'down-slowing': a, 'down-speeding': -a, 'up-slowing': -a, steady: 0 }[k];
+  const txt = { 'up-speeding': `moves upwards and speeds up at ${a} m·s⁻²`, 'down-speeding': `moves downwards and speeds up at ${a} m·s⁻²`, 'up-slowing': `moves upwards and slows down at ${a} m·s⁻²`, 'down-slowing': `moves downwards and slows down at ${a} m·s⁻²`, steady: 'moves upwards at a constant 2 m·s⁻¹' }[k];
+  const w = m * G, T = m * (G + sa);
+  return { q: `A lift of mass <b>${m} kg</b> ${txt}. Calculate the tension in the cable. Take <b>upwards as positive</b>.`,
+    steps: [{ label: 'w = mg =', ans: w, unit: 'N', dir: 'downwards', errs: [{ v: m * 10, m: 'g = 9.8 m·s⁻², not 10.' }], hint: 'w = m × 9.8 m·s⁻².' },
+      { label: 'The acceleration with its sign (up positive): a =', ans: sa, unit: 'm·s⁻²', fmt: x => (x > 0 ? '+' : '') + f1(x), errs: [{ v: -sa, m: 'Check the sign. Speeding up going down, or slowing down going up, means the acceleration points down: negative.' }], hint: 'Speeding up: a points along the velocity. Slowing down: a points against it. Constant velocity: a = 0.' },
+      { label: 'T − mg = ma, so T = m(g + a) =', ans: T, unit: 'N', dir: 'upwards', errs: [{ v: m * (G - sa), m: 'The sign of a is wrong. Keep up positive and put a in with its sign.' }, { v: m * Math.abs(sa), m: 'That is only m·a, the net force. The cable must also hold up the weight.' }], hint: 'Up positive: tension up, weight down.' }] };
+} });
+mount({ id: 'd5', v: 'V 2', title: 'The bathroom scale in a lift', gen() {
+  const m = rnd(45, 85), a = pick([0.8, 1, 1.2, 1.5, 2]), up = Math.random() < 0.5, sa = up ? a : -a, N = m * (G + sa);
+  return { q: `A <b>${m} kg</b> learner stands on a bathroom scale in a lift that accelerates <b>${up ? 'upwards' : 'downwards'}</b> at <b>${a} m·s⁻²</b>. The scale reads the normal force. Calculate its reading in newtons. Up positive.`,
+    steps: [{ label: 'N − mg = ma, so N = m(g + a) =', ans: N, unit: 'N', dir: 'upwards', errs: [{ v: m * G, m: 'That is the weight. The scale reads N, which differs from mg while the lift accelerates.' }, { v: m * (G - sa), m: 'Sign of a wrong. Up positive: accelerating down means a is negative.' }], hint: 'The scale pushes up (N), the Earth pulls down (mg). Their difference is ma.' }] };
+} });
+mount({ id: 'd6', v: 'V 2', title: 'Sliding down a slope with friction', gen() {
+  let m, th, mu, w, par, per, fk, Fn, a;
+  do { m = rnd(4, 25); th = pick([25, 30, 35, 40, 45, 50]); mu = pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5]); w = m * G; par = w * Math.sin(rad(th)); per = w * Math.cos(rad(th)); fk = mu * per; Fn = par - fk; a = Fn / m; } while (a < 0.5);
+  return { fig: slopeFig(th), q: `A <b>${m} kg</b> box slides down a <b>${th}°</b> slope. μ<sub>k</sub> = <b>${mu}</b>. Calculate its acceleration. Take <b>down the slope</b> as positive.`,
+    steps: [{ label: 'Along the slope: mg sin θ =', ans: par, unit: 'N', dir: 'down the slope', errs: [{ v: per, m: 'You swapped sin and cos. Flat-slope test: at 0° nothing pulls along, and sin 0° = 0.' }], hint: 'Along the slope = sin (flat-slope test).' },
+      { label: 'Perpendicular: N = mg cos θ =', ans: per, unit: 'N', dir: 'perpendicular to the slope, outwards', errs: [{ v: w, m: 'On a slope N is not mg: only the component into the slope presses on it.' }, { v: par, m: 'Swapped: into the slope is cos.' }], hint: 'No acceleration perpendicular to the slope, so N balances mg cos θ.' },
+      { label: 'f<sub>k</sub> = μ<sub>k</sub>N =', ans: fk, unit: 'N', dir: 'up the slope', errs: [{ v: mu * w, m: 'You used N = mg. Use N = mg cos θ.' }], hint: 'Friction opposes the sliding: up the slope.' },
+      { label: 'F<sub>net</sub> = mg sin θ − f<sub>k</sub> =', ans: Fn, unit: 'N', dir: 'down the slope', errs: [{ v: par + fk, m: 'Friction acts up the slope: subtract it.' }], hint: 'Down the slope positive.' },
+      { label: 'a = F<sub>net</sub> ÷ m =', ans: a, unit: 'm·s⁻²', dir: 'down the slope', fmt: f2, errs: [{ v: G * Math.sin(rad(th)), m: 'That is g sin θ, the answer without friction.' }, { v: G, m: 'g is the free-fall acceleration. On a slope with friction it is much less.' }], hint: 'Check: a = g(sin θ − μ<sub>k</sub> cos θ). The mass cancels.' }] };
+} });
+
+// ---------- Video 3 ----------
+function tapeFig(s1, s2) { const k = 9, x0 = 20; let dots = ''; const pos = [0]; for (let i = 1; i <= 10; i++) { const s = i <= 5 ? s1 / 5 : s2 / 5; pos.push(pos[i - 1] + s * k * (1 + (i <= 5 ? (i - 3) * 0.04 : (i - 8) * 0.04))); }
+  const sc = 470 / pos[10]; pos.forEach(p => dots += `<circle cx="${x0 + p * sc}" cy="70" r="4" fill="#13203a"/>`);
+  return `<svg viewBox="0 0 520 140"><rect x="10" y="50" width="500" height="40" fill="#f6efd9" stroke="#b9a978"/>${dots}
+  <line x1="${x0}" y1="105" x2="${x0 + pos[5] * sc}" y2="105" stroke="#1f6fb2" stroke-width="2"/><text x="${x0 + pos[5] * sc / 2}" y="125" text-anchor="middle" font-size="15" fill="#1f6fb2" font-family="Inter">${s1} mm (0.1 s)</text>
+  <line x1="${x0 + pos[5] * sc}" y1="105" x2="${x0 + pos[10] * sc}" y2="105" stroke="#b03a2e" stroke-width="2"/><text x="${x0 + (pos[5] + pos[10]) * sc / 2}" y="125" text-anchor="middle" font-size="15" fill="#b03a2e" font-family="Inter">${s2} mm (0.1 s)</text>
+  <text x="14" y="38" font-size="14" fill="#555" font-family="Inter">50 dots per second: 5 dot-spaces = 0.1 s</text></svg>`; }
+mount({ id: 'd7', v: 'V 3', title: 'Acceleration from a ticker tape', gen() {
+  const s1 = rnd(20, 300) / 10, d = pick([3.5, 4.0, 5.0, 6.5, 7.0, 8.0]), s2 = Math.round((s1 + d) * 10) / 10;
+  const v1 = s1 / 1000 / 0.1, v2 = s2 / 1000 / 0.1, a = (v2 - v1) / 0.1;
+  return { fig: tapeFig(s1, s2), q: `A ticker timer makes 50 dots per second. Two successive 5-space intervals on a trolley's tape measure <b>${s1} mm</b> and <b>${s2} mm</b>. Calculate the trolley's acceleration.`,
+    steps: [{ label: 'Average velocity in interval 1: v<sub>1</sub> = Δx ÷ Δt =', ans: v1, unit: 'm·s⁻¹', fmt: x => x.toFixed(3), errs: [{ v: s1 / 0.1, m: 'Convert millimetres to metres first: divide by 1 000.' }, { v: s1 / 1000 / 0.02, m: 'Five spaces take 5 × 0.02 s = 0.1 s, not 0.02 s.' }], hint: 'Δt = 5 × (1/50 s) = 0.1 s. Δx in metres.' },
+      { label: 'Average velocity in interval 2: v<sub>2</sub> =', ans: v2, unit: 'm·s⁻¹', fmt: x => x.toFixed(3), errs: [{ v: s2 / 0.1, m: 'Convert millimetres to metres first.' }], hint: 'Same method as interval 1.' },
+      { label: 'The two average velocities are 0.1 s apart (mid-point to mid-point): a = (v<sub>2</sub> − v<sub>1</sub>) ÷ Δt =', ans: a, unit: 'm·s⁻²', fmt: f2, errs: [{ v: (v2 - v1) / 0.2, m: 'The mid-points of two successive 0.1 s intervals are 0.1 s apart, not 0.2 s.' }], hint: 'm·s⁻¹ ÷ s = m·s⁻².' }] };
+} });
+mount({ id: 'd8', v: 'V 3', title: 'What the gradients mean', gen() {
+  const M = pick([0.5, 0.6, 0.75, 0.8, 1.0, 1.2]), hg = pick([20, 30, 40, 50, 60]), F = hg / 1000 * G;
+  return { q: `<b>Part 1</b> keeps the total mass of trolley plus hanger at <b>${M} kg</b> and plots a against F. <b>Part 2</b> keeps <b>${hg} g</b> on the hanger and plots a against 1/m. Predict the gradient of each straight line.`,
+    steps: [{ label: 'Part 1: a = F ÷ M, so the gradient of a against F is 1 ÷ M =', ans: 1 / M, unit: 'kg⁻¹', fmt: f2, errs: [{ v: M, m: 'Gradient = Δa ÷ ΔF = 1/M, not M.' }], hint: 'Write a = (1/M)·F and compare it with y = mx.' },
+      { label: 'Part 2: the net force is the hanging weight, F = mg =', ans: F, unit: 'N', fmt: x => x.toFixed(3), errs: [{ v: hg * G, m: 'Convert grams to kilograms first.' }], hint: 'a = F·(1/m): the gradient of a against 1/m is F.' }] };
+} });
+const MCQ3 = [
+  { q: 'In Part 1 of the practical (a against F), the controlled variable is…', a: ['the total mass', 'the net force', 'the acceleration'], c: 0, m: 'Masses move from the trolley to the hanger, so the total mass stays constant while F changes.' },
+  { q: 'In Part 2 (a against m), the independent variable is…', a: ['the mass', 'the net force', 'the acceleration'], c: 0, m: 'You choose the mass; the acceleration depends on it; the net force (hanging weight) is controlled.' },
+  { q: 'Why is the runway tilted before the runs?', a: ['to compensate for friction, so the net force is the hanging weight', 'to make the trolley go faster', 'to make the dots easier to read'], c: 0, m: 'Tilt until a nudged trolley runs at constant speed (equal dot spacing): friction is cancelled.' },
+  { q: 'Part 2 gives a curve for a against m. To show inverse proportion you must…', a: ['plot a against 1/m and get a straight line through the origin', 'say the curve goes down, so it is inversely proportional', 'plot m against a'], c: 0, m: 'Only a straight line through the origin proves proportionality. A falling curve is not enough.' },
+  { q: 'The correct conclusion for Part 1 is…', a: ['At constant mass, the acceleration is directly proportional to the net force.', 'The acceleration increases with force.', 'F = ma.'], c: 0, m: 'State the relationship and what was kept constant.' }];
+mount({ id: 'd9', v: 'V 3', title: 'The practical report', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ3, 3) }; } });
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 5: Newton's second law on horizontal, vertical and inclined planes, and the formal practical.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me draw a free-body diagram first, state my positive direction, and write the unit with every number at every step and the direction for every force and acceleration; point out any missing unit or direction.
+When I finish, ask me to explain in one sentence why the method works.
+Use g = 9.8 m·s⁻². Use this definition word for word:
+- Newton's second law: When a resultant (net) force acts on an object, the object will accelerate in the direction of the net force at an acceleration directly proportional to the net force and inversely proportional to the mass of the object.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. 5 kg box, 30 N push, 10 N friction. F_net = 30 N − 10 N = 20 N forwards. a = 20 N ÷ 5 kg = 4 m·s⁻² forwards. (6 m·s⁻² uses the push alone: wrong.)
+2. 20 kg box, 100 N at 30° above horizontal, μ_k = 0.3. w = 196 N down. F_y = 50 N up. N = 196 N − 50 N = 146 N up. f_k = 0.3 × 146 N = 43.8 N backwards. F_x = 86.6 N forwards. F_net = 86.6 N − 43.8 N = 42.8 N. a = 42.8 N ÷ 20 kg = 2.14 m·s⁻² forwards.
+3. 800 kg lift, up positive. At rest or constant velocity: T = 7 840 N. Accelerating up at 1.5 m·s⁻²: T = (800 kg)(9.8 + 1.5) m·s⁻² = 9 040 N up. Accelerating down at 1.5 m·s⁻²: T = (800 kg)(9.8 − 1.5) m·s⁻² = 6 640 N up.
+4. 10 kg box sliding down a 40° slope, μ_k = 0.5, down positive. mg sin 40° = 63.0 N down the slope. N = mg cos 40° = 75.1 N. f_k = 0.5 × 75.1 N = 37.5 N up the slope. F_net = 25.5 N down the slope. a = 2.55 m·s⁻² down the slope. a = g(sin θ − μ_k cos θ): the mass cancels.
+5. Ticker tape, 50 dots per second: 5 spaces = 0.1 s. Intervals 3.3 mm and 9.8 mm give v = 0.033 m·s⁻¹ and 0.098 m·s⁻¹, 0.1 s apart: a = 0.65 m·s⁻².
+6. Practical: Part 1, total mass 0.6 kg: gradient of a against F = 1/0.6 = 1.67 kg⁻¹. Part 2, 40 g hanging: F = 0.392 N = gradient of a against 1/m.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+
+// ---------- mastery check ----------
+const MQ = [
+  () => { const m = rnd(2, 10), F = rnd(20, 60, 5), f = rnd(3, 15); return { t: `W05 · A ${m} kg box is pushed with ${F} N; kinetic friction is ${f} N. Calculate the magnitude of its acceleration.`, ans: (F - f) / m, unit: 'm·s⁻²' }; },
+  () => { const m = rnd(600, 1000, 50), a = pick([1, 1.5, 2]); return { t: `W05 · A ${m} kg lift accelerates upwards at ${a} m·s⁻². Calculate the tension in the cable.`, ans: m * (G + a), unit: 'N' }; },
+  () => { const th = pick([30, 35, 40, 45]), mu = pick([0.2, 0.3, 0.4]); return { t: `W05 · A box slides down a ${th}° slope with μ_k = ${mu}. Calculate the magnitude of its acceleration.`, ans: G * (Math.sin(rad(th)) - mu * Math.cos(rad(th))), unit: 'm·s⁻²' }; },
+  () => { const m = rnd(10, 30), F = rnd(50, 120, 10), th = pick([25, 30, 40]); return { t: `W04 · A ${m} kg box on a horizontal floor is pulled by ${F} N at ${th}° above the horizontal. Calculate the normal force on the box.`, ans: m * G - F * Math.sin(rad(th)), unit: 'N' }; },
+  () => { const m = rnd(10, 40), mu = pick([0.2, 0.3, 0.4, 0.5]); return { t: `W03 · A ${m} kg crate slides on a horizontal floor (no other vertical forces). μ_k = ${mu}. Calculate the kinetic friction.`, ans: mu * m * G, unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w05') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${f2(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 5 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w05', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ };
+</script>
+</body>
+</html>
