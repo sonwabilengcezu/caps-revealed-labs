@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 6 practice: trigonometry</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 1 Week 6 practice page: trigonometric ratios of any angle and CAST, identities and proofs, and reduction formulae. Step-checked practice, a unit-circle explorer, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 1 · Week 6</div>
+  <h1>Trigonometry: any angle, identities and reduction</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the explorer shows any angle on the unit circle, and you get new numbers every time. No calculator needed.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Any angle and CAST</li><li><b>Video 2</b> · Identities and proofs</li><li><b>Video 3</b> · Reduction formulae</li><li><b>Start here</b> · How to learn with CAPS Revealed</li></ul>
+<div class="warn"><b>Method:</b> sketch the point or the angle in its quadrant → r = √(x² + y²), always positive → ratios with their signs (CAST) → for an identity: work on one side only, write tan θ as sin θ / cos θ, use sin²θ + cos²θ = 1, cancel factors not terms → for reduction: one reduction per line, the function stays the same with 180° and 360°, the sign comes from CAST.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first. Enter fractions as 4/5 or −3/5. <b>Check</b> marks one step, <b>Hint</b> gives the next idea, and the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Any angle and CAST</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Identities and proofs</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Reduction formulae</h2><div id="items-v3"></div>
+<div class="card" id="explorer">
+<h3>Explorer: any angle on the unit circle</h3>
+<p>Move the angle. Say the quadrant, the reference angle and the signs before you read them. Then visit every quadrant and one negative angle.</p>
+<div class="row"><label>θ <input id="eth" type="range" min="-360" max="360" step="15" value="150" style="width:220px"> <b id="vth">150°</b></label></div>
+<div class="fig"><svg id="eg" viewBox="0 0 360 300"></svg></div>
+<p class="q" id="eout"></p>
+<p><b>Targets:</b> <span id="tg"></span></p>
+</div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why is cos(180° − θ) negative when θ is acute? If you can't say it, sketch the angle and look at x.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 4 and 5. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<section id="media">
+<h2>Simulation</h2>
+<ul><li><a href="https://phet.colorado.edu/en/simulations/trig-tour" target="_blank" rel="noopener">Trig Tour</a>: drag the angle round the unit circle and watch the signs of sin, cos and tan change. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li></ul>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 16-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back to your sketch and check x, y, r and the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+// ---------- angle tools ----------
+const norm = a => ((a % 360) + 360) % 360;
+const quad = a => { const n = norm(a); return n % 90 === 0 ? 0 : Math.floor(n / 90) + 1; };
+const refA = a => { const n = norm(a), q = quad(a); return q === 1 ? n : q === 2 ? 180 - n : q === 3 ? n - 180 : 360 - n; };
+const SGN = { sin: [1, 1, -1, -1], cos: [1, -1, -1, 1], tan: [1, -1, 1, -1] };
+const sgnOf = (f, a) => SGN[f][quad(a) - 1];
+const EXV = { sin: { 30: 0.5, 45: Math.SQRT1_2, 60: Math.sqrt(3) / 2 }, cos: { 30: Math.sqrt(3) / 2, 45: Math.SQRT1_2, 60: 0.5 }, tan: { 30: 1 / Math.sqrt(3), 45: 1, 60: Math.sqrt(3) } };
+const EXT = { sin: { 30: '½', 45: '1/√2', 60: '√3/2' }, cos: { 30: '√3/2', 45: '1/√2', 60: '½' }, tan: { 30: '1/√3', 45: '1', 60: '√3' } };
+const EXALL = ['½', '1/√2', '√3/2', '1/√3', '1', '√3'];
+const exact = (f, a) => { const s = sgnOf(f, a), t = EXT[f][refA(a)]; return (s < 0 ? '−' : '') + t; };
+const exactVal = (f, a) => sgnOf(f, a) * EXV[f][refA(a)];
+const deg = a => a < 0 ? `(−${-a}°)` : ` ${a}°`;
+function route(f, a) { // written reduction route
+  const r = refA(a), n = norm(a), q = quad(a), s = sgnOf(f, a) < 0 ? '−' : '';
+  let pre = '';
+  if (a < 0 && a > -90) return `${f}(−${-a}°) = ${s}${f} ${r}°`;
+  if (a < 0) pre = `${f}(${a}°) = ${f}(${a}° + 360°) = ${f} ${n}° = `.replace('(-', '(−').replace(/\(-/g, '(−');
+  const form = q === 2 ? `180° − ${r}°` : q === 3 ? `180° + ${r}°` : q === 4 ? `360° − ${r}°` : `${r}°`;
+  return (pre || `${f} ${n}° = `) + `${f}(${form}) = ${s}${f} ${r}°`;
+}
+const exChoice = (f, a, label) => { const right = exact(f, a); const opts = [];
+  EXALL.forEach(t => { [t, '−' + t].forEach(u => opts.push({ t: u, ok: u === right, m: u === right ? 'Correct.' : u.replace('−', '') === right.replace('−', '') ? 'Right size, wrong sign. Which quadrant is the angle in? Use CAST.' : `Check the special-angle value of ${f} ${refA(a)}°.` })); });
+  return { kind: 'choice', keep: true, label: label || `${f}${deg(a)} =`, hint: route(f, a).split('=').slice(0, -1).join('=') + '= ?', opts }; };
+
+// ---------- Video 1 ----------
+mount({ id: 'm1', v: 'V 1', title: 'Ratios from a point', gen() {
+  const [a, b, r] = pick(TRIPLES); const sw = Math.random() < .5; let x = sw ? b : a, y = sw ? a : b;
+  const q = pick([2, 2, 3, 3, 4, 4, 1]); if (q === 2 || q === 3) x = -x; if (q === 3 || q === 4) y = -y;
+  return { q: `P(${neg(x)}; ${neg(y)}) lies on the terminal arm of θ. Find r and the three ratios without a calculator.`, steps: [
+    { kind: 'choice', keep: true, label: 'θ lies in quadrant', hint: 'Look at the signs of x and y.', opts: QN.map((t, i) => ({ t, ok: i + 1 === q, m: i + 1 === q ? 'Correct.' : 'x positive → right of the y-axis; y positive → above the x-axis.' })) },
+    { label: 'r = √(x² + y²) =', ans: r, hint: `r = √((${neg(x)})² + (${neg(y)})²). r is a distance, so take the positive root.`, errs: [{ v: -r, m: 'r is a distance: always positive.' }] },
+    { label: 'sin θ = y/r =', ans: y / r, show: fr(y, r), hint: 'sin θ = y / r. Keep the sign of y.', errs: [{ v: -y / r, m: 'Right size, wrong sign: use the sign of y.' }, { v: x / r, m: 'That is x/r, which is cos θ.' }] },
+    { label: 'cos θ = x/r =', ans: x / r, show: fr(x, r), hint: 'cos θ = x / r. Keep the sign of x.', errs: [{ v: -x / r, m: 'Right size, wrong sign: use the sign of x.' }, { v: y / r, m: 'That is y/r, which is sin θ.' }] },
+    { label: 'tan θ = y/x =', ans: y / x, show: fr(y, x), hint: 'tan θ = y / x.', errs: [{ v: x / y, m: 'Upside down: tan θ = y/x.' }, { v: -y / x, m: 'Right size, wrong sign: y and x carry their signs.' }] }] };
+} });
+mount({ id: 'm2', v: 'V 1', title: 'CAST: find the quadrant', gen() {
+  const q = rnd(1, 4); const pair = pick([['sin', 'cos'], ['sin', 'tan'], ['cos', 'tan']]); const third = ['sin', 'cos', 'tan'].find(f => !pair.includes(f));
+  const cond = pair.map(f => `${f} θ ${SGN[f][q - 1] > 0 ? '>' : '<'} 0`).join(' and ');
+  const s3 = SGN[third][q - 1] > 0;
+  return { q: `${cond}. In which quadrant does θ lie?`, steps: [
+    { kind: 'choice', keep: true, label: 'Quadrant', hint: 'CAST from quadrant IV anticlockwise: C (cos +), A (all +), S (sin +), T (tan +).', opts: QN.map((t, i) => ({ t, ok: i + 1 === q, m: i + 1 === q ? 'Correct.' : `Test it: in quadrant ${t} which ratios are positive? Compare with both conditions.` })) },
+    { kind: 'choice', keep: true, label: `Then ${third} θ is`, opts: [{ t: 'positive', ok: s3, m: s3 ? 'Correct.' : 'Not in that quadrant: check CAST.' }, { t: 'negative', ok: !s3, m: !s3 ? 'Correct.' : 'Not in that quadrant: check CAST.' }] }] };
+} });
+const QCOND = { 1: '0° < θ < 90°', 2: '90° < θ < 180°', 3: '180° < θ < 270°', 4: '270° < θ < 360°' };
+mount({ id: 'm3', v: 'V 1', title: 'Given one ratio, find the others', gen() {
+  const [a, b, r] = pick(TRIPLES); const q = pick([2, 3, 4, 2]); const given = pick(['sin', 'cos', 'tan']);
+  const sw = Math.random() < .5; let x = sw ? b : a, y = sw ? a : b; if (q === 2 || q === 3) x = -x; if (q === 3 || q === 4) y = -y;
+  const cond = q === 2 && Math.random() < .5 ? 'θ is obtuse' : QCOND[q];
+  const gv = given === 'sin' ? fr(y, r) : given === 'cos' ? fr(x, r) : fr(y, x);
+  const st = [];
+  if (given === 'sin') st.push({ label: `Sketch: y = ${neg(y)}, r = ${r}. Then x =`, ans: x, hint: `x² = r² − y², then choose the sign of x in quadrant ${QN[q - 1]}.`, errs: [{ v: -x, m: `Right size, wrong sign: in quadrant ${QN[q - 1]} x is ${x < 0 ? 'negative' : 'positive'}.` }] },
+    { label: 'cos θ =', ans: x / r, show: fr(x, r), hint: 'cos θ = x/r.', errs: [{ v: -x / r, m: 'Wrong sign: use your x with its sign.' }] }, { label: 'tan θ =', ans: y / x, show: fr(y, x), hint: 'tan θ = y/x.', errs: [{ v: -y / x, m: 'Wrong sign: y and x carry their signs.' }] });
+  else if (given === 'cos') st.push({ label: `Sketch: x = ${neg(x)}, r = ${r}. Then y =`, ans: y, hint: `y² = r² − x², then choose the sign of y in quadrant ${QN[q - 1]}.`, errs: [{ v: -y, m: `Right size, wrong sign: in quadrant ${QN[q - 1]} y is ${y < 0 ? 'negative' : 'positive'}.` }] },
+    { label: 'sin θ =', ans: y / r, show: fr(y, r), hint: 'sin θ = y/r.', errs: [{ v: -y / r, m: 'Wrong sign: use your y with its sign.' }] }, { label: 'tan θ =', ans: y / x, show: fr(y, x), hint: 'tan θ = y/x.', errs: [{ v: -y / x, m: 'Wrong sign: y and x carry their signs.' }] });
+  else st.push({ label: `Sketch: x = ${neg(x)}, y = ${neg(y)} (signs from quadrant ${QN[q - 1]}). Then r =`, ans: r, hint: 'r = √(x² + y²), positive.', errs: [{ v: -r, m: 'r is a distance: always positive.' }] },
+    { label: 'sin θ =', ans: y / r, show: fr(y, r), hint: 'sin θ = y/r.', errs: [{ v: -y / r, m: 'Wrong sign: in this quadrant check the sign of y.' }] }, { label: 'cos θ =', ans: x / r, show: fr(x, r), hint: 'cos θ = x/r.', errs: [{ v: -x / r, m: 'Wrong sign: in this quadrant check the sign of x.' }] });
+  return { q: `${given} θ = ${gv} and ${cond}. Without a calculator, find the other ratios.`, steps: st };
+} });
+
+// ---------- Video 2 ----------
+const SIMP = [
+  { e: '(1 − cos²θ) / sin θ', id: 0, res: 0 }, { e: '(1 − sin²θ) / cos θ', id: 1, res: 1 }, { e: 'tan θ · cos θ', id: 2, res: 0 },
+  { e: 'sin θ / tan θ', id: 2, res: 1 }, { e: '(1 − cos²θ) / (sin θ cos θ)', id: 0, res: 2 }, { e: 'sin²θ / (1 − sin²θ)', id: 1, res: 3 },
+  { e: '(sin²θ − 1) / cos θ', id: 3, res: 5 }, { e: 'cos²θ · tan²θ + cos²θ', id: 2, res: 4 }];
+const IDS = ['1 − cos²θ = sin²θ', '1 − sin²θ = cos²θ', 'tan θ = sin θ / cos θ', 'sin²θ − 1 = −cos²θ'];
+const RES = ['sin θ', 'cos θ', 'tan θ', 'tan²θ', '1', '−cos θ'];
+mount({ id: 'm4', v: 'V 2', title: 'Simplify with an identity', gen() {
+  const S = pick(SIMP);
+  return { q: `Simplify <span class="ex">${S.e}</span>.`, steps: [
+    { kind: 'choice', label: 'The identity to use first:', hint: 'Look for 1 − cos²θ, 1 − sin²θ or a tan θ.', opts: IDS.map((t, i) => ({ t, ok: i === S.id, m: i === S.id ? 'Correct.' : 'That identity does not match any part of the expression.' })) },
+    { kind: 'choice', label: 'Simplified:', hint: 'Substitute, then cancel common factors (never terms).', opts: RES.map((t, i) => ({ t, ok: i === S.res, m: i === S.res ? 'Correct.' : 'Substitute again and cancel factors only. Check signs.' })) }] };
+} });
+const PROOFS = [
+  { L: 'tan θ + 1/tan θ', R: '1/(sin θ cos θ)', lines: [
+    ['sin θ/cos θ + cos θ/sin θ', 'sin θ/cos θ + sin θ/cos θ', '1/tan θ is cos θ / sin θ: flip the fraction.'],
+    ['(sin²θ + cos²θ)/(sin θ cos θ)', '(sin θ + cos θ)/(sin θ cos θ)', 'Common denominator sin θ cos θ: multiply each numerator by the factor it is missing.'],
+    ['1/(sin θ cos θ) = RHS', '(sin θ + cos θ) = RHS', 'Use sin²θ + cos²θ = 1. Squares never "cancel".']] },
+  { L: '(1 − cos²θ)/(sin θ cos θ)', R: 'tan θ', lines: [
+    ['sin²θ/(sin θ cos θ)', '(1 − cos θ)/sin θ', 'Cancel factors, not terms: cos²θ is a term of the numerator.'],
+    ['sin θ/cos θ', 'sin θ/(sin θ cos θ)', 'sin²θ ÷ sin θ = sin θ: one factor sin θ cancels.'],
+    ['tan θ = RHS', 'cos θ/sin θ = RHS', 'sin θ / cos θ is tan θ.']] },
+  { L: '(1 + sin θ)(1 − sin θ)', R: 'cos²θ', lines: [
+    ['1 − sin²θ', '1 + sin²θ', 'Difference of squares: (a + b)(a − b) = a² − b².'],
+    ['cos²θ = RHS', 'sin²θ = RHS', '1 − sin²θ = cos²θ, from sin²θ + cos²θ = 1.']] },
+  { L: 'cos θ tan θ + sin θ', R: '2 sin θ', lines: [
+    ['cos θ · (sin θ / cos θ) + sin θ', 'cos θ · (cos θ / sin θ) + sin θ', 'tan θ = sin θ / cos θ.'],
+    ['sin θ + sin θ', 'cos θ + sin θ', 'cos θ is a factor above and below: it cancels and leaves sin θ.'],
+    ['2 sin θ = RHS', 'sin²θ = RHS', 'sin θ + sin θ = 2 sin θ (adding, not multiplying).']] }];
+mount({ id: 'm5', v: 'V 2', title: 'Prove the identity, line by line', gen() {
+  const P = pick(PROOFS);
+  const steps = [{ kind: 'choice', label: 'How do you start?', opts: [{ t: 'Work on the LHS alone: LHS = …', ok: true, m: 'Correct: one side at a time, ending with "= RHS".' }, { t: 'Move terms across the = sign', ok: false, m: 'Not in a proof: you may not treat an identity as an equation.' }, { t: 'Multiply both sides by the denominator', ok: false, m: 'Not in a proof: work on one side only.' }] }];
+  P.lines.forEach((l, i) => steps.push({ kind: 'choice', label: `Line ${i + 1}: LHS =`, hint: l[2], opts: [{ t: l[0], ok: true, m: 'Correct.' }, { t: l[1], ok: false, m: l[2] }] }));
+  return { q: `Prove that <span class="ex">${P.L} = ${P.R}</span>.`, steps };
+} });
+const MOVES = [
+  ['(sin θ + cos²θ)/cos²θ = sin θ + 1', false, 'Not valid: cos²θ is a term of the numerator, not a factor. Only common factors cancel.'],
+  ['(sin θ cos²θ)/cos²θ = sin θ', true, 'Valid: cos²θ is a factor of the numerator.'],
+  ['sin²θ = 1 − cos²θ', true, 'Valid: from sin²θ + cos²θ = 1.'],
+  ['tan θ = cos θ / sin θ', false, 'Not valid: tan θ = sin θ / cos θ (y/x).'],
+  ['sin θ + cos θ = 1', false, 'Not valid: the identity is about squares, sin²θ + cos²θ = 1. Test θ = 30°.'],
+  ['1/tan θ = cos θ / sin θ', true, 'Valid: flip sin θ / cos θ.'],
+  ['(1 − sin θ)(1 + sin θ) = cos²θ', true, 'Valid: 1 − sin²θ = cos²θ.'],
+  ['(cos θ + sin θ)/sin θ = cos θ + 1', false, 'Not valid: divide every term: cos θ / sin θ + 1.']];
+mount({ id: 'm6', v: 'V 2', title: 'Valid move or not?', gen() {
+  const M = pick(MOVES);
+  return { q: `A learner writes: <span class="ex">${M[0]}</span>`, steps: [
+    { kind: 'choice', keep: true, label: 'This step is', hint: 'Test it with θ = 30°, or ask: did they cancel a factor or a term?', opts: [{ t: 'valid', ok: M[1], m: M[2] }, { t: 'not valid', ok: !M[1], m: M[2] }] }] };
+} });
+
+// ---------- Video 3 ----------
+const ANG = [120, 135, 150, 210, 225, 240, 300, 315, 330, -30, -45, -60, -120, -135, -150];
+mount({ id: 'm7', v: 'V 3', title: 'Reduce, then evaluate', gen() {
+  const a = pick(ANG), f = pick(['sin', 'cos', 'tan']), r = refA(a), s = sgnOf(f, a) < 0 ? '−' : '', other = f === 'sin' ? 'cos' : 'sin';
+  const right = `${s}${f} ${r}°`, wrongS = `${s ? '' : '−'}${f} ${r}°`;
+  return { q: `Without a calculator, find <span class="ex">${f}${deg(a)}</span>.`, steps: [
+    { kind: 'choice', keep: true, label: `${f}${deg(a)}: the angle lies in quadrant`, hint: a < 0 ? 'Negative angles turn clockwise from the positive x-axis.' : 'Between 90° and 180° is quadrant II, and so on.', opts: QN.map((t, i) => ({ t, ok: i + 1 === quad(a), m: i + 1 === quad(a) ? `Correct: reference angle ${r}°.` : 'Sketch the angle from the positive x-axis.' })) },
+    { kind: 'choice', label: `Reduced: ${f}${deg(a)} =`, hint: route(f, a).split('=').slice(0, -1).join('=') + '= ?', opts: [{ t: right, ok: true, m: 'Correct: ' + route(f, a) + '.' }, { t: wrongS, ok: false, m: `Wrong sign: in quadrant ${QN[quad(a) - 1]}, is ${f} positive or negative? Use CAST.` }, { t: `${s}${other} ${r}°`, ok: false, m: '180° and 360° never change the function. Only the sign changes.' }, { t: `${f} ${norm(a) === a ? 180 - r : r + 90}°`, ok: false, m: 'Use the acute reference angle, measured to the x-axis.' }] },
+    exChoice(f, a, `So ${f}${deg(a)} =`)] };
+} });
+const RED = [['sin(180° − θ)', 'sin θ'], ['cos(180° − θ)', '−cos θ'], ['tan(180° − θ)', '−tan θ'], ['sin(180° + θ)', '−sin θ'], ['cos(180° + θ)', '−cos θ'], ['tan(180° + θ)', 'tan θ'],
+  ['sin(360° − θ)', '−sin θ'], ['cos(360° − θ)', 'cos θ'], ['tan(360° − θ)', '−tan θ'], ['sin(−θ)', '−sin θ'], ['cos(−θ)', 'cos θ'], ['tan(−θ)', '−tan θ']];
+mount({ id: 'm8', v: 'V 3', title: 'Which reduction formula?', gen() {
+  const R = pick(RED), f = R[0].slice(0, 3);
+  return { q: `Treat θ as acute. Simplify <span class="ex">${R[0]}</span>.`, steps: [
+    { kind: 'choice', keep: true, label: `${R[0]} =`, hint: 'Which quadrant is the angle in when θ is acute? Then CAST for the sign.', opts: ['sin θ', '−sin θ', 'cos θ', '−cos θ', 'tan θ', '−tan θ'].map(t => ({ t, ok: t === R[1], m: t === R[1] ? 'Correct.' : t.replace('−', '').slice(0, 3) !== f ? '180°, 360° and −θ never change the function. Only the sign changes.' : 'Wrong sign: sketch the angle and use CAST.' })) }] };
+} });
+mount({ id: 'm9', v: 'V 3', title: 'Simplify without a calculator', gen() {
+  const A = pick([150, 210, 330, -30]), B = pick([225, 135, 315, -45]), C = pick([-60, 300, 120, 240]);
+  const val = exactVal('sin', A) * exactVal('tan', B) / exactVal('cos', C);
+  return { q: `Evaluate <span class="ex">sin${deg(A)} · tan${deg(B)} / cos${deg(C)}</span> without a calculator.`, steps: [
+    exChoice('sin', A), exChoice('tan', B), exChoice('cos', C),
+    { label: 'The value of the expression is', ans: Math.round(val), hint: 'Substitute the three exact values, then simplify the fraction.', errs: [{ v: -Math.round(val), m: 'Right size, wrong sign: count the negative values.' }] }] };
+} });
+
+// ---------- explorer ----------
+(() => { const T = $('#eth'), G = $('#eg'); const seen = new Set();
+  const draw = () => { const a = +T.value, n = norm(a), q = quad(a), r = refA(a); $('#vth').textContent = neg(a) + '°';
+    if (q) seen.add(q); if (a < 0) seen.add('neg');
+    const cx = 180, cy = 150, R = 105, rad = a * Math.PI / 180, px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+    // swept arc from 0 to a
+    let arc = ''; const steps = Math.max(2, Math.ceil(Math.abs(a) / 5)); for (let i = 0; i <= steps; i++) { const t = a * i / steps * Math.PI / 180; arc += (i ? 'L' : 'M') + (cx + 28 * Math.cos(t)).toFixed(1) + ' ' + (cy - 28 * Math.sin(t)).toFixed(1); }
+    // reference arc: from arm to nearest x-axis
+    let ref = ''; if (q) { const base = q === 1 || q === 4 ? 0 : 180, end = n; for (let i = 0; i <= 12; i++) { const t = (base + (end - base) * i / 12) * Math.PI / 180; ref += (i ? 'L' : 'M') + (cx + 48 * Math.cos(t)).toFixed(1) + ' ' + (cy - 48 * Math.sin(t)).toFixed(1); } }
+    const L = (x, y, t, c) => `<text x="${x}" y="${y}" font-size="22" font-weight="800" fill="${c}" text-anchor="middle">${t}</text>`;
+    const on = k => q === k ? '#1a7f37' : '#c9ced6';
+    G.innerHTML = `<rect width="360" height="300" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9ced6"/><line x1="40" y1="${cy}" x2="320" y2="${cy}" stroke="#667085"/><line x1="${cx}" y1="20" x2="${cx}" y2="280" stroke="#667085"/>`
+      + L(285, 45, 'A', on(1)) + L(75, 45, 'S', on(2)) + L(75, 270, 'T', on(3)) + L(285, 270, 'C', on(4))
+      + `<path d="${arc}" fill="none" stroke="#e8a317" stroke-width="2.5"/>${ref ? `<path d="${ref}" fill="none" stroke="#d63c2a" stroke-width="4"/>` : ''}`
+      + `<line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="#1f78c8" stroke-dasharray="4 3"/><line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#1f78c8" stroke-width="3.5"/><circle cx="${px}" cy="${py}" r="5" fill="#1f78c8"/>`;
+    const sp = r === 30 || r === 45 || r === 60;
+    const val = f => sp ? exact(f, a) : (sgnOf(f, a) < 0 ? '−' : '') + f + ' ' + r + '° ≈ ' + (Math.round(exactVal2(f, a) * 1000) / 1000).toString().replace('-', '−');
+    if (!q) { const c = Math.round(Math.cos(n * Math.PI / 180)), s = Math.round(Math.sin(n * Math.PI / 180));
+      $('#eout').innerHTML = `θ = ${neg(a)}° lies on an axis. sin θ = ${neg(s)}, cos θ = ${neg(c)}, tan θ = ${c === 0 ? 'undefined' : neg(s / c)}.`; }
+    else $('#eout').innerHTML = `θ = ${neg(a)}° · quadrant <b>${QN[q - 1]}</b> · reference angle <b>${r}°</b> (red)<br>${route('sin', a)}<br>sin θ = <b>${val('sin')}</b> · cos θ = <b>${val('cos')}</b> · tan θ = <b>${val('tan')}</b>`;
+    $('#tg').innerHTML = [[1, 'quadrant I'], [2, 'quadrant II'], [3, 'quadrant III'], [4, 'quadrant IV'], ['neg', 'a negative angle']].map(([k, t]) => `${seen.has(k) ? '✓' : '○'} ${t}`).join(' · '); };
+  T.oninput = draw; draw(); })();
+function exactVal2(f, a) { const t = a * Math.PI / 180; return f === 'sin' ? Math.sin(t) : f === 'cos' ? Math.cos(t) : Math.tan(t); }
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 1 Week 6: trigonometric ratios of any angle (CAST), the identities tan θ = sin θ / cos θ and sin²θ + cos²θ = 1, and the reduction formulae for 180° ± θ, 360° − θ and −θ.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me: sketch the point or angle in its quadrant, find r = √(x² + y²) (always positive), and give every ratio its sign from CAST. In proofs, make me work on one side only, end with "= RHS", and cancel factors, never terms. In reduction, make me write one reduction per line, keep the same function with 180° and 360°, take the sign from CAST, and use exact values (no calculator).
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. P(−3; 4): r = √((−3)² + 4²) = 5; sin θ = 4/5, cos θ = −3/5, tan θ = −4/3 (quadrant II).
+2. sin θ = 3/5 and θ obtuse: x = −4, y = 3, r = 5, so cos θ = −4/5 and tan θ = −3/4.
+3. sin²30° + cos²30° = ¼ + ¾ = 1.
+4. tan θ + 1/tan θ = sin θ/cos θ + cos θ/sin θ = (sin²θ + cos²θ)/(sin θ cos θ) = 1/(sin θ cos θ) = RHS.
+5. (1 − cos²θ)/(sin θ cos θ) = sin²θ/(sin θ cos θ) = sin θ/cos θ = tan θ = RHS.
+6. 180° − θ: sin stays positive, cos and tan change sign. 180° + θ: sin and cos negative, tan positive. cos(360° − θ) = cos(−θ) = cos θ; sin(−θ) = −sin θ.
+7. sin 210° = sin(180° + 30°) = −sin 30° = −½. cos 300° = cos(360° − 60°) = cos 60° = ½.
+8. sin 150° · tan 225° / cos(−60°) = (½)(1)/(½) = 1.
+9. cos(180° − θ) = −cos θ.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+
+// ---------- mastery ----------
+const term = (c, v) => c === 0 ? '' : ` ${c < 0 ? '−' : '+'} ${Math.abs(c) === 1 && v ? '' : Math.abs(c)}${v}`;
+const MQ = [
+  () => { const [a, b, r] = pick(TRIPLES); const x = pick([-1, 1]) * a, y = pick([-1, 1]) * b; return { t: `W06 · P(${neg(x)}; ${neg(y)}) is on the terminal arm of θ. Enter cos θ (a fraction is fine).`, ans: x / r, show: fr(x, r) }; },
+  () => { const [f, a] = pick([['sin', 150], ['cos', 240], ['tan', 315], ['cos', 120], ['sin', 330], ['tan', 135], ['tan', 225], ['sin', -30], ['cos', -60], ['cos', 300], ['sin', 210]]); const v = Math.round(exactVal(f, a) * 2) / 2; return { t: `W06 · Without a calculator: ${f}${deg(a)} =`, ans: v, show: v === 0.5 ? '½' : v === -0.5 ? '−½' : neg(v) }; },
+  () => { const [a, b, r] = pick(TRIPLES); return { t: `W06 · sin θ = ${b}/${r} and θ is obtuse. Enter cos θ.`, ans: -a / r, show: fr(-a, r) }; },
+  () => { let a, b, c; do { a = pick([1, 2]); b = rnd(-7, 7); c = rnd(-7, 7); } while (!b || !c); return { t: `W05 · Calculate Δ = b² − 4ac for ${a === 1 ? '' : a}x²${term(b, 'x')}${term(c, '')} = 0.`, ans: b * b - 4 * a * c }; },
+  () => { let p, q; do { p = rnd(-6, 5); q = rnd(-5, 7); } while (q <= p || !p || !q); const b = -(p + q), c = p * q; return { t: `W04 · Solve x²${term(b, 'x')}${term(c, '')} < 0. Enter the smaller end point of the interval.`, ans: p }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat-w06') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || neg(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 6 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat-w06', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near, exactVal, refA, quad };
+</script>
+</body>
+</html>
