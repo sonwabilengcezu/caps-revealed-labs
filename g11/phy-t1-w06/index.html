@@ -350,8 +350,10 @@ function explorer() {
   document.getElementById('exFig').innerHTML = inclFig(m1, m2, th, mu);
   const w2 = m2 * G, par = m1 * G * Math.sin(rad(th)), f = mu * m1 * G * Math.cos(rad(th));
   let out;
-  if (w2 - par > f) { const a = (w2 - par - f) / (m1 + m2), T = m2 * (G - a); out = `Hanging block falls, slope block moves <b>up the slope</b>.<br>m₂g = ${f1(w2)} N, m₁g sin θ = ${f1(par)} N, friction = ${f1(f)} N.<br><b>a = ${f2(a)} m·s⁻²</b>, <b>T = ${f1(T)} N</b> (less than m₂g = ${f1(w2)} N).`; }
-  else if (par - w2 > f) { const a = (par - w2 - f) / (m1 + m2), T = m2 * (G + a); out = `Slope block slides <b>down the slope</b>, hanging block rises.<br>m₁g sin θ = ${f1(par)} N, m₂g = ${f1(w2)} N, friction = ${f1(f)} N (now up the slope).<br><b>a = ${f2(a)} m·s⁻²</b>, <b>T = ${f1(T)} N</b> (more than m₂g = ${f1(w2)} N).`; }
+  const eps = 1e-9;
+  if (w2 - par > f + eps) { const a = (w2 - par - f) / (m1 + m2), T = m2 * (G - a); out = `Hanging block falls, slope block moves <b>up the slope</b>.<br>m₂g = ${f1(w2)} N, m₁g sin θ = ${f1(par)} N, friction = ${f1(f)} N.<br><b>a = ${f2(a)} m·s⁻²</b>, <b>T = ${f1(T)} N</b> (less than m₂g = ${f1(w2)} N).`; }
+  else if (par - w2 > f + eps) { const a = (par - w2 - f) / (m1 + m2), T = m2 * (G + a); out = `Slope block slides <b>down the slope</b>, hanging block rises.<br>m₁g sin θ = ${f1(par)} N, m₂g = ${f1(w2)} N, friction = ${f1(f)} N (now up the slope).<br><b>a = ${f2(a)} m·s⁻²</b>, <b>T = ${f1(T)} N</b> (more than m₂g = ${f1(w2)} N).`; }
+  else if (Math.abs(w2 - par) < eps) out = `<b>Balanced: m₂g = m₁g sin θ = ${f1(w2)} N.</b> Released from rest, the system stays at rest. a = 0, T = m₂g = ${f1(w2)} N.`;
   else out = `<b>Released from rest, the system stays at rest</b> (if static friction can hold it): the difference between m₂g = ${f1(w2)} N and m₁g sin θ = ${f1(par)} N is smaller than friction can supply. a = 0, T = m₂g = ${f1(w2)} N.`;
   document.getElementById('exOut').innerHTML = out;
 }
