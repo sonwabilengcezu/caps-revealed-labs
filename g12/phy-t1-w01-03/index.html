@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 Weeks 1–3 practice: momentum and impulse</title>
+<meta name="description" content="CAPS Revealed Grade 12 Physical Sciences Term 1 Weeks 1–3 practice page: momentum, change in momentum, impulse, conservation of momentum, elastic and inelastic collisions. Step-checked practice with units and directions, a collision explorer, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Physical Sciences · Term 1 · Weeks 1–3</div>
+  <h1>Momentum and impulse</h1>
+  <p>Watched a video? Now do the work. Every line you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Collision explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for these weeks, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Momentum is a vector</li>
+<li><b>Video 2</b> · Net force, impulse and safety</li>
+<li><b>Video 3</b> · Conservation of momentum: elastic and inelastic</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> choose a positive direction before you substitute. Write every formula exactly as it is on the data sheet, with subscripts: p = mv, F<sub>net</sub>Δt = Δp, Δp = mv<sub>f</sub> − mv<sub>i</sub>. Conservation is not on the data sheet: Σp<sub>i</sub> = Σp<sub>f</sub>. Final answers to at least two decimal places, with the unit and the direction in words. A minus sign alone is not a direction.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Momentum is a vector</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Net force, impulse and safety</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Conservation of momentum</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Collision explorer</h2>
+<p class="sub">Predict first: what will the velocities be after the collision, and is kinetic energy conserved? Then set the sliders and check. East is positive. The explorer checks your working; it does not replace it.</p>
+<div class="card">
+<div id="exFig" class="fig" style="max-width:620px"></div>
+<div class="row" style="gap:16px">
+<label>m<sub>A</sub> <input type="range" id="exMA" min="0.5" max="5" step="0.5" value="2"> <b id="exMAv">2</b> kg</label>
+<label>v<sub>A</sub> <input type="range" id="exVA" min="-6" max="6" step="1" value="3"> <b id="exVAv">3</b> m·s⁻¹</label>
+<label>m<sub>B</sub> <input type="range" id="exMB" min="0.5" max="5" step="0.5" value="1"> <b id="exMBv">1</b> kg</label>
+<label>v<sub>B</sub> <input type="range" id="exVB" min="-6" max="6" step="1" value="0"> <b id="exVBv">0</b> m·s⁻¹</label>
+<label>Collision <select id="exT"><option value="stick">they stick together</option><option value="elastic">perfectly elastic</option></select></label>
+</div>
+<div id="exOut" style="margin-top:10px;font-size:17px"></div>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the method works. If you can't, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from these weeks, two from Grade 10 and 11. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations and the prescribed experiment</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/collision-lab" target="_blank" rel="noopener">Collision Lab</a>: set up two balls in one dimension, choose the elasticity, and compare the total momentum and the kinetic energy before and after. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>The collision explorer on this page.</li>
+<li><b>Prescribed experiment:</b> verify the conservation of linear momentum. Air track with two photogates and a timer, <i>or</i> two spring-loaded trolleys between two barriers (release them so they hit the barriers together: m<sub>A</sub>d<sub>A</sub> = m<sub>B</sub>d<sub>B</sub>).</li>
+</ul>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 19-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const G = 9.8;
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const f1 = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+const UNITS = ['', 'kg·m·s⁻¹', 'N·s', 'N', 's', 'm·s⁻¹', 'J', 'kg', 'm·s⁻²'];
+const DIRS = ['', 'east', 'west', 'upwards', 'downwards', 'towards the wall', 'away from the wall', 'in the direction of motion', 'opposite to the motion', 'towards the bat', 'away from the bat'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseFloat(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit && !(st.alt || []).includes(u)) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'this quantity has no unit' : 'this quantity is measured in ' + st.unit + (st.alt ? ' (or ' + st.alt.filter(x => x !== st.unit).join(', ') + ')' : '')}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. Momentum, impulse, force and velocity are vectors: give the direction in words.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+const MOM = ['kg·m·s⁻¹', 'N·s'];
+// ---------- drawings ----------
+function lineFig(items, note) { // items: [{x, m, v, col}] on a track; v in m/s (sign = direction)
+  let s = `<svg viewBox="0 0 520 150"><rect x="0" y="104" width="520" height="30" fill="#e9e4d6"/><line x1="0" y1="104" x2="520" y2="104" stroke="#8a7f66" stroke-width="3"/>`;
+  items.forEach(o => { s += `<rect x="${o.x - 40}" y="54" width="80" height="50" rx="6" fill="${o.col}"/><text x="${o.x}" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="Inter">${o.m} kg</text>`;
+    if (o.v) { const d = Math.sign(o.v), x0 = o.x + d * 46, x1 = x0 + d * 60; s += `<line x1="${x0}" y1="40" x2="${x1}" y2="40" stroke="#c0392b" stroke-width="4"/><polygon points="${x1 + d * 12},40 ${x1},32 ${x1},48" fill="#c0392b"/><text x="${(x0 + x1) / 2}" y="28" text-anchor="middle" font-size="15" fill="#c0392b" font-weight="700" font-family="Inter">${f1(Math.abs(o.v)).replace(/,00$/, '')} m·s⁻¹</text>`; }
+    else s += `<text x="${o.x}" y="40" text-anchor="middle" font-size="15" fill="#5b667a" font-family="Inter">at rest</text>`; });
+  return s + `<text x="10" y="146" font-size="14" fill="#7a4cc4" font-family="Inter">${note || 'east is positive →'}</text></svg>`;
+}
+function wallFig(m, vin, vout) {
+  return `<svg viewBox="0 0 520 150"><rect x="440" y="10" width="30" height="130" fill="#b8a98a"/><circle cx="300" cy="80" r="26" fill="#1f6fb2"/><text x="300" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Inter">${m} kg</text>
+  <line x1="190" y1="50" x2="260" y2="50" stroke="#c0392b" stroke-width="4"/><polygon points="272,50 260,42 260,58" fill="#c0392b"/><text x="225" y="38" text-anchor="middle" font-size="15" fill="#c0392b" font-weight="700" font-family="Inter">in: ${vin} m·s⁻¹</text>
+  <line x1="260" y1="118" x2="190" y2="118" stroke="#1d8a4e" stroke-width="4"/><polygon points="178,118 190,110 190,126" fill="#1d8a4e"/><text x="225" y="142" text-anchor="middle" font-size="15" fill="#1d8a4e" font-weight="700" font-family="Inter">out: ${vout} m·s⁻¹</text></svg>`;
+}
+// ---------- Video 1 ----------
+mount({ id: 'd1', v: 'V 1', title: 'Momentum of a moving object', gen() {
+  const o = pick([{ n: 'minibus taxi', m: rnd(1800, 3000, 100), v: rnd(10, 30) }, { n: 'cricket ball', m: pick([0.15, 0.16]), v: rnd(20, 40) }, { n: 'trolley', m: rnd(1, 6), v: rnd(1, 5) }]), dir = pick(['east', 'west']);
+  return { q: `A <b>${o.m} kg</b> ${o.n} moves at <b>${o.v} m·s⁻¹ ${dir}</b>. Calculate its momentum.`,
+    steps: [{ label: 'p = mv =', ans: o.m * o.v, unit: 'kg·m·s⁻¹', dir, errs: [{ v: 0.5 * o.m * o.v * o.v, m: 'That is kinetic energy, ½mv². Momentum is mv.' }], hint: 'Mass times velocity. The direction is the direction of the velocity.' }] };
+} });
+mount({ id: 'd2', v: 'V 1', title: 'Change in momentum: speeds up, slows down', gen() {
+  const m = rnd(800, 2500, 100), a = rnd(5, 25), b = rnd(5, 30); if (a === b) return this.gen();
+  const vi = a, vf = b, dp = m * vf - m * vi;
+  return { fig: lineFig([{ x: 260, m, v: vi, col: '#c99a5b' }]), q: `A <b>${m} kg</b> car moving <b>east</b> changes its speed from <b>${vi} m·s⁻¹</b> to <b>${vf} m·s⁻¹</b>, still moving east. Take east as positive. Calculate the change in momentum.`,
+    steps: [{ label: 'Δp = mv<sub>f</sub> − mv<sub>i</sub> =', ans: Math.abs(dp), unit: 'kg·m·s⁻¹', alt: MOM, dir: dp > 0 ? 'east' : 'west', errs: [{ v: m * vf, m: 'That is the final momentum only. Δp is final minus initial.' }, { v: m * (vf + vi), m: 'Both velocities point east: subtract, final minus initial.' }], hint: dp > 0 ? 'It speeds up: Δp points in the direction of motion.' : 'It slows down: Δp points opposite to the motion. Enter the size, and the direction in words.' }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Change in momentum: it turns back', gen() {
+  const m = pick([0.1, 0.15, 0.2, 0.25, 0.4, 0.45, 0.5]), vin = rnd(4, 20), vout = rnd(2, 18), dp = m * (vout + vin);
+  return { fig: wallFig(m, vin, vout), q: `A <b>${m} kg</b> ball hits a wall at <b>${vin} m·s⁻¹</b> and bounces straight back at <b>${vout} m·s⁻¹</b>. Take <b>towards the wall</b> as positive. Calculate the change in the ball's momentum.`,
+    steps: [{ label: 'Δp = mv<sub>f</sub> − mv<sub>i</sub> = m(−v<sub>out</sub>) − m(+v<sub>in</sub>), size =', ans: dp, unit: 'kg·m·s⁻¹', alt: MOM, dir: 'away from the wall', errs: [{ v: Math.abs(m * (vout - vin)), m: 'You subtracted the speeds. The ball turned back, so v<sub>f</sub> is negative: the two momenta <b>add</b>.' }, { v: m * vout, m: 'That is only the final momentum. Δp = final minus initial.' }], hint: 'v<sub>f</sub> = −' + vout + ' m·s⁻¹. Final minus initial. Then name the direction in words: the minus sign is not a direction.' }] };
+} });
+const MCQ1 = [
+  { q: 'Momentum is…', a: ['a vector, in the direction of the velocity', 'a scalar, because mass is a scalar', 'a vector, in the direction of the net force'], c: 0, m: 'p = mv: mass times a vector is a vector with the direction of v.' },
+  { q: 'Object P has twice the mass of object Q. They have equal momentum. Then…', a: ['Q is twice as fast as P', 'P is twice as fast as Q', 'they have the same speed'], c: 0, m: 'm<sub>P</sub>v<sub>P</sub> = m<sub>Q</sub>v<sub>Q</sub>: double the mass, half the speed.' },
+  { q: 'A ball hits a wall at 5 m·s⁻¹ and bounces back at 5 m·s⁻¹. Its change in momentum is…', a: ['2 × m × 5, away from the wall', 'zero', 'm × 5, towards the wall'], c: 0, m: 'Same speed, opposite direction: the momenta add. Δp = m(−5) − m(5) = −10m.' },
+  { q: 'In a final answer, "Δp = −5 kg·m·s⁻¹" (with east positive) is…', a: ['incomplete: write "5 kg·m·s⁻¹, west"', 'complete', 'wrong unit'], c: 0, m: 'The 2024 diagnostic report: a minus sign is not accepted as a direction. Name it.' }];
+mount({ id: 'd4', v: 'V 1', title: 'Momentum: the ideas', gen() { return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: mcqItem(MCQ1, 3) }; } });
+// ---------- Video 2 ----------
+mount({ id: 'd5', v: 'V 2', title: 'Net force from impulse', gen() {
+  const m = pick([0.15, 0.16, 0.2, 0.4, 0.45, 0.5]), vin = rnd(5, 25), vout = rnd(5, 35), t = pick([0.01, 0.02, 0.04, 0.05, 0.1]), dp = m * (vout + vin), F = dp / t;
+  return { fig: wallFig(m, vin, vout), q: `A <b>${m} kg</b> ball arrives at a bat at <b>${vin} m·s⁻¹</b> and leaves in the opposite direction at <b>${vout} m·s⁻¹</b>. Contact time: <b>${t} s</b>. Take <b>away from the bat</b> as positive. Calculate the average net force on the ball.`,
+    steps: [{ label: 'Δp = mv<sub>f</sub> − mv<sub>i</sub> =', ans: dp, unit: 'kg·m·s⁻¹', alt: MOM, dir: 'away from the bat', errs: [{ v: m * vout, m: 'The ball was already moving: v<sub>i</sub> is not zero. The 2025 chief marker names this error.' }, { v: Math.abs(m * (vout - vin)), m: 'Signs: v<sub>i</sub> = −' + vin + ' m·s⁻¹.' }], hint: 'v<sub>i</sub> = −' + vin + ', v<sub>f</sub> = +' + vout + ' m·s⁻¹.' },
+      { label: 'F<sub>net</sub>Δt = Δp, so F<sub>net</sub> =', ans: F, unit: 'N', dir: 'away from the bat', errs: [{ v: m * vout / t, m: 'p ÷ Δt is the wrong formula: use Δp. The 2024 report gives zero for p = mv here.' }, { v: dp * t, m: 'Divide by the time, don\'t multiply.' }], hint: 'F<sub>net</sub> = Δp ÷ Δt.' }] };
+} });
+mount({ id: 'd6', v: 'V 2', title: 'How long does the stop take?', gen() {
+  const m = rnd(50, 80), v = rnd(3, 6), F = rnd(600, 3000, 100), dp = m * v, t = dp / F;
+  return { q: `A <b>${m} kg</b> learner jumps off a wall and lands at <b>${v} m·s⁻¹</b>, downwards. The floor exerts an average net force of <b>${F} N upwards</b> until the learner stops. Take upwards as positive. Calculate the change in momentum, then the stopping time.`,
+    steps: [{ label: 'Δp = mv<sub>f</sub> − mv<sub>i</sub> = m(0) − m(−v) =', ans: dp, unit: 'kg·m·s⁻¹', alt: MOM, dir: 'upwards', errs: [], hint: 'Final momentum is zero. v<sub>i</sub> is negative (downwards).' },
+      { label: 'Δt = Δp ÷ F<sub>net</sub> =', ans: t, unit: 's', errs: [{ v: F / dp, m: 'Δt = Δp ÷ F, not F ÷ Δp.' }], hint: 'Rearrange F<sub>net</sub>Δt = Δp.' }] };
+} });
+mount({ id: 'd7', v: 'V 2', title: 'Read the graph: final momentum vs contact time', gen() {
+  const m = pick([0.12, 0.15, 0.16, 0.2]), vin = rnd(10, 25), tz = pick([0.01, 0.015, 0.02]), F = m * vin / tz, pi = -m * vin, t1 = pick([0.03, 0.04, 0.05]), pf1 = F * t1 + pi; if (pf1 <= 0.5) return this.gen();
+  const t0 = -pi / F, W = 440, H = 200, tmax = t1 * 1.3, sx = W / tmax, pmax = Math.max(F * tmax + pi, -pi) * 1.15, sy = (H / 2) / pmax, X = t => 40 + t * sx, Y = p => 110 - p * sy;
+  const fig = `<svg viewBox="0 0 520 230"><line x1="40" y1="10" x2="40" y2="215" stroke="#13203a"/><line x1="40" y1="110" x2="510" y2="110" stroke="#13203a"/><text x="490" y="128" font-size="13" font-family="Inter">Δt (s)</text><text x="46" y="20" font-size="13" font-family="Inter">p<tspan baseline-shift="sub" font-size="10">f</tspan> (kg·m·s⁻¹)</text>
+    <line x1="${X(0)}" y1="${Y(pi)}" x2="${X(tmax)}" y2="${Y(F * tmax + pi)}" stroke="#1f6fb2" stroke-width="3"/><circle cx="${X(t1)}" cy="${Y(pf1)}" r="5" fill="#c0392b"/><text x="${X(t1) - 8}" y="${Y(pf1) - 10}" text-anchor="end" font-size="13" fill="#c0392b" font-family="Inter">(${String(t1).replace('.', ',')}; ${f2(pf1)})</text>
+    <circle cx="${X(t0)}" cy="110" r="5" fill="#c0392b"/><text x="${X(t0) + 10}" y="128" font-size="13" fill="#c0392b" font-family="Inter">${String(tz).replace('.', ',')} s</text></svg>`;
+  return { fig, q: `A <b>${m} kg</b> ball arrives at a bat. The bat always exerts the same average net force; only the contact time changes. The graph shows the ball's final momentum against the contact time (away from the bat positive). Find the net force and the ball's initial speed.`,
+    steps: [{ label: 'Gradient = F<sub>net</sub> = Δp<sub>f</sub> ÷ Δ(Δt) =', ans: F, unit: 'N', dir: 'away from the bat', errs: [{ v: pf1 / t1, m: 'Use two points on the line: (' + f2(t0) + ' s; 0) and the marked point. The line does not pass through the origin.' }], hint: 'Rise over run between the two marked points.' },
+      { label: 'Intercept p<sub>i</sub> = −F<sub>net</sub> × (Δt where p<sub>f</sub> = 0), so the initial speed v<sub>i</sub> = |p<sub>i</sub>| ÷ m =', ans: vin, unit: 'm·s⁻¹', errs: [{ v: pf1 / m, m: 'That is the final speed at the marked point. The initial momentum is the y-intercept.' }], hint: 'p<sub>f</sub> = F<sub>net</sub>Δt + p<sub>i</sub>: at Δt = 0, p<sub>f</sub> = p<sub>i</sub>.' }] };
+} });
+const MCQ2 = [
+  { q: 'The same egg hits tiles and foam at the same speed and stops. On the foam…', a: ['Δp is the same, the time is longer, the force is smaller', 'Δp is smaller', 'the force is the same'], c: 0, m: 'Δp is fixed by the egg. F<sub>net</sub> = Δp ÷ Δt: longer time, smaller force.' },
+  { q: 'F<sub>net</sub> = ma is…', a: ['the special case of Newton\'s second law for a constant mass', 'the general law; F<sub>net</sub> = Δp/Δt is the special case', 'only true for collisions'], c: 0, m: 'CAPS p. 99: present F<sub>net</sub> = ma as the special case.' },
+  { q: 'The unit of impulse is…', a: ['N·s, the same as kg·m·s⁻¹', 'N', 'J'], c: 0, m: 'Impulse = F<sub>net</sub>Δt: newtons times seconds.' },
+  { q: 'An airbag protects a passenger because it…', a: ['increases the stopping time, so the net force is smaller', 'reduces the change in momentum', 'reduces the passenger\'s mass'], c: 0, m: 'Δp is fixed by the crash; the airbag spreads it over a longer time.' }];
+mount({ id: 'd8', v: 'V 2', title: 'Impulse and safety: the ideas', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ2, 3) }; } });
+// ---------- Video 3 ----------
+mount({ id: 'd9', v: 'V 3', title: 'They stick together', gen() {
+  const mA = rnd(1, 5), vA = rnd(2, 6), mB = rnd(1, 5), vB = pick([0, 0, -1, -2]), vf = (mA * vA + mB * vB) / (mA + mB); if (vf <= 0) return this.gen();
+  const Ki = 0.5 * mA * vA * vA + 0.5 * mB * vB * vB, Kf = 0.5 * (mA + mB) * vf * vf;
+  return { fig: lineFig([{ x: 150, m: mA, v: vA, col: '#c99a5b' }, { x: 370, m: mB, v: vB, col: '#1f6fb2' }]), q: `Trolley A (<b>${mA} kg</b>) moves east at <b>${vA} m·s⁻¹</b>. Trolley B (<b>${mB} kg</b>) ${vB ? `moves west at <b>${-vB} m·s⁻¹</b>` : 'is at rest'}. They collide and stick together. East is positive. Find their common velocity, then decide: elastic or inelastic?`,
+    steps: [{ label: 'Σp<sub>i</sub> = Σp<sub>f</sub>: m<sub>A</sub>v<sub>Ai</sub> + m<sub>B</sub>v<sub>Bi</sub> = (m<sub>A</sub> + m<sub>B</sub>)v<sub>f</sub>, so v<sub>f</sub> =', ans: vf, unit: 'm·s⁻¹', dir: 'east', errs: [{ v: (mA * vA - mB * vB) / (mA + mB), m: 'B moves west: its velocity is negative.' }, { v: mA * vA / mB, m: 'After sticking, they move together: divide by the <b>total</b> mass.' }], hint: 'Give every object its own subscript, and every velocity its sign.' },
+      { label: 'Total kinetic energy before: ΣK<sub>i</sub> =', ans: Ki, unit: 'J', errs: [{ v: 0.5 * mA * vA * vA, m: vB ? 'Add B\'s kinetic energy too.' : 'Right idea: check the arithmetic.' }], hint: 'K = ½mv² for each trolley, then add.' },
+      { label: 'Total kinetic energy after: ΣK<sub>f</sub> =', ans: Kf, unit: 'J', errs: [], hint: 'K = ½(m<sub>A</sub> + m<sub>B</sub>)v<sub>f</sub>². ΣK<sub>f</sub> < ΣK<sub>i</sub> means inelastic.' }] };
+} });
+mount({ id: 'd10', v: 'V 3', title: 'They bounce apart', gen() {
+  const mA = rnd(1, 3), mB = rnd(2, 6), vA = rnd(3, 9), vAf = -rnd(1, 3), vBf = (mA * vA - mA * vAf) / mB;
+  return { fig: lineFig([{ x: 150, m: mA, v: vA, col: '#c99a5b' }, { x: 370, m: mB, v: 0, col: '#1f6fb2' }]), q: `Ball A (<b>${mA} kg</b>) moving east at <b>${vA} m·s⁻¹</b> hits ball B (<b>${mB} kg</b>) at rest. A bounces back at <b>${-vAf} m·s⁻¹ west</b>. East is positive. Find the velocity of B.`,
+    steps: [{ label: 'm<sub>A</sub>v<sub>Ai</sub> + m<sub>B</sub>(0) = m<sub>A</sub>v<sub>Af</sub> + m<sub>B</sub>v<sub>Bf</sub>, so v<sub>Bf</sub> =', ans: vBf, unit: 'm·s⁻¹', dir: 'east', errs: [{ v: (mA * vA + mA * vAf) / mB, m: 'A bounced back: v<sub>Af</sub> is negative. The 2024 report names lost signs as the main error.' }], hint: 'v<sub>Af</sub> = ' + vAf + ' m·s⁻¹.' }] };
+} });
+mount({ id: 'd11', v: 'V 3', title: 'Pushed apart from rest', gen() {
+  const mA = rnd(1, 5), mB = rnd(1, 5), vB = rnd(1, 5), vA = mB * vB / mA;
+  return { q: `Two trolleys, A (<b>${mA} kg</b>) and B (<b>${mB} kg</b>), stand still with a compressed spring between them. When it is released, B moves east at <b>${vB} m·s⁻¹</b>. Find the velocity of A.`,
+    steps: [{ label: 'Σp<sub>i</sub> = 0 = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub>, so v<sub>A</sub> =', ans: vA, unit: 'm·s⁻¹', dir: 'west', errs: [{ v: vB, m: 'Equal momenta, not equal speeds: m<sub>A</sub>v<sub>A</sub> = m<sub>B</sub>v<sub>B</sub> in size.' }], hint: 'The total stays zero, so A\'s momentum is equal in size and opposite in direction to B\'s.' }] };
+} });
+const MCQ3 = [
+  { q: 'An isolated system is…', a: ['a system on which the net external force is zero', 'a closed system', 'a system with no internal forces'], c: 0, m: 'EG 2021 wording. "Closed system" is not accepted by the examiners.' },
+  { q: 'Which statement of the principle earns full marks?', a: ['The total linear momentum of an isolated system remains constant (is conserved).', 'Momentum in a closed system is conserved.', 'The momentum of a system remains constant.'], c: 0, m: 'Two key words: total, and isolated.' },
+  { q: 'To decide whether a collision is elastic, compare…', a: ['the total kinetic energy before and after, calculated separately', 'the total momentum before and after', 'the speeds before and after'], c: 0, m: 'Momentum is conserved in both kinds. Only kinetic energy decides.' },
+  { q: 'In a collision, Δp of A and Δp of B are…', a: ['equal in size and opposite in direction', 'equal and in the same direction', 'unrelated'], c: 0, m: 'Newton\'s third law: equal and opposite forces for the same time give equal and opposite impulses.' }];
+mount({ id: 'd12', v: 'V 3', title: 'Conservation: the ideas', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ3, 3) }; } });
+// ---------- explorer ----------
+function explorer() {
+  const v = id => +document.getElementById(id).value; const mA = v('exMA'), vA = v('exVA'), mB = v('exMB'), vB = v('exVB'), T = document.getElementById('exT').value;
+  ['exMA', 'exVA', 'exMB', 'exVB'].forEach(i => document.getElementById(i + 'v').textContent = String(document.getElementById(i).value).replace('.', ','));
+  document.getElementById('exFig').innerHTML = lineFig([{ x: 150, m: mA, v: vA, col: '#c99a5b' }, { x: 370, m: mB, v: vB, col: '#1f6fb2' }]);
+  if (vA <= vB) { document.getElementById('exOut').innerHTML = '<b>No collision:</b> A (on the left) must move east faster than B for them to meet. Change v<sub>A</sub> or v<sub>B</sub>.'; return; }
+  let a, b; if (T === 'stick') { a = b = (mA * vA + mB * vB) / (mA + mB); } else { a = ((mA - mB) * vA + 2 * mB * vB) / (mA + mB); b = ((mB - mA) * vB + 2 * mA * vA) / (mA + mB); }
+  const pi = mA * vA + mB * vB, pf = mA * a + mB * b, Ki = 0.5 * mA * vA * vA + 0.5 * mB * vB * vB, Kf = 0.5 * mA * a * a + 0.5 * mB * b * b;
+  const d = x => Math.abs(x) < 1e-9 ? 'at rest' : `${f2(Math.abs(x))} m·s⁻¹ ${x > 0 ? 'east' : 'west'}`;
+  document.getElementById('exOut').innerHTML = `After: A ${d(a)}, B ${d(b)}.<br>Σp before = <b>${f2(pi)} kg·m·s⁻¹</b>, Σp after = <b>${f2(pf)} kg·m·s⁻¹</b> (conserved).<br>ΣK before = ${f2(Ki)} J, ΣK after = ${f2(Kf)} J: <b>${Math.abs(Ki - Kf) < 1e-6 ? 'elastic' : 'inelastic'}</b>.`;
+}
+['exMA', 'exVA', 'exMB', 'exVB', 'exT'].forEach(i => document.getElementById(i).oninput = explorer); explorer();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Physical Sciences tutor for CAPS Revealed Term 1 Weeks 1-3: momentum, change in momentum, Newton's second law in terms of momentum, impulse, conservation of linear momentum, elastic and inelastic collisions.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me choose a positive direction before I substitute, write each formula exactly as on the data sheet (p = mv, Fnet Δt = Δp, Δp = m vf - m vi; conservation: sum of p before = sum of p after, with a subscript for every object), give every final answer to at least two decimal places with its unit and its direction in words (a minus sign alone is not a direction).
+Definitions (Examination Guidelines 2021, word for word):
+Momentum is the product of an object's mass and its velocity.
+Newton's second law in terms of momentum: The net (or resultant) force acting on an object is equal to the rate of change of momentum of the object in the direction of the net force.
+Impulse is the product of the resultant/net force acting on an object and the time the net force acts on the object.
+An isolated system is a system on which the net external force is zero.
+Conservation of linear momentum: The total linear momentum of an isolated system remains constant (is conserved).
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. 0.2 kg ball, 15 m/s into a wall, 10 m/s back (towards the wall +): Δp = 0.2(-10) - 0.2(15) = -5, so 5.00 kg·m/s away from the wall.
+2. 2 500 kg taxi, 10 to 25 m/s east: Δp = 37 500 kg·m/s east. 25 to 10 m/s: 37 500 kg·m/s west.
+3. 0.45 kg soccer ball, 12 m/s in, kicked back at 20 m/s, contact 0.05 s: Δp = 14.40 kg·m/s in the kick direction; Fnet = 288 N.
+4. 0.06 kg egg at 5 m/s stops: Δp = 0.30 kg·m/s upwards; tiles 0.002 s: 150 N; foam 0.05 s: 6 N.
+5. 0.16 kg ball, 20 m/s in, 30 m/s out, 0.04 s: Δp = 8.00 kg·m/s, Fnet = 200 N away from the bat.
+6. 2 kg at 3 m/s hits 1 kg at rest, they stick: vf = 2.00 m/s; K before 9 J, after 6 J: inelastic.
+7. 1 kg at 6 m/s east hits 2 kg at rest; 1 kg rebounds at 2 m/s west: 2 kg moves 4.00 m/s east; K 18 J before and after: elastic.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const m = pick([0.2, 0.4, 0.5]), a = rnd(4, 12), b = rnd(2, 10); return { t: `W01 · A ${m} kg ball hits a wall at ${a} m·s⁻¹ and bounces straight back at ${b} m·s⁻¹. Calculate the size of the change in its momentum.`, ans: m * (a + b), unit: 'kg·m·s⁻¹', alt: MOM }; },
+  () => { const dp = rnd(4, 20), t = pick([0.02, 0.04, 0.05, 0.1]); return { t: `W02 · The momentum of a ball changes by ${dp} kg·m·s⁻¹ in ${t} s. Calculate the size of the average net force.`, ans: dp / t, unit: 'N' }; },
+  () => { const mA = rnd(1, 5), vA = rnd(2, 8), mB = rnd(1, 5); return { t: `W03 · A ${mA} kg trolley at ${vA} m·s⁻¹ hits a ${mB} kg trolley at rest, and they stick together. Calculate the size of their common velocity.`, ans: mA * vA / (mA + mB), unit: 'm·s⁻¹' }; },
+  () => { const m = rnd(2, 20), F = rnd(10, 60, 5); return { t: `Gr 11 · A net force of ${F} N acts on a ${m} kg block. Calculate the size of its acceleration.`, ans: F / m, unit: 'm·s⁻²' }; },
+  () => { const vi = rnd(2, 10), a = rnd(1, 4), t = rnd(2, 6); return { t: `Gr 10 · A car moving at ${vi} m·s⁻¹ accelerates at ${a} m·s⁻² for ${t} s. Calculate its final speed.`, ans: vi + a * t, unit: 'm·s⁻¹' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g12-phy-w01-03') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit || (Q.alt || []).includes(u); if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${f2(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Momentum mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g12-phy-w01-03', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ };
+</script>
+</body>
+</html>
