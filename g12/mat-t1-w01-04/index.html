@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 practice: patterns, sequences and series</title>
+<meta name="description" content="CAPS Revealed Grade 12 Mathematics Term 1 Weeks 1–4 practice page: quadratic patterns, arithmetic and geometric sequences and series, sigma notation and the sum to infinity. Step-checked practice, a convergence explorer, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Mathematics · Term 1 · Weeks 1–4</div>
+  <h1>Patterns, sequences and series</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the explorer shows when an infinite series has a sum, and you get new numbers every time.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#v4">Video 4</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Quadratic patterns: the parabola and the linear pattern inside</li><li><b>Video 2</b> · Arithmetic series and sigma notation</li><li><b>Video 3</b> · Geometric series and the sum to infinity</li><li><b>Video 4</b> · Mixed series and word problems</li></ul>
+<div class="warn"><b>Method:</b> write the first three terms → decide the type (constant first difference: linear/arithmetic; constant second difference: quadratic; constant ratio: geometric) → decide what is asked (a term T<sub>n</sub>, a sum S<sub>n</sub>, or a sum to infinity S<sub>∞</sub>) → formula from the information sheet → substitute → n must be a natural number. In sigma notation: number of terms = top − bottom + 1, and the first term uses the bottom value.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Type each step and press Check. Fractions such as 2/3 are fine; a decimal comma or point both work.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Quadratic patterns</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Arithmetic series and sigma notation</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Geometric series and S<sub>∞</sub></h2><div id="items-v3"></div>
+<h2 id="v4" style="font-size:22px">Video 4 · Mixed and word problems</h2><div id="items-v4"></div>
+<div class="card" id="explorer">
+<h3>Explorer: does the series have a sum?</h3>
+<p>Choose a first term and a ratio. The bars are the partial sums S<sub>1</sub>, S<sub>2</sub>, …, S<sub>12</sub>. Predict before you move the slider: will they settle, grow without end, or swing?</p>
+<div class="row"><label>a <input id="ea" type="range" min="1" max="20" step="1" value="12" style="width:160px"> <b id="va">12</b></label>
+<label>r <input id="er" type="range" min="-1.5" max="1.5" step="0.1" value="0.5" style="width:200px"> <b id="vr">0,5</b></label></div>
+<div class="fig" style="max-width:560px"><svg id="eg" viewBox="0 0 560 300"></svg></div>
+<p class="q" id="eout"></p>
+<p><b>Targets:</b> find one r that converges, one that grows without end, and one negative r that converges. What happens at r = 1 and r = −1?</p>
+</div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why does the sum from k = 5 to 20 have 16 terms and not 15? If you can't say it, write out the first three and last three values of k.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: four from this topic and one Grade 11 skill. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 20-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back to your sketch and check x, y, r and the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+
+// ---------- helpers for this page ----------
+const sub = s => `<sub>${s}</sub>`;
+const Tn = n => `T${sub(n)}`, Sn = n => `S${sub(n)}`;
+const dcm = x => String(+x.toFixed(4)).replace('-', '−').replace('.', ',');
+const seqStr = a => a.map(neg).join('; ');
+const sig = (lo, hi, body, v = 'k') => `<span class="ex">Σ<sub>${v}=${lo}</sub><sup>${hi}</sup>(${body})</span>`;
+
+// ---------- Video 1 ----------
+mount({ id: 'q1', v: 'V 1', title: 'General term of a quadratic pattern', gen() {
+  let a, b, c; do { a = pick([1, 2, 3, -1, -2]); b = rnd(-6, 8); c = rnd(-5, 9); } while (!b);
+  const T = n => a * n * n + b * n + c, s = [1, 2, 3, 4].map(T), d1 = [s[1] - s[0], s[2] - s[1], s[3] - s[2]];
+  let n = rnd(9, 20); const v = T(n);
+  return { q: `The quadratic pattern ${seqStr(s)}; … has general term ${Tn('n')} = an² + bn + c. Find a, b and c, then the position of the term ${neg(v)}.`, steps: [
+    { label: 'Second difference =', ans: 2 * a, hint: `First differences: ${seqStr(d1)}. Subtract consecutive first differences.` },
+    { label: 'a =', ans: a, hint: 'The second difference equals 2a.', errs: [{ v: 2 * a, m: 'That is 2a. Divide by 2.' }] },
+    { label: 'b =', ans: b, hint: `The first of the first differences equals 3a + b: 3(${neg(a)}) + b = ${neg(d1[0])}.`, errs: [{ v: d1[0] - 2 * a, m: 'You used 2a + b. The first first difference is 3a + b.' }] },
+    { label: 'c =', ans: c, hint: `The first term equals a + b + c: ${neg(a)} + ${neg(b)} + c = ${neg(s[0])}.` },
+    { label: `n for which ${Tn('n')} = ${neg(v)} (natural number) =`, ans: n, hint: `Solve ${a}n² + ${b}n + ${c} = ${v}: bring everything to one side, factorise or use the formula, and reject any root that is not a natural number.` }] };
+} });
+mount({ id: 'q2', v: 'V 1', title: 'Step with the first differences', gen() {
+  const d = pick([2, 4, 6]), f = rnd(-3, 7), N = rnd(30, 80), TN = rnd(2000, 9000);
+  const fd = n => d * n + (f - d); // n-th first difference: f, f+d, ...
+  return { q: `The first differences of a quadratic pattern are ${seqStr([f, f + d, f + 2 * d])}; … and ${Tn(N)} = ${TN}. Calculate ${Tn(N - 1)} without finding the general term.`, steps: [
+    { label: 'General term of the first differences: the n-th first difference = (number)·n + (number). Enter the coefficient of n:', ans: d, hint: 'The first differences form a linear pattern with constant difference d.' },
+    { label: `The ${N - 1}th first difference (the step from ${Tn(N - 1)} to ${Tn(N)}) =`, ans: fd(N - 1), hint: `n-th first difference = ${d}n ${f - d < 0 ? '−' : '+'} ${Math.abs(f - d)}. Substitute n = ${N - 1}.`, errs: [{ v: fd(N), m: `That is the ${N}th first difference: the step from ${Tn(N)} to ${Tn(N + 1)}.` }] },
+    { label: `${Tn(N - 1)} =`, ans: TN - fd(N - 1), hint: `${Tn(N - 1)} = ${Tn(N)} − (the ${N - 1}th first difference).`, errs: [{ v: TN + fd(N - 1), m: 'Going back one term means subtracting the step.' }] }] };
+} });
+mount({ id: 'q3', v: 'V 1', title: 'The parabola inside: maximum and the second time', gen() {
+  const m = rnd(8, 16), c = rnd(1, 20); const T = n => -n * n + 2 * m * n + c; const k = rnd(2, m - 3);
+  return { q: `The height (m) of a drone at the end of second n is ${Tn('n')} = −n² + ${2 * m}n + ${c}. Find the maximum height, and when the drone is at ${T(k)} m for the second time.`, steps: [
+    { label: 'n at the maximum = −b/(2a) =', ans: m, hint: `a = −1, b = ${2 * m}.` },
+    { label: 'Maximum height (m) =', ans: T(m), hint: `Substitute n = ${m} into the general term. The question asks for the height, not for n.`, errs: [{ v: m, m: 'That is n. The question asks for the height: substitute it.' }] },
+    { label: `Second time at ${T(k)} m: n =`, ans: 2 * m - k, hint: `The first time is n = ${k}, which is ${m - k} before the maximum. The pattern is symmetric about n = ${m}.`, errs: [{ v: k, m: 'That is the first time. The question asks for the second.' }] }] };
+} });
+
+// ---------- Video 2 ----------
+mount({ id: 'q4', v: 'V 2', title: 'Arithmetic sequence: term and position', gen() {
+  const a = rnd(-8, 12), d = pick([3, 4, 5, 6, 7, -3, -4]), n = rnd(25, 60), v = a + (n - 1) * d, bad = v + (d > 0 ? 1 : -1) * rnd(1, Math.abs(d) - 1);
+  return { q: `Given the arithmetic sequence ${seqStr([a, a + d, a + 2 * d])}; …`, steps: [
+    { label: 'd =', ans: d, hint: `${Tn(2)} − ${Tn(1)}.` },
+    { label: `${Tn(20)} = a + 19d =`, ans: a + 19 * d, hint: `${Tn('n')} = a + (n − 1)d with n = 20.`, errs: [{ v: a + 20 * d, m: 'You took 20 steps. From the 1st to the 20th term there are 19 steps.' }] },
+    { label: `Which term is ${neg(v)}? n =`, ans: n, hint: `Solve ${neg(a)} + (n − 1)(${neg(d)}) = ${neg(v)}.` },
+    { kind: 'choice', label: `Is ${neg(bad)} a term of the sequence?`, opts: [{ t: 'no: n is not a natural number', ok: true, m: 'Correct. Never round n.' }, { t: 'yes: round n to the nearest whole number', ok: false, m: 'Rounding n earns no marks (DBE Diagnostic Report 2022). Solve for n: it is not natural, so it is not a term.' }] }] };
+} });
+mount({ id: 'q5', v: 'V 2', title: 'Sigma notation: count, then sum', gen() {
+  const lo = rnd(1, 9), hi = lo + rnd(15, 40), p = pick([2, 3, 4, 5]), q = rnd(-5, 6), body = `${p}k ${q < 0 ? '−' : '+'} ${Math.abs(q)}`;
+  const n = hi - lo + 1, f = p * lo + q, l = p * hi + q;
+  return { q: `Calculate ${sig(lo, hi, body)}.`, steps: [
+    { label: 'Number of terms =', ans: n, hint: 'Top − bottom + 1.', errs: [{ v: n - 1, m: 'Top − bottom misses one term: add 1.' }] },
+    { label: 'First term =', ans: f, hint: `Substitute the bottom value k = ${lo}, not k = 1.`, errs: [{ v: p + q, m: `That is the rule at k = 1. The sum starts at k = ${lo}.` }] },
+    { label: 'Last term =', ans: l, hint: `Substitute k = ${hi}.` },
+    { label: `Sum = n/2 (a + l) =`, ans: n * (f + l) / 2, hint: `${n}/2 × (${neg(f)} + ${neg(l)}).` }] };
+} });
+mount({ id: 'q6', v: 'V 2', title: 'Find the lower limit k (2025 type)', gen() {
+  const p = pick([2, 3, 4]), q = rnd(-3, 5), hi = rnd(40, 70), k = rnd(8, 20);
+  let S = 0; for (let i = k; i <= hi; i++) S += p * i + q;
+  return { q: `${sig('k', hi, `${p}p ${q < 0 ? '−' : '+'} ${Math.abs(q)}`, 'p')} = ${S}. Find k.`, steps: [
+    { kind: 'choice', keep: true, label: 'Number of terms', opts: [{ t: `${hi} − k`, ok: false, m: 'Count them: from k to the top there is one more term than top − k.' }, { t: `${hi + 1} − k`, ok: true, m: 'Correct: top − bottom + 1.' }, { t: `${hi}`, ok: false, m: 'The sum does not start at 1.' }] },
+    { kind: 'choice', keep: true, label: 'First term', opts: [{ t: `${p}(1) ${q < 0 ? '−' : '+'} ${Math.abs(q)} = ${p + q}`, ok: false, m: 'That is the rule at p = 1 (DBE Diagnostic Report 2025 names this error). Start at p = k.' }, { t: `${p}k ${q < 0 ? '−' : '+'} ${Math.abs(q)}`, ok: true, m: 'Correct: the rule at the bottom value.' }] },
+    { label: 'Last term =', ans: p * hi + q, hint: `The rule at p = ${hi}.` },
+    { label: 'k (natural number) =', ans: k, hint: `S = n/2 (a + l) with n = ${hi + 1} − k: set it equal to ${S}, multiply out, get a quadratic in k, and reject the root that is not natural.` }] };
+} });
+
+// ---------- Video 3 ----------
+mount({ id: 'q7', v: 'V 3', title: 'Geometric sequence: ratio and term', gen() {
+  const a = pick([2, 3, 4, 5, 6]), r = pick([2, 3, -2]), n = rnd(6, 10), v = a * r ** (n - 1);
+  return { q: `Given the geometric sequence ${seqStr([a, a * r, a * r * r])}; …`, steps: [
+    { label: 'r =', ans: r, hint: `${Tn(2)} ÷ ${Tn(1)}: the later term over the earlier term.`, errs: [{ v: 1 / r, m: 'Upside down: r = T₂ / T₁.' }] },
+    { kind: 'choice', keep: true, label: `${Tn('n')} =`, opts: [{ t: `${a}·(${neg(r)})ⁿ⁻¹`, ok: true, m: 'Correct: the power belongs to r only.' }, { t: `${a * r}ⁿ⁻¹`, ok: false, m: 'You multiplied a into the base. The power belongs to r only (DBE Diagnostic Report 2023).' }] },
+    { label: `Which term is ${neg(v)}? n =`, ans: n, hint: `Divide by ${a} first: (${neg(r)})ⁿ⁻¹ = ${neg(v / a)}. Write it as a power of ${neg(r)}.` }] };
+} });
+mount({ id: 'q8', v: 'V 3', title: 'Geometric sum: find k', gen() {
+  const a = pick([2, 3, 4, 5]), r = pick([2, 3]), k = rnd(5, 10), S = a * (r ** k - 1) / (r - 1);
+  return { q: `${sig(1, 'k', `${a}·${r}<sup>p−1</sup>`, 'p')} = ${S}. Find k.`, steps: [
+    { label: 'r =', ans: r, hint: `Expand: ${a}; ${a * r}; ${a * r * r}; …` },
+    { label: `${r}<sup>k</sup> =`, ans: r ** k, hint: `${a}(${r}<sup>k</sup> − 1)/(${r} − 1) = ${S}. Multiply by ${r - 1}, divide by ${a}, add 1.` },
+    { label: 'k =', ans: k, hint: `Write ${r ** k} as a power of ${r}.` }] };
+} });
+mount({ id: 'q9', v: 'V 3', title: 'Sum to infinity, with the condition', gen() {
+  const [p, q] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [-1, 2], [-1, 3]]), a = q * pick([6, 9, 12, 18]);
+  const r = p / q, conv = Math.abs(r) < 1;
+  return { q: `Given ${dcm(a)} + ${dcm(a * r)} + ${dcm(a * r * r)} + …`, steps: [
+    { label: 'r =', ans: r, show: fr(p, q), hint: 'T₂ ÷ T₁.' , errs: [{ v: 1 / r, m: 'Upside down: later term over earlier term.' }] },
+    { kind: 'choice', keep: true, label: 'Does the series converge?', opts: [{ t: 'yes: −1 < r < 1', ok: conv, m: conv ? 'Correct.' : 'Check r.' }, { t: 'no', ok: !conv, m: !conv ? 'Correct.' : '−1 < r < 1, so it converges.' }] },
+    { label: 'S∞ = a/(1 − r) =', ans: a / (1 - r), hint: `${dcm(a)} / (1 − ${fr(p, q)}).`, errs: [{ v: a / (1 + r), m: 'Sign slip: 1 − r.' }] }] };
+} });
+mount({ id: 'q10', v: 'V 3', title: 'Convergence with a variable ratio', gen() {
+  const m = pick([2, 3, 4]), s = rnd(-3, 3);
+  return { q: `For which values of x does the geometric series with ratio r = (x ${s < 0 ? '+' : '−'} ${Math.abs(s)})/${m} converge? Enter the end points of the interval.`, steps: [
+    { label: 'Lower end point (x > …) =', ans: s - m, hint: `−1 < (x ${s < 0 ? '+' : '−'} ${Math.abs(s)})/${m} < 1. Multiply all three parts by ${m}, then ${s < 0 ? 'subtract' : 'add'} ${Math.abs(s)}.` },
+    { label: 'Upper end point (x < …) =', ans: s + m, hint: 'Same steps, right-hand part.' }] };
+} });
+
+// ---------- Video 4 ----------
+mount({ id: 'q11', v: 'V 4', title: 'Words into an equation', gen() {
+  let a, d, q, n, K; do { a = rnd(2, 8); d = pick([2, 3, 4, 5]); q = pick([2, 3, 4]); n = pick([10, 12, 20]); K = n / 2 * (2 * a + (n - 1) * d) - a * q / (q - 1); } while (!Number.isInteger(K) || K <= 0);
+  return { q: `An arithmetic sequence and a geometric sequence have the same first term. d = ${d}; r = 1/${q}. The sum of the first ${n} terms of the arithmetic sequence is ${K} more than the sum to infinity of the geometric sequence. Find the first term.`, steps: [
+    { kind: 'choice', keep: true, label: '"is … more than" gives', opts: [{ t: `S${sub(n)} = S∞ + ${K}`, ok: true, m: 'Correct.' }, { t: `S${sub(n)} = ${K}`, ok: false, m: 'That drops the sum to infinity (DBE Diagnostic Report 2023 names this error).' }, { t: `S${sub(n)} + ${K} = S∞`, ok: false, m: 'The arithmetic sum is the bigger one: add to the other side.' }] },
+    { label: 'S∞ of the geometric sequence, as a multiple of a: S∞ = (number)·a. Number =', ans: q / (q - 1), show: fr(q, q - 1), hint: `a/(1 − 1/${q}).` },
+    { label: 'First term a =', ans: a, hint: `${n}/2 (2a + ${n - 1}·${d}) = ${fr(q, q - 1)}a + ${K}. Collect the a terms.` }] };
+} });
+mount({ id: 'q12', v: 'V 4', title: 'Areas, not sides', gen() {
+  const s0 = pick([4, 6, 8, 10, 12]), N = rnd(5, 8); const A = s0 * s0;
+  return { q: `A square has side ${s0} cm. Each new square joins the midpoints of the previous one. Find the sum of the areas of the first ${N} squares.`, steps: [
+    { label: 'First term (area of the first square, cm²) =', ans: A, hint: 'Area, not side.', errs: [{ v: s0, m: 'That is the side. The question asks about areas.' }] },
+    { label: 'Ratio of the areas =', ans: 0.5, show: '1/2', hint: 'The side ratio is 1/√2. Area ratio = (side ratio)².', errs: [{ v: Math.SQRT1_2, m: 'That is the side ratio. Square it for areas.' }] },
+    { label: `Sum of the areas (cm²) =`, ans: A * (1 - 0.5 ** N) / 0.5, hint: `${Sn(N)} = a(1 − rⁿ)/(1 − r) with a = ${A}, r = 1/2.` }] };
+} });
+
+// ---------- explorer ----------
+function drawEx() {
+  const a = +$('#ea').value, r = +$('#er').value; $('#va').textContent = a; $('#vr').textContent = dcm(r);
+  const S = []; let s = 0; for (let i = 0; i < 12; i++) { s += a * r ** i; S.push(s); }
+  const mx = Math.max(10, ...S.map(Math.abs)), y0 = 165, sc = 112 / mx;
+  let h = `<line x1="30" y1="${y0}" x2="550" y2="${y0}" stroke="#13203a" stroke-width="2"/>`;
+  S.forEach((v, i) => { const x = 40 + i * 42, y = v >= 0 ? y0 - v * sc : y0; h += `<rect x="${x}" y="${y}" width="30" height="${Math.max(1, Math.abs(v) * sc)}" fill="${Math.abs(r) < 1 ? '#1d8a4e' : '#c0392b'}" opacity=".85"/>`; });
+  if (Math.abs(r) < 1) { const L = a / (1 - r), y = y0 - L * sc; h += `<line x1="30" y1="${y}" x2="550" y2="${y}" stroke="#1f6fb2" stroke-dasharray="6 5" stroke-width="2"/><text x="548" y="${y + 18}" text-anchor="end" font-size="14" fill="#1f6fb2">S∞ = ${dcm(L)}</text>`; }
+  h += `<text x="40" y="292" font-size="13" fill="#5b667a">S₁ … S₁₂</text>`;
+  $('#eg').innerHTML = h;
+  $('#eout').innerHTML = Math.abs(r) < 1 ? `−1 < r < 1: the partial sums settle at S∞ = a/(1 − r) = ${dcm(a / (1 - r))}.` : r === 1 ? 'r = 1: every term is a, so S<sub>n</sub> = na grows without end. No sum to infinity.' : r === -1 ? 'r = −1: the partial sums swing between a and 0 for ever. No sum to infinity.' : `r = ${dcm(r)} is outside −1 < r < 1: the partial sums ${r > 0 ? 'grow without end' : 'swing further and further'}. No sum to infinity.`;
+}
+$('#ea').oninput = drawEx; $('#er').oninput = () => { $('#er').value = (+$('#er').value).toFixed(1); drawEx(); }; drawEx();
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 1 Weeks 1–4: number patterns, sequences and series (quadratic patterns, arithmetic and geometric sequences and series, sigma notation, sum to infinity).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me: write the first three terms; decide the type (arithmetic, geometric or quadratic) and what is asked (a term, a sum or a sum to infinity); use the information-sheet formulae; for sigma notation count the terms as top − bottom + 1 and start at the bottom value; check that n is a natural number and never round n; for S∞ check −1 < r < 1 first; never use a later "show that" result to answer an earlier part.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. 5; 12; 23; 38: second difference 4, so a = 2; 3a + b = 7, so b = 1; a + b + c = 5, so c = 2. Tn = 2n² + n + 2, and T20 = 822.
+2. First differences 3; 7; 11; … and T50 = 5 000: the 49th first difference is 4(49) − 1 = 195, so T49 = 4 805.
+3. Tn = −n² + 20n + 1: maximum at n = 10, T10 = 101; the value 52 occurs at n = 3 and n = 17.
+4. Sum from k = 1 to 20 of (4k + 3) = 20/2 (7 + 83) = 900.
+5. Sum from p = k to 60 of (3p + 2) = 5 267: 61 − k terms, first term 3k + 2, last term 182; 3k² + k − 690 = 0, so k = 15.
+6. Sum from p = 1 to k of 5·3^(p−1) = 49 205: 5(3^k − 1)/2 = 49 205, so 3^k = 19 683 = 3^9 and k = 9.
+7. 18 + 12 + 8 + …: r = 2/3, S∞ = 18/(1 − 2/3) = 54.
+8. r = (x − 1)/2 converges for −1 < x < 3.
+9. AP and GP with the same first term a, d = 3, r = 1/3, and S12 is 240 more than S∞: 6(2a + 33) = (3/2)a + 240, so a = 4.
+10. Squares joining midpoints, side 8 cm: areas 64; 32; 16; …, r = 1/2, sum of the first 6 areas = 126 cm².
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+
+// ---------- mastery ----------
+const MQ = [
+  () => { let a, b, c; do { a = pick([1, 2, 3]); b = rnd(-5, 6); c = rnd(-4, 8); } while (!b); const s = [1, 2, 3, 4].map(n => a * n * n + b * n + c); return { t: `W01 · The quadratic pattern ${seqStr(s)}; … has Tₙ = an² + bn + c. Enter b.`, ans: b }; },
+  () => { const lo = rnd(2, 9), hi = lo + rnd(10, 30); return { t: `W02 · How many terms are in Σ from k = ${lo} to ${hi}?`, ans: hi - lo + 1 }; },
+  () => { const a = rnd(2, 9), d = rnd(2, 6), n = pick([10, 20, 30]); return { t: `W02 · The arithmetic series ${a} + ${a + d} + ${a + 2 * d} + … Calculate S${sub(n)}.`, ans: n / 2 * (2 * a + (n - 1) * d) }; },
+  () => { const [p, q] = pick([[1, 2], [1, 3], [2, 3], [1, 4]]), a = q * pick([3, 6, 9]); return { t: `W03 · Calculate S∞ of ${a} + ${dcm(a * p / q)} + ${dcm(a * p * p / q / q)} + …`, ans: a / (1 - p / q) }; },
+  () => { const k = rnd(3, 9), b = pick([2, 3]); return { t: `Gr 11 · Solve for n: ${b}<sup>n − 1</sup> = ${b ** (k - 1)}.`, ans: k }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat12-w01-04') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || dcm(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Patterns, sequences and series mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat12-w01-04', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near };
+</script>
+</body>
+</html>
