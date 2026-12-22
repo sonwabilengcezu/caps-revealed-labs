@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 practice: functions and inverses</title>
+<meta name="description" content="CAPS Revealed Grade 12 Mathematics Term 1 Weeks 5–7 practice page: functions, one-to-one functions, inverses of a line and a parabola, exponential and logarithmic functions, restricted domains, vertical distance. Step-checked, new numbers every time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Mathematics · Term 1 · Weeks 5–7</div>
+  <h1>Functions and inverses</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the mirror explorer shows a function and its inverse in y = x, and you get new numbers every time.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Mirror explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Functions, one-to-one, inverses of a line and a parabola</li><li><b>Video 2</b> · Exponential and logarithmic functions</li><li><b>Video 3</b> · Restricted domains and exam-style function questions</li></ul>
+<div class="warn"><b>Method:</b> swap x and y → make y the subject → after a square root write ±, then choose the sign from the restriction → the range of f is the domain of f<sup>−1</sup>, equal signs and all. f<sup>−1</sup>(x) is not 1/f(x). y = log<sub>b</sub> x means x = b<sup>y</sup>.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Type each step and press Check. Fractions such as −3/5 are fine; a decimal comma or point both work. <b>Hint</b> gives the next idea; the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Inverses of a line and a parabola</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Exponential and logarithmic functions</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Restricted domains, exam style</h2><div id="items-v3"></div>
+<div class="card" id="explorer">
+<h3>Mirror explorer: f and f<sup>−1</sup></h3>
+<p>Choose a function. Predict first: where will the inverse lie, and does it pass the vertical line test? Then show it.</p>
+<div class="row"><label>f(x) = <select id="ef"><option value="lin">2x − 6</option><option value="par">2x²</option><option value="parR">2x², x ≥ 0</option><option value="parL">2x², x ≤ 0</option><option value="exp">2ˣ</option><option value="half">(½)ˣ</option></select></label>
+<label><input type="checkbox" id="einv"> show the reflection in y = x</label></div>
+<div class="fig" style="max-width:520px"><svg id="eg" viewBox="0 0 520 520"></svg></div>
+<p class="q" id="eout"></p>
+</div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why does the inverse of h(x) = −2x², x ≤ 0 have a minus sign inside the root <i>and</i> in front? If you can't say it, sketch h and its reflection.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: four from this topic and one Grade 11 skill. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 22-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back to your sketch and check x, y, r and the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+
+// ---------- helpers for this page ----------
+const dcm = x => String(+x.toFixed(4)).replace('-', '−').replace('.', ',');
+const lg = (b, x) => Math.log(x) / Math.log(b);
+const bs = b => b === 0.5 ? '½' : b === 1 / 3 ? '⅓' : String(b);
+const lbl = b => `log<sub>${bs(b)}</sub>`;
+const lin = (m, c) => `${m === 1 ? '' : m === -1 ? '−' : neg(m)}x${c ? (c < 0 ? ' − ' + (-c) : ' + ' + c) : ''}`;
+
+// ---------- Video 1 ----------
+mount({ id: 'q1', v: 'V 1', title: 'Inverse of a straight line', gen() {
+  const m = pick([2, 3, 4, 5, -2, -3, -4]), c = pick([-12, -8, -6, -4, 4, 6, 8, 10, 12]);
+  return { q: `f(x) = ${lin(m, c)}. Determine f<sup>−1</sup>(x) in the form f<sup>−1</sup>(x) = px + q, then check it with a point.`, steps: [
+    { kind: 'choice', label: 'First line after y = ' + lin(m, c), opts: [{ t: `x = ${lin(m, c).replace('x', 'y')}`, ok: true, m: 'Correct: swap x and y.' }, { t: `y = 1/(${lin(m, c)})`, ok: false, m: 'That is the reciprocal 1/f, not the inverse.' }, { t: `x = ${lin(-m, -c)}`, ok: false, m: 'Swap x and y; do not change any signs.' }] },
+    { label: 'p (the coefficient of x in f<sup>−1</sup>) =', ans: 1 / m, show: fr(1, m), hint: `x = ${m}y ${c < 0 ? '−' : '+'} ${Math.abs(c)}. ${c < 0 ? 'Add' : 'Subtract'} ${Math.abs(c)}, then divide by ${neg(m)}.`, errs: [{ v: m, m: 'That is the gradient of f. The inverse has gradient 1/m.' }, { v: -1 / m, m: 'Sign slip: divide by ' + neg(m) + '.' }] },
+    { label: 'q (the constant in f<sup>−1</sup>) =', ans: -c / m, show: fr(-c, m), hint: `After ${c < 0 ? 'adding' : 'subtracting'} ${Math.abs(c)}: ${m}y = x ${c < 0 ? '+' : '−'} ${Math.abs(c)}. Divide every term by ${neg(m)}.`, errs: [{ v: -c, m: 'Divide the constant by ' + neg(m) + ' too.' }, { v: c / m, m: 'Sign slip: the constant changes sign when it crosses over.' }] },
+    { label: `Check: f(2) = ${m * 2 + c}. Then f<sup>−1</sup>(${m * 2 + c}) =`, ans: 2, hint: 'Substitute into your f<sup>−1</sup>. It must give back 2.' }] };
+} });
+mount({ id: 'q2', v: 'V 1', title: 'Function, one-to-one, or neither?', gen() {
+  const B = shuffle([
+    { f: 'y = 3x − 1', a: 2 }, { f: 'y = x², x ∈ ℝ', a: 1 }, { f: 'x² + y² = 9', a: 0 }, { f: 'y = 2ˣ', a: 2 }, { f: 'y = −x², x ≤ 0', a: 2 }, { f: 'x = y²', a: 0 }, { f: 'y = 5 (a horizontal line)', a: 1 }, { f: 'y = log₃ x', a: 2 }]).slice(0, 3);
+  const opts = a => [{ t: 'not a function', ok: a === 0, m: a === 0 ? 'Correct: one x gives two y values (vertical line test fails).' : 'Every x has exactly one y here: it is a function.' }, { t: 'a function, not one-to-one', ok: a === 1, m: a === 1 ? 'Correct: a horizontal line meets it more than once.' : (a === 0 ? 'Start with the vertical line test.' : 'Every y comes from exactly one x here.') }, { t: 'a one-to-one function', ok: a === 2, m: a === 2 ? 'Correct: it passes both line tests, so its inverse is a function.' : 'Try the horizontal line test.' }];
+  return { q: 'Vertical line test: is it a function? Horizontal line test: is it one-to-one? Classify each relation.', steps: B.map(b => ({ kind: 'choice', keep: true, label: b.f, opts: opts(b.a) })) };
+} });
+mount({ id: 'q3', v: 'V 1', title: 'Inverse of a restricted parabola', gen() {
+  const a = pick([2, 3, 4, 1 / 2]), R = pick(['≥', '≤']), k = pick([1, 2, 3]), x0 = a * k * k, s = R === '≥' ? 1 : -1;
+  const A = a === 0.5 ? '½' : a;
+  return { q: `g(x) = ${A}x², x ${R} 0. Determine g<sup>−1</sup>(x), then g<sup>−1</sup>(${dcm(x0)}).`, steps: [
+    { kind: 'choice', label: 'After swapping and dividing:', opts: [{ t: `y² = x / ${A}`, ok: true, m: 'Correct.' }, { t: `y = x / ${A}`, ok: false, m: 'x = ' + A + 'y²: the y is squared.' }, { t: `y² = ${A}x`, ok: false, m: 'Divide by ' + A + ', do not multiply.' }] },
+    { kind: 'choice', label: 'g<sup>−1</sup>(x) =', opts: [{ t: `√(x / ${A}), x ≥ 0`, ok: s === 1, m: s === 1 ? 'Correct: the range of g⁻¹ is the domain of g, y ≥ 0, so choose +.' : 'The domain of g is x ≤ 0, so the outputs of g⁻¹ must be ≤ 0: choose −.' }, { t: `−√(x / ${A}), x ≥ 0`, ok: s === -1, m: s === -1 ? 'Correct: the outputs must be ≤ 0, so choose −.' : 'The domain of g is x ≥ 0, so the outputs of g⁻¹ must be ≥ 0.' }, { t: `±√(x / ${A})`, ok: false, m: 'Both signs give a relation that is not a function. Choose the sign from the restriction.' }, { t: `${lbl(2)} x`, ok: false, m: 'The log undoes an exponential, not a square (DBE 2022, 2024).' }] },
+    { label: `g<sup>−1</sup>(${dcm(x0)}) =`, ans: s * k, hint: `${dcm(x0)} / ${A} = ${k * k}. Take the root and keep the sign you chose.`, errs: [{ v: -s * k, m: 'Right size, wrong sign: check the restriction.' }] }] };
+} });
+mount({ id: 'q4', v: 'V 1', title: 'Points on f and f<sup>−1</sup>', gen() {
+  const p = rnd(-6, 9), q = rnd(-6, 9); if (p === q) return this.gen();
+  return { q: `The point (${neg(p)} ; ${neg(q)}) lies on the graph of a one-to-one function f. Which point lies on f<sup>−1</sup>? Then: is f<sup>−1</sup>(${neg(q)}) defined?`, steps: [
+    { label: 'x-coordinate of the point on f<sup>−1</sup> =', ans: q, hint: 'Reflect in y = x: (a ; b) becomes (b ; a).', errs: [{ v: p, m: 'Swap the coordinates.' }, { v: -p, m: 'Reflection in y = x swaps the coordinates; it does not change signs.' }] },
+    { label: 'y-coordinate =', ans: p, hint: 'The y-coordinate on f⁻¹ is the x-coordinate on f.' },
+    { label: `f<sup>−1</sup>(${neg(q)}) =`, ans: p, hint: `f(${neg(p)}) = ${neg(q)}, so the inverse sends ${neg(q)} back to ${neg(p)}.` }] };
+} });
+// ---------- Video 2 ----------
+mount({ id: 'q5', v: 'V 2', title: 'Log ⟺ exponent', gen() {
+  const b = pick([2, 3, 4, 5, 10]), k = pick([2, 3, 4, -1, -2, 0]), x = b ** k, m = pick([2, 3]), y = rnd(2, 5);
+  return { q: 'Use the definition y = log<sub>b</sub> x ⟺ x = b<sup>y</sup>. No calculator needed.', steps: [
+    { label: `${lbl(b)} ${x < 1 && x > 0 ? fr(1, b ** -k) : x} =`, ans: k, hint: `${b} to what power gives ${x < 1 && x > 0 ? fr(1, b ** -k) : x}?`, errs: [{ v: x / b, m: 'Not a division: the log is the exponent.' }] },
+    { label: `If ${lbl(m)} x = ${y}, then x =`, ans: m ** y, hint: `Write it in exponential form: x = ${m}<sup>${y}</sup>.`, errs: [{ v: m * y, m: 'x = ' + m + '<sup>' + y + '</sup>, not ' + m + ' × ' + y + '.' }, { v: y ** m, m: 'Base ' + m + ', exponent ' + y + '.' }] },
+    { label: `${lbl(b)} 1 =`, ans: 0, hint: 'Any positive base to the power 0 is 1. Every log graph passes through (1 ; 0).' }] };
+} });
+mount({ id: 'q6', v: 'V 2', title: 'The base from a point', gen() {
+  const [aP, aQ] = pick([[3, 2], [2, 3], [5, 2], [4, 3], [1, 2], [1, 3], [3, 1], [5, 1]]), k = pick([2, 3, -1]); const a = aP / aQ;
+  const Y = k > 0 ? [aP ** k, aQ ** k] : [aQ, aP];
+  return { q: `f(x) = a<sup>x</sup> passes through (${neg(k)} ; ${fr(Y[0], Y[1])}). Find a, then f<sup>−1</sup>(${fr(aP * aP, aQ * aQ)}).`, steps: [
+    { label: 'a =', ans: a, show: fr(aP, aQ), hint: `Substitute: ${fr(Y[0], Y[1])} = a<sup>${k}</sup>. ${k > 0 ? 'Take the ' + (k === 2 ? 'square' : 'cube') + ' root; the base must be positive.' : 'a⁻¹ = 1/a: turn the fraction upside down.'}`, errs: [{ v: -a, m: 'The base of an exponential is positive: reject the negative root.' }, { v: 1 / a, m: 'Upside down.' }] },
+    { label: `f<sup>−1</sup>(${fr(aP * aP, aQ * aQ)}) = log<sub>a</sub>(${fr(aP * aP, aQ * aQ)}) =`, ans: 2, hint: `a to what power gives ${fr(aP * aP, aQ * aQ)}?` }] };
+} });
+mount({ id: 'q7', v: 'V 2', title: 'Where is the log negative?', gen() {
+  const b = pick([2, 3, 1.5, 0.5, 1 / 3]), inc = b > 1, want = pick(['< 0', '> 0', '≤ 0', '≥ 0']);
+  const neg_ = (want[0] === '<' || want[0] === '≤') ? inc : !inc, eq = want.includes('=');
+  const corr = neg_ ? `0 < x ${eq ? '≤' : '<'} 1` : `x ${eq ? '≥' : '>'} 1`;
+  const all = shuffle(['0 < x < 1', '0 < x ≤ 1', 'x > 1', 'x ≥ 1', 'x < 1']);
+  return { q: `h(x) = ${lbl(b)} x. For which values of x is h(x) ${want}? Sketch it first: through (1 ; 0), asymptote x = 0, ${inc ? 'increasing' : 'decreasing'}.`, steps: [
+    { kind: 'choice', keep: true, label: `h(x) ${want} for`, opts: all.map(o => ({ t: o, ok: o === corr, m: o === corr ? 'Correct.' : o === 'x < 1' ? 'The log is not defined for x ≤ 0: start at 0, open.' : 'Check the shape (increasing for b > 1, decreasing for 0 < b < 1) and whether 1 is included.' })) }] };
+} });
+mount({ id: 'q8', v: 'V 2', title: 'Domain of the inverse of a restricted exponential', gen() {
+  const b = pick([2, 3, 4, 5]), k = pick([1, 2, 3]), R = pick(['≤', '<']);
+  return { q: `f(x) = ${b}<sup>x</sup>, x ${R} ${k}. Write down the domain of f<sup>−1</sup>.`, steps: [
+    { label: 'Largest value of f (the right-hand end of its range) =', ans: b ** k, hint: `f(${k}) = ${b}<sup>${k}</sup>.`, errs: [{ v: b * k, m: b + '<sup>' + k + '</sup> is not ' + b + ' × ' + k + '.' }] },
+    { kind: 'choice', label: 'Domain of f<sup>−1</sup>:', opts: [{ t: 'x > 0', ok: false, m: 'The habit answer. The restriction on f restricts f⁻¹ too (DBE 2023).' }, { t: `0 < x < ${b ** k}`, ok: R === '<', m: R === '<' ? 'Correct.' : `f(${k}) = ${b ** k} is reached (x ≤ ${k}): include it.` }, { t: `0 < x ≤ ${b ** k}`, ok: R === '≤', m: R === '≤' ? 'Correct: the range of f becomes the domain of f⁻¹.' : `x < ${k} is strict, so ${b ** k} is never reached.` }, { t: `0 ≤ x ≤ ${b ** k}`, ok: false, m: 'The asymptote y = 0 is never reached: 0 is excluded.' }] }] };
+} });
+// ---------- Video 3 ----------
+mount({ id: 'q9', v: 'V 3', title: 'Where does the minus go?', gen() {
+  const a = pick([2, 3, 4]), sa = pick([1, -1]), R = pick(['≤', '≥']);
+  const dom = R === '≤' ? -1 : 1, rng = sa * (R === '≤' ? 1 : 1); // range sign of h: sa (since x² ≥ 0)
+  const inside = sa > 0 ? 'x' : '−x', front = dom < 0 ? '−' : '';
+  const k = pick([1, 2]), x0 = sa * a * k * k;
+  const A = sa > 0 ? `${a}` : `−${a}`;
+  const corr = `${front}√(${inside} / ${a})`;
+  const cand = shuffle([...new Set([corr, `√(${sa > 0 ? '−x' : 'x'} / ${a})`, `−√(${sa > 0 ? '−x' : 'x'} / ${a})`, `${front === '−' ? '' : '−'}√(${inside} / ${a})`])]);
+  return { q: `h(x) = ${A}x², x ${R} 0. Determine h<sup>−1</sup>(x). The domain of h<sup>−1</sup> (the range of h) decides the sign inside the root; the range of h<sup>−1</sup> (the domain of h) decides the sign in front.`, steps: [
+    { kind: 'choice', keep: true, label: 'Domain of h<sup>−1</sup>:', opts: [{ t: 'x ≥ 0', ok: sa > 0, m: sa > 0 ? 'Correct: the parabola opens up from the origin.' : 'h opens downwards: its outputs are ≤ 0.' }, { t: 'x ≤ 0', ok: sa < 0, m: sa < 0 ? 'Correct: h opens downwards, its outputs are ≤ 0.' : 'h opens upwards: its outputs are ≥ 0.' }] },
+    { kind: 'choice', keep: true, label: 'h<sup>−1</sup>(x) =', opts: cand.map(c => ({ t: c, ok: c === corr, m: c === corr ? 'Correct: inside from the domain, in front from the range.' : 'Check both signs: the inside must be ≥ 0 on the domain of h⁻¹, and the outputs must match the domain of h.' })) },
+    { label: `h<sup>−1</sup>(${neg(x0)}) =`, ans: dom * k, hint: `Substitute x = ${neg(x0)} into your answer.`, errs: [{ v: -dom * k, m: 'Size right, sign wrong.' }] }] };
+} });
+mount({ id: 'q10', v: 'V 3', title: 'Where f meets f<sup>−1</sup>', gen() {
+  const m = pick([2, 3, 4, 5]), c = pick([-12, -10, -9, -8, -6, -4, 4, 6, 8, 9, 12]), x = -c / (m - 1);
+  return { q: `f(x) = ${lin(m, c)}. Determine the point where f and f<sup>−1</sup> intersect. (f is increasing.)`, steps: [
+    { kind: 'choice', label: 'Method', opts: [{ t: `solve ${lin(m, c)} = x`, ok: true, m: 'Correct: an increasing function meets its inverse on y = x.' }, { t: 'find the x- and y-intercepts', ok: false, m: 'The intercepts are not the meeting point (DBE 2022).' }, { t: `solve ${lin(m, c)} = 0`, ok: false, m: 'That is the x-intercept of f.' }] },
+    { label: 'x =', ans: x, show: fr(-c, m - 1), hint: `${m}x − x = ${neg(-c)}.`, errs: [{ v: -c / m, m: 'That solves f(x) = 0.' }] },
+    { label: 'y =', ans: x, show: fr(-c, m - 1), hint: 'On y = x, y equals x.' }] };
+} });
+mount({ id: 'q11', v: 'V 3', title: 'Vertical distance between f and f<sup>−1</sup>', gen() {
+  const b = pick([2, 3]), j = pick([1, 2]), x = b ** j, R = pick([true, false]);
+  const up = b ** x, lo = j;
+  return { q: `f(x) = ${b}<sup>x</sup> and g(x) = ${lbl(b)} x. Determine the vertical distance between the graphs at x = ${x}.`, steps: [
+    { label: `f(${x}) =`, ans: up, hint: `${b}<sup>${x}</sup>.` },
+    { label: `g(${x}) =`, ans: lo, hint: `${b} to what power gives ${x}?` },
+    { label: 'Vertical distance =', ans: up - lo, hint: 'Upper y minus lower y, at the same x. Never negative.', errs: [{ v: lo - up, m: 'A distance is never negative: upper minus lower.' }] }] };
+} });
+mount({ id: 'q12', v: 'V 3', title: 'Exam style: restricted exponential, full answer', gen() {
+  const b = pick([4, 16]), r = Math.sqrt(b), L = lg(b, 0.5);
+  return { q: `g(x) = ${b}<sup>x</sup>, x ≤ 1. Write down the domain of g<sup>−1</sup>, and determine the vertical distance between g and g<sup>−1</sup> at x = ½.`, steps: [
+    { label: 'Right-hand end of the domain of g<sup>−1</sup> =', ans: b, hint: 'g(1).' },
+    { label: 'g(½) =', ans: r, hint: `${b}<sup>½</sup> = √${b}.` },
+    { label: `g<sup>−1</sup>(½) = ${lbl(b)} ½ =`, ans: L, show: fr(-1, b === 4 ? 2 : 4), hint: `${b}<sup>y</sup> = ½: ½ = 2<sup>−1</sup> and ${b} = 2<sup>${b === 4 ? 2 : 4}</sup>.` },
+
+    { label: 'Vertical distance =', ans: r - lg(b, 0.5), hint: 'Upper minus lower: g(½) − g⁻¹(½).' }] };
+} });
+
+// ---------- explorer ----------
+const EXF = { lin: { f: x => 2 * x - 6, d: [-8, 8], t: 'f(x) = 2x − 6 is one-to-one: its reflection is the function f⁻¹(x) = ½x + 3. They meet on y = x at (6 ; 6).' },
+  par: { f: x => 2 * x * x, d: [-2, 2], t: 'f(x) = 2x² is not one-to-one: its reflection fails the vertical line test, so it is not a function. Restrict the domain first.' },
+  parR: { f: x => 2 * x * x, d: [0, 2], t: 'Restricted to x ≥ 0: the reflection is the function y = √(x/2), x ≥ 0.' },
+  parL: { f: x => 2 * x * x, d: [-2, 0], t: 'Restricted to x ≤ 0: the reflection is y = −√(x/2), x ≥ 0. The minus in front comes from the domain of f.' },
+  exp: { f: x => 2 ** x, d: [-8, 3], t: 'y = 2ˣ reflects to y = log₂ x: the asymptote y = 0 becomes x = 0, the point (0 ; 1) becomes (1 ; 0).' },
+  half: { f: x => 0.5 ** x, d: [-3, 8], t: 'y = (½)ˣ reflects to y = log<sub>½</sub> x: decreasing, through (1 ; 0), negative for x > 1.' } };
+function drawEx() {
+  const F = EXF[$('#ef').value], sh = $('#einv').checked, S = 26, O = 260, P = (x, y) => `${O + x * S},${O - y * S}`;
+  let h = '';
+  for (let i = -9; i <= 9; i++) h += `<line x1="${O + i * S}" y1="20" x2="${O + i * S}" y2="500" stroke="#e6e9ef"/><line x1="20" y1="${O + i * S}" x2="500" y2="${O + i * S}" stroke="#e6e9ef"/>`;
+  h += `<line x1="20" y1="${O}" x2="500" y2="${O}" stroke="#13203a" stroke-width="2"/><line x1="${O}" y1="20" x2="${O}" y2="500" stroke="#13203a" stroke-width="2"/><text x="502" y="${O - 6}" font-size="14" text-anchor="end">x</text><text x="${O + 8}" y="32" font-size="14">y</text>`;
+  h += `<line x1="${O - 9 * S}" y1="${O + 9 * S}" x2="${O + 9 * S}" y2="${O - 9 * S}" stroke="#7a4cc4" stroke-dasharray="6 5" stroke-width="2"/><text x="470" y="40" font-size="14" fill="#7a4cc4">y = x</text>`;
+  const pts = []; for (let i = 0; i <= 200; i++) { const x = F.d[0] + (F.d[1] - F.d[0]) * i / 200, y = F.f(x); if (Math.abs(y) <= 9.2 && Math.abs(x) <= 9.2) pts.push([x, y]); }
+  h += `<polyline fill="none" stroke="#1f6fb2" stroke-width="3" points="${pts.map(p => P(p[0], p[1])).join(' ')}"/>`;
+  if (sh) h += `<polyline fill="none" stroke="#1d8a4e" stroke-width="3" points="${pts.map(p => P(p[1], p[0])).join(' ')}"/>`;
+  $('#eg').innerHTML = h; $('#eout').innerHTML = sh ? F.t : 'Blue: f. Tick the box to reflect it in y = x (green).';
+}
+$('#ef').onchange = drawEx; $('#einv').onchange = drawEx; drawEx();
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 1 Weeks 5-7: functions and inverses (one-to-one functions, inverses of y = ax + q and y = ax², the exponential y = b^x and its inverse y = log_b x, restricted domains, the point where f meets its inverse, vertical distance between graphs).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me: swap x and y, then make y the subject; after a square root write ±, then choose the sign from the restriction; state the domain of the inverse as the range of f, with the correct < or ≤; write f⁻¹(x), never confuse it with 1/f(x); use y = log_b x ⟺ x = b^y; give a meeting point as a point (x ; y); give a vertical distance as upper y minus lower y at the same x.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. f(x) = 2x − 6: f⁻¹(x) = ½x + 3; f and f⁻¹ meet at (6 ; 6).
+2. f(x) = −4x + 8: f⁻¹(x) = −¼x + 2; on y = x: x = 8/5 = 1,6, point (1,6 ; 1,6).
+3. g(x) = 2x², x ≥ 0: g⁻¹(x) = √(x/2), x ≥ 0. h(x) = ½x², x ≤ 0: h⁻¹(x) = −√(2x), x ≥ 0.
+4. h(x) = −2x², x ≤ 0: h⁻¹(x) = −√(−x/2), x ≤ 0; check h(−1) = −2 and h⁻¹(−2) = −1.
+5. f(x) = aˣ through (2 ; 9/4): a = 3/2 (base positive), f⁻¹(x) = log_{3/2} x; f⁻¹(x) ≤ 0 for 0 < x ≤ 1.
+6. f(x) = 3ˣ, x ≤ 2: domain of f⁻¹ is 0 < x ≤ 9.
+7. f(x) = 2ˣ and g(x) = log₂ x at x = 4: vertical distance 16 − 2 = 14.
+8. g(x) = 4ˣ, x ≤ 1: domain of g⁻¹ is 0 < x ≤ 4; at x = ½: g(½) = 2, log₄ ½ = −½, distance 2,50.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+
+// ---------- mastery ----------
+const MQ = [
+  () => { const m = pick([2, 3, 4, 5]), c = pick([-8, -6, 4, 10]); return { t: `W05 · f(x) = ${lin(m, c)}. Give the constant term q of f⁻¹(x) = px + q.`, ans: -c / m, show: fr(-c, m) }; },
+  () => { const b = pick([2, 3, 5]), k = pick([2, 3, 4]); return { t: `W06 · Calculate ${lbl(b)} ${b ** k}.`, ans: k }; },
+  () => { const b = pick([2, 3, 5]), k = pick([2, 3]); return { t: `W06 · f(x) = ${b}<sup>x</sup>, x ≤ ${k}. The domain of f⁻¹ is 0 < x ≤ … Enter the number.`, ans: b ** k }; },
+  () => { const j = pick([1, 2, 3]), x = 2 ** j; return { t: `W07 · Vertical distance between y = 2<sup>x</sup> and y = log₂ x at x = ${x}?`, ans: 2 ** x - j }; },
+  () => { const b = pick([2, 3]), k = rnd(3, 6); return { t: `Gr 11 · Solve for x: ${b}<sup>x</sup> = ${b ** k}.`, ans: k }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat12-w05-07') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || dcm(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Functions and inverses mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat12-w05-07', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near };
+</script>
+</body>
+</html>
