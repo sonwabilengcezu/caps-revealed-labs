@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 Weeks 4–5 practice: vertical projectile motion</title>
+<meta name="description" content="CAPS Revealed Grade 12 Physical Sciences Term 1 Weeks 4–5 practice page: vertical projectile motion, equations of motion, graphs, bounces, two objects, and measuring g with a phone. Step-checked: number, unit and direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Physical Sciences · Term 1 · Weeks 4–5</div>
+  <h1>Vertical projectile motion</h1>
+  <p>Watched a video? Now do the work. Every line you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Projectile explorer</a><a href="#phonelab">Phone lab</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for these weeks. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Projectiles: one acceleration, one set of equations</li>
+<li><b>Video 2</b> · Graphs of vertical projectile motion</li>
+<li><b>Video 3</b> · Two objects, and finding g yourself</li>
+</ul>
+<div class="warn"><b>House rules:</b> write the sign convention first (here: <b>upwards is positive</b>) and never change it. g = 9,8 m·s⁻² downwards, all the time, also at the top. One set of equations for the whole flight of one object: v<sub>f</sub> = v<sub>i</sub> + aΔt, Δy = v<sub>i</sub>Δt + ½aΔt², v<sub>f</sub>² = v<sub>i</sub>² + 2aΔy, Δy = ½(v<sub>i</sub> + v<sub>f</sub>)Δt. Give every velocity and displacement as a size with a unit and a direction in words.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line: the size, the unit and, for vectors, the direction. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · One acceleration, one set of equations</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Graphs, and the bounce</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Two objects, and measuring g</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Projectile explorer</h2>
+<p class="sub">Predict first: how long to the top, how high, and when does it land? Then set the sliders and check. Upwards is positive. The explorer checks your working; it does not replace it.</p>
+<div class="card">
+<div class="row" style="gap:16px">
+<label>v<sub>i</sub> <input type="range" id="exV" min="-20" max="25" step="1" value="14"> <b id="exVv">14</b> m·s⁻¹ (+ = up)</label>
+<label>launch height <input type="range" id="exH" min="0" max="50" step="1" value="0"> <b id="exHv">0</b> m</label>
+</div>
+<div id="exFig" class="fig" style="max-width:620px"></div>
+<div id="exOut" style="margin-top:10px;font-size:17px"></div>
+</div>
+</section>
+
+<section id="phonelab">
+<h2>Phone lab: measure g yourself</h2>
+<div class="card">
+<ol>
+<li>Install the free app <b>phyphox</b> (RWTH Aachen University). Open <b>Acoustic Stopwatch</b>.</li>
+<li>Measure a drop height of 1,00 m to 2,00 m with a tape measure: from the bottom of the ball to the floor.</li>
+<li>Hold the ball at that height. Clap (the stopwatch starts) and let go at the same moment. The bang of the landing stops it. Practise the timing.</li>
+<li>Record five times and take the mean. Then g = 2Δy ÷ Δt².</li>
+<li>Compare with 9,8 m·s⁻². Name two reasons why yours differs (reaction time at the start, air resistance, the measured height).</li>
+</ol>
+<div class="row"><label>Δy (m) <input class="num" id="plH" type="text" value="1,50"></label><label>mean Δt (s) <input class="num" id="plT" type="text" value="0,556"></label><button class="go small" id="plGo">Calculate g</button></div>
+<p id="plOut" class="q"></p>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> In one sentence: why is the acceleration 9,8 m·s⁻² downwards at the very top, where the velocity is zero? If you can't say it, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from these weeks, two from Grade 10 and 11. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations and the prescribed experiment</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/projectile-motion" target="_blank" rel="noopener">Projectile Motion</a> (PhET, CC-BY): set the cannon angle to 90° and compare the time up with the time down.</li>
+<li>The projectile explorer and the phone lab on this page.</li>
+<li><b>Prescribed experiment:</b> investigate the motion of a falling body and determine g from the gradient of the velocity-time graph: ticker timer and tape (a dot every 0,02 s), or the phone lab above.</li>
+</ul>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 22-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const G = 9.8;
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => +(a + st * Math.floor(Math.random() * (Math.floor((b - a) / st + 1e-9) + 1))).toFixed(3);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const f1 = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+const f2 = f1;
+const c = x => String(x).replace('.', ',');
+const UNITS = ['', 'm', 's', 'm·s⁻¹', 'm·s⁻²', 'J', 'N', 'kg'];
+const DIRS = ['', 'upwards', 'downwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseFloat(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit && !(st.alt || []).includes(u)) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'this quantity has no unit' : 'this quantity is measured in ' + st.unit + (st.alt ? ' (or ' + st.alt.filter(x => x !== st.unit).join(', ') + ')' : '')}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. Velocity, displacement and acceleration are vectors: give the direction in words.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+
+// ---------- drawings ----------
+function towerFig(h, label, vi) { // h: launch height (m), vi (+ up)
+  const H = 180, y0 = H, yl = h ? 100 : H;
+  let s = `<svg viewBox="0 0 520 210"><rect x="0" y="${y0}" width="520" height="30" fill="#e9e4d6"/><line x1="0" y1="${y0}" x2="520" y2="${y0}" stroke="#8a7f66" stroke-width="3"/>`;
+  if (h) s += `<rect x="150" y="${yl}" width="90" height="${y0 - yl}" fill="#b8a98a"/><line x1="120" y1="${yl}" x2="120" y2="${y0}" stroke="#5b667a"/><text x="112" y="${(yl + y0) / 2 + 5}" text-anchor="end" font-size="14" fill="#5b667a" font-family="Inter">${c(h)} m</text>`;
+  const bx = h ? 226 : 280, by = (h ? yl : y0) - 14; s += `<circle cx="${bx}" cy="${by}" r="12" fill="#1f6fb2"/>`;
+  if (vi) { const d = vi > 0 ? -1 : 1; s += `<line x1="${bx + 26}" y1="${by}" x2="${bx + 26}" y2="${by + d * 50}" stroke="#c0392b" stroke-width="4"/><polygon points="${bx + 26},${by + d * 62} ${bx + 18},${by + d * 50} ${bx + 34},${by + d * 50}" fill="#c0392b"/><text x="${bx + 40}" y="${by + d * 30}" font-size="15" fill="#c0392b" font-weight="700" font-family="Inter">${c(Math.abs(vi))} m·s⁻¹ ${vi > 0 ? 'up' : 'down'}</text>`; }
+  return s + `<text x="10" y="18" font-size="14" fill="#7a4cc4" font-family="Inter">${label || 'upwards is positive ↑'}</text></svg>`;
+}
+// ---------- Video 1 ----------
+mount({ id: 'd1', v: 'V 1', title: 'Time to the top, and the maximum height', gen() {
+  const vi = rnd(8, 25), t = vi / G, h = vi * vi / (2 * G);
+  return { fig: towerFig(0, '', vi), q: `A ball is thrown straight up from the ground at <b>${vi} m·s⁻¹</b>. Upwards is positive. Calculate the time to reach the highest point, then the maximum height.`,
+    steps: [{ label: 'At the top v<sub>f</sub> = 0. v<sub>f</sub> = v<sub>i</sub> + aΔt gives Δt =', ans: t, unit: 's', errs: [{ v: 2 * t, m: 'That is the time up and down. At the top v<sub>f</sub> = 0: that is only the way up.' }], hint: `0 = ${vi} + (−9,8)Δt.` },
+      { label: 'v<sub>f</sub>² = v<sub>i</sub>² + 2aΔy gives Δy =', ans: h, unit: 'm', dir: 'upwards', errs: [{ v: vi * vi / G, m: 'Divide by 2 × 9,8 = 19,6.' }, { v: -h, m: 'Give the size and say the direction in words.' }], hint: `0 = ${vi}² + 2(−9,8)Δy.` }] };
+} });
+mount({ id: 'd2', v: 'V 1', title: 'Symmetry: back to the launch point', gen() {
+  const vi = rnd(6, 22);
+  return { q: `A ball is thrown straight up at <b>${vi} m·s⁻¹</b> and caught at the same height. Upwards is positive. Calculate the total time in the air and the velocity when it is caught.`,
+    steps: [{ label: 'Total time Δt =', ans: 2 * vi / G, unit: 's', errs: [{ v: vi / G, m: 'That is the time to the top. The way down takes as long again.' }], hint: 'Up and down take the same time. Or: Δy = 0 in Δy = v<sub>i</sub>Δt + ½aΔt².' },
+      { label: 'Velocity when caught: v<sub>f</sub> =', ans: vi, unit: 'm·s⁻¹', dir: 'downwards', errs: [{ v: 0, m: 'v<sub>f</sub> = 0 only at the top.' }], hint: 'Same speed as the throw, opposite direction. Check: v<sub>f</sub> = v<sub>i</sub> + aΔt with the total time.' }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Thrown up from a cliff', gen() {
+  const vi = rnd(5, 12), H = rnd(15, 40, 5), vf = Math.sqrt(vi * vi + 2 * G * H), t = (vi + vf) / G;
+  return { fig: towerFig(H, '', vi), q: `A stone is thrown straight up at <b>${vi} m·s⁻¹</b> from the edge of a cliff <b>${H} m</b> above the sea. Upwards is positive. Calculate the velocity when it hits the water, then the time of the whole flight.`,
+    steps: [{ label: 'Δy = ' + '−' + H + ' m. v<sub>f</sub>² = v<sub>i</sub>² + 2aΔy gives v<sub>f</sub> =', ans: vf, unit: 'm·s⁻¹', dir: 'downwards', errs: [{ v: Math.sqrt(Math.abs(vi * vi - 2 * G * H)), m: 'Sign slip: a = −9,8 and Δy = −' + H + ' m, so 2aΔy is positive.' }, { v: Math.sqrt(2 * G * H), m: 'v<sub>i</sub> is not zero: it was thrown up at ' + vi + ' m·s⁻¹.' }], hint: `v<sub>f</sub>² = ${vi}² + 2(−9,8)(−${H}).` },
+      { label: 'v<sub>f</sub> = v<sub>i</sub> + aΔt with v<sub>f</sub> negative gives Δt =', ans: t, unit: 's', errs: [{ v: (vf - vi) / G, m: 'v<sub>f</sub> is downwards: substitute it as a negative number.' }], hint: `−${f1(vf)} = ${vi} + (−9,8)Δt.` }] };
+} });
+mount({ id: 'd4', v: 'V 1', title: 'Thrown down from a balcony', gen() {
+  const vi = rnd(2, 8), h = rnd(8, 25), vf = Math.sqrt(vi * vi + 2 * G * h);
+  return { fig: towerFig(h, '', -vi), q: `A ball is thrown straight down at <b>${vi} m·s⁻¹</b> from a balcony <b>${h} m</b> above the ground. Upwards is positive. Calculate the velocity with which it hits the ground.`,
+    steps: [{ label: 'v<sub>i</sub> = −' + vi + ' m·s⁻¹, Δy = −' + h + ' m. v<sub>f</sub> =', ans: vf, unit: 'm·s⁻¹', dir: 'downwards', errs: [{ v: Math.sqrt(2 * G * h), m: 'Include v<sub>i</sub>: it was thrown, not dropped.' }], hint: `v<sub>f</sub>² = (−${vi})² + 2(−9,8)(−${h}).` }] };
+} });
+const MCQ1 = [
+  { q: 'At the highest point of a vertical throw, the acceleration is…', a: ['9,8 m·s⁻² downwards', 'zero', '9,8 m·s⁻² upwards'], c: 0, m: 'The only force, the gravitational force, does not switch off at the top. v = 0 for an instant; a = g.' },
+  { q: 'Which definition earns the mark?', a: ['A projectile is an object upon which the only force acting is the force of gravity.', 'A projectile is an object thrown into the air.', 'A projectile is an object moving with constant velocity.'], c: 0, m: 'Examination Guidelines wording: the key words are "only force" and "force of gravity".' },
+  { q: 'Free fall is…', a: ['motion in which the only force acting is the gravitational force', 'motion with no forces', 'motion downwards only'], c: 0, m: 'A ball thrown upwards is in free fall too, on the way up.' },
+  { q: 'Upwards positive. A ball on its way down has…', a: ['negative velocity and negative acceleration', 'negative velocity and positive acceleration', 'positive velocity and negative acceleration'], c: 0, m: 'Both point down. On the way up, v is positive and a is still negative.' }];
+mount({ id: 'd5', v: 'V 1', title: 'Projectiles: the ideas', gen() { return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: mcqItem(MCQ1, 3) }; } });
+// ---------- Video 2 ----------
+mount({ id: 'd6', v: 'V 2', title: 'The bounce: each stage its own values', gen() {
+  const m = pick([0.1, 0.2, 0.25, 0.4, 0.5]), h1 = rnd(1.2, 3, 0.1), h2 = +(h1 * pick([0.5, 0.6, 0.7, 0.8])).toFixed(2), v1 = Math.sqrt(2 * G * h1), v2 = Math.sqrt(2 * G * h2), dK = 0.5 * m * (v1 * v1 - v2 * v2);
+  return { q: `A <b>${c(m)} kg</b> ball is dropped from <b>${c(h1)} m</b>. It bounces and rises to <b>${c(h2)} m</b>. Upwards is positive. Calculate the impact velocity, the rebound velocity and the kinetic energy lost in the bounce.`,
+    steps: [{ label: 'Stage 1 (the fall): v<sub>f</sub> =', ans: v1, unit: 'm·s⁻¹', dir: 'downwards', errs: [{ v: 2 * G * h1, m: 'That is v<sub>f</sub>². Take the square root.' }], hint: `v<sub>f</sub>² = 0 + 2(−9,8)(−${c(h1)}).` },
+      { label: 'Stage 2 (the rise): v<sub>i</sub> =', ans: v2, unit: 'm·s⁻¹', dir: 'upwards', errs: [{ v: v1, m: 'That is the impact speed. The rebound is a new stage: at its top v<sub>f</sub> = 0, Δy = +' + c(h2) + ' m.' }], hint: `0 = v<sub>i</sub>² + 2(−9,8)(${c(h2)}).` },
+      { label: 'Kinetic energy lost = ½mv<sub>impact</sub>² − ½mv<sub>rebound</sub>² =', ans: dK, unit: 'J', errs: [{ v: 0.5 * m * (v1 - v2) ** 2, m: 'Square each speed first, then subtract.' }], hint: 'Use the impact and rebound speeds, not the launch speed. Check: mg × (height lost).' }] };
+} });
+mount({ id: 'd7', v: 'V 2', title: 'Read the velocity-time graph', gen() {
+  const vi = rnd(8, 20), t1 = Math.round(vi / G * 100) / 100, W = 440, tmax = 2 * t1, X = t => 50 + t / tmax * W, Y = v => 110 - v / vi * 80;
+  const fig = `<svg viewBox="0 0 520 220"><line x1="50" y1="10" x2="50" y2="210" stroke="#13203a"/><line x1="50" y1="110" x2="505" y2="110" stroke="#13203a"/><text x="500" y="128" font-size="13" text-anchor="end" font-family="Inter">t (s)</text><text x="56" y="20" font-size="13" font-family="Inter">v (m·s⁻¹)</text>
+    <line x1="${X(0)}" y1="${Y(vi)}" x2="${X(tmax)}" y2="${Y(-vi)}" stroke="#1f6fb2" stroke-width="3"/><text x="44" y="${Y(vi) + 5}" text-anchor="end" font-size="13" fill="#1f6fb2" font-family="Inter">${vi}</text><circle cx="${X(t1)}" cy="110" r="5" fill="#c0392b"/><text x="${X(t1)}" y="128" text-anchor="middle" font-size="13" fill="#c0392b" font-family="Inter">${c(t1.toFixed(2))}</text></svg>`;
+  return { fig, q: 'The graph shows the velocity of a ball thrown straight up (upwards positive). Use it to find the acceleration and the maximum height.',
+    steps: [{ label: 'Gradient = acceleration =', ans: vi / t1, unit: 'm·s⁻²', dir: 'downwards', errs: [{ v: t1 / vi, m: 'Gradient = Δv ÷ Δt, not Δt ÷ Δv.' }], hint: `(0 − ${vi}) ÷ (${c(t1.toFixed(2))} − 0).` },
+      { label: 'Area under the graph from 0 to the top = Δy =', ans: 0.5 * vi * t1, unit: 'm', dir: 'upwards', errs: [{ v: vi * t1, m: 'The area is a triangle: ½ × base × height.' }], hint: 'Displacement = area between the line and the time axis.' }] };
+} });
+mount({ id: 'd8', v: 'V 2', title: 'Displacement or distance?', gen() {
+  const vi = rnd(10, 20), T = 2 * vi / G, t = +(rnd(55, 90) / 100 * T).toFixed(1), dy = vi * t - 0.5 * G * t * t, hm = vi * vi / (2 * G); if (t <= vi / G || dy <= 0.3) return this.gen();
+  return { q: `A ball is thrown straight up from the ground at <b>${vi} m·s⁻¹</b>. Upwards is positive. After <b>${c(t)} s</b> (it is already on the way down), find its displacement and the distance it has travelled.`,
+    steps: [{ label: 'Δy = v<sub>i</sub>Δt + ½aΔt² =', ans: dy, unit: 'm', dir: 'upwards', errs: [{ v: vi * t + 0.5 * G * t * t, m: 'a = −9,8: the second term is subtracted.' }], hint: `${vi}(${c(t)}) + ½(−9,8)(${c(t)})².` },
+      { label: 'Maximum height first: Δy<sub>max</sub> =', ans: hm, unit: 'm', dir: 'upwards', hint: 'v<sub>f</sub> = 0 at the top: v<sub>f</sub>² = v<sub>i</sub>² + 2aΔy.' },
+      { label: 'Distance travelled = up + down =', ans: 2 * hm - dy, unit: 'm', errs: [{ v: dy, m: 'That is the displacement. Distance counts the way up and the part of the way down.' }], hint: `${f1(hm)} up, then ${f1(hm)} − ${f1(dy)} down.` }] };
+} });
+const MCQ2 = [
+  { q: 'The velocity-time graph of a projectile is…', a: ['a straight line with gradient g', 'a parabola', 'a curve that is flat at the top'], c: 0, m: 'v<sub>f</sub> = v<sub>i</sub> + aΔt is linear in t. The position-time graph is the parabola.' },
+  { q: 'The acceleration-time graph of a ball thrown up and caught is…', a: ['a horizontal line at −9,8 m·s⁻² (upwards positive)', 'zero at the top', 'a line that changes sign at the top'], c: 0, m: 'g never changes.' },
+  { q: 'Two projectiles drawn on one velocity-time graph give…', a: ['parallel lines', 'lines that cross at the top', 'lines with different gradients'], c: 0, m: 'Same g, same gradient (2024 report).' },
+  { q: 'If downwards is chosen as positive, the velocity-time line of a ball thrown up…', a: ['starts negative and rises', 'starts positive and falls', 'is unchanged'], c: 0, m: 'Every graph flips upside down. Read the sign convention before the graph.' }];
+mount({ id: 'd9', v: 'V 2', title: 'Graphs: the ideas', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ2, 3) }; } });
+// ---------- Video 3 ----------
+mount({ id: 'd10', v: 'V 3', title: 'Two balls: where do they meet?', gen() {
+  const vA = rnd(10, 25), H = rnd(20, 60, 5), t = H / vA, y = H - 0.5 * G * t * t; if (y <= 1 || t > vA / G * 1.6) return this.gen();
+  return { q: `Ball A is thrown straight up from the ground at <b>${vA} m·s⁻¹</b>. At the same instant ball B is dropped from <b>${H} m</b> directly above it. Upwards is positive. When and how high above the ground do they meet?`,
+    steps: [{ label: 'One equation per ball; A rises v<sub>A</sub>t − 4,9t², B drops 4,9t²; together = ' + H + ' m. t =', ans: t, unit: 's', errs: [{ v: Math.sqrt(H / G), m: 'Write both equations: the squared terms cancel.' }], hint: `${vA}t − 4,9t² + 4,9t² = ${H}.` },
+      { label: 'Height above the ground where they meet =', ans: y, unit: 'm', errs: [{ v: 0.5 * G * t * t, m: 'That is how far B dropped. Subtract it from ' + H + ' m.' }], hint: `${H} − 4,9(${f1(t)})².` }] };
+} });
+mount({ id: 'd11', v: 'V 3', title: 'Height above the ground', gen() {
+  const h0 = rnd(1, 20, 0.5), vi = rnd(6, 18), dy = vi * vi / (2 * G);
+  return { fig: towerFig(h0, '', vi), q: `A ball is thrown straight up at <b>${vi} m·s⁻¹</b> from a platform <b>${c(h0)} m</b> above the ground. How high above the ground is its highest point?`,
+    steps: [{ label: 'Displacement from the platform to the top: Δy =', ans: dy, unit: 'm', dir: 'upwards', hint: 'v<sub>f</sub> = 0 at the top.' },
+      { label: 'Height above the ground = launch height + Δy =', ans: h0 + dy, unit: 'm', errs: [{ v: Math.abs(dy - h0), m: 'Heights add here: launch height plus the displacement, with its sign (2024 report).' }], hint: `${c(h0)} + ${f1(dy)}.` }] };
+} });
+mount({ id: 'd12', v: 'V 3', title: 'Measure g: ticker tape and phone', gen() {
+  const t1 = 0.1, t2 = pick([0.3, 0.4, 0.5]), gg = rnd(9.4, 9.75, 0.05), v1 = +(gg * t1).toFixed(2), v2 = +(v1 + gg * (t2 - t1)).toFixed(2), h = rnd(1, 2, 0.1), tt = +Math.sqrt(2 * h / rnd(9.5, 9.9, 0.1)).toFixed(3);
+  return { q: `Ticker tape: at <b>${c(t1)} s</b> the velocity is <b>${c(v1.toFixed(2))} m·s⁻¹</b>, at <b>${c(t2)} s</b> it is <b>${c(v2.toFixed(2))} m·s⁻¹</b> (downwards). Phone: a ball dropped from <b>${c(h)} m</b> takes <b>${c(tt)} s</b>.`,
+    steps: [{ label: 'Ticker tape: g = gradient of the v-t graph =', ans: (v2 - v1) / (t2 - t1), unit: 'm·s⁻²', dir: 'downwards', errs: [{ v: v2 / t2, m: 'Use two points on the line: Δv ÷ Δt.' }], hint: `(${c(v2.toFixed(2))} − ${c(v1.toFixed(2))}) ÷ (${c(t2)} − ${c(t1)}).` },
+      { label: 'Phone: Δy = ½gΔt² gives g =', ans: 2 * h / (tt * tt), unit: 'm·s⁻²', dir: 'downwards', errs: [{ v: h / (tt * tt), m: 'g = 2Δy ÷ Δt²: do not forget the 2.' }], hint: `2 × ${c(h)} ÷ ${c(tt)}².` }] };
+} });
+const MCQ3 = [
+  { q: 'Two objects in one question need…', a: ['one equation per object, linked by the same time or the same position', 'one equation for both', 'the same initial velocity'], c: 0, m: 'Every value in an equation belongs to one object and one stage.' },
+  { q: 'Launched 3 m above the ground with displacement +5 m: the height above the ground is…', a: ['8 m', '2 m', '5 m'], c: 0, m: 'Launch height plus displacement, with its sign.' },
+  { q: 'g from a ticker tape is lower than 9,8 m·s⁻² mainly because of…', a: ['friction between the tape and the timer, and air resistance', 'the mass of the object', 'the dot spacing'], c: 0, m: 'Both oppose the motion and reduce the acceleration.' }];
+mount({ id: 'd13', v: 'V 3', title: 'Two objects and the practical: the ideas', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ3, 2) }; } });
+// ---------- explorer ----------
+function explorer() {
+  const vi = +$('#exV').value, h0 = +$('#exH').value; $('#exVv').textContent = vi; $('#exHv').textContent = h0;
+  const vf = Math.sqrt(vi * vi + 2 * G * h0), T = (vi + vf) / G, tTop = vi > 0 ? vi / G : 0, hMax = h0 + (vi > 0 ? vi * vi / (2 * G) : 0);
+  if (T <= 0.001) { $('#exOut').innerHTML = 'Launched from the ground going down: no flight. Raise the launch height.'; $('#exFig').innerHTML = ''; return; }
+  const W = 460, Hh = 200, sx = W / T, sy = (Hh - 20) / Math.max(hMax, 1), P = t => `${50 + t * sx},${210 - (h0 + vi * t - 4.9 * t * t) * sy}`;
+  let s = `<svg viewBox="0 0 520 240"><line x1="50" y1="10" x2="50" y2="212" stroke="#13203a"/><line x1="50" y1="210" x2="515" y2="210" stroke="#13203a"/><text x="510" y="230" text-anchor="end" font-size="13" font-family="Inter">t (s)</text><text x="56" y="20" font-size="13" font-family="Inter">height (m)</text><polyline fill="none" stroke="#1f6fb2" stroke-width="3" points="${Array.from({ length: 81 }, (_, i) => P(T * i / 80)).join(' ')}"/>`;
+  if (vi > 0) { const [x, y] = P(tTop).split(','); s += `<circle cx="${x}" cy="${y}" r="5" fill="#c0392b"/><text x="${+x + 8}" y="${+y - 6}" font-size="13" fill="#c0392b" font-family="Inter">top</text>`; }
+  $('#exFig').innerHTML = s + '</svg>';
+  $('#exOut').innerHTML = `${vi > 0 ? `Time to the top: <b>${f1(tTop)} s</b>. Maximum height above the ground: <b>${f1(hMax)} m</b>.<br>` : ''}Lands after <b>${f1(T)} s</b> at <b>${f1(vf)} m·s⁻¹ downwards</b>.`;
+}
+['exV', 'exH'].forEach(i => document.getElementById(i).oninput = explorer); explorer();
+$('#plGo').onclick = () => { const h = parseFloat($('#plH').value.replace(',', '.')), t = parseFloat($('#plT').value.replace(',', '.')); if (!(h > 0 && t > 0)) { $('#plOut').textContent = 'Enter a height and a time.'; return; } const g = 2 * h / (t * t); $('#plOut').innerHTML = `g = 2 × ${c(h)} ÷ ${c(t)}² = <b>${f1(g)} m·s⁻²</b>, which is ${f1(Math.abs(g - G) / G * 100)} % ${g < G ? 'below' : 'above'} 9,8 m·s⁻².`; };
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Physical Sciences tutor for CAPS Revealed Term 1 Weeks 4-5: vertical projectile motion in one dimension (equations of motion, position-time, velocity-time and acceleration-time graphs, bounces, two objects, determining g).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me write the sign convention first (upwards positive unless the question says otherwise) and keep it; use g = 9.8 m/s² downwards everywhere, also at the top; write the formula, then substitute with units, then the answer to two decimals with its unit and its direction in words; use one set of equations per object and per stage (a bounce has two stages); height above the ground = launch height + displacement, with its sign.
+Definitions (Examination Guidelines): A projectile is an object upon which the only force acting is the force of gravity. Free fall is motion in which the only force acting is the gravitational force.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Thrown up at 14 m/s from the ground: top after 1.43 s, maximum height 10.00 m; caught after 2.86 s at 14 m/s downwards.
+2. Thrown up at 8 m/s from a 25 m cliff: lands at 23.54 m/s downwards after 3.22 s.
+3. Thrown down at 5 m/s from 15 m: hits the ground at 17.86 m/s downwards.
+4. Thrown up at 12 m/s from a 20 m building: rises 7.35 m, so 27.35 m above the ground.
+5. Dropped from 1.8 m, rebounds to 1.25 m, mass 0.2 kg: impact 5.94 m/s down, rebound 4.95 m/s up, kinetic energy lost 1.08 J.
+6. Ball A up at 20 m/s, ball B dropped from 40 m above: meet after 2.00 s at 20.40 m above the ground.
+7. Ticker tape: 1.00 m/s at 0.10 s and 2.92 m/s at 0.30 s: g = 9.60 m/s². Phone: 1.50 m in 0.556 s: g = 9.70 m/s².
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const vi = rnd(8, 25); return { t: `W04 · A ball is thrown straight up at ${vi} m·s⁻¹. Calculate the time to reach the highest point.`, ans: vi / G, unit: 's' }; },
+  () => { const vi = rnd(8, 25); return { t: `W04 · A ball is thrown straight up from the ground at ${vi} m·s⁻¹. Calculate its maximum height.`, ans: vi * vi / (2 * G), unit: 'm' }; },
+  () => { const vA = rnd(10, 25), H = rnd(10, 30, 5); return { t: `W05 · Ball A is thrown up at ${vA} m·s⁻¹ and at the same moment ball B is dropped from ${H} m directly above it. After how long do they meet?`, ans: H / vA, unit: 's' }; },
+  () => { const m = rnd(2, 20), F = rnd(10, 60, 5); return { t: `Gr 11 · A net force of ${F} N acts on a ${m} kg block. Calculate the size of its acceleration.`, ans: F / m, unit: 'm·s⁻²' }; },
+  () => { const vi = rnd(2, 10), a = rnd(1, 4), t = rnd(2, 6); return { t: `Gr 10 · A car moving at ${vi} m·s⁻¹ accelerates at ${a} m·s⁻² for ${t} s. Calculate its final speed.`, ans: vi + a * t, unit: 'm·s⁻¹' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g12-phy-w04-05') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + '.' : `Answer: ${f1(Q.ans)} ${Q.unit}. Practise the matching item above.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Vertical projectile motion mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g12-phy-w04-05', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ };
+</script>
+</body>
+</html>
