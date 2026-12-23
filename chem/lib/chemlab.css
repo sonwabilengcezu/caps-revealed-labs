@@ -36,3 +36,4 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);pad
 .safety{border:2px solid var(--red);background:var(--bad);border-radius:12px;padding:12px 14px}
 footer{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+sub{font-size:.62em;vertical-align:-.28em;line-height:0;letter-spacing:0}sup{font-size:.62em;vertical-align:.5em;line-height:0}
