@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bromine-water test · Grade 12 organic molecules</title>
+<meta name="description" content="CAPS Revealed Chemistry Lab, Grade 12: the bromine-water test for saturated and unsaturated hydrocarbons. Run the test on an alkane and an alkene, record observations, zoom into the molecules to see the bonds break and form, and write the equation. Linked to the CAPS practical on reactions of alkanes and alkenes with bromine.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/chemlab.css">
+<style>
+.bench{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;align-items:flex-end;padding:10px}
+.tube{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tube svg{width:84px;height:230px}
+.tube .lab{font-weight:700}
+.strip{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.2fr)}@media(max-width:700px){.strip{grid-template-columns:1fr}}
+#see svg{width:84px;height:230px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+</style>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Chemistry Lab · Grade 12 · Organic molecules</div>
+  <h1>Bromine-water test</h1>
+  <p>Saturated or unsaturated? Add bromine water to an alkane and an alkene, watch the colour, then zoom into the molecules to see why. <a href="../index.html#g12">All chemistry labs</a></p>
+</div></header>
+<main class="band"><div class="wrap">
+
+<div class="safety" role="note"><b>Safety (real laboratory):</b> bromine water is toxic and corrosive; hexane and hexene are highly flammable. Work in a fume cupboard or a well-ventilated room, wear safety goggles and gloves, keep flames away, and use small volumes. Your teacher dispenses the bromine water. This virtual bench lets you see the observations if your school cannot run the practical.</div>
+
+<h2>The bench</h2>
+<p class="note">Aim: to distinguish between a saturated and an unsaturated hydrocarbon using bromine water.</p>
+<div class="card">
+  <div class="bench" id="bench"></div>
+  <div class="ctrl">
+    <button id="b1">1 · Add 2 cm³ of each hydrocarbon</button>
+    <button id="b2">2 · Add 5 drops of bromine water</button>
+    <button id="b3">3 · Stopper and shake</button>
+    <button id="lite" aria-pressed="false">Lighting: dark bench</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p class="note" id="say" aria-live="polite" style="text-align:center">Start with step 1.</p>
+</div>
+
+<h2>Zoom in: see, molecules, write</h2>
+<div class="chips" role="group" aria-label="Which tube"><button id="zA" class="on">Tube A</button><button id="zB">Tube B</button></div>
+<div class="strip">
+  <div class="lvl" id="L1"><h4>SEE</h4><div id="see"></div></div>
+  <div class="lvl" id="L2"><h4>MOLECULES</h4><div id="mol" class="stage" style="min-height:200px"></div><button id="play">Play the bonds</button></div>
+  <div class="lvl" id="L3"><h4>WRITE</h4><div id="write"></div></div>
+</div>
+
+<h2>Tasks</h2>
+<div class="task"><p><b class="n">Task 1 · Observe.</b> Run steps 1–3 on the dark bench. Record what you see in each tube.</p>
+<div class="card"><table><thead><tr><th>Tube</th><th>Hydrocarbon</th><th>Colour of the bromine water after shaking</th></tr></thead><tbody>
+<tr><td>A</td><td>hexane, C₆H₁₄</td><td><select id="oA"><option value="">choose</option><option value="stay">stays orange-brown</option><option value="fade">turns colourless quickly</option></select></td></tr>
+<tr><td>B</td><td>hex-1-ene, C₆H₁₂</td><td><select id="oB"><option value="">choose</option><option value="stay">stays orange-brown</option><option value="fade">turns colourless quickly</option></select></td></tr>
+</tbody></table><button class="primary" id="c1" style="margin-top:8px">Check</button><div class="fb" id="f1" aria-live="polite"></div></div></div>
+
+<div class="task"><p><b class="n">Task 2 · Explain.</b> Which tube contained the unsaturated compound, and why did the colour disappear?</p>
+<div class="card"><div class="chips" id="t2">
+<button data-a="0">Tube A: hexane has a double bond that Br₂ adds across</button>
+<button data-a="1">Tube B: hex-1-ene has a C=C double bond; Br₂ adds across it (addition), forming colourless 1,2-dibromohexane</button>
+<button data-a="2">Tube B: hex-1-ene dissolves the bromine better</button></div><div class="fb" id="f2" aria-live="polite"></div></div></div>
+
+<div class="task"><p><b class="n">Task 3 · The light changes things.</b> Switch the lighting to bright sunlight and repeat with tube A. What happens, and what type of reaction is it?</p>
+<div class="card"><div class="chips" id="t3">
+<button data-a="0">Nothing ever happens to an alkane</button>
+<button data-a="1">The colour fades slowly and HBr forms: substitution (an H atom is swapped for a Br atom)</button>
+<button data-a="2">The colour fades quickly: addition, like the alkene</button></div><div class="fb" id="f3" aria-live="polite"></div></div></div>
+
+<div class="task"><p><b class="n">Task 4 · Unknown Z.</b> Your teacher gives you hydrocarbon Z. Test it and decide.</p>
+<div class="card"><div class="bench" id="benchZ"></div><div class="ctrl"><button id="tz">Test Z on the dark bench</button></div>
+<div class="chips" id="t4"><button data-a="sat">Z is saturated</button><button data-a="uns">Z is unsaturated</button><button id="nz">New unknown</button></div><div class="fb" id="f4" aria-live="polite"></div></div></div>
+
+<div class="task"><p><b class="n">Task 5 · Mastery check.</b> Write the answers in your book, then check.</p>
+<div class="card"><ol id="mq"></ol><button class="primary" id="m5">Show the answers</button><div class="fb" id="f5" aria-live="polite"></div></div></div>
+
+<h2>Stuck? The tutor card</h2>
+<div class="card"><pre id="tc" style="white-space:pre-wrap;font-size:14px">You are my Grade 12 Physical Sciences tutor (South African CAPS). Topic: the bromine-water test for saturated and unsaturated hydrocarbons, addition and substitution reactions. Do NOT give me the answer. Ask me one question at a time and give a hint only when I am stuck. Use the Examination Guidelines definitions word for word (saturated, unsaturated, halogenation). Check my equations atom by atom.</pre>
+<button id="copy">Copy the tutor card</button> <span class="note" id="cm" aria-live="polite"></span></div>
+</div></main>
+<footer class="band"><div class="wrap">CAPS Revealed · SVD STEM Institute. CAPS Physical Sciences Gr 12, pp. 104 and 112–113 (bromine water and potassium permanganate experiments); Examination Guidelines 2021, p. 19. Virtual observations are a model of the real experiment.</div></footer>
+<script src="../lib/chemlab.js"></script>
+<script>
+{
+const C = ChemLab, $ = id => document.getElementById(id);
+const BR = [196, 110, 34]; // orange-brown bromine water
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// tube state: org (organic layer present), br (0..1 bromine amount added), shaken, kind: 'alkane'|'alkene', fade 0..1
+const T = { A: { kind: 'alkane', name: 'hexane' }, B: { kind: 'alkene', name: 'hex-1-ene' } };
+let light = false, stage = 0;
+function reset() { for (const k in T) Object.assign(T[k], { org: 0, br: 0, shaken: 0, fade: 0, hbr: 0 }); stage = 0; drawBench(); $('say').textContent = 'Start with step 1.'; }
+function col(a) { return `rgba(${BR[0]},${BR[1]},${BR[2]},${a.toFixed(3)})`; }
+function tubeSVG(t, label) {
+  // aqueous layer bottom, organic layer on top (less dense); bromine partitions into the organic layer on shaking
+  const amt = t.br * (1 - t.fade);
+  const aq = t.br ? (t.shaken ? amt * 0.25 : amt) : 0, org = t.shaken ? amt * 0.9 : 0;
+  const hOrg = t.org ? 50 : 0, hAq = t.br ? 50 : 0, base = 200;
+  let s = `<svg viewBox="0 0 84 230" role="img" aria-label="Tube ${label}: ${t.br ? (amt > 0.2 ? 'orange-brown' : 'colourless') : 'no bromine water yet'}">`;
+  s += `<rect x="22" y="${base - hAq}" width="40" height="${hAq}" fill="${t.br ? col(0.15 + 0.85 * aq) : 'none'}"/>`;
+  if (!t.shaken) s += `<rect x="22" y="${base - hAq - hOrg}" width="40" height="${hOrg}" fill="${t.org ? 'rgba(200,220,255,.18)' : 'none'}"/>`;
+  else s += `<rect x="22" y="${base - hAq - hOrg}" width="40" height="${hOrg}" fill="${col(0.08 + 0.85 * org)}"/>`;
+  if (t.hbr > 0.1) s += `<text x="42" y="18" text-anchor="middle" font-size="11" fill="var(--mute)" opacity="${t.hbr}">HBr fumes</text>`;
+  s += `<path d="M20 20 V200 a22 22 0 0 0 44 0 V20" fill="none" stroke="var(--mute)" stroke-width="2.5"/>`;
+  s += `<rect x="16" y="14" width="52" height="8" rx="3" fill="${t.shaken ? '#555' : 'none'}"/></svg>`;
+  return s;
+}
+function drawBench() {
+  $('bench').innerHTML = Object.entries(T).map(([k, t]) => `<div class="tube">${tubeSVG(t, k)}<div class="lab">${k}</div><div class="note">${t.org ? t.name : '—'}</div></div>`).join('');
+  $('see').innerHTML = `<div style="display:flex;justify-content:center">${tubeSVG(T[zt], zt)}</div><p class="note" style="text-align:center">${zt === 'A' ? 'hexane' : 'hex-1-ene'}: ${T[zt].shaken ? (T[zt].br * (1 - T[zt].fade) > 0.3 ? 'still orange-brown' : 'colourless') : 'run the bench first'}</p>`;
+}
+function animateFade(keys, rate, done) {
+  if (rm) { keys.forEach(k => T[k].fade = 1); drawBench(); done && done(); return; }
+  const t0 = performance.now();
+  const f = now => { const p = Math.min(1, (now - t0) / rate); keys.forEach(k => { T[k].fade = p; if (T[k].kind === 'alkane') T[k].hbr = p; }); drawBench(); if (p < 1) requestAnimationFrame(f); else done && done(); };
+  requestAnimationFrame(f);
+}
+$('b1').onclick = () => { for (const k in T) T[k].org = 1; stage = 1; drawBench(); $('say').textContent = 'Two colourless liquids. They look the same: that is why we need a test.'; };
+$('b2').onclick = () => { if (stage < 1) { $('say').textContent = 'Add the hydrocarbons first (step 1).'; return; } for (const k in T) T[k].br = 1; stage = 2; drawBench(); $('say').textContent = 'Bromine water is orange-brown. It sinks below the hydrocarbon layer.'; };
+$('b3').onclick = () => {
+  if (stage < 2) { $('say').textContent = 'Add the bromine water first (step 2).'; return; }
+  for (const k in T) T[k].shaken = 1; stage = 3; drawBench();
+  $('say').textContent = 'Shaking…';
+  animateFade(['B'], 1500, () => {
+    if (light) { $('say').textContent = 'B decolourised at once. In sunlight, A now fades slowly too, and fumes of HBr appear.'; animateFade(['A'], 9000); }
+    else $('say').textContent = 'B turned colourless at once. A stayed orange-brown (the bromine moved into the hexane layer, but did not react).';
+  });
+};
+$('lite').onclick = () => { light = !light; $('lite').textContent = 'Lighting: ' + (light ? 'bright sunlight' : 'dark bench'); $('lite').setAttribute('aria-pressed', light); $('lite').classList.toggle('on', light); reset(); };
+$('reset').onclick = reset;
+
+// zoom strip
+let zt = 'A', RX = [], playing = false;
+function setZ(k) { zt = k; $('zA').classList.toggle('on', k === 'A'); $('zB').classList.toggle('on', k === 'B'); drawStrip(0); drawBench(); }
+$('zA').onclick = () => setZ('A'); $('zB').onclick = () => setZ('B');
+function rxFor() { return RX.find(r => r.id === (zt === 'B' ? 'br2-addition-hexene' : 'br2-substitution-hexane')); }
+function drawStrip(t) {
+  const r = rxFor(); if (!r) return; C.morph($('mol'), r, t);
+  const dark = zt === 'A' && !light;
+  $('write').innerHTML = dark
+    ? `<p><b>No reaction</b> in the dark at room temperature.</p><p class="note">An alkane has only single C–C bonds: there is no double bond for Br₂ to add across. In light (or with heat) a slow <b>substitution</b> happens instead: press <i>Lighting</i>.</p><p class="note">With light: ${r.equation}</p>`
+    : `<p class="big" style="font-size:20px">${r.equation}</p><p><b>${r.type[0].toUpperCase() + r.type.slice(1)}</b> (${r.subtype}). Conditions: ${r.conditions}.</p><p class="note">${r.type === 'addition' ? 'Red: bonds that break (the second bond of C=C and Br–Br). Green: bonds that form (two C–Br). Two molecules become one: addition. The product is colourless, so the orange-brown disappears.' : 'Red: bonds that break (one C–H and Br–Br). Green: bonds that form (C–Br and H–Br). An H atom is swapped for a Br atom: substitution. HBr forms.'}</p>`;
+}
+$('play').onclick = () => {
+  if (playing) return; playing = true; const L = [$('L1'), $('L2'), $('L3')]; L.forEach(x => x.classList.remove('lit'));
+  L[0].classList.add('lit');
+  const go = () => { L[1].classList.add('lit'); if (rm) { drawStrip(1); L[2].classList.add('lit'); playing = false; return; }
+    const t0 = performance.now(); const f = now => { const p = Math.min(1, (now - t0) / 3200); drawStrip(p); if (p < 1) requestAnimationFrame(f); else { L[2].classList.add('lit'); playing = false; } }; requestAnimationFrame(f); };
+  setTimeout(go, rm ? 0 : 700);
+};
+
+// tasks
+$('c1').onclick = () => { const a = $('oA').value, b = $('oB').value; if (!a || !b) { $('f1').textContent = 'Choose an observation for both tubes.'; $('f1').className = 'fb hint'; return; } const ok = a === 'stay' && b === 'fade'; $('f1').textContent = ok ? 'Correct. A (alkane) stays orange-brown; B (alkene) turns colourless quickly.' : 'Look again at the dark bench after shaking.'; $('f1').className = 'fb ' + (ok ? 'ok' : 'bad'); };
+const mc = (box, right, msgs) => $(box).addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; const ok = b.dataset.a === right; const f = $(box.replace('t', 'f')); f.textContent = msgs[b.dataset.a]; f.className = 'fb ' + (ok ? 'ok' : 'bad'); });
+mc('t2', '1', { 0: 'Hexane is an alkane: only single bonds. It is saturated.', 1: 'Correct. The C=C double bond makes hex-1-ene unsaturated. Br₂ adds across it (addition), and the product is colourless.', 2: 'Both hydrocarbons dissolve bromine. The difference is a chemical reaction with the double bond.' });
+mc('t3', '1', { 0: 'In light, alkanes do react with bromine, slowly.', 1: 'Correct. Halogenation of an alkane needs light or heat, and it is a substitution: C₆H₁₄ + Br₂ → C₆H₁₃Br + HBr.', 2: 'The fading is slow, and no double bond opens: it is substitution, not addition.' });
+let Z = null, TZ = null;
+const ZS = [['octane', 'alkane'], ['pent-1-ene', 'alkene'], ['heptane', 'alkane'], ['but-2-ene', 'alkene'], ['2-methylbutane', 'alkane'], ['hex-1-ene', 'alkene']];
+function newZ() { Z = ZS[Math.floor(Math.random() * ZS.length)]; TZ = { kind: Z[1], name: '?', org: 1, br: 1, shaken: 0, fade: 0, hbr: 0 }; $('benchZ').innerHTML = `<div class="tube">${tubeSVG(TZ, 'Z')}<div class="lab">Z</div></div>`; $('f4').textContent = ''; $('f4').className = 'fb'; }
+$('tz').onclick = () => { TZ.shaken = 1; const end = () => { $('benchZ').innerHTML = `<div class="tube">${tubeSVG(TZ, 'Z')}<div class="lab">Z</div></div>`; };
+  if (Z[1] === 'alkene') { if (rm) { TZ.fade = 1; end(); return; } const t0 = performance.now(); const f = now => { TZ.fade = Math.min(1, (now - t0) / 1500); end(); if (TZ.fade < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } else end(); };
+$('t4').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; if (!TZ.shaken) { $('f4').textContent = 'Test Z first.'; $('f4').className = 'fb hint'; return; } const ok = (b.dataset.a === 'uns') === (Z[1] === 'alkene'); $('f4').textContent = (ok ? 'Correct. ' : 'Not quite. ') + `Z was ${Z[0]}: ${Z[1] === 'alkene' ? 'it decolourised bromine water quickly, so it is unsaturated (C=C).' : 'the colour stayed in the dark, so it is saturated (single bonds only).'}`; $('f4').className = 'fb ' + (ok ? 'ok' : 'bad'); });
+$('nz').onclick = newZ;
+const MQ = [['Define an unsaturated compound.', 'Compounds with one or more multiple bonds between C atoms in their hydrocarbon chains. (EG 2021, word for word)'],
+  ['What do you observe when bromine water is added to hex-1-ene?', 'The orange-brown bromine water turns colourless quickly.'],
+  ['Name the type of reaction between an alkene and bromine.', 'Addition (halogenation).'],
+  ['Write the IUPAC name of the product when ethene reacts with bromine.', '1,2-dibromoethane (CH₂BrCH₂Br).'],
+  ['Give the condition needed for bromine to react with an alkane, and name the reaction type.', 'Light (or heat); substitution.']];
+$('mq').innerHTML = MQ.map(q => `<li>${q[0]}</li>`).join('');
+$('m5').onclick = () => { $('f5').innerHTML = '<ol>' + MQ.map(q => `<li>${q[1]}</li>`).join('') + '</ol><p>4 out of 5 correct means this lab is done. Come back in a few days and try again.</p>'; $('f5').className = 'fb ok'; };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('tc').textContent); $('cm').textContent = 'Copied.'; } catch (e) { $('cm').textContent = 'Select the text and copy it.'; } };
+C.reactions('../').then(r => { RX = r; reset(); setZ('B'); newZ(); });
+}
+</script>
+</html>

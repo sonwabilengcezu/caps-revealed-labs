@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molecule workbench · Grade 12 organic molecules</title>
+<meta name="description" content="CAPS Revealed Chemistry Lab, Grade 12 organic molecules: see any molecule as a 3D model, structural, condensed and molecular formula; find the functional group; check the 4-bond rule; practise IUPAC naming and sort isomers, with feedback on the mistakes examiners see most.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/chemlab.css">
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Chemistry Lab · Grade 12 · Organic molecules</div>
+  <h1>Molecule workbench</h1>
+  <p>One molecule, four ways to write it. Step from the 3D model to the structural, condensed and molecular formula, find the functional group, then practise naming and isomers. <a href="../index.html#g12">All chemistry labs</a></p>
+</div></header>
+<main class="band"><div class="wrap">
+
+<section aria-labelledby="pick">
+  <h2 id="pick">1 · Choose a molecule</h2>
+  <div class="chips" id="series" role="group" aria-label="Homologous series"></div>
+  <div class="grid2">
+    <label>Compound<select id="cmp"></select></label>
+    <label>…or type a name<input type="text" id="find" placeholder="e.g. butan-2-ol" autocomplete="off"></label>
+  </div>
+  <p class="note" id="findmsg" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="see">
+  <h2 id="see">2 · One molecule, four representations</h2>
+  <div class="steps" role="group" aria-label="Representation">
+    <button data-s="0" class="on">1 · 3D model</button><button data-s="1">2 · Structural</button><button data-s="2">3 · Condensed</button><button data-s="3">4 · Molecular</button><button data-s="4">All four</button>
+  </div>
+  <div class="chips"><button id="halo" aria-pressed="true" class="on">Functional group glow</button><button id="check" aria-pressed="false">4-bond check</button><button id="spin" aria-pressed="false">Spin 3D</button></div>
+  <div class="card">
+    <div id="cap" class="note" aria-live="polite"></div>
+    <div id="stage"></div>
+  </div>
+  <div class="card" style="margin-top:12px" id="info"></div>
+</section>
+
+<section aria-labelledby="tasks">
+  <h2 id="tasks">3 · Tasks</h2>
+
+  <div class="task"><p><b class="n">Task 1 · Families.</b> Choose one compound from each series. Write down the name of its functional group (the glowing part) and whether the compound is saturated or unsaturated.</p></div>
+
+  <div class="task"><p><b class="n">Task 2 · Name it.</b> Write the IUPAC name. Use the five steps: functional group, longest chain that contains it, number from the end that gives it the lowest number, substituents in alphabetical order, then punctuation.</p>
+    <div class="card"><div id="q2" class="stage"></div>
+      <label>IUPAC name<input type="text" id="a2" autocomplete="off" aria-describedby="f2"></label>
+      <div class="chips"><button class="primary" id="c2">Check</button><button id="n2">Next molecule</button><button id="h2">Hint</button><span class="note" id="s2"></span></div>
+      <div class="fb" id="f2" aria-live="polite"></div></div>
+  </div>
+
+  <div class="task"><p><b class="n">Task 3 · Find the broken carbon.</b> One atom in this drawing breaks the bond rule (C 4, O 2, H and halogens 1). Tap it.</p>
+    <div class="card"><div id="q3" class="stage"></div>
+      <div class="chips"><button id="n3">New drawing</button><button id="r3">Show the bond counts</button><span class="note" id="s3"></span></div>
+      <div class="fb" id="f3" aria-live="polite"></div></div>
+  </div>
+
+  <div class="task"><p><b class="n">Task 4 · Isomer sorter.</b> Same molecular formula, different structural formulae. What type of isomers are these?</p>
+    <div class="card"><div class="grid2"><div id="q4a" class="stage"></div><div id="q4b" class="stage"></div></div>
+      <p class="note" id="q4f"></p>
+      <div class="chips" role="group" aria-label="Isomer type"><button data-k="chain">Chain isomers</button><button data-k="positional">Positional isomers</button><button data-k="functional">Functional isomers</button><button id="n4">Next pair</button></div>
+      <div class="fb" id="f4" aria-live="polite"></div></div>
+  </div>
+
+  <div class="task"><p><b class="n">Task 5 · Mastery check.</b> Five questions: two names, one broken carbon, two isomer pairs. 4 out of 5 means this lab is done. Come back in a few days and do it again.</p>
+    <div class="card"><button class="primary" id="m5">Start the mastery check</button><div id="mq" style="margin-top:12px"></div><div class="fb" id="f5" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="tutor">
+  <h2 id="tutor">4 · Stuck? The tutor card</h2>
+  <div class="card"><p>Copy this into any free AI chat. It gives hints, not answers.</p>
+    <pre id="tc" style="white-space:pre-wrap;font-size:14px">You are my Grade 12 Physical Sciences tutor (South African CAPS). Topic: organic molecules: structural, condensed and molecular formulae, functional groups, IUPAC naming (up to 8 C, methyl and ethyl substituents only), and chain, positional and functional isomers. Do NOT give me the answer. Ask me one question at a time, check my step, and give a hint only when I am stuck. Use the Examination Guidelines definitions word for word. When I name a compound, check: functional group, longest chain containing it, numbering, alphabetical order, hyphens and commas, and whether "an" belongs in the name.</pre>
+    <button id="copy">Copy the tutor card</button> <span class="note" id="cm" aria-live="polite"></span></div>
+</section>
+</div></main>
+<footer class="band"><div class="wrap">CAPS Revealed · SVD STEM Institute. Definitions: DBE Examination Guidelines Physical Sciences Grade 12 (2021), pp. 16–19. 3D: 3Dmol.js (BSD licence).</div></footer>
+<script src="../lib/chemlab.js"></script>
+<script>
+{
+const C = ChemLab; let L = [], cur = null, step = 0, halo = true, check = false, spin = false;
+const $ = id => document.getElementById(id);
+const ORG = m => !['inorganic', 'other'].includes(m.series);
+const caps = [
+  'The 3D model: each carbon with four single bonds sits at the centre of a tetrahedron (109,5°). Drag to rotate.',
+  'Structural formula: flatten the model. Every atom is a symbol and EVERY bond is a line.',
+  'Condensed structural formula: write each carbon with its hydrogen atoms. Some bond lines are no longer shown.',
+  'Molecular formula: count the atoms of each element.',
+  'All four together: the same molecule each time.'];
+async function show() {
+  const m = cur; if (!m) return;
+  $('cap').textContent = caps[step];
+  const st = $('stage');
+  const box = (h, t) => `<div class="card" style="background:var(--bg)"><div class="note">${t}</div>${h}</div>`;
+  if (step === 0) { st.innerHTML = '<div class="v3d" id="v3"></div>'; await C.view3D($('v3'), m, { halo, spin }); }
+  else if (step === 1) { st.innerHTML = '<div class="stage" id="sf"></div>'; C.structural($('sf'), m, { halo, check }); }
+  else if (step === 2) st.innerHTML = `<div class="stage big">${C.formulaHTML(m.condensed)}</div>`;
+  else if (step === 3) st.innerHTML = `<div class="stage big">${C.formulaHTML(m.molecular)}</div>`;
+  else {
+    st.innerHTML = `<div class="grid2">${box('<div class="v3d" id="v3"></div>', '3D model')}${box('<div class="stage" id="sf"></div>', 'Structural')}${box(`<div class="stage big">${C.formulaHTML(m.condensed)}</div>`, 'Condensed')}${box(`<div class="stage big">${C.formulaHTML(m.molecular)}</div>`, 'Molecular')}</div>`;
+    C.structural($('sf'), m, { halo, check }); await C.view3D($('v3'), m, { halo, spin });
+  }
+  const s = C.SERIES[m.series] || {};
+  $('info').innerHTML = `<b>${C.esc(m.name)}</b> · ${C.esc(s.label || m.series)}${s.fg ? ` · Functional group: <b>${C.esc(s.fg)}</b>` : ''}${s.general ? ` · General formula ${s.general}` : ''} · ${m.series === 'other' ? 'Not one of the CAPS homologous series (used in CAPS to compare intermolecular forces).' : (s.sat ? 'Saturated' : 'Unsaturated: one or more multiple bonds between C atoms')}${m.degree ? ` · ${m.degree[0].toUpperCase() + m.degree.slice(1)} (${m.series === 'alcohol' ? 'the –OH' : 'the halogen'} is on a C bonded to ${({ primary: 'one', secondary: 'two', tertiary: 'three' })[m.degree]} other C atom${m.degree === 'primary' ? '' : 's'})` : ''}`;
+}
+function fillSeries(sel) {
+  const ser = Object.keys(C.SERIES);
+  $('series').innerHTML = ser.map(k => `<button data-k="${k}" class="${k === sel ? 'on' : ''}" aria-pressed="${k === sel}">${C.SERIES[k].label}</button>`).join('');
+  $('cmp').innerHTML = L.filter(m => m.series === sel).map(m => `<option>${C.esc(m.name)}</option>`).join('');
+}
+function pick(name) { cur = C.byName(name); if (!cur) return; fillSeries(cur.series); $('cmp').value = name; show(); }
+$('series').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = L.find(m => m.series === b.dataset.k); if (f) pick(f.name); });
+$('cmp').addEventListener('change', () => pick($('cmp').value));
+$('find').addEventListener('change', () => { const v = $('find').value.trim().toLowerCase(); const m = L.find(x => x.name === v); $('findmsg').textContent = m ? '' : (v ? 'Not in this lab (CAPS scope, up to 8 C). Check the spelling, or pick from the list.' : ''); if (m) pick(m.name); });
+document.querySelector('.steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; step = +b.dataset.s; document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x === b)); show(); });
+const tog = (id, f) => $(id).addEventListener('click', () => { const v = f(); $(id).classList.toggle('on', v); $(id).setAttribute('aria-pressed', v); show(); });
+tog('halo', () => halo = !halo); tog('check', () => { check = !check; if (check && step !== 1 && step !== 4) { step = 1; document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x.dataset.s === '1')); } return check; }); tog('spin', () => spin = !spin);
+
+// Task 2: naming
+let q2 = null, sc2 = [0, 0];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+function new2() { q2 = rnd(L.filter(m => ORG(m) && m.name !== '1,2-dibromohexane')); C.structural($('q2'), q2, {}); $('a2').value = ''; $('f2').textContent = ''; $('f2').className = 'fb'; }
+$('n2').onclick = new2;
+$('c2').onclick = () => { const r = C.checkName($('a2').value, q2); sc2[1]++; if (r.ok) sc2[0]++; $('f2').textContent = r.msg + (r.ok ? '' : ''); $('f2').className = 'fb ' + (r.ok ? 'ok' : 'bad'); $('s2').textContent = `Score ${sc2[0]}/${sc2[1]}`; };
+$('h2').onclick = () => { const s = C.SERIES[q2.series]; $('f2').textContent = `Hint: this is ${s.label.toLowerCase().replace(/s$/, '')}: ${s.fg.toLowerCase()}. Count the longest chain that contains it.`; $('f2').className = 'fb hint'; };
+$('a2').addEventListener('input', () => { $('f2').textContent = ''; $('f2').className = 'fb'; });
+
+// Task 3: broken carbon
+let q3 = null, sc3 = [0, 0];
+function new3() { const base = rnd(L.filter(m => ORG(m) && m.atoms.filter(a => a.el === 'C').length >= 2)); q3 = C.faultCopy(base); q3.base = base; draw3(false); $('f3').textContent = ''; $('f3').className = 'fb'; }
+function draw3(show) { C.structural($('q3'), q3.mol, { check: show, click: i => { if (show) return; sc3[1]++; const ok = i === q3.atom; if (ok) sc3[0]++; $('f3').textContent = ok ? `Yes. That carbon has ${q3.kind === 'missing' ? '3 bonds: a hydrogen is missing' : '5 bonds: one bond too many'}. Carbon always has 4.` : 'Not that one. Count the bonds around each carbon: every C must have exactly 4.'; $('f3').className = 'fb ' + (ok ? 'ok' : 'bad'); $('s3').textContent = `Score ${sc3[0]}/${sc3[1]}`; if (ok) draw3(true); } }); }
+$('n3').onclick = new3; $('r3').onclick = () => draw3(true);
+
+// Task 4: isomers (curated pairs; type from the EG definitions)
+const PAIRS = [
+  ['butane', '2-methylpropane', 'chain'], ['pentane', '2-methylbutane', 'chain'], ['pentane', '2,2-dimethylpropane', 'chain'], ['hexane', '2,3-dimethylbutane', 'chain'], ['but-1-ene', '2-methylpropene', 'chain'],
+  ['1-chloropropane', '2-chloropropane', 'positional'], ['but-1-ene', 'but-2-ene', 'positional'], ['propan-1-ol', 'propan-2-ol', 'positional'], ['pentan-2-one', 'pentan-3-one', 'positional'], ['2-chloropentane', '3-chloropentane', 'positional'], ['but-1-yne', 'but-2-yne', 'positional'], ['butan-1-ol', 'butan-2-ol', 'positional'],
+  ['methyl methanoate', 'ethanoic acid', 'functional'], ['propanal', 'propanone', 'functional'], ['butanal', 'butanone', 'functional'], ['propanoic acid', 'methyl ethanoate', 'functional'], ['propanoic acid', 'ethyl methanoate', 'functional'], ['butanoic acid', 'ethyl ethanoate', 'functional']];
+const WHY = { chain: 'Chain isomers: same molecular formula, but different types of chains (a branch appears).', positional: 'Positional isomers: same molecular formula, but the side chain, substituent or functional group sits in a different position on the parent chain.', functional: 'Functional isomers: same molecular formula, but different functional groups (different homologous series).' };
+let q4 = null;
+function new4() { q4 = rnd(PAIRS); const a = C.byName(q4[0]), b = C.byName(q4[1]); C.structural($('q4a'), a, { halo: true }); C.structural($('q4b'), b, { halo: true }); $('q4f').innerHTML = `Both: ${C.formulaHTML(a.molecular)}${a.molecular === b.molecular ? '' : ' (check data)'}`; $('f4').textContent = ''; $('f4').className = 'fb'; }
+$('n4').onclick = new4;
+document.querySelectorAll('[data-k]').forEach(b => { if (!b.closest('#series')) b.addEventListener('click', () => { const ok = b.dataset.k === q4[2]; $('f4').textContent = (ok ? 'Correct. ' : 'Not quite. ') + WHY[q4[2]] + ` (${q4[0]} and ${q4[1]})`; $('f4').className = 'fb ' + (ok ? 'ok' : 'bad'); }); });
+
+// Task 5: mastery
+$('m5').onclick = () => {
+  let i = 0, score = 0; const Q = ['name', 'name', 'broken', 'iso', 'iso'].sort(() => Math.random() - .5);
+  const next = () => {
+    if (i >= Q.length) { $('mq').innerHTML = ''; $('f5').textContent = `${score}/5. ${score >= 4 ? 'Lab done. Come back in a few days and try again.' : 'Do Tasks 2–4 once more, then try again.'}`; $('f5').className = 'fb ' + (score >= 4 ? 'ok' : 'bad'); return; }
+    const k = Q[i++], host = $('mq'); host.innerHTML = `<p class="note">Question ${i} of 5</p><div id="mqs" class="stage"></div><div id="mqa"></div>`;
+    if (k === 'name') { const m = rnd(L.filter(ORG)); C.structural($('mqs'), m, {}); $('mqa').innerHTML = '<label>IUPAC name<input type="text" id="mqi" autocomplete="off"></label><button class="primary" id="mqb">Submit</button>'; $('mqb').onclick = () => { const v = $('mqi').value.trim(); if (!v) { $('f5').textContent = 'Type a name first.'; $('f5').className = 'fb hint'; return; } const r = C.checkName(v, m); if (r.ok) score++; $('f5').textContent = (r.ok ? 'Correct. ' : `Answer: ${m.name}. `) + (r.ok ? '' : r.msg); $('f5').className = 'fb ' + (r.ok ? 'ok' : 'bad'); next(); }; }
+    else if (k === 'broken') { const base = rnd(L.filter(m => ORG(m) && m.atoms.filter(a => a.el === 'C').length >= 2)), f = C.faultCopy(base); $('mqa').innerHTML = '<p>Tap the atom that breaks the bond rule.</p>'; C.structural($('mqs'), f.mol, { click: j => { if (j === f.atom) score++; $('f5').textContent = j === f.atom ? 'Correct.' : 'Not that atom: count the bonds on each carbon.'; $('f5').className = 'fb ' + (j === f.atom ? 'ok' : 'bad'); next(); } }); }
+    else { const p = rnd(PAIRS); $('mqs').innerHTML = `<div class="grid2"><div id="mx1" class="stage"></div><div id="mx2" class="stage"></div></div>`; C.structural($('mx1'), C.byName(p[0]), {}); C.structural($('mx2'), C.byName(p[1]), {}); $('mqa').innerHTML = '<div class="chips"><button data-m="chain">Chain</button><button data-m="positional">Positional</button><button data-m="functional">Functional</button></div>'; $('mqa').querySelectorAll('button').forEach(b => b.onclick = () => { const ok = b.dataset.m === p[2]; if (ok) score++; $('f5').textContent = ok ? 'Correct.' : WHY[p[2]]; $('f5').className = 'fb ' + (ok ? 'ok' : 'bad'); next(); }); }
+  };
+  $('f5').textContent = ''; next();
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('tc').textContent); $('cm').textContent = 'Copied.'; } catch (e) { $('cm').textContent = 'Select the text and copy it.'; } };
+
+C.lib('../').then(d => { L = d; pick('butan-2-ol'); new2(); new3(); new4(); });
+}
+</script>
+</html>
