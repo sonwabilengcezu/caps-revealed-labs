@@ -16,7 +16,9 @@ button.on,button.primary{background:var(--navy);color:#fff;border-color:var(--go
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 select,input[type=text]{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
 .stage{min-height:260px;display:flex;align-items:center;justify-content:center;overflow-x:auto}
-.v3d{width:100%;height:300px;position:relative;border-radius:12px;overflow:hidden}
+.v3wrap{width:100%}.v3d{width:100%;height:clamp(340px,55vh,560px);position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.v3wrap.big .v3d{height:85vh}
+.v3bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.v3bar button{min-height:40px;padding:6px 10px;font-size:14px}
 .big{font-size:clamp(26px,5vw,38px);font-weight:700;letter-spacing:.5px}
 .note{font-size:14px;color:var(--mute)}
 .fb{margin-top:10px;padding:10px 12px;border-radius:10px;min-height:1em}

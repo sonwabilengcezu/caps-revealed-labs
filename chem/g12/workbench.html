@@ -28,7 +28,7 @@
   <div class="steps" role="group" aria-label="Representation">
     <button data-s="0" class="on">1 · 3D model</button><button data-s="1">2 · Structural</button><button data-s="2">3 · Condensed</button><button data-s="3">4 · Molecular</button><button data-s="4">All four</button>
   </div>
-  <div class="chips"><button id="halo" aria-pressed="true" class="on">Functional group glow</button><button id="check" aria-pressed="false">4-bond check</button><button id="spin" aria-pressed="false">Spin 3D</button></div>
+  <div class="chips"><button id="halo" aria-pressed="true" class="on">Functional group glow</button><button id="check" aria-pressed="false">4-bond check</button></div>
   <div class="card">
     <div id="cap" class="note" aria-live="polite"></div>
     <div id="stage"></div>
@@ -91,12 +91,12 @@ async function show() {
   $('cap').textContent = caps[step];
   const st = $('stage');
   const box = (h, t) => `<div class="card" style="background:var(--bg)"><div class="note">${t}</div>${h}</div>`;
-  if (step === 0) { st.innerHTML = '<div class="v3d" id="v3"></div>'; await C.view3D($('v3'), m, { halo, spin }); }
+  if (step === 0) { st.innerHTML = '<div id="v3"></div>'; await C.view3D($('v3'), m, { halo, spin }); }
   else if (step === 1) { st.innerHTML = '<div class="stage" id="sf"></div>'; C.structural($('sf'), m, { halo, check }); }
   else if (step === 2) st.innerHTML = `<div class="stage big">${C.formulaHTML(m.condensed)}</div>`;
   else if (step === 3) st.innerHTML = `<div class="stage big">${C.formulaHTML(m.molecular)}</div>`;
   else {
-    st.innerHTML = `<div class="grid2">${box('<div class="v3d" id="v3"></div>', '3D model')}${box('<div class="stage" id="sf"></div>', 'Structural')}${box(`<div class="stage big">${C.formulaHTML(m.condensed)}</div>`, 'Condensed')}${box(`<div class="stage big">${C.formulaHTML(m.molecular)}</div>`, 'Molecular')}</div>`;
+    st.innerHTML = `${box('<div id="v3"></div>', '3D model')}<div class="grid2" style="margin-top:12px">${box('<div class="stage" id="sf"></div>', 'Structural')}${box(`<div class="stage big">${C.formulaHTML(m.condensed)}</div>`, 'Condensed')}${box(`<div class="stage big">${C.formulaHTML(m.molecular)}</div>`, 'Molecular')}</div>`;
     C.structural($('sf'), m, { halo, check }); await C.view3D($('v3'), m, { halo, spin });
   }
   const s = C.SERIES[m.series] || {};
@@ -113,7 +113,7 @@ $('cmp').addEventListener('change', () => pick($('cmp').value));
 $('find').addEventListener('change', () => { const v = $('find').value.trim().toLowerCase(); const m = L.find(x => x.name === v); $('findmsg').textContent = m ? '' : (v ? 'Not in this lab (CAPS scope, up to 8 C). Check the spelling, or pick from the list.' : ''); if (m) pick(m.name); });
 document.querySelector('.steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; step = +b.dataset.s; document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x === b)); show(); });
 const tog = (id, f) => $(id).addEventListener('click', () => { const v = f(); $(id).classList.toggle('on', v); $(id).setAttribute('aria-pressed', v); show(); });
-tog('halo', () => halo = !halo); tog('check', () => { check = !check; if (check && step !== 1 && step !== 4) { step = 1; document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x.dataset.s === '1')); } return check; }); tog('spin', () => spin = !spin);
+tog('halo', () => halo = !halo); tog('check', () => { check = !check; if (check && step !== 1 && step !== 4) { step = 1; document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x.dataset.s === '1')); } return check; }); 
 
 // Task 2: naming
 let q2 = null, sc2 = [0, 0];

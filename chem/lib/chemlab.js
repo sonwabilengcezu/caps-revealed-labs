@@ -84,19 +84,42 @@
     });
     return molLoad;
   }
+  // 3D viewer with controls: style (ball-and-stick / space-filling / sticks), atom labels, reset, spin, expand.
+  const STY = {
+    ball: { stick: { radius: 0.14, colorscheme: 'Jmol' }, sphere: { scale: 0.26, colorscheme: 'Jmol' } },
+    space: { sphere: { scale: 1.0, colorscheme: 'Jmol' } },
+    stick: { stick: { radius: 0.2, colorscheme: 'Jmol' } },
+  };
   async function view3D(el, mol, opts = {}) {
-    try { await load3Dmol(); } catch (e) { el.innerHTML = '<p class="note">The 3D view needs an internet connection.</p>'; return null; }
-    el.innerHTML = '';
+    try { await load3Dmol(); } catch (e) { el.innerHTML = '<p class="note">The 3D view could not load.</p>'; return null; }
+    const st = { style: opts.style || 'ball', labels: false, spin: !!opts.spin, big: false };
+    el.innerHTML = `<div class="v3wrap"><div class="v3d" role="img" aria-label="3D model of ${esc(mol.name)}: drag to rotate, pinch or scroll to zoom"></div>
+      <div class="v3bar" role="toolbar" aria-label="3D view controls">
+        <button data-v="ball">Ball and stick</button><button data-v="space">Space-filling</button><button data-v="stick">Sticks</button>
+        <button data-v="labels">Atom labels</button><button data-v="spin">Spin</button><button data-v="reset">Reset view</button><button data-v="big">Expand</button></div>
+      <p class="note">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to move. Colours: C grey, H white, O red, Cℓ green, Br dark red.</p></div>`;
+    const box = el.querySelector('.v3d'), bar = el.querySelector('.v3bar');
     const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light';
-    const v = G.$3Dmol.createViewer(el, { backgroundColor: dark ? '#161d2c' : '#ffffff', antialias: true });
+    const v = G.$3Dmol.createViewer(box, { backgroundColor: dark ? '#161d2c' : '#ffffff', antialias: true });
     v.addModel(mol.mol, 'sdf');
-    v.setStyle({}, { stick: { radius: 0.14, colorscheme: 'Jmol' }, sphere: { scale: 0.26, colorscheme: 'Jmol' } });
-    if (opts.halo && mol.fg.length) {
+    let halo = [];
+    const paint = () => {
+      v.setStyle({}, STY[st.style]); v.removeAllLabels(); halo.forEach(h => v.removeShape(h)); halo = [];
       const at = v.getModel().selectedAtoms({});
-      mol.fg.forEach(i => { const a = at[i]; if (a) v.addSphere({ center: { x: a.x, y: a.y, z: a.z }, radius: 0.7, color: '#f2b632', opacity: 0.45 }); });
-    }
-    v.zoomTo(); v.zoom(1.5); v.render();
-    if (opts.spin) v.spin('y', 0.6);
+      if (opts.halo && mol.fg.length) mol.fg.forEach(i => { const a = at[i]; if (a) halo.push(v.addSphere({ center: { x: a.x, y: a.y, z: a.z }, radius: st.style === 'space' ? 1.9 : 0.75, color: '#f2b632', opacity: st.style === 'space' ? 0.25 : 0.45 })); });
+      if (st.labels) at.forEach(a => v.addLabel(a.elem, { position: { x: a.x, y: a.y, z: a.z }, fontSize: 12, fontColor: dark ? 'white' : 'black', backgroundOpacity: 0, inFront: true, alignment: 'center' }));
+      v.spin(st.spin ? 'y' : false, 0.6);
+      bar.querySelectorAll('button').forEach(b => { const k = b.dataset.v; const on = k === st.style || (k === 'labels' && st.labels) || (k === 'spin' && st.spin) || (k === 'big' && st.big); b.classList.toggle('on', on); if (['labels', 'spin', 'big'].includes(k)) b.setAttribute('aria-pressed', on); });
+      v.render();
+    };
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; const k = b.dataset.v;
+      if (STY[k]) { st.style = k; v.zoomTo(); v.zoom(k === 'space' ? 1.05 : 1.5); } else if (k === 'labels') st.labels = !st.labels; else if (k === 'spin') st.spin = !st.spin;
+      else if (k === 'reset') { v.zoomTo(); v.zoom(st.style === 'space' ? 1.05 : 1.5); }
+      else if (k === 'big') { st.big = !st.big; el.querySelector('.v3wrap').classList.toggle('big', st.big); b.textContent = st.big ? 'Smaller' : 'Expand'; v.resize(); v.zoomTo(); v.zoom(1.5); }
+      paint();
+    });
+    v.zoomTo(); v.zoom(1.5); paint();
     return v;
   }
 
