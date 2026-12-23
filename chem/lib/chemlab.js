@@ -95,7 +95,7 @@
       const at = v.getModel().selectedAtoms({});
       mol.fg.forEach(i => { const a = at[i]; if (a) v.addSphere({ center: { x: a.x, y: a.y, z: a.z }, radius: 0.7, color: '#f2b632', opacity: 0.45 }); });
     }
-    v.zoomTo(); v.render(); v.zoom(0.9);
+    v.zoomTo(); v.zoom(1.5); v.render();
     if (opts.spin) v.spin('y', 0.6);
     return v;
   }
