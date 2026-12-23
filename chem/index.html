@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAPS Revealed Chemistry Lab</title>
+<meta name="description" content="CAPS Revealed Chemistry Lab: free virtual chemistry practicals and molecule tools configured for the South African CAPS curriculum, Grades 10 to 12. Build and name molecules, run the bromine-water test, link what you see, the molecules and the equation.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/chemlab.css">
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · SVD STEM Institute</div>
+  <h1>Chemistry Lab</h1>
+  <p>Virtual practicals and molecule tools built for the CAPS curriculum. Every lab links three levels: what you <b>see</b>, what the <b>molecules</b> do, and what you <b>write</b>. Choose your grade.</p>
+</div></header>
+<main class="band"><div class="wrap">
+  <div class="chips" id="grades" role="group" aria-label="Grade"></div>
+  <div id="list"></div>
+  <p class="note" style="margin-top:28px">Do the real practical in your school laboratory whenever you can. The virtual bench prepares you and gives you the observations if your school cannot run it. Atom colours: <span style="color:var(--c-C)"><b>C</b></span> carbon, <span style="color:var(--c-H)"><b>H</b></span> hydrogen, <span style="color:#d62828"><b>O</b></span> oxygen, <span style="color:#1b9e3e"><b>Cℓ</b></span> chlorine, <span style="color:#9b2226"><b>Br</b></span> bromine.</p>
+</div></main>
+<footer class="band"><div class="wrap">CAPS Revealed · SVD STEM Institute · Teaching and Training Division. 3D views use 3Dmol.js (BSD licence). <a href="../">All practice pages</a></div></footer>
+<script>
+{
+const MOD = [
+  { g: 12, topic: 'Organic molecules (Term 1, Weeks 6–9)', labs: [
+    { t: 'Molecule workbench', d: 'Build, see and name organic molecules: 3D, structural, condensed and molecular formulae; functional groups; the 4-bond check; naming practice; isomer sorter.', href: 'g12/workbench.html', ok: true },
+    { t: 'Bromine-water test', d: 'Saturated or unsaturated? Run the test on alkanes and alkenes, then zoom into the molecules and write the equation.', href: 'g12/bromine-water.html', ok: true },
+    { t: 'Ester bench', d: 'Prepare esters from alcohols and carboxylic acids (the prescribed practical).', ok: false },
+    { t: 'Boiling points and intermolecular forces', d: 'Chain length, branching and functional groups.', ok: false },
+    { t: 'Reaction map', d: 'Addition, elimination and substitution with their conditions.', ok: false } ] },
+  { g: 11, topic: 'Chemistry modules', labs: [
+    { t: 'Molecular shape and polarity', d: 'Planned: 3D shapes, bond angles and polar molecules (Atomic combinations).', ok: false },
+    { t: 'Intermolecular forces', d: 'Planned: forces between molecules and physical properties.', ok: false } ] },
+  { g: 10, topic: 'Chemistry modules', labs: [ { t: 'Coming later', d: 'Grade 10 labs will use the same engine.', ok: false } ] },
+];
+let g = +(location.hash.replace('#g', '')) || 12;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function draw() {
+  document.getElementById('grades').innerHTML = [10, 11, 12].map(x => `<button aria-pressed="${x === g}" class="${x === g ? 'on' : ''}" data-g="${x}">Grade ${x}</button>`).join('');
+  document.getElementById('list').innerHTML = MOD.filter(m => m.g === g).map(m => `<h2>${esc(m.topic)}</h2><div class="grid2">` +
+    m.labs.map(l => `<div class="card"><h3>${l.ok ? `<a href="${l.href}">${esc(l.t)}</a>` : esc(l.t)}</h3><p>${esc(l.d)}</p><p class="note">${l.ok ? 'Open the lab →' : 'In preparation'}</p></div>`).join('') + '</div>').join('');
+}
+document.getElementById('grades').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { g = +b.dataset.g; location.hash = 'g' + g; draw(); } });
+draw();
+}
+</script>
+</html>
