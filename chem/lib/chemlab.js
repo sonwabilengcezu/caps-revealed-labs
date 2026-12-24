@@ -133,6 +133,7 @@
     const strip = t => t.replace(/[-, ]/g, '');
     if (strip(a) === strip(c)) return { ok: false, msg: 'Right parts, wrong punctuation. A hyphen goes between a number and a letter, a comma between two numbers.', tip: 'punctuation' };
     if (/an-\d+-(ene|yne)/.test(a) && a.replace(/an-(\d+)-(ene|yne)/, '-$1-$2') === c) return { ok: false, msg: 'Alkenes and alkynes keep no "an": but-2-ene, not butan-2-ene. Alcohols, aldehydes, ketones and carboxylic acids keep it: butan-2-ol, butanone.', tip: 'an' };
+    const es = c.match(/^(\w+)yl (\w+)anoate$/); if (es && a === `${es[2]}yl ${es[1]}anoate`) return { ok: false, msg: 'Esters: the first word comes from the alcohol, the second from the acid (-oate). The acid part is the side with the C=O.', tip: 'ester' };
     if (/-1-al$|-1-oic acid$/.test(a) && a.replace(/-1-(al|oic acid)$/, '$1') === c) return { ok: false, msg: 'Aldehydes and carboxylic acids: the functional group is always on C1, so no number: butanal, not butan-1-al.', tip: 'locant' };
     if (/one$/.test(c) && /one$/.test(a) && !/an/.test(a) && strip(a.replace(/(meth|eth|prop|but|pent|hex|hept|oct)/, '$1an')) === strip(c)) return { ok: false, msg: 'Ketones keep the "an": butanone, pentan-2-one (not "butone").', tip: 'an' };
     const subs = t => (t.match(/(bromo|chloro|iodo|fluoro|ethyl|methyl)/g) || []);
