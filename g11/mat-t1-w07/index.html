@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 7 practice: co-functions and simplifying</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 1 Week 7 practice page: co-function formulae for 90° ± θ, expressions in terms of p, and simplifying any trigonometric expression with the reduction routine. Step-checked practice, an explorer, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 1 · Week 7</div>
+  <h1>Trigonometry: co-functions and simplifying anything</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the explorer reflects and turns any angle, and you get new numbers every time. No calculator needed.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Co-functions: 90° ± θ</li><li><b>Video 2</b> · Simplify anything: the full reduction routine</li><li><b>Start here</b> · How to learn with CAPS Revealed</li></ul>
+<div class="warn"><b>Routine:</b> (1) negative angle → use −θ; 360° or more → subtract full turns. (2) Write the angle as 180° ± θ, 360° − θ or 90° ± θ with θ acute. (3) With 180° and 360° keep the function; with 90° change it (sin ↔ cos); the sign always comes from CAST in the quadrant of the original angle. (4) Exact values or identities; count the minus signs; cancel factors, never terms. One reduction per line.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first. Enter fractions as 1/4 or −3. <b>Check</b> marks one step, <b>Hint</b> gives the next idea, and the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Co-functions: 90° ± θ</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Simplify anything</h2><div id="items-v2"></div>
+<div class="card" id="explorer">
+<h3>Explorer: reflect in y = x, or turn a quarter</h3>
+<p>Choose θ. Press <b>Reflect in y = x</b> for 90° − θ, or <b>Quarter turn</b> for 90° + θ. Predict the new coordinates and the sign before you press.</p>
+<div class="row"><label>θ <input id="eth" type="range" min="-600" max="600" step="1" value="25" style="width:240px"> <b id="vth">25°</b></label>
+<button class="small" id="bRef">Reflect in y = x</button><button class="small" id="bQt">Quarter turn</button><button class="small" id="bOff">Clear</button></div>
+<div class="fig"><svg id="eg" viewBox="0 0 360 300"></svg></div>
+<p class="q" id="eout"></p>
+</div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why is cos(90° + θ) equal to −sin θ? If you can't say it, turn the point (x; y) a quarter turn and look at its new x coordinate.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 5 and 6. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<section id="media">
+<h2>Simulation</h2>
+<ul><li><a href="https://phet.colorado.edu/en/simulations/trig-tour" target="_blank" rel="noopener">Trig Tour</a>: drag the angle round the unit circle and watch the signs of sin, cos and tan change. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li></ul>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 25-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back to your sketch and check x, y, r and the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+// ---------- angle tools ----------
+const norm = a => ((a % 360) + 360) % 360;
+const quad = a => { const n = norm(a); return n % 90 === 0 ? 0 : Math.floor(n / 90) + 1; };
+const refA = a => { const n = norm(a), q = quad(a); return q === 1 ? n : q === 2 ? 180 - n : q === 3 ? n - 180 : 360 - n; };
+const SGN = { sin: [1, 1, -1, -1], cos: [1, -1, -1, 1], tan: [1, -1, 1, -1] };
+const sgnOf = (f, a) => SGN[f][quad(a) - 1];
+const EXV = { sin: { 30: 0.5, 45: Math.SQRT1_2, 60: Math.sqrt(3) / 2 }, cos: { 30: Math.sqrt(3) / 2, 45: Math.SQRT1_2, 60: 0.5 }, tan: { 30: 1 / Math.sqrt(3), 45: 1, 60: Math.sqrt(3) } };
+const EXT = { sin: { 30: '½', 45: '1/√2', 60: '√3/2' }, cos: { 30: '√3/2', 45: '1/√2', 60: '½' }, tan: { 30: '1/√3', 45: '1', 60: '√3' } };
+const EXALL = ['½', '1/√2', '√3/2', '1/√3', '1', '√3'];
+const exact = (f, a) => { const s = sgnOf(f, a), t = EXT[f][refA(a)]; return (s < 0 ? '−' : '') + t; };
+const exactVal = (f, a) => sgnOf(f, a) * EXV[f][refA(a)];
+const deg = a => a < 0 ? `(−${-a}°)` : ` ${a}°`;
+function route(f, a) { // written reduction route
+  const r = refA(a), n = norm(a), q = quad(a), s = sgnOf(f, a) < 0 ? '−' : '';
+  let pre = '';
+  if (a < 0 && a > -90) return `${f}(−${-a}°) = ${s}${f} ${r}°`;
+  if (a < 0) pre = `${f}(${a}°) = ${f}(${a}° + 360°) = ${f} ${n}° = `.replace('(-', '(−').replace(/\(-/g, '(−');
+  const form = q === 2 ? `180° − ${r}°` : q === 3 ? `180° + ${r}°` : q === 4 ? `360° − ${r}°` : `${r}°`;
+  return (pre || `${f} ${n}° = `) + `${f}(${form}) = ${s}${f} ${r}°`;
+}
+const exChoice = (f, a, label) => { const right = exact(f, a); const opts = [];
+  EXALL.forEach(t => { [t, '−' + t].forEach(u => opts.push({ t: u, ok: u === right, m: u === right ? 'Correct.' : u.replace('−', '') === right.replace('−', '') ? 'Right size, wrong sign. Which quadrant is the angle in? Use CAST.' : `Check the special-angle value of ${f} ${refA(a)}°.` })); });
+  return { kind: 'choice', keep: true, label: label || `${f}${deg(a)} =`, hint: route(f, a).split('=').slice(0, -1).join('=') + '= ?', opts }; };
+
+function route2(f, a) { if (a >= 360) { const n = norm(a); return `${f} ${a}° = ${f} ${n}° = ` + route(f, n).split(' = ').slice(1).join(' = '); } if (a <= -360) { const n = norm(a); return `${f}(−${-a}°) = ${f} ${n}° = ` + route(f, n).split(' = ').slice(1).join(' = '); } return route(f, a); }
+const exChoice2 = (f, a, label) => { const c = exChoice(f, a, label); c.hint = route2(f, a).split('=').slice(0, -1).join('=') + '= ?'; return c; };
+const sq1p = '√(1 − p²)';
+// ---------- Video 1 ----------
+const CO = [['sin(90° − θ)', 'cos θ'], ['cos(90° − θ)', 'sin θ'], ['sin(90° + θ)', 'cos θ'], ['cos(90° + θ)', '−sin θ']];
+const RED = [['sin(180° − θ)', 'sin θ'], ['cos(180° − θ)', '−cos θ'], ['sin(180° + θ)', '−sin θ'], ['cos(180° + θ)', '−cos θ'], ['sin(360° − θ)', '−sin θ'], ['cos(−θ)', 'cos θ'], ['sin(−θ)', '−sin θ']];
+mount({ id: 'c1', v: 'V 1', title: 'Which formula? 90° changes the function', gen() {
+  const R = Math.random() < 0.65 ? pick(CO) : pick(RED), f = R[0].slice(0, 3), ninety = R[0].includes('90°');
+  return { q: `Treat θ as acute. Simplify <span class="ex">${R[0]}</span>.`, steps: [
+    { kind: 'choice', keep: true, label: `${R[0]} =`, hint: ninety ? 'With 90° the function changes: sin ↔ cos. Then find the quadrant of the angle (θ acute) and use CAST.' : 'With 180° and 360° (and −θ) the function stays the same. Find the quadrant, then CAST.', opts: ['sin θ', '−sin θ', 'cos θ', '−cos θ'].map(t => { const same = t.replace('−', '').slice(0, 3) === f; return { t, ok: t === R[1], m: t === R[1] ? 'Correct.' : (ninety && same) ? 'With 90° the function must change: sin becomes cos, cos becomes sin.' : (!ninety && !same) ? 'Only 90° changes the function. With 180°, 360° or −θ it stays the same.' : 'Right function, wrong sign. Which quadrant is the angle in? Use CAST.' }; }) }] };
+} });
+mount({ id: 'c2', v: 'V 1', title: 'Write it as a co-function', gen() {
+  const plus = Math.random() < 0.5, t = plus ? pick([5, 10, 15, 20, 25, 35, 40, 50, 55, 70, 80]) : pick([10, 20, 25, 35, 40, 50, 55, 65, 70, 80]), f = pick(['sin', 'cos']), a = plus ? 90 + t : 90 - t;
+  const co = f === 'sin' ? 'cos' : 'sin', sign = (plus && f === 'cos') ? '−' : '', right = `${sign}${co} ${t}°`;
+  const opts = [right, `${sign ? '' : '−'}${co} ${t}°`, `${f} ${t}°`, `${sign}${co} ${a}°`].map(x => ({ t: x, ok: x === right, m: x === right ? `Correct: ${f} ${a}° = ${f}(90° ${plus ? '+' : '−'} ${t}°) = ${right}.` : x.includes(`${f} ${t}`) && !x.includes(co) ? 'With 90° the function changes.' : x.includes(`${a}°`) ? `Write ${a}° as 90° ${plus ? '+' : '−'} an acute angle first.` : `Wrong sign: ${a}° is in quadrant ${plus ? 'II' : 'I'}. Is ${f} positive there?` }));
+  return { q: `Write <span class="ex">${f} ${a}°</span> in terms of a co-function of an acute angle.`, steps: [
+    { label: `${a}° = 90° ${plus ? '+' : '−'} ? Enter the acute angle in degrees.`, ans: t, show: String(t), hint: `${plus ? `${a} − 90` : `90 − ${a}`}.` },
+    { kind: 'choice', label: `${f} ${a}° =`, hint: 'Change the function; the sign comes from CAST in the quadrant of the original angle.', opts }] };
+} });
+const PFAM = [
+  ['cos', A => `sin ${90 - A}°`, 'p'], ['cos', A => `sin ${90 + A}°`, 'p'], ['cos', A => `cos ${90 + A}°`, '−' + sq1p], ['cos', A => `cos ${90 - A}°`, sq1p],
+  ['sin', A => `cos ${90 - A}°`, 'p'], ['sin', A => `cos ${90 + A}°`, '−p'], ['sin', A => `sin ${90 + A}°`, sq1p], ['sin', A => `sin ${450 - A}°`, sq1p]];
+mount({ id: 'c3', v: 'V 1', title: '"In terms of p" (exam favourite)', gen() {
+  const A = pick([15, 20, 25, 32, 35, 40]), F = pick(PFAM), expr = F[1](A);
+  return { q: `Given <span class="ex">${F[0]} ${A}° = p</span>. Write <span class="ex">${expr}</span> in terms of p. (EC Nov 2023 P2 Q4.2.2 and GP Nov 2023 P2 Q5.2.2 ask exactly this.)`, steps: [
+    { kind: 'choice', keep: true, label: `In a right triangle with ${F[0] === 'cos' ? 'adjacent' : 'opposite'} side p and hypotenuse 1, the third side is`, hint: 'Pythagoras: third side² = 1 − p².', opts: [sq1p, '1 − p', '√(1 + p²)', 'p²'].map(x => ({ t: x, ok: x === sq1p, m: x === sq1p ? 'Correct.' : 'Use Pythagoras: 1² − p².' })) },
+    { kind: 'choice', label: `${expr} =`, hint: 'Remove full turns, write the angle with 90° ± ' + A + '°, change the function, take the sign from CAST.', opts: ['p', '−p', sq1p, '−' + sq1p].map(x => ({ t: x, ok: x === F[2], m: x === F[2] ? 'Correct.' : x.replace('−', '') === F[2].replace('−', '') ? 'Right size, wrong sign: check the quadrant with CAST.' : 'Did the function change? With 90° it must. Then decide: is the answer p itself, or the third side?' })) }] };
+} });
+// ---------- Video 2 ----------
+const ANG2 = [120, 135, 150, 210, 225, 240, 300, 315, 330, -30, -45, -60, -120, -135, -150, 390, 405, 420, 480, 510, 570, 600, -210, -300];
+mount({ id: 'c4', v: 'V 2', title: 'Reduce any angle, then evaluate', gen() {
+  const a = pick(ANG2), f = pick(['sin', 'cos', 'tan']), n = norm(a);
+  return { q: `Without a calculator, find <span class="ex">${f}${deg(a)}</span>.`, steps: [
+    { label: `Step 1: an angle between 0° and 360° with the same terminal arm. ${f}${deg(a)} = ${f} ?°`, ans: n, show: String(n), hint: a < 0 ? 'Add 360° (or 720°) until the angle is between 0° and 360°.' : 'Subtract 360° until the angle is less than 360°.', errs: [{ v: -n, m: 'Add or subtract full turns of 360°, not a sign change.' }] },
+    { kind: 'choice', keep: true, label: `${n}° lies in quadrant`, hint: 'Between 90° and 180° is quadrant II, and so on.', opts: QN.map((t, i) => ({ t, ok: i + 1 === quad(a), m: i + 1 === quad(a) ? `Correct: reference angle ${refA(a)}°.` : 'Sketch the angle from the positive x-axis.' })) },
+    exChoice2(f, a, `So ${f}${deg(a)} =`)] };
+} });
+mount({ id: 'c5', v: 'V 2', title: 'Evaluate a whole expression', gen() {
+  const A = pick([150, 210, 330, -30, 390, 30]), B = pick([300, 60, -60, 120, 240, 420]), C = pick([135, 225, 315, -45, 45, 405]);
+  const val = exactVal('sin', A) * exactVal('cos', B) / exactVal('tan', C);
+  return { q: `Evaluate <span class="ex">sin${deg(A)} · cos${deg(B)} / tan${deg(C)}</span> without a calculator.`, steps: [
+    exChoice2('sin', A), exChoice2('cos', B), exChoice2('tan', C),
+    { label: 'The value of the expression is (a fraction is fine)', ans: val, show: fr(Math.round(val * 4), 4), hint: 'Multiply the top, then divide by the bottom. Count the minus signs.', errs: [{ v: -val, m: 'Right size, wrong sign: count the negative values.' }, { v: 1 / val, m: 'Divide by the tan value, not into it.' }] }] };
+} });
+const OPT7 = ['sin θ', '−sin θ', 'cos θ', '−cos θ', 'tan θ', '−tan θ', '1'];
+const EXPR = [
+  { e: 'sin(180° + θ) · cos(90° − θ) / [cos(−θ) · tan(180° − θ)]', f: [['sin(180° + θ)', '−sin θ'], ['cos(90° − θ)', 'sin θ'], ['cos(−θ)', 'cos θ'], ['tan(180° − θ)', '−tan θ']], r: 'sin θ' },
+  { e: 'cos(90° + θ) · tan(−θ) / sin(180° − θ)', f: [['cos(90° + θ)', '−sin θ'], ['tan(−θ)', '−tan θ'], ['sin(180° − θ)', 'sin θ']], r: 'tan θ' },
+  { e: 'sin(90° − θ) · cos(90° + θ) / cos θ', f: [['sin(90° − θ)', 'cos θ'], ['cos(90° + θ)', '−sin θ']], r: '−sin θ' },
+  { e: 'cos(90° − θ) · sin(−θ − 540°) / [tan 225° + sin θ · sin(180° + θ)]', f: [['cos(90° − θ)', 'sin θ'], ['sin(−θ − 540°)', 'sin θ'], ['tan 225°', '1'], ['sin(180° + θ)', '−sin θ']], r: 'tan²θ' },
+  { e: 'sin(90° + θ) · tan(360° − θ) / cos(−θ)', f: [['sin(90° + θ)', 'cos θ'], ['tan(360° − θ)', '−tan θ'], ['cos(−θ)', 'cos θ']], r: '−tan θ' },
+  { e: 'cos(180° − θ) · sin(90° − θ) + sin(90° + θ) · cos(360° − θ)', f: [['cos(180° − θ)', '−cos θ'], ['sin(90° − θ)', 'cos θ'], ['sin(90° + θ)', 'cos θ'], ['cos(360° − θ)', 'cos θ']], r: '0' }];
+const RES7 = ['sin θ', '−sin θ', 'tan θ', '−tan θ', 'tan²θ', 'cos θ', '0', '1'];
+mount({ id: 'c6', v: 'V 2', title: 'Simplify to a single ratio', gen() {
+  const E = pick(EXPR);
+  return { q: `Simplify <span class="ex">${E.e}</span>. Reduce every factor first, one per line.`, steps: E.f.map(([x, y]) => ({ kind: 'choice', keep: true, label: `${x} =`, hint: x.includes('90°') ? 'With 90° the function changes. Sign from CAST.' : 'Remove turns or −θ, keep the function, sign from CAST.', opts: OPT7.map(t => ({ t, ok: t === y, m: t === y ? 'Correct.' : t.replace('−', '') === y.replace('−', '') ? 'Wrong sign: check the quadrant with CAST.' : 'Check the function: does it change (90°) or stay (180°, 360°, −θ)?' })) }))
+    .concat([{ kind: 'choice', keep: true, label: 'So the expression simplifies to', hint: 'Count the minus signs. Use tan θ = sin θ / cos θ and sin²θ + cos²θ = 1. Cancel factors only.', opts: RES7.map(t => ({ t, ok: t === E.r, m: t === E.r ? 'Correct.' : t.replace('−', '') === E.r.replace('−', '') ? 'Count the minus signs again.' : 'Write tan as sin over cos, and use 1 − sin²θ = cos²θ where you can.' })) }]) };
+} });
+// ---------- explorer ----------
+(() => { const T = $('#eth'), G = $('#eg'); let mode = '';
+  const draw = () => { const a = +T.value; $('#vth').textContent = neg(a) + '°';
+    const cx = 180, cy = 150, R = 105, P = d => [cx + R * Math.cos(d * Math.PI / 180), cy - R * Math.sin(d * Math.PI / 180)], [px, py] = P(a);
+    const x = Math.cos(a * Math.PI / 180), y = Math.sin(a * Math.PI / 180), r3 = v => (Math.round(v * 1000) / 1000).toString().replace('-', '−');
+    let extra = '', out = (quad(a) ? `θ = ${neg(a)}° has the same terminal arm as ${norm(a)}° · quadrant <b>${QN[quad(a) - 1]}</b> · reference angle <b>${refA(a)}°</b><br>` : '') + `θ = ${neg(a)}° · P(x; y) = (${r3(x)}; ${r3(y)}) on a circle of radius 1 · sin θ = ${r3(y)}, cos θ = ${r3(x)}`;
+    if (mode) { const b = mode === 'ref' ? 90 - a : 90 + a, [qx, qy] = P(b), nx = mode === 'ref' ? y : -y, ny = x;
+      extra = `<line x1="${cx}" y1="${cy}" x2="${qx}" y2="${qy}" stroke="#e8a317" stroke-width="3.5"/><circle cx="${qx}" cy="${qy}" r="6" fill="#e8a317"/>` + (mode === 'ref' ? `<line x1="${cx - 120}" y1="${cy + 120}" x2="${cx + 125}" y2="${cy - 125}" stroke="#98a2b3" stroke-dasharray="6 5"/><text x="${cx + 118}" y="${cy - 128}" font-size="14" fill="#667085">y = x</text>` : '');
+      out += `<br>${mode === 'ref' ? 'Reflect in y = x' : 'Quarter turn'}: new point (${mode === 'ref' ? 'y; x' : '−y; x'}) = (${r3(nx)}; ${r3(ny)}) at ${mode === 'ref' ? '90° − θ' : '90° + θ'} = ${neg(b)}°<br>sin(${mode === 'ref' ? '90° − θ' : '90° + θ'}) = ${r3(ny)} = <b>cos θ</b> · cos(${mode === 'ref' ? '90° − θ' : '90° + θ'}) = ${r3(nx)} = <b>${mode === 'ref' ? 'sin θ' : '−sin θ'}</b>`; }
+    G.innerHTML = `<rect width="360" height="300" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9ced6"/><line x1="40" y1="${cy}" x2="320" y2="${cy}" stroke="#667085"/><line x1="${cx}" y1="20" x2="${cx}" y2="280" stroke="#667085"/>`
+      + `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#1f78c8" stroke-width="3.5"/><circle cx="${px}" cy="${py}" r="6" fill="#1f78c8"/>` + extra;
+    $('#eout').innerHTML = out; };
+  T.oninput = draw; $('#bRef').onclick = () => { mode = 'ref'; draw(); }; $('#bQt').onclick = () => { mode = 'qt'; draw(); }; $('#bOff').onclick = () => { mode = ''; draw(); }; draw(); })();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 1 Week 7: the co-function formulae for 90° ± θ, and simplifying any trigonometric expression with the reduction formulae.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me: remove negative angles and full turns first; write each angle as 180° ± θ, 360° − θ or 90° ± θ with θ acute; keep the function with 180° and 360°, change it (sin ↔ cos) with 90°; take every sign from CAST in the quadrant of the original angle; write one reduction per line; use exact values without a calculator; count the minus signs; cancel factors, never terms.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. sin(90° − θ) = cos θ; cos(90° − θ) = sin θ; sin(90° + θ) = cos θ; cos(90° + θ) = −sin θ.
+2. sin 70° = cos 20°. cos 100° = cos(90° + 10°) = −sin 10°. sin 120° = cos 30° = √3/2.
+3. cos 25° = p: sin 65° = p; cos 115° = −sin 25° = −√(1 − p²).
+4. sin 32° = p: sin 418° = sin 58° = cos 32° = √(1 − p²) (EC Nov 2023 P2 4.2.2).
+5. t cos 15° = 4: sin 75° = cos 15° = 4/t (GP Nov 2023 P2 5.2.2).
+6. sin 150° · cos 300° / tan 135° = (½)(½)/(−1) = −¼.
+7. sin(−α − 540°) = sin α.
+8. cos(90° − α) · sin(−α − 540°) / [tan 225° + sin α · sin(180° + α)] = sin²α / (1 − sin²α) = tan²α (GP Nov 2023 P2 5.3).
+9. sin 120° · tan 300° / [cos(−60°) · tan 225°] = (√3/2)(−√3) / (½ · 1) = −3 (EC Nov 2023 P2 4.3).
+10. cos(90° + θ) · tan(−θ) / sin(180° − θ) = tan θ.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+// ---------- mastery ----------
+const term = (c, v) => c === 0 ? '' : ` ${c < 0 ? '−' : '+'} ${Math.abs(c) === 1 && v ? '' : Math.abs(c)}${v}`;
+const MQ = [
+  () => { const t = pick([10, 20, 25, 35, 40, 55, 70]); return { t: `W07 · sin ${90 - t}° = cos x°, with x acute. Enter x.`, ans: t }; },
+  () => { const [t, v, s] = pick([[30, -0.5, '−½'], [60, -Math.sqrt(3) / 2, '−√3/2'], [45, -Math.SQRT1_2, '−1/√2']]); return { t: `W07 · Without a calculator: cos ${90 + t}° = (decimals to 3 places are fine)`, ans: v, show: s }; },
+  () => { const A = pick([150, 210, 330, -30]), B = pick([300, 60, -60, 120]), C = pick([135, 225, 315, -45]); const v = exactVal('sin', A) * exactVal('cos', B) / exactVal('tan', C); return { t: `W07 · Without a calculator: sin${deg(A)} · cos${deg(B)} / tan${deg(C)} =`, ans: v, show: fr(Math.round(v * 4), 4) }; },
+  () => { const [f, a] = pick([['sin', 150], ['cos', 240], ['tan', 315], ['cos', 120], ['sin', 330], ['tan', 135], ['tan', 225], ['sin', -30], ['cos', -60], ['cos', 300], ['sin', 210]]); const v = Math.round(exactVal(f, a) * 2) / 2; return { t: `W06 · Without a calculator: ${f}${deg(a)} =`, ans: v, show: v === 0.5 ? '½' : v === -0.5 ? '−½' : neg(v) }; },
+  () => { let a, b, c; do { a = pick([1, 2]); b = rnd(-7, 7); c = rnd(-7, 7); } while (!b || !c); return { t: `W05 · Calculate Δ = b² − 4ac for ${a === 1 ? '' : a}x²${term(b, 'x')}${term(c, '')} = 0.`, ans: b * b - 4 * a * c }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat-w07') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || neg(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 7 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat-w07', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near, exactVal, refA, quad, MQ, EXPR, route2 };
+</script>
+</body>
+</html>
