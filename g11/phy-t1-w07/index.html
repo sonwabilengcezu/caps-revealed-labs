@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 7 practice: forces in pairs and gravitation</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 7 practice page: Newton's third law (action–reaction pairs), Newton's law of universal gravitation, g, weight and weightlessness. Step-checked practice with units, an explorer, a hints-only tutor card, a home lab and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 7</div>
+  <h1>Forces in pairs, and the force that holds the planets</h1>
+  <p>Watched a video? Now do the work. Every step you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#home">Home lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Forces come in pairs: Newton's third law</li>
+<li><b>Video 2</b> · Universal gravitation: every mass pulls every other mass</li>
+<li><b>Video 3</b> · g, weight and weightlessness</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rule:</b> name every force as "X on Y". Write the unit with every number, at every step, and the direction with every force. Use the data sheet: G = 6.67 × 10⁻¹¹ N·m²·kg⁻², M<sub>Earth</sub> = 5.98 × 10²⁴ kg, R<sub>Earth</sub> = 6.38 × 10³ km, g = 9.8 m·s⁻².<br><b>Typing powers of ten:</b> 4.17e-5, 4.17x10^-5 and 4.17 × 10⁻⁵ are all accepted.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Forces come in pairs</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Universal gravitation</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · g, weight and weightlessness</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Explorer: two masses, one pair of forces</h2>
+<p class="sub">Predict first: what happens to F when you double the distance, or double one mass? Then move the sliders and check. Watch the two arrows: are they ever different lengths?</p>
+<div class="card">
+<div class="row" style="gap:8px;margin-bottom:8px" id="exPre"></div>
+<div id="exFig" class="fig" style="max-width:620px"></div>
+<div class="row" style="gap:16px">
+<label>m₁ × <input type="range" id="exA" min="0.5" max="4" step="0.5" value="1"> <b id="exAv">1</b></label>
+<label>m₂ × <input type="range" id="exB" min="0.5" max="4" step="0.5" value="1"> <b id="exBv">1</b></label>
+<label>distance × <input type="range" id="exR" min="0.5" max="4" step="0.5" value="1"> <b id="exRv">1</b></label>
+</div>
+<div id="exOut" style="margin-top:10px;font-size:17px"></div>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the method works. If you can't, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: two scales, one pair of forces</h3>
+<p>You need two bathroom scales of the dial (spring) type, and a partner. Digital scales often switch off or reset when held on their side, so use dial scales if you can. Two kitchen spring balances or two luggage scales hooked together work too.</p>
+<div class="warn"><b>Safety:</b> push gently and steadily, on a flat floor, away from glass and furniture edges. Never let go of a scale while it is pressed.</div>
+<ol>
+<li>Check that both scales read zero when nothing presses on them.</li>
+<li>Hold the two scales face to face, dial outwards, between your palms and your partner's palms. Stand facing each other.</li>
+<li>You push while your partner only holds still. Read both dials at the same moment (a phone photo helps).</li>
+<li>Now your partner pushes while you hold still. Read both again. Then both push.</li>
+<li>Repeat with a harder push. Record every pair of readings in a table.</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>Compare the two readings in every row. What do you notice, and which law explains it?</li>
+<li>Does it matter who pushes? Explain with the words "on" and "by".</li>
+<li>If you both stood on skateboards and pushed, the lighter person rolls away faster. The forces are equal, so why?</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 5 and 6. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/gravity-force-lab-basics" target="_blank" rel="noopener">Gravity Force Lab: Basics</a>: change the two masses and the distance, and read the force on each. The two forces are always equal. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>The explorer on this page: preset pairs of bodies, with the masses and the distance scaled.</li>
+</ul>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>The two readings are equal in every row (within the reading error of the dials). Newton's third law: the force of your scale on your partner's scale is equal in magnitude and opposite in direction to the force of your partner's scale on yours.</li>
+<li>No. Whoever "pushes", the force exerted <i>on</i> A <i>by</i> B is always equal in size to the force exerted <i>on</i> B <i>by</i> A, at the same moment.</li>
+<li>The forces are equal, but a = F ÷ m: the same force gives the smaller mass the larger acceleration, so it reaches a larger speed and rolls further.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 25-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a coefficient of friction is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+// ---------- Week 7 constants (NSC data sheet) ----------
+const GC = 6.67e-11, ME = 5.98e24, RE = 6.38e6;
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 3) ? (Math.round(x * 100) / 100).toString() : `${m.toFixed(d)} × 10${supN(e)}`; }
+const sciF = x => sci(x, 2);
+const DIRS7 = ['', 'to the left', 'to the right', 'forwards', 'backwards', 'upwards', 'downwards', 'attraction: towards the other body'];
+DIRS.length = 0; DIRS7.forEach(d => DIRS.push(d));
+const ATT = 'attraction: towards the other body';
+UNITS.length = 0; ['', 'N', 'kg', 'm', 'm·s⁻²', 'no unit'].forEach(u => UNITS.push(u));
+// ---------- Video 1 ----------
+const MCQ1 = [
+  { q: 'A book rests on a table. The third-law partner of the book\'s weight (Earth on book) is…', a: ['the force of the book on the Earth, upwards', 'the normal force of the table on the book', 'the force of the book on the table, downwards'], c: 0, m: 'Swap the bodies: Earth on book → book on Earth. Same type (gravitational), opposite direction (up), on the other body (the Earth).', w: 'Write the weight as "Earth on book", then swap the two bodies.' },
+  { q: 'The partner of the normal force on the book (table on book) is…', a: ['book on table, downwards', 'the book\'s weight', 'Earth on table'], c: 0, m: 'Table on book → book on table. Both are contact forces.', w: 'Swap the two bodies in "table on book".' },
+  { q: 'The weight of the book and the normal force on it are equal and opposite. They are NOT a third-law pair because…', a: ['they act on the same body and are different types of force', 'they are not equal in magnitude', 'the book is not moving'], c: 0, m: 'A pair acts on two different bodies and is one type of force. w and N both act on the book; one is gravitational, the other a contact force. They balance because of the first law.', w: 'Check the four properties: equal, opposite, on different bodies, same type.' },
+  { q: 'When you walk, your foot pushes backwards on the ground. The force that moves you forwards is…', a: ['the ground pushing forwards on your foot (friction)', 'your foot pushing backwards on the ground', 'your weight'], c: 0, m: 'Foot on ground backwards → ground on foot forwards. Only the force ON you can move you.', w: 'Which of these forces acts on you?' },
+  { q: 'A donkey pulls a cart forwards. The cart pulls the donkey backwards with…', a: ['a force of the same magnitude', 'a smaller force, because the cart moves', 'zero force, because the donkey wins'], c: 0, m: 'Third-law pair: always equal in magnitude. The cart moves because of the forces ON the cart (the donkey\'s pull is larger than friction on the cart).', w: 'The two forces of a pair are always equal, even when things accelerate.' },
+  { q: 'A rocket in space has no air to push on. It still accelerates because…', a: ['it pushes the exhaust gas backwards, and the gas pushes the rocket forwards', 'there is no gravity in space', 'the exhaust gas pushes on the air behind it'], c: 0, m: 'Rocket on gas backwards → gas on rocket forwards. No air is needed.', w: 'Name the two bodies that push on each other.' },
+  { q: 'A truck hits a fly. The force of the fly on the truck is…', a: ['equal in magnitude to the force of the truck on the fly', 'much smaller than the force of the truck on the fly', 'zero'], c: 0, m: 'Equal forces. The fly has a tiny mass, so a = F ÷ m is huge for the fly and tiny for the truck.', w: 'Size of force is not the same as size of effect.' },
+  { q: 'Every force has an equal and opposite partner. A learner says: "So the forces cancel, and nothing can accelerate." The mistake is…', a: ['the two forces act on different bodies, so they never cancel on one body', 'the partner force is smaller', 'the law only holds at rest'], c: 0, m: 'To decide whether a body accelerates, add only the forces acting ON that body.', w: 'Which body does each force act on?' }];
+mount({ id: 'd1', v: 'V 1', title: 'Name the partner', gen() { return { q: 'Choose the best answer. Write the force as "X on Y" first, then swap the two bodies.', custom: mcqItem(MCQ1, 4) }; } });
+mount({ id: 'd2', v: 'V 1', title: 'Two skaters push apart', gen() {
+  const mA = rnd(40, 70, 5), mB = rnd(55, 95, 5), F = rnd(60, 200, 10);
+  return { q: `Skater A (<b>${mA} kg</b>) pushes skater B (<b>${mB} kg</b>) to the right with a force of <b>${F} N</b>. They stand on smooth ice. Find the force on A and the acceleration of each skater while they push.`,
+    steps: [{ label: 'The force of B on A (third law) =', ans: F, unit: 'N', dir: 'to the left', errs: [{ v: 0, m: 'B pushes back on A: a third-law pair is never zero.' }], hint: 'A on B is ' + F + ' N to the right. Swap the bodies: B on A.' },
+      { label: 'Acceleration of A: a<sub>A</sub> = F ÷ m<sub>A</sub> =', ans: F / mA, unit: 'm·s⁻²', fmt: f2, dir: 'to the left', errs: [{ v: F / mB, m: 'Use the mass of A for the force on A.' }, { v: 0, m: 'The forces act on different bodies: they do not cancel. A has one horizontal force on it.' }], hint: 'Only one horizontal force acts on A: B on A.' },
+      { label: 'Acceleration of B: a<sub>B</sub> = F ÷ m<sub>B</sub> =', ans: F / mB, unit: 'm·s⁻²', fmt: f2, dir: 'to the right', errs: [{ v: F / mA, m: 'Use the mass of B for the force on B.' }], hint: 'Same size of force, larger mass: smaller acceleration.' }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Pushing two blocks', gen() {
+  const mA = rnd(1, 5), mB = rnd(2, 8), F = rnd(12, 60, 2), a = F / (mA + mB), FAB = mB * a;
+  return { q: `A learner pushes block A (<b>${mA} kg</b>) with a horizontal force of <b>${F} N</b>. Block A pushes block B (<b>${mB} kg</b>) in front of it. The floor is smooth. Find the acceleration, the force of A on B and the force of B on A.`,
+    steps: [{ label: 'Both blocks together: a = F ÷ (m<sub>A</sub> + m<sub>B</sub>) =', ans: a, unit: 'm·s⁻²', fmt: f2, dir: 'forwards', errs: [{ v: F / mA, m: 'The push accelerates both blocks: divide by the total mass.' }], hint: 'Treat A and B as one system: the forces between them are internal.' },
+      { label: 'Only A pushes on B: F<sub>A on B</sub> = m<sub>B</sub>a =', ans: FAB, unit: 'N', dir: 'forwards', errs: [{ v: F, m: 'The learner pushes A, not B. Only A pushes on B, and it only has to accelerate B.' }, { v: mA * a, m: 'Use the mass of B: the force of A on B accelerates B.' }], hint: 'Free-body diagram of B only.' },
+      { label: 'F<sub>B on A</sub> (third law) =', ans: FAB, unit: 'N', dir: 'backwards', errs: [{ v: F, m: 'B on A is the partner of A on B: same size, opposite direction.' }], hint: 'Swap the bodies in "A on B".' }] };
+} });
+// ---------- Video 2 ----------
+const BODIES = [['two loaded trucks', 2.0e3, 5.0e3, 4.0], ['two cars', 1.2e3, 1.5e3, 3.0], ['two learners', 55, 70, 0.8], ['two ships', 4.0e7, 5.5e7, 200], ['a boulder and a learner', 2.0e3, 60, 2.5]];
+mount({ id: 'd4', v: 'V 2', title: 'Force between two bodies', gen() {
+  const B = pick(BODIES), k = pick([0.8, 1, 1.25, 1.5, 2]), m1 = B[1], m2 = +(B[2] * k).toPrecision(2), r = B[3], F = GC * m1 * m2 / (r * r);
+  return { q: `Find the gravitational force between ${B[0]}: m₁ = <b>${sci(m1)} kg</b>, m₂ = <b>${sci(m2)} kg</b>, with their centres <b>${r} m</b> apart.`,
+    steps: [{ label: 'F = Gm₁m₂ ÷ r² =', ans: F, unit: 'N', fmt: sciF, dir: ATT, errs: [{ v: GC * m1 * m2 / r, m: 'Square the distance: F ∝ 1 ÷ r².' }, { v: m1 * m2 / (r * r), m: 'Multiply by G = 6.67 × 10⁻¹¹ N·m²·kg⁻².' }], hint: 'Substitute with units, square r, then give the direction: attraction.' }] };
+} });
+mount({ id: 'd5', v: 'V 2', title: 'A satellite above the Earth', gen() {
+  const m = rnd(500, 5000, 100), h = pick([400, 800, 1000, 2000, 6380, 20200, 35800]), r = RE + h * 1e3, F = GC * ME * m / (r * r);
+  return { q: `A <b>${m} kg</b> satellite orbits <b>${h} km</b> above the Earth's surface. Find the distance from the Earth's centre, then the Earth's gravitational force on the satellite, and the satellite's force on the Earth.`,
+    steps: [{ label: 'r = R<sub>E</sub> + h, in metres =', ans: r, unit: 'm', fmt: sciF, errs: [{ v: h * 1e3, m: 'r is measured between the centres: add the Earth\'s radius, 6.38 × 10⁶ m.' }, { v: RE + h, m: 'Convert the height to metres first: × 10³.' }, { v: h, m: 'Distance from the centre, in metres.' }], hint: 'Data sheet: R<sub>E</sub> = 6.38 × 10³ km = 6.38 × 10⁶ m.' },
+      { label: 'F(Earth on satellite) = GM<sub>E</sub>m ÷ r² =', ans: F, unit: 'N', fmt: sciF, dir: ATT, errs: [{ v: GC * ME * m / (h * 1e3) ** 2, m: 'Use the distance from the centre of the Earth, not the height.' }, { v: GC * ME * m / r, m: 'Square r.' }], hint: 'M<sub>E</sub> = 5.98 × 10²⁴ kg.' },
+      { label: 'F(satellite on Earth) =', ans: F, unit: 'N', fmt: sciF, dir: ATT, errs: [{ v: 0, m: 'The satellite pulls the Earth just as hard: a third-law pair.' }], hint: 'Third law: same size, opposite direction, on the other body.' }] };
+} });
+mount({ id: 'd6', v: 'V 2', title: 'Ratio questions', gen() {
+  const F0 = rnd(20, 900, 10), a = pick([1, 2, 3, 0.5]), b = pick([1, 2, 4]), c = pick([2, 3, 0.5, 4]), k = a * b / (c * c);
+  const say = [a !== 1 ? `m₁ is multiplied by ${a}` : '', b !== 1 ? `m₂ is multiplied by ${b}` : '', `the distance is multiplied by ${c}`].filter(Boolean).join(', ');
+  return { q: `Two bodies attract with a force of <b>${F0} N</b>. Then ${say}. Find the factor, then the new force.`,
+    steps: [{ label: 'Factor = (m₁ factor × m₂ factor) ÷ (distance factor)² =', ans: k, unit: 'no unit', fmt: x => (+x.toFixed(4)).toString(), errs: [{ v: a * b / c, m: 'Square the distance factor.' }, { v: a * b * c * c, m: 'Distance is in the denominator: divide by its square.' }], hint: 'F ∝ m₁m₂ ÷ r².' },
+      { label: 'New force =', ans: F0 * k, unit: 'N', fmt: f2, errs: [], hint: 'Multiply the old force by the factor.' }] };
+} });
+// ---------- Video 3 ----------
+mount({ id: 'd7', v: 'V 3', title: 'g on another planet', gen() {
+  const kM = pick([0.1, 0.5, 2, 3, 4]), kR = pick([0.5, 1, 1.5, 2]), M = kM * ME, R = kR * RE, g = GC * M / (R * R), m = rnd(45, 90, 5);
+  return { q: `Planet X has a mass of <b>${sci(M)} kg</b> and a radius of <b>${sci(R / 1e3)} km</b>. Find g on its surface, then the weight and the mass of a <b>${m} kg</b> learner there.`,
+    steps: [{ label: 'R in metres =', ans: R, unit: 'm', fmt: sciF, errs: [{ v: R / 1e3, m: 'Convert km to m: × 10³.' }], hint: '1 km = 10³ m.' },
+      { label: 'g = GM ÷ R² =', ans: g, unit: 'm·s⁻²', fmt: f2, errs: [{ v: GC * M / R, m: 'Square R.' }, { v: GC * M / (R / 1e3) ** 2, m: 'Use R in metres.' }], hint: 'The learner\'s mass does not appear: g depends only on the planet.' },
+      { label: 'Weight there: w = mg =', ans: m * g, unit: 'N', fmt: f2, dir: 'downwards', errs: [{ v: m * 9.8, m: 'Use g of planet X, not 9.8 m·s⁻².' }], hint: 'w = mg with the new g.' },
+      { label: 'Mass there =', ans: m, unit: 'kg', errs: [{ v: m * g / 9.8, m: 'Mass is the amount of matter: it does not change from planet to planet.' }], hint: 'Does the amount of matter in the learner change?' }] };
+} });
+mount({ id: 'd8', v: 'V 3', title: 'g above the surface', gen() {
+  const h = pick([400, 1000, 3190, 6380, 12760, 2640]), r = RE + h * 1e3, g = GC * ME / (r * r);
+  return { q: `Find g at a height of <b>${h} km</b> above the Earth's surface.`,
+    steps: [{ label: 'Distance from the centre: r = R<sub>E</sub> + h =', ans: r, unit: 'm', fmt: sciF, errs: [{ v: h * 1e3, m: 'Add the Earth\'s radius.' }, { v: RE + h, m: 'Convert the height to metres first.' }], hint: 'R<sub>E</sub> = 6.38 × 10⁶ m.' },
+      { label: 'g = GM<sub>E</sub> ÷ r² =', ans: g, unit: 'm·s⁻²', fmt: f2, errs: [{ v: GC * ME / (h * 1e3) ** 2, m: 'Use the distance from the centre.' }, { v: GC * ME / r, m: 'Square r.' }], hint: h === 6380 ? 'r = 2R: what does that do to g?' : 'Substitute with units.' }] };
+} });
+mount({ id: 'd9', v: 'V 3', title: 'Radius of a planet from g', gen() {
+  const M = pick([4e18, 6.4e23, 3.3e23, 4.9e24, 1.5e22]), g = pick([0.5, 1.6, 3.7, 7.4, 8.9]).valueOf(), r = Math.sqrt(GC * M / g);
+  return { q: `The gravitational acceleration on the surface of a planet is <b>${g} m·s⁻²</b>. Its mass is <b>${sci(M)} kg</b>. Calculate its radius.`,
+    steps: [{ label: 'g = GM ÷ r², so r = √(GM ÷ g) =', ans: r, unit: 'm', fmt: sciF, errs: [{ v: GC * M / g, m: 'Take the square root: r² = GM ÷ g.' }, { v: Math.sqrt(GC * M * g), m: 'Divide GM by g, then take the root.' }], hint: 'Make r² the subject first.' }] };
+} });
+const MCQ3 = [
+  { q: 'An astronaut on the space station, 400 km up, floats. g there is about…', a: ['8.7 m·s⁻²', '0 m·s⁻²', '9.8 m·s⁻²'], c: 0, m: 'r = 6.78 × 10⁶ m gives g = 8.68 m·s⁻². Gravity is still acting: she floats because she and the station fall together.' },
+  { q: 'Weightlessness means…', a: ['no support force acts on you (N = 0), because you and your support fall together', 'there is no gravity', 'your mass becomes zero'], c: 0, m: 'Weight mg still acts. What you feel is the normal force, and in free fall it is zero.' },
+  { q: 'A learner moves from the Earth to a planet where g is twice as large. Her mass…', a: ['stays the same', 'doubles', 'halves'], c: 0, m: 'Mass is the amount of matter. Her weight doubles; her mass does not (EC 2022 1.3).' },
+  { q: 'A planet has twice the Earth\'s mass and half its radius. g there is…', a: ['78.4 m·s⁻²', '19.6 m·s⁻²', '39.2 m·s⁻²'], c: 0, m: 'g = GM ÷ R²: mass × 2, radius × ½ gives ÷ ¼, so × 4. 9.8 × 2 × 4 = 78.4 m·s⁻² (GP 2023 1.4).' },
+  { q: 'At a height of one Earth radius above the surface, g is…', a: ['2.45 m·s⁻²', '4.9 m·s⁻²', '9.8 m·s⁻²'], c: 0, m: 'The distance from the centre is 2R, so g becomes 9.8 ÷ 4 = 2.45 m·s⁻².' }];
+mount({ id: 'd10', v: 'V 3', title: 'Mass, weight and weightlessness', gen() { return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: mcqItem(MCQ3, 3) }; } });
+// ---------- explorer ----------
+const PRE = [['Learner on Earth', 'Earth', 'learner', ME, 60, RE], ['Earth and Moon', 'Earth', 'Moon', ME, 7.35e22, 3.84e8], ['Two trucks', 'truck 1', 'truck 2', 2.0e3, 5.0e3, 4.0]];
+let P0 = PRE[0];
+PRE.forEach((p, i) => { const b = document.createElement('button'); b.className = 'small'; b.textContent = p[0]; b.onclick = () => { P0 = p; ['exA', 'exB', 'exR'].forEach(id => document.getElementById(id).value = 1); explorer(); }; document.getElementById('exPre').appendChild(b); });
+function explorer() {
+  const v = id => +document.getElementById(id).value, A = v('exA'), B = v('exB'), K = v('exR');
+  ['exA', 'exB', 'exR'].forEach(i => document.getElementById(i + 'v').textContent = document.getElementById(i).value);
+  const m1 = P0[3] * A, m2 = P0[4] * B, r = P0[5] * K, F0 = GC * P0[3] * P0[4] / P0[5] ** 2, F = GC * m1 * m2 / (r * r), ratio = F / F0;
+  const sep = 120 + 90 * K, x1 = 310 - sep / 2, x2 = 310 + sep / 2, r1 = 22 + 10 * Math.sqrt(A), r2 = 14 + 8 * Math.sqrt(B), L = Math.max(14, Math.min(110, 50 * Math.sqrt(ratio)));
+  document.getElementById('exFig').innerHTML = `<svg viewBox="0 0 620 220"><circle cx="${x1}" cy="110" r="${r1}" fill="#1f6fb2" opacity=".85"/><circle cx="${x2}" cy="110" r="${r2}" fill="#f2b632"/>
+  <line x1="${x1 + r1}" y1="110" x2="${x1 + r1 + L}" y2="110" stroke="#7a4cc4" stroke-width="5"/><polygon points="${x1 + r1 + L + 14},110 ${x1 + r1 + L},102 ${x1 + r1 + L},118" fill="#7a4cc4"/>
+  <line x1="${x2 - r2}" y1="110" x2="${x2 - r2 - L}" y2="110" stroke="#7a4cc4" stroke-width="5"/><polygon points="${x2 - r2 - L - 14},110 ${x2 - r2 - L},102 ${x2 - r2 - L},118" fill="#7a4cc4"/>
+  <text x="${x1}" y="${110 + r1 + 22}" text-anchor="middle" font-size="15" font-family="Inter" fill="#13203a">${P0[1]}</text><text x="${x2}" y="${110 + r2 + 22}" text-anchor="middle" font-size="15" font-family="Inter" fill="#13203a">${P0[2]}</text>
+  <line x1="${x1}" y1="200" x2="${x2}" y2="200" stroke="#5b667a" stroke-dasharray="5 5"/><text x="310" y="194" text-anchor="middle" font-size="14" fill="#5b667a" font-family="Inter">r = ${sci(r)} m (centre to centre)</text></svg>`;
+  document.getElementById('exOut').innerHTML = `Force on ${P0[1]} (by ${P0[2]}) = <b>${sci(F)} N</b>, force on ${P0[2]} (by ${P0[1]}) = <b>${sci(F)} N</b>: equal, opposite, on different bodies.<br>F ÷ F(start) = ${A} × ${B} ÷ ${K}² = <b>${(+ratio.toFixed(4))}</b>`;
+}
+['exA', 'exB', 'exR'].forEach(i => document.getElementById(i).oninput = explorer); explorer();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 7: Newton's third law, Newton's law of universal gravitation, g, weight and weightlessness.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me name every force as "X on Y" and find its partner by swapping the bodies. Make me write the unit with every number at every step, and a direction with every force; point out any missing unit or direction. Check that I use the distance between the centres, in metres.
+Use the NSC data sheet: G = 6.67 × 10^-11 N·m²·kg^-2, M(Earth) = 5.98 × 10^24 kg, R(Earth) = 6.38 × 10^3 km, g = 9.8 m·s^-2.
+Newton's third law: When object A exerts a force on object B, object B SIMULTANEOUSLY exerts an oppositely directed force of equal magnitude on object A.
+Newton's law of universal gravitation: Each body in the universe attracts every other body with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Book on a table: weight = Earth on book; its partner = book on Earth (upwards, gravitational). Normal force = table on book; its partner = book on table (downwards, contact). w and N are NOT a pair: same body, different types.
+2. Skater A (50 kg) pushes skater B (75 kg) with 150 N to the right. B on A = 150 N to the left. a(A) = 3 m·s^-2 to the left; a(B) = 2 m·s^-2 to the right.
+3. Two trucks, 2.0 × 10^3 kg and 5.0 × 10^3 kg, centres 4.0 m apart: F = 4.17 × 10^-5 N, attraction.
+4. Earth on a 60 kg learner at the surface: F = 588 N = mg.
+5. Earth (5.98 × 10^24 kg) and Moon (7.5 × 10^22 kg), centres 3.84 × 10^8 m apart: F = 2.03 × 10^20 N; the Moon pulls the Earth with the same 2.03 × 10^20 N (third law).
+6. g at the surface: GM/R² = 9.80 m·s^-2. At a height of one Earth radius (r = 2R): 2.45 m·s^-2. At 400 km (r = 6.78 × 10^6 m): 8.68 m·s^-2.
+7. Planet with mass 4 × 10^18 kg and g = 7.4 m·s^-2: r = √(GM/g) = 6.00 × 10^3 m.
+8. Weightlessness: N = 0 because you and the floor fall together; g is not zero.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const mA = rnd(40, 60, 5), mB = rnd(65, 90, 5), F = rnd(80, 200, 10); return { t: `W07 · Skater A (${mA} kg) pushes skater B (${mB} kg) with ${F} N on smooth ice. Calculate the magnitude of the acceleration of skater A.`, ans: F / mA, unit: 'm·s⁻²' }; },
+  () => { const m1 = pick([1.5e3, 2.0e3, 3.0e3]), m2 = pick([4.0e3, 5.0e3, 6.0e3]), r = pick([2.0, 3.0, 4.0, 5.0]); return { t: `W07 · Calculate the magnitude of the gravitational force between masses of ${sci(m1)} kg and ${sci(m2)} kg whose centres are ${r} m apart.`, ans: GC * m1 * m2 / (r * r), unit: 'N' }; },
+  () => { const h = pick([400, 1000, 2000, 6380]); const r = RE + h * 1e3; return { t: `W07 · Calculate g at a height of ${h} km above the Earth's surface.`, ans: GC * ME / (r * r), unit: 'm·s⁻²' }; },
+  () => { const m1 = rnd(2, 8), m2 = rnd(1, 5); return { t: `W06 · A ${m1} kg block on a smooth table is tied over a pulley to a ${m2} kg hanging block. Calculate the tension in the string.`, ans: m1 * m2 * 9.8 / (m1 + m2), unit: 'N' }; },
+  () => { const m = rnd(600, 1000, 50), a = pick([1, 1.5, 2]); return { t: `W05 · A ${m} kg lift accelerates upwards at ${a} m·s⁻². Calculate the tension in the cable.`, ans: m * (9.8 + a), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w07') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 7 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w07', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci, sci };
+</script>
+</body>
+</html>
