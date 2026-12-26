@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 8 practice: boiling points, combustion and esters</title>
+<meta name="description" content="CAPS Revealed Grade 12 Physical Sciences Term 1 Week 8 practice page: intermolecular forces and boiling point (functional group, chain length, branching), vapour pressure, investigation variables, combustion of alkanes and esterification. Step-checked practice, a boiling-point bench, an ester bench, a tutor card, a home lab and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+
+/* ---------- week 8 chem benches ---------- */
+.stage.tall{aspect-ratio:5/3}
+.tw{overflow-x:auto;max-width:100%}
+.dtab{width:100%;border-collapse:collapse;font-size:15px}
+.dtab th,.dtab td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.dtab td.bp{font-weight:800;font-variant-numeric:tabular-nums}
+.dtab tr.fin td{background:light-dark(#eef8f1,#15291d)}
+.tools input[type=range]{width:min(220px,42vw)}
+.tools select{max-width:13em}
+.mini{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.mini select{font-size:14px;padding:4px}
+.try label{display:block;margin:2px 0}
+.cres{font-weight:800}
+.cres.ok{color:var(--green)}.cres.bad{color:var(--red)}
+.nm-alc{color:#1d8a4e;font-weight:800}.nm-acid{color:#1f6fb2;font-weight:800}
+@media (max-width:559px){#cB .stage{aspect-ratio:560/760;max-height:82vh}#dB .stage{aspect-ratio:560/1000;max-height:86vh}.dtab .mc{display:none}.dtab{font-size:14px}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Physical Sciences · Term 1 · Week 8</div>
+  <h1>Boiling points, combustion and esters</h1>
+  <p>Watched a video? Now do the work. Boiling separates molecules from each other: it overcomes the intermolecular forces and never breaks a molecule. Explain every boiling-point question in three steps: structure, intermolecular forces, energy.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#labC">Boiling-point bench</a><a href="#labD">Ester bench</a><a href="#tutor">Tutor card</a><a href="#home">Home lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Intermolecular forces and boiling point: the functional group</li>
+<li><b>Video 2</b> · Chain length, branching and vapour pressure</li>
+<li><b>Video 3</b> · Combustion and esterification</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> the three-step explanation for every comparison: (1) <b>structure</b> (functional group, chain length or branching), (2) <b>type and strength of intermolecular forces</b>, (3) <b>energy</b> needed to overcome them. Say "intermolecular forces are overcome", never "bonds break". Vapour pressure goes the other way: stronger forces, lower vapour pressure. Combustion: balance C, then H, then O; double everything to remove a fraction. Esters: the alcohol gives the first word (alkyl), the acid the second (alkanoate).</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line or choose an answer. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Intermolecular forces and boiling point: the functional group</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Chain length, branching and vapour pressure</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Combustion and esterification</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="labC">
+<h2>Boiling-point bench</h2>
+<p class="sub">Heat a set of compounds and watch which one boils first. Each tube is a sample seen at particle level: the dashed lines are intermolecular forces. When a compound reaches its boiling point its molecules leave the tube as whole molecules; nothing inside a molecule breaks. The data table and the graph build up as each one boils. Predict first, then heat. New here? Press <b>▶ Guided tour</b>.</p>
+<div class="bench" id="cB">
+ <div class="bhead"><b>Boiling-point bench <small>· Week 8</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
+  <div class="grp fp"><select id="cSet" aria-label="Set of compounds"><option value="chain">Chain length: methane to octane</option><option value="branch">Branching: the three C₅H₁₂ isomers</option><option value="fg">Functional group: five 2-carbon compounds</option></select></div>
+  <div class="grp fp"><button class="sm" id="cHeat">▶ Heat</button><button class="sm" id="cDown" aria-label="Cooler">−</button><input type="range" id="cT" aria-label="Temperature"><button class="sm" id="cUp" aria-label="Warmer">+</button><button class="sm" id="cCool">Cool down</button></div>
+  <div class="grp fp"><button class="tg on" id="cImf" aria-pressed="true">Forces</button></div>
+ </div>
+ <div class="gcap" data-cap aria-live="polite"></div>
+ <div class="stage" data-stage tabindex="0" aria-label="Boiling-point bench. Arrow keys pan, + and − zoom.">
+  <canvas role="img" aria-label="Test tubes with molecules, a thermometer and a boiling-point graph"></canvas>
+  <div class="vbtn"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="cOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Name the variables.</b> Run the chain-length set to the end. <div class="mini">Independent: <select data-v="i"><option value="">choose…</option><option value="a">chain length (number of C atoms)</option><option value="b">boiling point</option><option value="c">type of functional group</option></select> Dependent: <select data-v="d"><option value="">choose…</option><option value="a">chain length (number of C atoms)</option><option value="b">boiling point</option><option value="c">type of functional group</option></select> Controlled: <select data-v="c"><option value="">choose…</option><option value="a">chain length (number of C atoms)</option><option value="b">boiling point</option><option value="c">type of functional group (all alkanes)</option></select> <button class="small" id="cV">Check</button></div><span class="cres" id="cC0"></span></li>
+   <li><b>Branching.</b> Set up the C₅H₁₂ isomers. Predict which boils first, then heat. Why? <label><input type="radio" name="cq2" value="0"> 2,2-dimethylpropane: most branched, most compact, smallest contact area, weakest London forces</label><label><input type="radio" name="cq2" value="1"> pentane: it has the most C–H bonds to break</label><label><input type="radio" name="cq2" value="2"> 2,2-dimethylpropane: it has the smallest molar mass</label><span class="cres" id="cC1"></span></li>
+   <li><b>Same mass, different force.</b> Ethanol and dimethyl ether both have M = 46 g·mol⁻¹. Heat the functional-group set to 20 °C. Which is still in its tube, and why? <label><input type="radio" name="cq3" value="0"> dimethyl ether: it has hydrogen bonds</label><label><input type="radio" name="cq3" value="1"> ethanol: its O–H group forms hydrogen bonds between molecules; dimethyl ether has only dipole–dipole forces</label><label><input type="radio" name="cq3" value="2"> ethanol: its covalent bonds are stronger</label><span class="cres" id="cC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="labD">
+<h2>Ester bench</h2>
+<p class="sub">Choose an alcohol and a carboxylic acid (unbranched, up to 8 C each, as in CAPS). Step through the school practical: add the reagents, a few drops of concentrated sulfuric acid, warm in a water bath, pour into cold water and smell. On the right, watch the molecules: the –OH of the acid and the H of the alcohol leave as water, and the O bridge joins the two parts. The <span class="nm-alc">alcohol part</span> and the <span class="nm-acid">acid part</span> keep their colours, and so does the name.</p>
+<div class="bench" id="dB">
+ <div class="bhead"><b>Ester bench <small>· Week 8</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
+  <div class="grp fp"><span class="lbl">Alcohol</span><select id="dAlc" aria-label="Alcohol"></select></div>
+  <div class="grp fp"><span class="lbl">Acid</span><select id="dAcid" aria-label="Carboxylic acid"></select></div>
+  <div class="grp fp"><button class="sm" id="dBack">◀ Back</button><button class="sm go" id="dNext">Next step ▶</button><button class="sm" id="dReset">Start again</button></div>
+ </div>
+ <div class="gcap" data-cap aria-live="polite"></div>
+ <div class="stage" data-stage tabindex="0" aria-label="Ester bench. Arrow keys pan, + and − zoom.">
+  <canvas role="img" aria-label="A test tube in a water bath and the esterification reaction drawn with structural formulae"></canvas>
+  <div class="vbtn"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="dOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Pineapple, apple, strawberry.</b> Make methyl butanoate and smell it. Which alcohol? Which acid? <span class="cres" id="dC0"></span></li>
+   <li><b>The swap trap.</b> Make ethyl methanoate (not methyl ethanoate). Which word comes from the alcohol? <span class="cres" id="dC1"></span></li>
+   <li><b>From the formula.</b> Make the ester CH₃CH₂COOCH₃. Hint: the part with C=O comes from the acid. <span class="cres" id="dC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a comparison, tell the tutor (or a classmate) your three steps out loud: structure, forces, energy. If one step is missing, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: which liquid evaporates first?</h3>
+<p>Evaporation at room temperature shows vapour pressure at work. You need water, rubbing alcohol (mostly propan-2-ol; 70 % rubbing alcohol is fine) and, if you have it, nail-polish remover (often propanone, also called acetone; check the label). You also need a paper towel, a dropper or teaspoon and a clock.</p>
+<div class="warn"><b>Safety:</b> rubbing alcohol and nail-polish remover are flammable. Work in a ventilated room, far from flames, stoves and heaters. Do not taste or sniff them closely. Ask an adult first.</div>
+<ol>
+<li>Draw three circles on a paper towel. Put 5 drops of each liquid in its own circle at the same time.</li>
+<li>Time how long each spot takes to disappear. Write the times in a table.</li>
+<li>Rank the liquids from the highest vapour pressure (gone first) to the lowest.</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>Which liquid disappeared last? Name the strongest type of intermolecular force in it.</li>
+<li>Explain the order you found in three steps: structure, intermolecular forces, energy.</li>
+<li>Name one variable you kept the same, and say why it matters.</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 6 and 7. Each answer is a count or a coefficient, so choose "no unit". Pass mark 4 out of 5. Retry gives new questions. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li>The <b>boiling-point bench</b> on this page: the three CAPS sets (chain length, branching, functional group), particles with their intermolecular forces, a thermometer, a data table and a graph that build up as each compound boils. Opens full screen on a phone.</li>
+<li>The <b>ester bench</b> on this page: any unbranched alcohol and carboxylic acid up to 8 C, the practical step by step, the condensation drawn with structural formulae, the name colour-coded, and the smell where it is on our reference list.</li>
+<li>Go further: <a href="https://lab.concord.org/embeddable.html#interactives/interactions/comparing-attractive-forces.json" target="_blank" rel="noopener">Comparing attractive forces</a> (London forces and dipole–dipole forces between molecules) and the <a href="https://learn.concord.org/resources/134/intermolecular-attractions" target="_blank" rel="noopener">Intermolecular attractions</a> module. <small>The Concord Consortium, Molecular Workbench.</small></li>
+</ul>
+<p class="sub"><b>Data on this page.</b> Boiling points (°C, at 1 atm, rounded): NIST Chemistry WebBook (phase-change data, Tboil), except chloroethane: PubChem (12.3 °C, Merck Index). Butane's value is 0 °C to the nearest degree (NIST: 273 ± 1 K); some textbooks give −0.5 °C or −1 °C. Smells of esters: Wikipedia, "Ester" (odour tables).</p>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>Water, usually. Water molecules form extensive hydrogen bonds (each molecule can form several). (Rubbing alcohol that contains water may leave a wet spot of water at the end.)</li>
+<li>Propanone has only dipole–dipole (and London) forces, the weakest here, so the least energy is needed to overcome them: highest vapour pressure, gone first. Propan-2-ol has one O–H group per molecule and forms hydrogen bonds: stronger forces, more energy, slower. Water forms the most hydrogen bonds per molecule: strongest forces, most energy, slowest.</li>
+<li>For example: the same number of drops (amount of liquid), the same paper, the same room (temperature and air movement). Each of these also changes how fast a spot evaporates, so only the liquid may change.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 26-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+
+
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Read the question again and work it out on paper first.'; } });
+    c.appendChild(d); });
+  return c; }
+// ---------- constants (NSC data sheet) ----------
+const K = 9.0e9, EQ = 1.6e-19, ME_E = 9.11e-31;
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 2) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+const sciF = x => sci(x, 2);
+const NC = 'N·C⁻¹';
+DIRS.length = 0; ['', 'east', 'west', 'north', 'south'].forEach(d => DIRS.push(d));
+UNITS.length = 0; ['', 'N', 'C', NC, 'm·s⁻²', 'µC', 'no unit'].forEach(u => UNITS.push(u));
+const OPP = { east: 'west', west: 'east', north: 'south', south: 'north' };
+const PFX = [['µC', 1e-6], ['nC', 1e-9]];
+UNITS.length = 0; ['', '°C', 'g·mol⁻¹', 'no unit'].forEach(u => UNITS.push(u));
+DIRS.length = 0;
+// ---------- data (°C, 1 atm; NIST WebBook Tboil rounded; chloroethane PubChem) ----------
+const STEM = ['', 'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct'];
+const ALKANE = ['', 'methane', 'ethane', 'propane', 'butane', 'pentane', 'hexane', 'heptane', 'octane'];
+const SUBN = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[+c]).join('');
+const molF = (c, h, o = 0) => `C${c > 1 ? SUBN(c) : ''}H${SUBN(h)}${o ? 'O' + (o > 1 ? SUBN(o) : '') : ''}`;
+const alcName = m => STEM[m] + (m === 1 ? 'anol' : m === 2 ? 'anol' : 'an-1-ol');
+const acidName = n => STEM[n] + 'anoic acid';
+const esterName = (m, n) => `${STEM[m]}yl ${STEM[n]}anoate`;
+const esterHTML = (m, n) => `<span class="nm-alc">${STEM[m]}yl</span> <span class="nm-acid">${STEM[n]}anoate</span>`;
+function condAcid(n) { if (n === 1) return 'HCOO'; return 'CH₃' + 'CH₂'.repeat(n - 2) + 'COO'; }
+function condAlk(m) { if (m === 1) return 'CH₃'; return 'CH₂'.repeat(m - 1) + 'CH₃'; }
+const esterCond = (m, n) => condAcid(n) + condAlk(m);
+const SMELL = { '1,2': 'glue', '2,2': 'nail-polish remover, pears', '3,2': 'pear', '4,2': 'apple, honey', '5,2': 'apple, banana', '8,2': 'fruity-orange', '1,4': 'pineapple, apple, strawberry', '2,4': 'banana, pineapple, strawberry', '2,1': 'lemon, rum, strawberry', '1,1': 'pleasant, sweet, rum-like' };
+
+function mcqSeq(bank) { const c = document.createElement('div'); c.className = 'mcq';
+  bank.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step'; const nm = 's' + Math.random().toString(36).slice(2);
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="${nm}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to the three steps: structure, forces, energy.'; } });
+    c.appendChild(d); });
+  return c; }
+
+// ---------- Video 1 ----------
+const B1 = [
+  { q: 'Ethanol boils at 78 °C and dimethyl ether at −25 °C. Both have M = 46 g·mol⁻¹. What explains the difference?', a: ['Hydrogen bonds between ethanol molecules (the O–H group); only dipole–dipole forces between dimethyl ether molecules', 'Ethanol has stronger covalent bonds inside its molecules', 'Dimethyl ether has the larger molar mass', 'London forces are stronger between dimethyl ether molecules'], c: 0, m: 'Right. Same mass, so the difference is the type of force: the O–H group lets ethanol molecules hydrogen-bond to each other. Stronger forces need more energy to overcome.', w: 'Not that one. The two have the same molar mass. What does ethanol have that dimethyl ether does not?' },
+  { q: 'When ethanol boils, what happens?', a: ['The intermolecular forces between the molecules are overcome; every molecule stays whole', 'The C–O bonds in the molecules break', 'The O–H bonds break and hydrogen is released', 'The molecules break into ethene and water'], c: 0, m: 'Right. Boiling is a physical change: molecules move apart; no covalent bond breaks. The examiners\' reports of 2022, 2023 and 2024 all name "bonds break" as a mistake that loses the mark.', w: 'Not that one. Boiling is a physical change. Does a molecule of ethanol vapour still contain C, H and O joined the same way?' },
+  { q: 'Why does ethanoic acid (118 °C) boil higher than ethanol (78 °C)?', a: ['Its molecules have two sites for hydrogen bonding (C=O and O–H), so the forces between molecules are stronger', 'It has an extra O atom, so its covalent bonds are harder to break', 'Acids ionise when they are heated', 'Ethanol has no hydrogen bonds'], c: 0, m: 'Right. Both form hydrogen bonds, but a carboxylic acid has two sites per molecule. More energy is needed to overcome the stronger forces.', w: 'Not that one. Both have an O–H group. Look at what else the –COOH group has.' },
+  { q: 'What is the strongest type of intermolecular force between chloroethane molecules?', a: ['Dipole–dipole forces', 'Hydrogen bonds', 'London forces only', 'Ionic bonds'], c: 0, m: 'Right. The C–Cl bond is polar, so the molecules are polar: dipole–dipole forces (and London forces) act between them. No H is bonded to N, O or F, so no hydrogen bonds.', w: 'Not that one. Is there an H bonded to N, O or F? Is the molecule polar?' },
+  { q: 'Which list is in order of increasing boiling point?', a: ['ethane < dimethyl ether < chloroethane < ethanol < ethanoic acid', 'ethanoic acid < ethanol < chloroethane < dimethyl ether < ethane', 'ethane < chloroethane < dimethyl ether < ethanol < ethanoic acid', 'dimethyl ether < ethane < ethanol < chloroethane < ethanoic acid'], c: 0, m: 'Right: −89, −25, 12, 78 and 118 °C. London only, then dipole–dipole (the heavier chloroethane higher), then one, then two hydrogen-bonding sites.', w: 'Not that one. Rank by force: London only → dipole–dipole → hydrogen bonds → two hydrogen-bonding sites.' }];
+mount({ id: 'd1', v: 'V1', title: 'Which force, which boils higher?', gen: () => ({ q: 'Three questions on the functional group and boiling point. New numbers gives a new set.', custom: mcqItem(B1, 3) }) });
+
+const PAIRS = [
+  { hi: 'ethanol', lo: 'dimethyl ether', s: ['Ethanol has an O–H (hydroxyl) group; dimethyl ether has an O between two C atoms and no O–H', 'Ethanol has more atoms', 'Dimethyl ether has a longer chain'], f: ['Between ethanol molecules: hydrogen bonds; between dimethyl ether molecules: dipole–dipole forces, which are weaker', 'Ethanol has stronger C–O bonds', 'Dimethyl ether has stronger London forces'], e: ['More energy is needed to overcome the intermolecular forces in ethanol', 'More energy is needed to break the bonds in ethanol', 'Less energy is needed to overcome the forces in ethanol'] },
+  { hi: 'ethanoic acid', lo: 'ethanol', s: ['Ethanoic acid has a –COOH group (C=O and O–H); ethanol has only an O–H group', 'Ethanoic acid is an acid, so it ionises', 'Ethanol has a longer chain'], f: ['Ethanoic acid molecules have two sites for hydrogen bonding, so the forces between them are stronger', 'Ethanol has no hydrogen bonds', 'Ethanoic acid has stronger covalent bonds'], e: ['More energy is needed to overcome the intermolecular forces in ethanoic acid', 'More energy is needed to break the O–H bonds in ethanoic acid', 'Less energy is needed for ethanoic acid'] },
+  { hi: 'octane', lo: 'hexane', s: ['Octane has a longer chain (8 C) than hexane (6 C); same functional group', 'Octane has a functional group and hexane does not', 'Octane is more branched'], f: ['Larger contact (surface) area between octane molecules, so stronger London forces', 'Octane forms hydrogen bonds', 'Octane has stronger C–C bonds'], e: ['More energy is needed to overcome the intermolecular forces in octane', 'More energy is needed to break the C–C bonds in octane', 'Less energy is needed for octane'] },
+  { hi: 'pentane', lo: '2,2-dimethylpropane', s: ['Pentane is unbranched; 2,2-dimethylpropane is highly branched (same formula, C₅H₁₂)', 'Pentane has more carbon atoms', 'Pentane has a functional group'], f: ['Pentane molecules have a larger contact (surface) area, so stronger London forces', 'Pentane forms dipole–dipole forces', 'Pentane has stronger covalent bonds'], e: ['More energy is needed to overcome the intermolecular forces in pentane', 'More energy is needed to break the C–H bonds in pentane', 'Less energy is needed for pentane'] }];
+mount({ id: 'd2', v: 'V1', title: 'The three-step explanation', gen: () => { const P = pick(PAIRS); const mk = (q, a, m) => ({ q, a, c: 0, m, w: 'Not that one. Which statement is about this step only?' });
+  return { q: `Explain why <b>${P.hi}</b> has a higher boiling point than <b>${P.lo}</b>. Build the answer one step at a time.`, custom: mcqSeq([mk('Step 1 · Structure: what is different about the molecules?', P.s, 'Yes: start from the structure.'), mk('Step 2 · Intermolecular forces: type and strength', P.f, 'Yes: name the force and compare its strength.'), mk('Step 3 · Energy', P.e, 'Yes. All three steps together earn the marks. Write them out in full on paper.')]) }; } });
+
+// ---------- Video 2 ----------
+const B2 = [
+  { q: 'Which is the definition of vapour pressure (Examination Guidelines)?', a: ['The pressure exerted by a vapour at equilibrium with its liquid in a closed system', 'The pressure of a gas in an open container', 'The temperature at which a liquid boils', 'The pressure needed to make a liquid boil'], c: 0, m: 'Right, word for word. The key words examiners look for: equilibrium, closed system.', w: 'Not that one. Two key words are missing: equilibrium and closed system.' },
+  { q: 'Which C₅H₁₂ isomer has the highest vapour pressure at 20 °C?', a: ['2,2-dimethylpropane', 'pentane', '2-methylbutane', 'All three are the same: same formula'], c: 0, m: 'Right. Most branched → weakest London forces → molecules escape most easily → highest vapour pressure (and lowest boiling point, 9 °C).', w: 'Not that one. Weaker forces mean higher vapour pressure. Which isomer has the weakest forces?' },
+  { q: 'Along the alkanes from methane to octane, the boiling point … and the vapour pressure …', a: ['increases; decreases', 'increases; increases', 'decreases; increases', 'stays the same; decreases'], c: 0, m: 'Right. Longer chain → stronger London forces → higher boiling point, lower vapour pressure.', w: 'Not that one. Boiling point and vapour pressure always move in opposite directions.' },
+  { q: 'Why does 2-methylbutane (28 °C) boil lower than pentane (36 °C)?', a: ['It is more branched, so more compact: a smaller contact area between molecules and weaker London forces', 'It has fewer C atoms', 'It has fewer covalent bonds to break', 'It forms hydrogen bonds'], c: 0, m: 'Right. Same formula; the shape changes the contact area.', w: 'Not that one. Both are C₅H₁₂. What does branching do to the shape?' },
+  { q: 'Pentane boils at 36 °C at sea level. At 36 °C its vapour pressure is …', a: ['equal to atmospheric pressure', 'zero', 'lower than atmospheric pressure', 'higher than at any other temperature in the room'], c: 0, m: 'Right: that is the definition of boiling point.', w: 'Not that one. Read the definition of boiling point again.' }];
+mount({ id: 'd3', v: 'V2', title: 'Chain length, branching and vapour pressure', gen: () => ({ q: 'Three questions. New numbers gives a new set.', custom: mcqItem(B2, 3) }) });
+
+const INV = [
+  { set: 'the boiling points of methane, ethane, propane, butane, pentane, hexane, heptane and octane', i: 'chain length (number of C atoms or molar mass)', d: 'boiling point', c: 'the type of compound: all are alkanes (same homologous series)', con: 'As the chain length increases, the boiling point increases.' },
+  { set: 'the boiling points of pentane, 2-methylbutane and 2,2-dimethylpropane', i: 'branching (the shape of the chain)', d: 'boiling point', c: 'the molecular formula (C₅H₁₂, so the same molar mass)', con: 'The more branched the chain, the lower the boiling point.' },
+  { set: 'the boiling points of ethanol and dimethyl ether', i: 'the type of functional group (type of intermolecular force)', d: 'boiling point', c: 'the molar mass (46 g·mol⁻¹ for both)', con: 'The compound with hydrogen bonds between its molecules (ethanol) has the higher boiling point.' }];
+mount({ id: 'd4', v: 'V2', title: 'Investigation: variables and conclusion', gen: () => { const I = pick(INV), others = INV.filter(x => x !== I);
+  const mk = (q, right, wrongs, m) => ({ q, a: [right, ...wrongs], c: 0, m, w: 'Not that one. Independent = what you choose to change; dependent = what you measure; controlled = what you keep the same.' });
+  return { q: `A learner compares ${I.set}.`, custom: mcqSeq([mk('Independent variable', I.i, [I.d, others[0].c], 'Yes: what the learner chose to change.'), mk('Dependent variable', I.d, [I.i, 'the temperature of the room'], 'Yes: what is measured.'), mk('Controlled variable (kept the same)', I.c, [I.i, I.d], 'Yes: so that only one thing changes.'), mk('Conclusion', I.con, [others[0].con, 'Boiling point depends on the strength of the covalent bonds.'], 'Yes: a conclusion links the independent variable to the dependent variable.')]) }; } });
+
+// ---------- Video 3 ----------
+mount({ id: 'd5', v: 'V3', title: 'Balance a combustion equation', gen: () => { const n = rnd(1, 8), H = 2 * n + 2, o2 = (3 * n + 1) / 2, two = n % 2 === 0, fr = two ? `${3 * n + 1}/2` : String(o2);
+  const ok = 'no unit';
+  return { q: `Balance the equation for the complete combustion of <b>${ALKANE[n]}</b> (${molF(n, H)}) in excess oxygen:<br>${molF(n, H)} + O₂ → CO₂ + H₂O. Balance C first, then H, then O. Enter coefficients (no unit).`,
+    steps: [
+      { label: 'C: coefficient of CO₂ (for one alkane molecule)', ans: n, unit: ok, fmt: x => String(Math.round(x)), errs: [{ v: 2 * n, m: 'Count C only: one CO₂ for each C atom.' }], hint: `Count the C atoms in ${molF(n, H)}.` },
+      { label: 'H: coefficient of H₂O', ans: n + 1, unit: ok, fmt: x => String(Math.round(x)), errs: [{ v: H, m: 'Each H₂O holds two H atoms: divide the number of H atoms by 2.' }], hint: `${H} H atoms, two in each H₂O.` },
+      { label: 'O: coefficient of O₂ (a fraction is fine here; 9/2 can be typed as 4.5)', ans: o2, unit: ok, fmt: () => fr, errs: [{ v: 2 * n + (n + 1), m: 'That is the number of O <i>atoms</i>. Each O₂ molecule has two: halve it.' }, { v: 2 * n + 1, m: 'Count O atoms on the right: 2 in each CO₂ and 1 in each H₂O. Then halve.' }], hint: `O atoms on the right: 2 × ${n} + ${n + 1} = ${3 * n + 1}. How many O₂ molecules is that?` },
+      { label: 'Whole numbers: coefficient of the alkane', ans: two ? 2 : 1, unit: ok, fmt: x => String(Math.round(x)), errs: [], hint: two ? 'There is a fraction. Multiply every coefficient by 2.' : 'No fraction: the alkane keeps coefficient 1.' },
+      { label: 'Whole numbers: coefficient of O₂', ans: two ? 3 * n + 1 : o2, unit: ok, fmt: x => String(Math.round(x)), errs: two ? [{ v: o2, m: 'Double every coefficient, including O₂.' }] : [], hint: two ? `Double ${fr}.` : 'Same as before: no fraction.' }] }; } });
+
+const RXN = [
+  { q: 'What is the role of concentrated sulfuric acid in esterification?', a: ['Catalyst', 'Reactant that becomes part of the ester', 'Solvent for the ester', 'It neutralises the carboxylic acid'], c: 0, m: 'Right. A few drops of concentrated H₂SO₄ act as a catalyst (it also removes water). Corrosive: the teacher adds it.' },
+  { q: 'Why is the mixture warmed in a water bath and not over a flame?', a: ['Alcohols are flammable', 'A flame is too cold', 'The ester only forms in water', 'Water is a reactant'], c: 0, m: 'Right. Alcohols (and esters) are flammable: heat them with hot water, never a naked flame.' },
+  { q: 'Esterification is an example of a …', a: ['condensation reaction (water is formed)', 'substitution reaction with a halogen', 'combustion reaction', 'cracking reaction'], c: 0, m: 'Right: two molecules join and a small molecule (water) is removed.' },
+  { q: 'How should you smell the product?', a: ['Pour it into cold water and waft the vapour towards your nose with your hand', 'Put your nose into the test tube and breathe in deeply', 'Taste a drop', 'Heat it until it boils dry, then smell the tube'], c: 0, m: 'Right. Wafting is the safe way to smell any chemical.' },
+  { q: 'Combustion of an alkane in excess oxygen is …', a: ['exothermic (ΔH < 0)', 'endothermic (ΔH > 0)', 'neither: no energy change', 'only possible with a catalyst'], c: 0, m: 'Right: alkanes are fuels because their combustion releases energy.' },
+  { q: 'Besides the ester, what is the other product of esterification?', a: ['Water', 'Hydrogen gas', 'Carbon dioxide', 'Sulfuric acid'], c: 0, m: 'Right: the –OH of the acid and the H of the alcohol leave as H₂O.' }];
+mount({ id: 'd6', v: 'V3', title: 'Esterification and combustion: conditions', gen: () => ({ q: 'Three questions. New numbers gives a new set.', custom: mcqItem(RXN, 3) }) });
+
+mount({ id: 'd7', v: 'V3', title: 'Name the ester, count its atoms', gen: () => { const m = rnd(1, 8), n = rnd(1, 8), ok = 'no unit';
+  const wrong = m !== n ? esterName(n, m) : `${STEM[m]}yl ${STEM[n]}anoic`;
+  const c = mcqSeq([{ q: `${alcName(m)} + ${acidName(n)} → ? + water. Name the ester.`, a: [esterName(m, n), wrong, `${STEM[m]}anol ${STEM[n]}anoate`], c: 0, m: `Right: ${esterHTML(m, n)}. The alcohol gives the alkyl word; the acid gives the -anoate word.`, w: 'Not that one. The first word comes from the alcohol, the second from the acid (2023 and 2024 reports: the sides are often swapped).' }]);
+  return { q: `<b>${alcName(m)}</b> reacts with <b>${acidName(n)}</b> in the presence of concentrated H₂SO₄.`, custom: c,
+    steps: [
+      { label: 'How many C atoms are in one molecule of the ester?', ans: m + n, unit: ok, fmt: x => String(Math.round(x)), errs: [], hint: 'Add the C atoms of the alcohol and of the acid. None are lost: only H₂O leaves.' },
+      { label: 'How many H atoms?', ans: 2 * (m + n), unit: ok, fmt: x => String(Math.round(x)), errs: [{ v: 2 * m + 2 + 2 * n, m: 'Two H atoms left as part of water: one from the acid (the –OH) and one from the alcohol.' }], hint: `Alcohol C${m}H${2 * m + 2}O + acid C${n}H${2 * n}O₂ → ester + H₂O. Count H on both sides.` },
+      { label: 'How many O atoms?', ans: 2, unit: ok, fmt: x => String(Math.round(x)), errs: [{ v: 3, m: 'One O left in the water molecule.' }], hint: 'The acid has 2 O, the alcohol 1; water takes 1.' }] }; } });
+
+// =================== shared bench shell (canvas, zoom, pan, full screen, guided tour) ===================
+const FONT = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const ease = k => { k = clamp01(k); return k * k * (3 - 2 * k); };
+function shell(root, dims) {
+  const S = { root, stage: root.querySelector('[data-stage]'), view: { s: 1, cx: 0, cy: 0 }, draw: () => { }, cw: 0, chh: 0, dpr: 1, base: 1, BW: 1000, BH: 600, portrait: false, onDown: null, onMove: null, steps: [], GT: { i: 0, playing: false, timer: null } };
+  S.cv = S.stage.querySelector('canvas'); S.ctx = S.cv.getContext('2d');
+  S.sc = () => S.base * S.view.s;
+  S.toW = (px, py) => [S.view.cx + (px - S.cw / 2) / S.sc(), S.view.cy + (py - S.chh / 2) / S.sc()];
+  S.resetView = () => { S.view.s = 1; S.view.cx = S.BW / 2; S.view.cy = S.BH / 2; };
+  S.resize = () => { const r = S.stage.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
+    const p = S.cw < 560, [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
+  S.paint = () => { const c = S.ctx, s = S.sc(); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, S.cw, S.chh);
+    c.setTransform(S.dpr * s, 0, 0, S.dpr * s, S.dpr * (S.cw / 2 - S.view.cx * s), S.dpr * (S.chh / 2 - S.view.cy * s)); S.draw(c); };
+  S.visible = () => { const r = S.stage.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  S.zoomAt = (px, py, f) => { const [wx, wy] = S.toW(px, py); S.view.s = Math.max(1, Math.min(6, S.view.s * f)); S.view.cx = wx - (px - S.cw / 2) / S.sc(); S.view.cy = wy - (py - S.chh / 2) / S.sc(); S.paint(); };
+  root.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const z = b.dataset.z; if (z === '0') { S.resetView(); S.paint(); } else S.zoomAt(S.cw / 2, S.chh / 2, z === 'in' ? 1.3 : 1 / 1.3); });
+  root.querySelectorAll('[data-pan]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.pan.split(',').map(Number); S.view.cx += dx * S.BW * 0.12 / S.view.s; S.view.cy += dy * S.BH * 0.12 / S.view.s; S.paint(); });
+  S.stage.addEventListener('keydown', e => { const k = e.key, st = 0.1 / S.view.s; if (k === '+' || k === '=') S.zoomAt(S.cw / 2, S.chh / 2, 1.3); else if (k === '-') S.zoomAt(S.cw / 2, S.chh / 2, 1 / 1.3); else if (k.startsWith('Arrow')) { S.view.cx += (k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0) * S.BW * st; S.view.cy += (k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0) * S.BH * st; S.paint(); } else return; e.preventDefault(); });
+  S.cv.addEventListener('wheel', e => { if (!root.classList.contains('max') && !e.ctrlKey) return; e.preventDefault(); const r = S.cv.getBoundingClientRect(); S.zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  const ptrs = new Map(); let drag = null, pinch = null;
+  S.cv.addEventListener('pointerdown', e => { S.cv.setPointerCapture(e.pointerId); const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: S.view.s, w: S.toW((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; drag = null; return; }
+    const [wx, wy] = S.toW(px, py); if (S.onDown && S.onDown(wx, wy)) { drag = { hook: true }; return; } drag = { px, py, cx: S.view.cx, cy: S.view.cy }; });
+  S.cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; S.view.s = Math.max(1, Math.min(6, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); S.view.cx = pinch.w[0] - (mx - S.cw / 2) / S.sc(); S.view.cy = pinch.w[1] - (my - S.chh / 2) / S.sc(); S.paint(); return; }
+    if (!drag) return; if (drag.hook) { const [wx, wy] = S.toW(px, py); S.onMove && S.onMove(wx, wy); return; }
+    if (S.view.s > 1.001) { S.view.cx = drag.cx - (px - drag.px) / S.sc(); S.view.cy = drag.cy - (py - drag.py) / S.sc(); S.paint(); } });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  S.cv.addEventListener('pointerup', up); S.cv.addEventListener('pointercancel', up);
+  // full screen
+  S.open = () => { if (root.classList.contains('max')) return; root.classList.add('max'); document.body.style.overflow = 'hidden'; try { history.pushState({ bench: root.id }, ''); } catch (e) { } root.querySelector('[data-close]').focus(); requestAnimationFrame(S.resize); };
+  S.shut = fromPop => { if (!root.classList.contains('max')) return; root.classList.remove('max'); document.body.style.overflow = ''; if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(S.resize); root.querySelector('[data-open]').focus({ preventScroll: true }); };
+  root.querySelector('[data-open]').onclick = S.open; root.querySelector('[data-close]').onclick = () => S.shut(false);
+  window.addEventListener('popstate', () => S.shut(true));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') S.shut(false); });
+  new ResizeObserver(() => S.resize()).observe(S.stage);
+  // guided tour
+  const cap = root.querySelector('[data-cap]'), gst = root.querySelector('[data-gstep]'), gplay = root.querySelector('[data-g="play"]');
+  S.goStep = i => { S.GT.i = Math.max(0, Math.min(S.steps.length - 1, i)); const st = S.steps[S.GT.i]; st.set(); cap.textContent = st.cap; gst.textContent = `Step ${S.GT.i + 1} of ${S.steps.length}`; S.paint(); };
+  S.stopPlay = () => { if (!S.GT.playing) return; S.GT.playing = false; clearInterval(S.GT.timer); gplay.textContent = '▶'; gplay.setAttribute('aria-label', 'Play'); };
+  S.play = () => { if (S.GT.i >= S.steps.length - 1) S.goStep(0); S.GT.playing = true; gplay.textContent = '⏸'; gplay.setAttribute('aria-label', 'Pause'); S.GT.timer = setInterval(() => { if (S.GT.i >= S.steps.length - 1) return S.stopPlay(); S.goStep(S.GT.i + 1); }, 7000); };
+  S.setMode = m => { const g = m === 'guide'; root.classList.toggle('guided', g); root.querySelectorAll('[data-mode] button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); if (g) { S.goStep(0); S.play(); } else { S.stopPlay(); S.onFree && S.onFree(); } };
+  root.querySelectorAll('[data-mode] button').forEach(b => b.onclick = () => S.setMode(b.dataset.m));
+  gplay.onclick = () => S.GT.playing ? S.stopPlay() : S.play();
+  root.querySelector('[data-g="back"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i - 1); }; root.querySelector('[data-g="fwd"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i + 1); };
+  return S;
+}
+function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700) { c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+function segText(c, segs, x, y, size, al = 'center') { c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+// =================== Lab C · boiling-point bench ===================
+const GL = { // glyphs: atoms [x, y, el], bonds [i, j, order]; H atoms not drawn
+  alk: n => ({ a: Array.from({ length: n }, (_, i) => [i, (i % 2) * 0.55, 'C']), b: Array.from({ length: n - 1 }, (_, i) => [i, i + 1, 1]) }),
+  mb: () => ({ a: [[0, 0.55, 'C'], [1, 0, 'C'], [2, 0.55, 'C'], [3, 0, 'C'], [1, -1, 'C']], b: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [1, 4, 1]] }),
+  dmp: () => ({ a: [[0, 0.3, 'C'], [1, 0.3, 'C'], [2, 0.3, 'C'], [1, -0.7, 'C'], [1, 1.3, 'C']], b: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [1, 4, 1]] }),
+  cl: () => ({ a: [[0, 0.55, 'C'], [1, 0, 'C'], [2, 0.55, 'Cl']], b: [[0, 1, 1], [1, 2, 1]] }),
+  dme: () => ({ a: [[0, 0.55, 'C'], [1, 0, 'O'], [2, 0.55, 'C']], b: [[0, 1, 1], [1, 2, 1]] }),
+  eol: () => ({ a: [[0, 0.55, 'C'], [1, 0, 'C'], [2, 0.55, 'O'], [2.8, 0.2, 'H']], b: [[0, 1, 1], [1, 2, 1], [2, 3, 1]] }),
+  acid: () => ({ a: [[0, 0.55, 'C'], [1, 0, 'C'], [1, -0.95, 'O'], [2, 0.55, 'O'], [2.8, 0.2, 'H']], b: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1]] })
+};
+const IMF = { L: 'London (induced dipole)', D: 'dipole–dipole', H: 'hydrogen bonds', H2: 'hydrogen bonds (two sites)' };
+const CSETS = {
+  chain: { name: 'Chain length', lo: -180, hi: 140, rate: 30, step: 10, num: true, items: [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => ({ nm: ALKANE[n], lb: molF(n, 2 * n + 2), f: molF(n, 2 * n + 2), M: 12 * n + 2 * n + 2, bp: [-162, -89, -42, 0, 36, 69, 98, 126][i], im: 'L', w: 0.6 + n * 0.2, g: GL.alk(n), x: n })) },
+  branch: { name: 'Branching', lo: 0, hi: 45, rate: 3.5, step: 2, items: [
+    { nm: 'pentane', lb: 'pentane', f: 'C₅H₁₂', M: 72, bp: 36, im: 'L', w: 1.9, g: GL.alk(5) },
+    { nm: '2-methylbutane', lb: '2-methyl-|butane', f: 'C₅H₁₂', M: 72, bp: 28, im: 'L', w: 1.4, g: GL.mb() },
+    { nm: '2,2-dimethylpropane', lb: '2,2-dimethyl-|propane', f: 'C₅H₁₂', M: 72, bp: 9, im: 'L', w: 0.9, g: GL.dmp() }] },
+  fg: { name: 'Functional group', lo: -100, hi: 130, rate: 22, step: 5, items: [
+    { nm: 'ethane', lb: 'ethane', f: 'CH₃CH₃', M: 30, bp: -89, im: 'L', w: 1, g: GL.alk(2) },
+    { nm: 'chloroethane', lb: 'chloro-|ethane', f: 'CH₃CH₂Cl', M: 64.5, bp: 12, im: 'D', w: 1.7, g: GL.cl() },
+    { nm: 'dimethyl ether', lb: 'dimethyl|ether', f: 'CH₃OCH₃', M: 46, bp: -25, im: 'D', w: 1.5, g: GL.dme() },
+    { nm: 'ethanol', lb: 'ethanol', f: 'CH₃CH₂OH', M: 46, bp: 78, im: 'H', w: 2.4, g: GL.eol() },
+    { nm: 'ethanoic acid', lb: 'ethanoic|acid', f: 'CH₃COOH', M: 60, bp: 118, im: 'H2', w: 3, g: GL.acid() }] }
+};
+const EL = { C: ['#3d4452', 1], O: ['#d0342c', 1], Cl: ['#2e9e4f', 1.25], H: ['#ffffff', 0.7] };
+const CB = (() => {
+  const root = $('#cB'), S = shell(root, p => p ? [560, 760] : [1000, 600]);
+  const C = { set: 'chain', T: -180, heating: false, imf: true, mol: [], last: performance.now(), done: [0, 0, 0], tw: null };
+  const slider = $('#cT');
+  function L() { // layout
+    if (!S.portrait) return { th: [40, 90, 70, 500], tubes: [110, 610, 170, 430], gr: [660, 70, 980, 450], F: 1 };
+    return { th: [20, 70, 60, 380], tubes: [75, 545, 120, 330], gr: [80, 500, 535, 700], F: 1.45 }; }
+  function setup(key, keepT) { C.set = key; const s = CSETS[key]; $('#cSet').value = key; slider.min = s.lo; slider.max = s.hi; slider.step = 1; if (!keepT) C.T = s.lo; slider.value = C.T; C.lastR = null; C.heating = false; $('#cHeat').textContent = '▶ Heat';
+    C.mol = s.items.map(() => Array.from({ length: 5 }, (_, k) => ({ fx: 0.2 + 0.6 * ((k * 0.37) % 1), fy: 0.25 + 0.15 * k, ph: Math.random() * 6.3, p: 0 }))); out(); }
+  function setT(t, noPaint) { const s = CSETS[C.set]; C.T = Math.max(s.lo, Math.min(s.hi, t)); const r = Math.round(C.T); if (r !== C.lastR) { C.lastR = r; slider.value = r; out(); } if (!noPaint) S.paint(); }
+  const fmtT = t => `${t < 0 ? '−' : ''}${Math.abs(Math.round(t))} °C`;
+  function out() { const s = CSETS[C.set], n = s.items.filter(it => C.T >= it.bp).length;
+    $('#cOut').innerHTML = `<b>T = ${fmtT(C.T)}</b> · boiled: ${n} of ${s.items.length}. <small>Boiling points at 1 atm; ${s.name.toLowerCase()} set. H atoms are not drawn in the tubes.</small><div class="tw"><table class="dtab"><tr><th>Compound</th><th>Formula</th><th class="mc">M (g·mol⁻¹)</th><th>Strongest force</th><th>b.p.</th></tr>${s.items.map(it => `<tr class="${C.T >= it.bp ? 'fin' : ''}"><td>${it.nm}</td><td>${it.f}</td><td class="mc">${it.M}</td><td>${IMF[it.im]}</td><td class="bp">${C.T >= it.bp ? fmtT(it.bp) : '?'}</td></tr>`).join('')}</table></div>`;
+    if (C.set === 'chain' && C.T >= 126) C.ranChain = true; }
+  function glyph(c, g, x, y, sp, rot, a) { c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = a; const xs = g.a.map(p => p[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    c.strokeStyle = '#3d4452'; c.lineWidth = sp * 0.22;
+    for (const [i, j, o] of g.b) { const [x1, y1] = g.a[i], [x2, y2] = g.a[j]; if (o === 2) { const dx = y2 - y1, dy = x1 - x2, l = Math.hypot(dx, dy) * 6; c.beginPath(); c.moveTo((x1 - cx) * sp + dx / l * sp, y1 * sp + dy / l * sp); c.lineTo((x2 - cx) * sp + dx / l * sp, y2 * sp + dy / l * sp); c.moveTo((x1 - cx) * sp - dx / l * sp, y1 * sp - dy / l * sp); c.lineTo((x2 - cx) * sp - dx / l * sp, y2 * sp - dy / l * sp); c.stroke(); } else { c.beginPath(); c.moveTo((x1 - cx) * sp, y1 * sp); c.lineTo((x2 - cx) * sp, y2 * sp); c.stroke(); } }
+    for (const [ax, ay, el] of g.a) { const [col, k] = EL[el]; c.beginPath(); c.arc((ax - cx) * sp, ay * sp, sp * 0.36 * k, 0, 6.3); c.fillStyle = col; c.fill(); c.lineWidth = sp * 0.08; c.strokeStyle = el === 'H' ? '#3d4452' : 'rgba(0,0,0,.25)'; c.stroke(); }
+    c.restore(); }
+  S.draw = c => { const s = CSETS[C.set], Y = L(), F = Y.F, now = performance.now();
+    // thermometer
+    const [tx, ty0, , ty1] = Y.th, tw = 16 * F, fr = (C.T - s.lo) / (s.hi - s.lo);
+    txt(c, fmtT(C.T), tx + tw / 2 + 4, ty0 - 34 * F, 24 * F, '#c0392b', 'left', 800);
+    rrect(c, tx, ty0, tw, ty1 - ty0, tw / 2); c.fillStyle = '#f4f6fa'; c.fill(); c.strokeStyle = '#8a94a6'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = '#c0392b'; c.fillRect(tx + tw * 0.28, ty0 + (ty1 - ty0) * (1 - fr), tw * 0.44, (ty1 - ty0) * fr); c.beginPath(); c.arc(tx + tw / 2, ty1 + 8 * F, 13 * F, 0, 6.3); c.fill();
+    const tick = s.hi - s.lo > 100 ? 40 : 10; for (let t = Math.ceil(s.lo / tick) * tick; t <= s.hi; t += tick) { const y = ty1 - (t - s.lo) / (s.hi - s.lo) * (ty1 - ty0); c.strokeStyle = '#8a94a6'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx + tw, y); c.lineTo(tx + tw + 7, y); c.stroke(); txt(c, (t < 0 ? '−' : '') + Math.abs(t), tx + tw + 9, y, 11 * F, '#5b667a', 'left', 600); }
+    // tubes
+    const [x0, x1, yt, yb] = Y.tubes, k = s.items.length, gap = (x1 - x0) / k, w = Math.min(58 * F, gap * 0.74), dt = Math.min(0.05, (now - C.last) / 1000); C.last = now;
+    if (C.heating) { setT(C.T + s.rate * dt, true); if (C.T >= s.hi) { C.heating = false; $('#cHeat').textContent = '▶ Heat'; } }
+    const jig = 0.6 + 3.2 * fr;
+    s.items.forEach((it, i) => { const cx = x0 + gap * (i + 0.5), boiled = C.T >= it.bp, M = C.mol[i];
+      // heater glow
+      c.fillStyle = C.heating || fr > 0.02 ? `rgba(242,140,40,${0.15 + 0.5 * fr})` : '#eceff4'; rrect(c, cx - w / 2 - 4, yb + 4, w + 8, 12 * F, 4); c.fill();
+      // tube
+      c.beginPath(); c.moveTo(cx - w / 2, yt); c.lineTo(cx - w / 2, yb - w / 2); c.arc(cx, yb - w / 2, w / 2, Math.PI, 0, true); c.lineTo(cx + w / 2, yt); c.strokeStyle = '#8a94a6'; c.lineWidth = 2.2; c.stroke();
+      const sp = Math.min(8 * F, (w * 0.78) / 4.2);
+      const pos = M.map(m => { m.p += ((boiled ? 1 : 0) - m.p) * Math.min(1, dt * (boiled ? 0.9 : 2.5)); if (Math.abs(m.p - (boiled ? 1 : 0)) < 0.002) m.p = boiled ? 1 : 0;
+        const bx = cx + (m.fx - 0.5) * w * 0.55, by = yt + (yb - yt) * (0.45 + 0.5 * m.fy), t = now / 1000 + m.ph;
+        return { x: bx + Math.sin(t * 2.1) * jig + m.p * Math.sin(m.ph * 3) * 40 * F, y: by + Math.cos(t * 1.7) * jig - m.p * (by - yt + 90 * F), r: Math.sin(t * 0.9) * 0.18 + (m.fy * 7 % 2 > 1 ? 0.25 : -0.25), a: m.p < 0.6 ? 1 : Math.max(0, 1 - (m.p - 0.6) / 0.35) }; });
+      if (C.imf) { c.setLineDash([4 * F, 3 * F]); for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) { const P = pos[a], Q = pos[b]; if (M[a].p > 0.05 || M[b].p > 0.05 || Math.hypot(P.x - Q.x, P.y - Q.y) > w * 0.75) continue;
+        c.strokeStyle = it.im === 'L' ? '#97a1b3' : it.im === 'D' ? '#7a4cc4' : '#1f6fb2'; c.lineWidth = it.w * F; c.beginPath(); c.moveTo(P.x, P.y); c.lineTo(Q.x, Q.y); c.stroke(); } c.setLineDash([]); }
+      const gx = it.g.a.map(q => q[0]), gw = Math.max(...gx) - Math.min(...gx) + 0.9, sp2 = Math.min(sp, w * 0.8 / gw); pos.forEach((P, j) => P.a > 0 && glyph(c, it.g, P.x, P.y, sp2, P.r, P.a));
+      const lines = (C.set === 'chain' ? it.lb : it.lb).split('|'); lines.forEach((t, j) => txt(c, t, cx, yb + (28 + j * 15) * F, (C.set === 'chain' ? 14 : 12.5) * F, '#13203a', 'center', 700));
+      if (boiled) txt(c, fmtT(it.bp), cx, yt - 14 * F, 13 * F, '#1d8a4e', 'center', 800); });
+    // graph
+    const [gx0, gy0, gx1, gy1] = Y.gr; c.strokeStyle = '#13203a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy1); c.lineTo(gx1, gy1); c.stroke();
+    const glo = C.set === 'branch' ? 0 : C.set === 'chain' ? -200 : -100, ghi = C.set === 'branch' ? 40 : C.set === 'chain' ? 150 : 125, GY = t => gy1 - (t - glo) / (ghi - glo) * (gy1 - gy0), GX = i => gx0 + (gx1 - gx0) * (i + 0.5) / k;
+    const gt = ghi - glo > 100 ? 50 : 10; for (let t = Math.ceil(glo / gt) * gt; t <= ghi; t += gt) { const y = GY(t); c.strokeStyle = '#e3e7ee'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx0, y); c.lineTo(gx1, y); c.stroke(); txt(c, (t < 0 ? '−' : '') + Math.abs(t), gx0 - 6, y, 11 * F, '#5b667a', 'right', 600); }
+    if (C.set !== 'branch' && glo < 0) { c.strokeStyle = '#13203a'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx0, GY(0)); c.lineTo(gx1, GY(0)); c.stroke(); }
+    txt(c, 'Boiling point (°C)', gx0, gy0 - 16 * F, 13 * F, '#13203a', 'left', 800);
+    txt(c, C.set === 'chain' ? 'Number of C atoms' : C.set === 'branch' ? 'More branched →' : 'Compound (2 C atoms each)', (gx0 + gx1) / 2, gy1 + (C.set === 'chain' ? 38 : 46) * F, 12.5 * F, '#5b667a', 'center', 700);
+    const yT = GY(Math.max(glo, Math.min(ghi, C.T))); c.setLineDash([6, 4]); c.strokeStyle = '#c0392b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx0, yT); c.lineTo(gx1, yT); c.stroke(); c.setLineDash([]);
+    const pts = []; s.items.forEach((it, i) => { const x = GX(i); (C.set === 'chain' ? [String(it.x)] : it.lb.split('|')).forEach((t, j) => txt(c, t, x, gy1 + (14 + j * 12) * F, 10.5 * F, '#13203a', 'center', 700)); if (C.T >= it.bp) { pts.push([x, GY(it.bp)]); } });
+    if (C.set === 'chain' && pts.length > 1) { c.strokeStyle = '#1f6fb2'; c.lineWidth = 2; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+    s.items.forEach((it, i) => { if (C.T < it.bp) return; const x = GX(i), y = GY(it.bp); c.beginPath(); c.arc(x, y, 5.5 * F, 0, 6.3); c.fillStyle = it.im === 'L' ? '#5b667a' : it.im === 'D' ? '#7a4cc4' : '#1f6fb2'; c.fill(); txt(c, fmtT(it.bp), x, y - 13 * F, 11 * F, '#13203a', 'center', 800); });
+    // legend
+    if (C.imf) { const lx = S.portrait ? 80 : 660, ly = S.portrait ? 430 : 520; [['L', 'London'], ['D', 'dipole–dipole'], ['H', 'hydrogen bond']].forEach(([key, t], j) => { const x = lx + j * (S.portrait ? 155 : 112); c.setLineDash([4, 3]); c.strokeStyle = key === 'L' ? '#97a1b3' : key === 'D' ? '#7a4cc4' : '#1f6fb2'; c.lineWidth = key === 'L' ? 1.5 : key === 'D' ? 2 : 3; c.beginPath(); c.moveTo(x, ly); c.lineTo(x + 22, ly); c.stroke(); c.setLineDash([]); txt(c, t, x + 26, ly, 11.5 * F, '#13203a', 'left', 600); }); }
+  };
+  S.onDown = (wx, wy) => { const Y = L(); if (wx > Y.th[0] - 25 && wx < Y.th[0] + 50 && wy > Y.th[1] - 20 && wy < Y.th[3] + 30) { S.onMove(wx, wy); return true; } return false; };
+  S.onMove = (wx, wy) => { const Y = L(), s = CSETS[C.set], fr = 1 - (wy - Y.th[1]) / (Y.th[3] - Y.th[1]); setT(s.lo + fr * (s.hi - s.lo)); };
+  $('#cSet').onchange = e => { setup(e.target.value); S.paint(); };
+  slider.oninput = () => setT(+slider.value);
+  $('#cHeat').onclick = () => { const s = CSETS[C.set]; if (!C.heating && C.T >= s.hi) setT(s.lo); C.heating = !C.heating; $('#cHeat').textContent = C.heating ? '⏸ Pause' : '▶ Heat'; };
+  $('#cUp').onclick = () => setT(C.T + CSETS[C.set].step); $('#cDown').onclick = () => setT(C.T - CSETS[C.set].step);
+  $('#cCool').onclick = () => { C.heating = false; $('#cHeat').textContent = '▶ Heat'; setT(CSETS[C.set].lo); };
+  $('#cImf').onclick = () => { C.imf = !C.imf; $('#cImf').classList.toggle('on', C.imf); $('#cImf').setAttribute('aria-pressed', C.imf); S.paint(); };
+  // tween T for the tour
+  function tweenT(a, b, dur = 4200) { C.heating = false; cancelAnimationFrame(C.tw); const t0 = performance.now(); setT(a); const f = now => { const k = Math.min(1, (now - t0 - 600) / dur); setT(a + (b - a) * (k < 0 ? 0 : k)); if (k < 1) C.tw = requestAnimationFrame(f); }; C.tw = requestAnimationFrame(f); }
+  S.steps = [
+    { cap: 'Methane, CH₄: the smallest molecule, the weakest London forces. It boils first, at −162 °C. Watch the molecules leave the tube whole: boiling overcomes the forces BETWEEN molecules; no bond inside a molecule breaks.', set: () => { setup('chain'); tweenT(-180, -150); } },
+    { cap: 'Ethane (−89 °C), propane (−42 °C), then butane (0 °C). Each extra CH₂ makes the molecule longer: a larger contact area, stronger London forces, so more energy is needed to overcome them.', set: () => { setup('chain', true); tweenT(-150, 5); } },
+    { cap: 'Octane boils last, at 126 °C. The graph rises with chain length. Conclusion (independent → dependent): as the chain length increases, the boiling point increases.', set: () => { setup('chain', true); tweenT(5, 135); } },
+    { cap: 'Same formula, C₅H₁₂. The most branched isomer, 2,2-dimethylpropane, boils first (9 °C): it is compact, so it has the smallest contact area and the weakest London forces.', set: () => { setup('branch'); tweenT(0, 20); } },
+    { cap: 'Then 2-methylbutane (28 °C), then unbranched pentane (36 °C). More branching: lower boiling point, higher vapour pressure.', set: () => { setup('branch', true); tweenT(20, 40); } },
+    { cap: 'Five compounds with 2 C atoms. Ethane (London forces only) boils first; then dimethyl ether and chloroethane (dipole–dipole). Ethanol and ethanoic acid stay: hydrogen bonds hold their molecules together.', set: () => { setup('fg'); tweenT(-100, 20); } },
+    { cap: 'Ethanol boils at 78 °C, but dimethyl ether boiled at −25 °C with the SAME molar mass (46 g·mol⁻¹): the type of force decides. Ethanoic acid is last (118 °C): two hydrogen-bonding sites per molecule.', set: () => { setup('fg', true); tweenT(20, 125); } }];
+  S.onFree = () => cancelAnimationFrame(C.tw);
+  // challenges
+  $('#cV').onclick = () => { const v = k => root.querySelector(`[data-v="${k}"]`).value, ok = v('i') === 'a' && v('d') === 'b' && v('c') === 'c', r = $('#cC0');
+    r.className = 'cres ' + (ok ? 'ok' : 'bad'); r.textContent = ok ? (C.ranChain ? '✓ Right: chain length → boiling point, with the functional group kept the same (all alkanes).' : '✓ Right. Now run the chain-length set to the end and see the graph.') : 'Not yet. Independent = what you change; dependent = what you measure; controlled = what you keep the same.'; };
+  root.querySelectorAll('input[name=cq2]').forEach(r => r.onchange = () => { const ok = r.value === '0', o = $('#cC1'); o.className = 'cres ' + (ok ? 'ok' : 'bad'); o.textContent = ok ? '✓ 9 °C, before 2-methylbutane (28 °C) and pentane (36 °C). All three have the same molar mass (72 g·mol⁻¹), so mass is not the reason.' : (r.value === '1' ? 'No: boiling breaks no C–H bond. Think about the forces between molecules.' : 'No: all three are C₅H₁₂ with the same molar mass, 72 g·mol⁻¹.'); });
+  root.querySelectorAll('input[name=cq3]').forEach(r => r.onchange = () => { const ok = r.value === '1', o = $('#cC2'); o.className = 'cres ' + (ok ? 'ok' : 'bad'); o.textContent = ok ? '✓ At 20 °C dimethyl ether (b.p. −25 °C) has boiled; ethanol (78 °C) is still in its tube.' : (r.value === '0' ? 'No: dimethyl ether has no O–H group, so no hydrogen bonds between its molecules.' : 'No: boiling does not break covalent bonds.'); });
+  setup('chain'); S.resetView();
+  return { S, C, setup, setT, CSETS };
+})();
+
+// =================== Lab D · ester bench ===================
+const DB = (() => {
+  const root = $('#dB'), S = shell(root, p => p ? [560, 1000] : [1000, 600]);
+  const D = { m: 2, n: 2, st: 0, p: 0, t0: performance.now(), timer: null, made: [0, 0, 0] };
+  for (let i = 1; i <= 8; i++) { $('#dAlc').insertAdjacentHTML('beforeend', `<option value="${i}">${alcName(i)}</option>`); $('#dAcid').insertAdjacentHTML('beforeend', `<option value="${i}">${acidName(i)}</option>`); }
+  $('#dAlc').value = 2; $('#dAcid').value = 2;
+  const STEPS = ['Choose an alcohol and a carboxylic acid, then press Next step.', 'Step 1 of 5 · Add the alcohol to a clean test tube.', 'Step 2 of 5 · Add the carboxylic acid.', 'Step 3 of 5 · The teacher adds a few drops of concentrated sulfuric acid: the catalyst. It is corrosive.', 'Step 4 of 5 · Warm the test tube in a hot-water bath. Alcohols are flammable: never heat them over a flame.', 'Step 5 of 5 · Pour the mixture into cold water (or sodium carbonate solution) in a beaker and waft the smell towards your nose.'];
+  function build() { const m = D.m, n = D.n, A = [], Bd = [];
+    const add = (el, x, y, part, tag) => { A.push({ el, x, y, part, tag }); return A.length - 1; };
+    const C = []; for (let i = 0; i < n; i++) C.push(add('C', i, 0, 'acid'));
+    for (let i = 0; i < n - 1; i++) { Bd.push([C[i], C[i + 1], 1]); Bd.push([C[i], add('H', i, -1, 'acid'), 1]); Bd.push([C[i], add('H', i, 1, 'acid'), 1]); }
+    Bd.push([C[0], add('H', -1, 0, 'acid'), 1]);
+    Bd.push([C[n - 1], add('O', n - 1, -1, 'acid'), 2]);
+    const Oh = add('O', n, 0, 'acid', 'w'), Hh = add('H', n + 1, 0, 'acid', 'w'); Bd.push([C[n - 1], Oh, 1, 'cut']); Bd.push([Oh, Hh, 1]);
+    const ox = n + 3, aH = add('H', ox, 0, 'alc', 'w'), aO = add('O', ox + 1, 0, 'alc'); Bd.push([aH, aO, 1, 'cut']);
+    const K = []; for (let j = 0; j < m; j++) { K.push(add('C', ox + 2 + j, 0, 'alc')); Bd.push([K[j], add('H', ox + 2 + j, -1, 'alc'), 1]); Bd.push([K[j], add('H', ox + 2 + j, 1, 'alc'), 1]); }
+    Bd.push([aO, K[0], 1]); for (let j = 0; j < m - 1; j++) Bd.push([K[j], K[j + 1], 1]); Bd.push([K[m - 1], add('H', ox + 2 + m, 0, 'alc'), 1]);
+    Bd.push([C[n - 1], aO, 1, 'new']); Bd.push([Oh, aH, 1, 'wnew']);
+    const wx = n + 1; A[Oh].to = [wx, 2.3]; A[Hh].to = [wx + 0.8, 2.9]; A[aH].to = [wx - 0.8, 2.9];
+    D.A = A; D.B = Bd; D.shift = ox + 1 - n; D.span = [-1, ox + 2 + m]; D.Oh = Oh; D.Hh = Hh; D.aH = aH; D.ox = ox; }
+  function pos(i) { const a = D.A[i], p = D.p, e1 = ease((p - 0.15) / 0.3), e2 = ease((p - 0.5) / 0.35);
+    if (a.to) return [a.x + (a.to[0] - a.x) * e1, a.y + (a.to[1] - a.y) * e1];
+    if (a.part === 'alc') return [a.x - D.shift * e2, a.y]; return [a.x, a.y]; }
+  function setStage(k) { D.st = Math.max(0, Math.min(5, k)); if (D.st < 4) D.p = 0; if (D.st === 5) D.p = 1; D.t0 = performance.now(); out(); S.paint(); }
+  function out() { const m = D.m, n = D.n, sm = SMELL[m + ',' + n];
+    let h = `<b>${STEPS[D.st]}</b>`;
+    if (D.st >= 4) h += `<br>${alcName(m)} + ${acidName(n)} → ${esterHTML(m, n)} + water &nbsp;·&nbsp; ${condAcid(n)}H + HO${condAlk(m)} → <b>${esterCond(m, n)}</b> + H₂O`;
+    if (D.st === 5) h += `<br>Molecular formula ${molF(m + n, 2 * (m + n), 2)}. Smell: <b>${sm || 'sweet or fruity (this ester is not on our reference list)'}</b>.${m === 1 ? ' <small>Methanol is toxic: in a school practical your teacher may use other alcohols.</small>' : ''}`;
+    $('#dOut').innerHTML = h;
+    if (D.st === 5) { const chk = (i, ok, msg) => { if (ok && !D.made[i]) { D.made[i] = 1; const o = $('#dC' + i); o.className = 'cres ok'; o.textContent = msg; } };
+      chk(0, m === 1 && n === 4, '✓ Methanol + butanoic acid → methyl butanoate: pineapple, apple, strawberry.');
+      chk(1, m === 2 && n === 1, '✓ Ethanol + methanoic acid → ethyl methanoate. "Ethyl" comes from the alcohol (ethanol); "methanoate" from the acid.');
+      chk(2, m === 1 && n === 3, '✓ CH₃CH₂COO– is the propanoate part (from propanoic acid); –CH₃ is the methyl part (from methanol): methyl propanoate.'); } }
+  S.draw = c => { const now = performance.now(), F = S.portrait ? 1.4 : 1, t = (now - D.t0) / 1000;
+    if (D.st === 4 && D.p < 1) { D.p = Math.min(1, t / 4.5); if (D.p >= 1) out(); }
+    // ---- lab scene ----
+    const LX = S.portrait ? 280 : 175, LY = S.portrait ? 105 : 70, tw = 34 * F, th = 160 * F, txp = LX - tw / 2, typ = LY + 110 * F;
+    txt(c, ['Choose', 'Alcohol', 'Acid', 'Catalyst', 'Water bath', 'Smell'][D.st], LX, LY, 20 * F, '#13203a', 'center', 800);
+    if (D.st < 5) {
+      if (D.st === 4) { const bx = LX - 80 * F, by = typ + 50 * F, bw = 160 * F, bh = 140 * F; c.fillStyle = 'rgba(31,111,178,.16)'; c.fillRect(bx, by + 20 * F, bw, bh - 20 * F); c.strokeStyle = '#8a94a6'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by + bh); c.lineTo(bx + bw, by + bh); c.lineTo(bx + bw, by); c.stroke();
+        for (let k = 0; k < 4; k++) { c.strokeStyle = 'rgba(120,130,150,.5)'; c.lineWidth = 2; c.beginPath(); const sx = bx + 22 * F + k * 38 * F; for (let j = 0; j <= 10; j++) { const yy = by + 10 * F - j * 6 * F - ((t * 18) % 30) * F; const xx = sx + Math.sin(j * 0.9 + t * 3 + k) * 5 * F; j ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); }
+        txt(c, 'hot water · no flame', LX, by + bh + 18 * F, 13 * F, '#c0392b', 'center', 700); }
+      const lev = D.st >= 2 ? 0.55 : D.st >= 1 ? 0.28 : 0; if (lev) { c.fillStyle = D.st >= 4 ? 'rgba(240,200,90,.45)' : 'rgba(150,190,230,.45)'; c.fillRect(txp + 2, typ + th * (1 - lev), tw - 4, th * lev - tw / 2); c.beginPath(); c.arc(LX, typ + th - tw / 2, tw / 2 - 2, 0, Math.PI); c.fill(); }
+      c.beginPath(); c.moveTo(txp, typ); c.lineTo(txp, typ + th - tw / 2); c.arc(LX, typ + th - tw / 2, tw / 2, Math.PI, 0, true); c.lineTo(txp + tw, typ); c.strokeStyle = '#5b667a'; c.lineWidth = 2.4; c.stroke();
+      if (D.st === 3) { c.fillStyle = '#5b667a'; rrect(c, LX - 6 * F, typ - 70 * F, 12 * F, 46 * F, 4 * F); c.fill(); c.beginPath(); c.arc(LX, typ - 76 * F, 11 * F, 0, 6.3); c.fillStyle = '#c0392b'; c.fill();
+        for (let k = 0; k < 3; k++) { const ph = (t * 0.8 + k / 3) % 1, yy = typ - 20 * F + ph * th * 0.5; if (t < 3.5) { c.beginPath(); c.arc(LX, yy, 4 * F, 0, 6.3); c.fillStyle = 'rgba(120,120,120,.8)'; c.fill(); } }
+        txt(c, 'conc. H₂SO₄ · catalyst · corrosive', LX, typ + th + 22 * F, 13 * F, '#c0392b', 'center', 700); }
+      if (D.st === 1 || D.st === 2) txt(c, D.st === 1 ? alcName(D.m) : '+ ' + acidName(D.n), LX, typ + th + 22 * F, 14 * F, D.st === 1 ? '#1d8a4e' : '#1f6fb2', 'center', 800);
+    } else { const bx = LX - 85 * F, by = typ + 40 * F, bw = 170 * F, bh = 140 * F; c.fillStyle = 'rgba(150,190,230,.35)'; c.fillRect(bx, by + 30 * F, bw, bh - 30 * F); c.fillStyle = 'rgba(240,200,90,.75)'; c.fillRect(bx, by + 30 * F, bw, 9 * F);
+      c.strokeStyle = '#5b667a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx, by + bh); c.lineTo(bx + bw, by + bh); c.lineTo(bx + bw, by); c.stroke();
+      txt(c, 'ester layer on top', LX, by + 54 * F, 12 * F, '#9a6a00', 'center', 700);
+      for (let k = 0; k < 3; k++) { c.strokeStyle = '#7a4cc4'; c.lineWidth = 2.2; c.beginPath(); c.arc(LX + 95 * F, by - 10 * F, (18 + k * 10) * F, Math.PI * 0.9 + Math.sin(t * 2) * 0.15, Math.PI * 1.35 + Math.sin(t * 2) * 0.15); c.stroke(); }
+      txt(c, 'waft', LX + 70 * F, by - 52 * F, 13 * F, '#7a4cc4', 'center', 800);
+      const sm = SMELL[D.m + ',' + D.n]; rrect(c, LX - 120 * F, by + bh + 16 * F, 240 * F, 46 * F, 10); c.fillStyle = '#fff8e5'; c.fill(); c.strokeStyle = '#f2b632'; c.lineWidth = 2; c.stroke();
+      txt(c, sm ? 'Smell: ' + sm : 'Smell: sweet or fruity', LX, by + bh + 39 * F, (sm && sm.length > 26 ? 11.5 : 13.5) * F, '#13203a', 'center', 800); }
+    // ---- molecules ----
+    if (D.st === 0) { txt(c, 'The reaction appears here', S.portrait ? 280 : 670, S.portrait ? 760 : 260, 16 * F, '#97a1b3', 'center', 700); return; }
+    const R = S.portrait ? [20, 640, 520, 290] : [345, 70, 640, 380], span = D.span[1] - D.span[0] + 1, d = Math.min(46 * F, R[2] / span, R[3] / 5.6), ox = R[0] + (R[2] - (span - 1) * d) / 2 - D.span[0] * d, oy = R[1] + 1.9 * d;
+    const X = i => { const [x, y] = pos(i); return [ox + x * d, oy + y * d]; }, show = i => D.A[i].part === 'alc' || D.st >= 2;
+    const col = i => { const a = D.A[i]; if (a.tag === 'w' && D.p > 0.15) return '#c0392b'; return a.part === 'alc' ? '#1d8a4e' : '#1f6fb2'; };
+    for (const [i, j, o, tag] of D.B) { if (!show(i) || !show(j)) continue; let al = 1; if (tag === 'cut') al = 1 - clamp01((D.p - 0.05) / 0.15); if (tag === 'new') al = clamp01((D.p - 0.8) / 0.2); if (tag === 'wnew') al = clamp01((D.p - 0.42) / 0.1); if (al <= 0) continue;
+      const [x1, y1] = X(i), [x2, y2] = X(j), L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, r = d * 0.3; c.globalAlpha = al; c.strokeStyle = '#3d4452'; c.lineWidth = Math.max(1.5, d * 0.06);
+      const seg = off => { c.beginPath(); c.moveTo(x1 + ux * r - uy * off, y1 + uy * r + ux * off); c.lineTo(x2 - ux * r - uy * off, y2 - uy * r + ux * off); c.stroke(); };
+      if (o === 2) { seg(d * 0.07); seg(-d * 0.07); } else seg(0); c.globalAlpha = 1; }
+    const hl = D.st === 3 || (D.st === 4 && D.p < 0.5); D.A.forEach((a, i) => { if (!show(i)) return; const [x, y] = X(i);
+      if (hl && a.tag === 'w') { c.beginPath(); c.arc(x, y, d * 0.42, 0, 6.3); c.fillStyle = `rgba(242,182,50,${0.35 + 0.25 * Math.sin(now / 200)})`; c.fill(); }
+      c.font = `800 ${d * 0.55}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = d * 0.16; c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.strokeText(a.el, x, y); c.fillStyle = col(i); c.fillText(a.el, x, y); });
+    // part labels
+    const lf = Math.max(12 * F, d * 0.38), ly = oy - 1.75 * d;
+    if (D.p < 0.85) { if (D.st >= 2) txt(c, 'carboxylic acid', ox + (D.n - 1) / 2 * d + 0.5 * d, ly, lf, '#1f6fb2', 'center', 800); txt(c, 'alcohol', ox + (D.ox + 1 + (D.m + 1) / 2) * d - D.shift * ease((D.p - 0.5) / 0.35) * d, ly, lf, '#1d8a4e', 'center', 800); }
+    else { txt(c, 'ester', ox + (D.span[1] - D.shift - 1) / 2 * d, ly, lf, '#13203a', 'center', 800); txt(c, 'water', ox + (D.n + 1) * d, oy + 3.75 * d, lf, '#c0392b', 'center', 800); }
+    if (D.st >= 4) { const yy = Math.min(oy + 4.9 * d, R[1] + R[3] + 40 * F), fs = 19;
+      if (D.p >= 0.85) segText(c, [[STEM[D.m] + 'yl ', '#1d8a4e'], [STEM[D.n] + 'anoate', '#1f6fb2']], R[0] + R[2] / 2, yy, fs * F);
+      if (D.p >= 0.85) txt(c, esterCond(D.m, D.n), R[0] + R[2] / 2, yy + 30 * F, 15 * F, '#13203a', 'center', 700); }
+  };
+  $('#dAlc').onchange = e => { D.m = +e.target.value; build(); setStage(Math.min(D.st, 3)); };
+  $('#dAcid').onchange = e => { D.n = +e.target.value; build(); setStage(Math.min(D.st, 3)); };
+  $('#dNext').onclick = () => setStage(D.st + 1); $('#dBack').onclick = () => setStage(D.st - 1); $('#dReset').onclick = () => setStage(0);
+  const pickAB = (m, n) => { D.m = m; D.n = n; $('#dAlc').value = m; $('#dAcid').value = n; build(); };
+  S.steps = [
+    { cap: 'Ethanol, the alcohol, goes in first. Green marks the alcohol part: it will give the FIRST word of the name.', set: () => { clearTimeout(D.timer); pickAB(2, 2); setStage(1); } },
+    { cap: 'Add ethanoic acid, the carboxylic acid. Blue marks the acid part: it will give the SECOND word of the name.', set: () => { clearTimeout(D.timer); pickAB(2, 2); setStage(2); } },
+    { cap: 'A few drops of concentrated sulfuric acid: the catalyst (corrosive: the teacher adds it). The amber atoms are the ones that will leave: the –OH of the acid and the H of the alcohol.', set: () => { clearTimeout(D.timer); pickAB(2, 2); setStage(3); } },
+    { cap: 'Warm in a hot-water bath; alcohols are flammable, so no flame. The –OH and the H leave as water (a condensation reaction), and the O of the alcohol becomes the bridge between the two parts.', set: () => { clearTimeout(D.timer); pickAB(2, 2); setStage(4); } },
+    { cap: 'Pour into cold water and waft. Ethyl ethanoate: nail-polish remover and pears. Name: alcohol part first (ethyl), acid part second (ethanoate).', set: () => { clearTimeout(D.timer); pickAB(2, 2); setStage(5); } },
+    { cap: 'Change only the alcohol: pentan-1-ol + ethanoic acid → pentyl ethanoate, which smells of apple and banana. Only the first word changes.', set: () => { clearTimeout(D.timer); pickAB(5, 2); setStage(4); D.timer = setTimeout(() => setStage(5), 4800); } }];
+  S.onFree = () => clearTimeout(D.timer);
+  build(); setStage(0); S.resetView();
+  return { S, D, setStage, pickAB };
+})();
+
+// one animation loop for both benches, only while they are on screen
+(function loop() { for (const b of [CB.S, DB.S]) if (b.visible()) b.paint(); requestAnimationFrame(loop); })();
+window.__bench = { CB, DB };
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Physical Sciences tutor for CAPS Revealed Term 1 Week 8: physical properties of organic compounds (intermolecular forces and boiling point, melting point and vapour pressure; functional group, chain length and branching), investigation variables and conclusions, combustion of alkanes, and esterification.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+For every "explain the boiling point" question, make me use three steps: (1) structure (functional group, chain length or branching), (2) the type of intermolecular force and its strength, (3) the energy needed to overcome the forces. Stop me if I say that bonds break when a substance boils: boiling overcomes intermolecular forces.
+Use the Examination Guidelines definitions: boiling point = the temperature at which the vapour pressure of a substance equals atmospheric pressure; vapour pressure = the pressure exerted by a vapour at equilibrium with its liquid in a closed system. Stronger intermolecular forces: higher boiling point, lower vapour pressure.
+For an investigation, make me name the independent, dependent and controlled variables, and write a conclusion that links the independent variable to the dependent variable.
+Combustion: make me balance C first, then H, then O, and double all coefficients if O2 has a fraction.
+Esterification: alcohol + carboxylic acid with concentrated H2SO4 (catalyst), warmed in a water bath (no flame: alcohols are flammable). The name: alcohol part first (alkyl), acid part second (alkanoate).
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Complete combustion of hexane: 2C6H14 + 19O2 → 12CO2 + 14H2O.
+2. Complete combustion of propane: C3H8 + 5O2 → 3CO2 + 4H2O.
+3. Ethanol (78 °C) has a higher boiling point than dimethyl ether (−25 °C), with the same molar mass (46 g·mol^-1): ethanol molecules form hydrogen bonds (O–H group); dimethyl ether molecules have only dipole–dipole forces; more energy is needed to overcome the stronger forces in ethanol.
+4. Ethanoic acid + propan-1-ol → propyl ethanoate (CH3COOCH2CH2CH3, C5H10O2) + water.
+5. Boiling points of the C5H12 isomers: pentane 36 °C, 2-methylbutane 28 °C, 2,2-dimethylpropane 9 °C (more branching, smaller contact area, weaker London forces).
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const NU = 'no unit';
+const MQ = [
+  () => { const n = rnd(2, 8); return { t: `W08 · Balance the equation for the complete combustion of ${ALKANE[n]} using the smallest whole numbers. What is the coefficient of O₂?`, ans: n % 2 ? (3 * n + 1) / 2 : 3 * n + 1, unit: NU }; },
+  () => { const m = rnd(1, 8), n = rnd(1, 8); return { t: `W08 · ${alcName(m)} reacts with ${acidName(n)}. How many H atoms are in one molecule of the ester formed?`, ans: 2 * (m + n), unit: NU }; },
+  () => { let m = rnd(1, 8), n = rnd(1, 8); while (n === m) n = rnd(1, 8); return { t: `W08 · How many C atoms are in the alcohol used to make ${esterName(m, n)}?`, ans: m, unit: NU }; },
+  () => { const [nm, h] = pick([['2-methylpentane', 14], ['butan-2-ol', 10], ['3-methylhexane', 16], ['propan-2-ol', 8], ['2,2-dimethylbutane', 14], ['pentan-3-one', 10], ['butanal', 8]]); return { t: `W07 · How many H atoms are in one molecule of ${nm}?`, ans: h, unit: NU }; },
+  () => { const [nm, k] = pick([['hexanoic acid', 6], ['2-methylpropane', 4], ['ethyl propanoate', 5], ['but-1-ene', 4], ['3-ethylpentane', 7], ['propanal', 3]]); return { t: `W06 · How many C atoms are in one molecule of ${nm}?`, ans: k, unit: NU }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy12-w08') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: a count has no unit (choose "no unit").` : `Answer: ${Q.ans}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 8 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy12-w08', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci };
+</script>
+</body>
+</html>
