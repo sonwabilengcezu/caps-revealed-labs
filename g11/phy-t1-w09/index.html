@@ -237,7 +237,7 @@ function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5)
 const K = 9.0e9, EQ = 1.6e-19, ME_E = 9.11e-31;
 const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
-function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 3) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 2) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
 const sciF = x => sci(x, 2);
 const NC = 'N·C⁻¹';
 DIRS.length = 0; ['', 'east', 'west', 'north', 'south'].forEach(d => DIRS.push(d));
