@@ -425,7 +425,7 @@ mount({ id: 'q15', v: 'V 4', title: '3D: the tower', gen() {
   const d = rnd(30, 90), al = rnd(45, 85), be = rnd(40, 80), ga = rnd(15, 40); const ap = d * sD(be) / sD(180 - al - be), h = ap * tD(ga);
   return { q: `A vertical tower PT stands at P on level ground. A and B are on the ground, AB = ${d} m, P̂AB = ${al}° and P̂BA = ${be}°. The angle of elevation of T from A is ${ga}°. Calculate the height of the tower.`, steps: [
     { label: 'AP̂B (°) =', ans: 180 - al - be, hint: 'Angles of △ABP add up to 180°.' },
-    { label: 'AP (m, two decimals) =', ans: ap, show: d2(ap), hint: `Sine rule in the flat triangle: AP / sin ${be}° = ${d} / sin AP̂B.`, errs: [{ v: d * sD(al) / sD(180 - al - be), m: 'AP is opposite the angle at B, not the angle at A.' }] },
+    { label: 'AP (m, two decimals) =', ans: ap, show: d2(ap), hint: `Sine rule in the flat triangle: AP / sin ${be}° = ${d} / sin AP̂B.`, errs: al === be ? [] : [{ v: d * sD(al) / sD(180 - al - be), m: 'AP is opposite the angle at B, not the angle at A.' }] },
     { label: 'PT (m, two decimals) =', ans: h, show: d2(h), hint: `Vertical triangle APT, right angle at P: tan ${ga}° = PT / AP.`, errs: [{ v: ap * sD(ga), m: 'AP is adjacent to the angle, PT opposite: use tan.' }] }] };
 } });
 
