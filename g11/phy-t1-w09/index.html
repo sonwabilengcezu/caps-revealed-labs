@@ -100,8 +100,13 @@ a{color:var(--blue)}
 .try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
 .try li{margin:.45em 0}
 .try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
-@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .bhead{order:0}}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
 </style>
 <body>
 <header class="band"><div class="wrap">
@@ -138,19 +143,22 @@ a{color:var(--blue)}
 
 <section id="explorer">
 <h2>Charge bench</h2>
-<p class="sub">No charges at home? Use this bench. Predict first: where is the field strongest? Is there a point where a test charge feels no force? Then drag charges from the tray onto the bench, move them around, and drag the green test charge anywhere to read E and the force on it. Pinch (or + / −) to zoom. Open the bench to play full screen.</p>
+<p class="sub">No charges at home? Use this bench. Predict first: where is the field strongest? Is there a point where a test charge feels no force? Then drag charges from the tray onto the bench, move them around, and drag the green test charge anywhere to read E and the force on it. Pinch, Ctrl + scroll, or + / − to zoom; drag empty space or two-finger scroll to pan. New to fields? Press <b>▶ Guided tour</b> first. Open the bench to play full screen.</p>
 <div class="bench" id="bench">
  <div class="bhead"><b>Charge bench <small>· Week 9</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
  <div class="tools" id="bTools">
-  <div class="grp"><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="plus">Single +</option><option value="minus">Single −</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="mm">− and −</option><option value="sphere">Charged sphere</option><option value="empty">Empty bench</option></select></div>
-  <div class="grp" aria-label="Tray: drag onto the bench, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button><button class="chip tst" data-add="test" aria-label="Add the test charge">test</button></div>
-  <div class="grp seg" id="bSize"><span class="lbl">Size</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button><span class="lbl" style="margin-left:2px">nC</span></div>
-  <div class="grp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg" id="bArrows" aria-pressed="false">Arrows</button></div>
-  <div class="grp"><button class="sm" id="bFlip">Test: +1 nC</button><button class="sm" id="bClear">Clear</button></div>
+  <div class="grp seg" id="bMode"><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" id="bGuide"><button id="gBack" aria-label="Step back">⏮</button><button id="gPlay" aria-label="Play">▶</button><button id="gFwd" aria-label="Step forward">⏭</button><span id="gStep"></span></div>
+  <div class="grp fp"><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="plus">Single +</option><option value="minus">Single −</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="mm">− and −</option><option value="sphere">Charged sphere</option><option value="empty">Empty bench</option></select></div>
+  <div class="grp fp" aria-label="Tray: drag onto the bench, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button><button class="chip tst" data-add="test" aria-label="Add the test charge">test</button></div>
+  <div class="grp seg fp" id="bSize"><span class="lbl">Size</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button><span class="lbl" style="margin-left:2px">nC</span></div>
+  <div class="grp fp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg" id="bArrows" aria-pressed="false">Arrows</button></div>
+  <div class="grp fp"><button class="sm" id="bFlip">Test: +1 nC</button><button class="sm" id="bClear">Clear</button></div>
  </div>
- <div class="stage" id="bStage">
+ <div class="gcap" id="bCap" aria-live="polite"></div>
+ <div class="stage" id="bStage" tabindex="0" aria-label="Bench. Arrow keys pan, + and − zoom.">
   <canvas id="bCv" role="img" aria-label="Charge bench: charges, field lines and a test charge"></canvas>
-  <div class="vbtn"><button id="bZin" aria-label="Zoom in">+</button><button id="bZout" aria-label="Zoom out">−</button><button id="bZ0" aria-label="Reset view" title="Reset view">↺</button><button class="open" id="bMax" aria-label="Open the bench full screen">⤢ Open bench</button></div>
+  <div class="vbtn"><button id="bZin" aria-label="Zoom in">+</button><button id="bZout" aria-label="Zoom out">−</button><button id="bZ0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" id="bMax" aria-label="Open the bench full screen">⤢ Open bench</button></div>
   <div class="scale"><i id="bBar"></i><span id="bScale"></span></div>
   <div class="bin" id="bBin" title="Drag here to remove"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b667a" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div>
  </div>
@@ -494,7 +502,8 @@ function bDraw() {
 function dirWords(ex, ey) { const a = (Math.atan2(-ey, ex) * 180 / Math.PI + 360) % 360; for (const [d, w] of [[0, 'east'], [90, 'north'], [180, 'west'], [270, 'south'], [360, 'east']]) if (Math.abs(a - d) < 1.5) return w; return `${Math.round(a)}° anticlockwise from east`; }
 function bRead() {
   const o = $('#bOut'), t = B.test; let s;
-  if (!t.on) s = 'Drag the green <b>test</b> charge from the tray onto the bench (or tap empty space) to read the field there.';
+  if (!t.on && bench.classList.contains('guided')) s = 'Press ⏭ (or wait) to drop a test charge into the field.';
+  else if (!t.on) s = 'Drag the green <b>test</b> charge from the tray onto the bench (or tap empty space) to read the field there.';
   else if (!B.ch.length) s = 'No charges on the bench, so E = 0 everywhere. Drag a <b>+</b> or <b>−</b> charge from the tray.';
   else { const f = bE(t.x, t.y);
     if (f.inside) s = f.inside.R ? 'Inside the charged sphere the sphere makes no field (E = 0 inside a conductor), so no field lines are drawn inside. Drag the test charge out.' : 'The test charge is sitting on a charge. Drag it off.';
@@ -522,7 +531,7 @@ const tog = (id, k) => { $(id).onclick = () => { B[k] = !B[k]; $(id).classList.t
 tog('#bLines', 'lines'); tog('#bArrows', 'arrows');
 $('#bFlip').onclick = () => { B.qt = -B.qt; $('#bFlip').textContent = `Test: ${B.qt > 0 ? '+' : '−'}1 nC`; const f = bE(B.test.x, B.test.y); if (B.chal === 2 && B.test.on && B.ch.length && !f.inside && f.E > 0) mark(2); req(); };
 $('#bClear').onclick = () => { B.ch = []; B.sel = null; B.P = null; req(); };
-document.querySelectorAll('#bTry [data-ch]').forEach(b => b.onclick = () => { const i = +b.dataset.ch; B.chal = i;
+document.querySelectorAll('#bTry [data-ch]').forEach(b => b.onclick = () => { const i = +b.dataset.ch; if (bench.classList.contains('guided')) setMode('free'); B.chal = i;
   if (i === 0) { preset('pp'); B.test = { x: 160, y: 80, on: true }; }
   if (i === 1) { preset('empty'); B.ch = [{ x: 110, y: 120, q: 2 }]; B.P = { x: 210, y: 120 }; B.test = { x: 210, y: 120, on: true }; }
   if (i === 2) { preset('pm'); B.test = { x: 200, y: 70, on: true }; if (B.qt < 0) $('#bFlip').click(); }
@@ -531,7 +540,15 @@ document.querySelectorAll('#bTry [data-ch]').forEach(b => b.onclick = () => { co
 function zoomAt(px, py, f) { const [wx, wy] = toW(px, py); B.view.s = Math.max(0.5, Math.min(8, B.view.s * f)); B.view.cx = wx - (px - cw / 2) / sc(); B.view.cy = wy - (py - chh / 2) / sc(); req(); }
 $('#bZin').onclick = () => zoomAt(cw / 2, chh / 2, 1.4); $('#bZout').onclick = () => zoomAt(cw / 2, chh / 2, 1 / 1.4);
 $('#bZ0').onclick = () => { B.view = { cx: BW / 2, cy: BH / 2, s: 1 }; req(); };
-cv.addEventListener('wheel', e => { if (!bench.classList.contains('max') && !e.ctrlKey) return; e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+// wheel: Ctrl + scroll or trackpad pinch (ctrlKey) zooms everywhere; in full screen a mouse wheel zooms and a trackpad two-finger scroll pans
+const isMouseWheel = e => e.deltaMode === 1 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+cv.addEventListener('wheel', e => { const max = bench.classList.contains('max'); if (!max && !e.ctrlKey) return; e.preventDefault(); stopPlay(); const r = cv.getBoundingClientRect();
+  if (e.ctrlKey || isMouseWheel(e)) zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)));
+  else { B.view.cx += e.deltaX / sc(); B.view.cy += e.deltaY / sc(); req(); } }, { passive: false });
+const panBy = (dx, dy) => { B.view.cx += dx * 60 / sc(); B.view.cy += dy * 60 / sc(); req(); };
+document.querySelectorAll('#bStage [data-pan]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.pan.split(',').map(Number); panBy(dx, dy); });
+stage.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (k) { e.preventDefault(); panBy(...k); } else if (e.key === '+' || e.key === '=') zoomAt(cw / 2, chh / 2, 1.4); else if (e.key === '-') zoomAt(cw / 2, chh / 2, 1 / 1.4); else if (e.key === '0') $('#bZ0').click(); });
 // ---------- pointer: drag charges / test charge, pan, pinch, remove ----------
 const ptrs = new Map(); let drag = null, pinch = null;
 const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -543,7 +560,7 @@ function hitTest(px, py) {
   return null;
 }
 cv.addEventListener('pointerdown', e => {
-  e.preventDefault(); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  e.preventDefault(); stopPlay(); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
     pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: B.view.s, w: toW(mx, my) }; drag = null; return; }
   if (ptrs.size > 2) return;
@@ -589,6 +606,29 @@ document.querySelectorAll('#bTools [data-add]').forEach(b => {
   b.addEventListener('pointerup', e => end(e, false)); b.addEventListener('pointercancel', e => end(e, true));
   b.addEventListener('click', e => { if (e.detail === 0) addAt(b.dataset.add, ...freeSpot()); });   // keyboard
 });
+// ---------- guided tour: Play / Pause / Step back / Step forward ----------
+const GT = { i: 0, playing: false, timer: null, tw: null };
+const STEPS = [
+  { cap: '1 · A positive charge sets up an electric field: a region where another charge feels a force. The lines point away from +.', set() { preset('plus'); B.test.on = false; } },
+  { cap: '2 · Drop a +1 nC test charge 10 cm away. The field pushes it: the force F points away from +, the same way as E.', set() { preset('plus'); B.test = { x: 340, y: 40, on: true }; tween(300, 120); } },
+  { cap: '3 · Move it to 5 cm: half the distance, four times the field (E = kQ/r²). Watch E in the readout.', set() { preset('plus'); B.test = { x: 300, y: 120, on: true }; tween(250, 120); } },
+  { cap: '4 · Flip the test charge to −1 nC. F reverses; E stays the same. E belongs to the point, not to the test charge.', set() { preset('plus'); B.test = { x: 250, y: 120, on: true }; setQt(-1); } },
+  { cap: '5 · Add a second + charge. The two fields add (superposition). Lines from like charges push apart and never cross.', set() { preset('pp'); B.test = { x: 200, y: 50, on: true }; } },
+  { cap: '6 · Midway between equal + charges the two fields cancel: the neutral point. E = 0, so there is no force. Now try it yourself in Free play.', set() { preset('pp'); B.test = { x: 200, y: 50, on: true }; tween(200, 120); } }];
+function setQt(q) { B.qt = q; $('#bFlip').textContent = `Test: ${q > 0 ? '+' : '−'}1 nC`; }
+function tween(x, y) { const t = B.test, x0 = t.x, y0 = t.y, t0 = performance.now(); cancelAnimationFrame(GT.tw);
+  const f = now => { const k = Math.min(1, (now - t0 - 500) / 1400), e = k < 0 ? 0 : k * k * (3 - 2 * k); t.x = x0 + (x - x0) * e; t.y = y0 + (y - y0) * e; bDraw(); if (k < 1) GT.tw = requestAnimationFrame(f); };
+  GT.tw = requestAnimationFrame(f); }
+function goStep(i) { cancelAnimationFrame(GT.tw); GT.i = Math.max(0, Math.min(STEPS.length - 1, i)); setQt(1); B.lines = true; B.arrows = false; $('#bLines').classList.add('on'); $('#bArrows').classList.remove('on');
+  STEPS[GT.i].set(); $('#bCap').textContent = STEPS[GT.i].cap; $('#gStep').textContent = `Step ${GT.i + 1} of ${STEPS.length}`; req(); }
+function stopPlay() { if (!GT.playing) return; GT.playing = false; clearInterval(GT.timer); $('#gPlay').textContent = '▶'; $('#gPlay').setAttribute('aria-label', 'Play'); }
+function play() { if (GT.i >= STEPS.length - 1) goStep(0); GT.playing = true; $('#gPlay').textContent = '⏸'; $('#gPlay').setAttribute('aria-label', 'Pause');
+  GT.timer = setInterval(() => { if (GT.i >= STEPS.length - 1) return stopPlay(); goStep(GT.i + 1); }, 4500); }
+function setMode(m) { const g = m === 'guide'; bench.classList.toggle('guided', g); $('#bMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  if (g) { goStep(0); play(); } else { stopPlay(); cancelAnimationFrame(GT.tw); setQt(1); } req(); }
+$('#bMode').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$('#gPlay').onclick = () => GT.playing ? stopPlay() : play();
+$('#gBack').onclick = () => { stopPlay(); goStep(GT.i - 1); }; $('#gFwd').onclick = () => { stopPlay(); goStep(GT.i + 1); };
 // ---------- full screen ----------
 function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.body.style.overflow = 'hidden'; try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(bResize); }
 function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.body.style.overflow = ''; if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(bResize); $('#bMax').focus({ preventScroll: true }); }
@@ -596,7 +636,7 @@ $('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false);
 addEventListener('popstate', () => bShut(true)); addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
 new ResizeObserver(bResize).observe(stage);
 preset('pm'); sizeUI(); bResize();
-window.__bench = { B, bE, preset, toPx, toW, bOpen, bShut, zoomAt, req };
+window.__bench = { B, bE, preset, toPx, toW, bOpen, bShut, zoomAt, req, GT, setMode };
 // ---------- tutor card ----------
 $('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 9: the electric field (describing it, field patterns, the field at a point, E = F/q and F = qE).
 Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
