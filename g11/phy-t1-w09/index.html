@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 9 practice: the electric field</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 9 practice page: the electric field, field patterns for point charges and a charged sphere, the field at a point and E = F/q. Pattern checks, step-checked practice with units and directions, a field-line explorer, a hints-only tutor card, a home lab and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 9</div>
+  <h1>The electric field: patterns and E = F/q</h1>
+  <p>Watched a video? Now do the work. Pattern questions are marked the way examiners mark them: shape, direction, and lines that never cross and touch the charges. Every calculation step is checked: the number, the unit and the direction.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#home">Home lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · A region where charges feel a force</li>
+<li><b>Video 2</b> · Two charges: three patterns</li>
+<li><b>Video 3</b> · The field at a point: E = F/q</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> field lines point away from positive charges and towards negative charges, never cross, start on (and touch) the charges, and never go inside a sphere. Closer lines mean a stronger field. In E = F/q substitute <b>magnitudes only</b> and give the direction in words. The unit of E is N·C⁻¹.<br><b>Typing powers of ten:</b> 2.4e-3, 2.4x10^-3 and 2.4 × 10⁻³ are all accepted.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · A region where charges feel a force</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Two charges: three patterns</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · The field at a point: E = F/q</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Explorer: field lines</h2>
+<p class="sub">Predict first: where is the field strongest? Is there a point where a test charge feels no force? Then pick a set-up and tap anywhere on the picture to drop a +1 nC test charge and see the force on it.</p>
+<div class="card">
+<div class="row" style="gap:8px;margin-bottom:8px" id="exPre"></div>
+<div id="exFig" class="fig" style="max-width:640px;cursor:crosshair"></div>
+<div id="exOut" style="margin-top:10px;font-size:17px">Tap the picture to place the test charge.</div>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the pattern looks the way it does. If you can't, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: see the field act</h3>
+<p>You need a plastic comb or a balloon, dry hair or a woollen jersey, a few tiny pieces of tissue paper (about 3 mm), and a thin stream of water from a tap. Works best on a dry day.</p>
+<div class="warn"><b>Safety:</b> keep water away from plugs and electrical sockets. Balloons are a choking risk for small children.</div>
+<ol>
+<li>Rub the comb on your hair or the jersey for 15 seconds. Hold it 10 cm above the tissue pieces, then lower it slowly. Note the height at which the first piece jumps.</li>
+<li>Rub again. Bring the comb close to the side of a thin, steady stream of tap water, without touching it. Watch the stream.</li>
+<li>Repeat step 2 with the comb at 1 cm, 3 cm and 6 cm from the stream. Where is the bend biggest?</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>Nothing touches the tissue or the water. What does the comb create around it, and how does that explain what you saw?</li>
+<li>Why is the bend biggest when the comb is closest? Answer in terms of field lines.</li>
+<li>A tissue piece carries an induced charge of about 1 × 10⁻¹⁰ C at a point where the field is 3 × 10⁵ N·C⁻¹. Calculate the force on it. A 3 mm tissue piece weighs about 1 × 10⁻⁵ N. Can the comb lift it?</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 7 and 8. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/charges-and-fields" target="_blank" rel="noopener">Charges and Fields</a>: place charges, show the field, drop sensors and read E at any point. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>The explorer on this page: field lines for every pattern the Examination Guidelines name, and the force on a test charge anywhere.</li>
+</ul>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>The charged comb sets up an electric field: a region of space in which a charge experiences a force. The tissue and the water are charged by induction (their charges separate), so the field exerts a force on them without contact.</li>
+<li>Near the comb the field lines are closer together, so the field is stronger and the force is bigger.</li>
+<li>F = qE = (1 × 10⁻¹⁰)(3 × 10⁵) = 3 × 10⁻⁵ N, towards the comb. That is three times the weight (1 × 10⁻⁵ N), so yes, the piece jumps up.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 26-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+
+
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+// ---------- Week 9 constants (NSC data sheet) ----------
+const K = 9.0e9, EQ = 1.6e-19, ME_E = 9.11e-31;
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 3) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+const sciF = x => sci(x, 2);
+const NC = 'N·C⁻¹';
+DIRS.length = 0; ['', 'east', 'west', 'north', 'south'].forEach(d => DIRS.push(d));
+UNITS.length = 0; ['', 'N', 'C', NC, 'm·s⁻²', 'µC', 'no unit'].forEach(u => UNITS.push(u));
+const OPP = { east: 'west', west: 'east', north: 'south', south: 'north' };
+const PFX = [['µC', 1e-6], ['nC', 1e-9]];
+
+// ---------- field-line drawer ----------
+// charges: [{x,y,q}] (point charges, r = 12 px) or one sphere {x,y,q,R}
+function fieldSVG(ch, o = {}) {
+  const W = o.w || 400, H = o.h || 240, n = o.n || 12;
+  const rOf = c => c.R || 12;
+  const Ef = (x, y) => { let ex = 0, ey = 0; for (const c of ch) { const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2); const R = rOf(c); const s = c.q / Math.max(r2 * r, R * R * R); ex += s * dx; ey += s * dy; } return [ex, ey]; };
+  const pos = ch.filter(c => c.q > 0), neg = ch.filter(c => c.q < 0);
+  const runs = pos.length ? pos.map(c => [c, 1]).concat(neg.map(c => [c, -1])) : neg.map(c => [c, -1]);
+  let paths = '';
+  for (const [c, sgn] of runs) {
+    const R = rOf(c);
+    for (let i = 0; i < n; i++) {
+      const like = ch.length > 1 && ch.every(d => Math.sign(d.q) === Math.sign(ch[0].q));
+      const a = (i + (like ? 0.5 : 0)) * 2 * Math.PI / n + (o.rot || 0);
+      let x = c.x + (o.inside ? 2 : R) * Math.cos(a), y = c.y + (o.inside ? 2 : R) * Math.sin(a);
+      const pts = [[x, y]];
+      if (o.inside) { x = c.x + R * Math.cos(a); y = c.y + R * Math.sin(a); pts.push([x, y]); }
+      for (let k = 0; k < 700; k++) {
+        const [ex, ey] = Ef(x, y), m = Math.hypot(ex, ey); if (!m) break;
+        x += sgn * 2.5 * ex / m; y += sgn * 2.5 * ey / m; pts.push([x, y]);
+        if (x < -10 || x > W + 10 || y < -10 || y > H + 10) break;
+        const hit = ch.find(d => d !== c && Math.hypot(x - d.x, y - d.y) < rOf(d));
+        if (hit) { pts.hitQ = hit.q; break; }
+      }
+      if (pts.length < 3) continue;
+      if (sgn < 0 && pos.length && pts.hitQ > 0) continue;   // already drawn from the positive charge
+      const P = sgn > 0 ? pts : pts.slice().reverse();          // P runs in the field direction
+      let dirn = o.reverse ? -1 : 1;
+      const j = Math.max(2, Math.min(P.length - 3, Math.round(P.length * (sgn > 0 ? 0.32 : 0.68))));
+      let [ax, ay] = P[j], [bx, by] = P[j + dirn] || P[j - dirn];
+      if (!P[j + dirn]) { [bx, by] = [2 * ax - bx, 2 * ay - by]; }
+      const ux = bx - ax, uy = by - ay, um = Math.hypot(ux, uy) || 1, tx = ux / um, ty = uy / um;
+      paths += `<path d="M${P.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="#13203a" stroke-width="1.4"/>`;
+      if (!o.noArrows && ax > 4 && ax < W - 4 && ay > 4 && ay < H - 4) paths += `<polygon points="${(ax + 7 * tx).toFixed(1)},${(ay + 7 * ty).toFixed(1)} ${(ax - 5 * tx + 5 * ty).toFixed(1)},${(ay - 5 * ty - 5 * tx).toFixed(1)} ${(ax - 5 * tx - 5 * ty).toFixed(1)},${(ay - 5 * ty + 5 * tx).toFixed(1)}" fill="#c27c0e"/>`;
+    }
+  }
+  const dots = ch.map(c => `<circle cx="${c.x}" cy="${c.y}" r="${rOf(c)}" fill="${c.q > 0 ? '#c0392b' : '#1f6fb2'}"${c.R ? ' fill-opacity="0.9"' : ''}/><text x="${c.x}" y="${c.y + 7}" text-anchor="middle" font-size="${c.R ? 26 : 19}" fill="#fff" font-family="Inter" font-weight="800">${c.q > 0 ? '+' : '−'}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>${o.inside ? dots + paths : paths + dots}</svg>`;
+}
+const CFG = {
+  plus: () => [{ x: 200, y: 120, q: 1 }], minus: () => [{ x: 200, y: 120, q: -1 }],
+  pm: () => [{ x: 130, y: 120, q: 1 }, { x: 270, y: 120, q: -1 }], pp: () => [{ x: 130, y: 120, q: 1 }, { x: 270, y: 120, q: 1 }],
+  mm: () => [{ x: 130, y: 120, q: -1 }, { x: 270, y: 120, q: -1 }], sphere: () => [{ x: 200, y: 120, q: 1, R: 40 }], sphereN: () => [{ x: 200, y: 120, q: -1, R: 40 }]
+};
+const NAME = { plus: 'a positive point charge', minus: 'a negative point charge', pm: 'a positive and a negative charge of equal magnitude', pp: 'two positive charges of equal magnitude', mm: 'two negative charges of equal magnitude', sphere: 'a positively charged sphere', sphereN: 'a negatively charged sphere' };
+
+// pattern question: pick the pattern that earns 3/3
+function patternItem(key) {
+  const ch = CFG[key](), ok = { svg: fieldSVG(ch, { n: ch.length > 1 ? 10 : 12 }), m: 'Correct shape, correct direction, lines that touch the charges and never cross: 3/3.' };
+  const wrong = [{ svg: fieldSVG(ch, { n: ch.length > 1 ? 10 : 12, reverse: true }), m: 'Shape right, but the arrows point the wrong way: away from positive, towards negative. 2/3.' }];
+  if (key === 'pm') wrong.push({ svg: fieldSVG(CFG.pp(), { n: 10 }), m: 'That is the pattern for two LIKE charges. The wrong pair scores 0/3 (NSC 2022 memo; EC report Nov 2024).' });
+  else if (key === 'pp' || key === 'mm') wrong.push({ svg: fieldSVG(CFG.pm(), { n: 10 }), m: 'That is the pattern for UNLIKE charges: lines joining the two. The wrong pair scores 0/3.' });
+  else if (key.startsWith('sphere')) wrong.push({ svg: fieldSVG(ch, { n: 12, inside: true }), m: 'Lines drawn inside the sphere lose a mark (NSC Nov 2014 memo: "no field lines inside the spheres"). Lines start on the surface.' });
+  else wrong.push({ svg: fieldSVG(ch, { n: 12, noArrows: true }), m: 'No arrows: the direction mark is lost. "Do not forget to draw the arrows."' });
+  const all = [ok, ...wrong].map((v, i) => ({ ...v, good: i === 0 })).sort(() => Math.random() - .5);
+  const c = document.createElement('div'); c.className = 'step';
+  const nm = 'p' + Math.random();
+  c.innerHTML = `<div class="lab">Which sketch earns full marks for ${NAME[key]}?</div><div class="opts">${all.map((v, i) => `<label><input type="radio" name="${nm}" value="${i}" style="position:absolute;opacity:0">${v.svg}</label>`).join('')}</div><div class="fb"></div>`;
+  c.querySelectorAll('input').forEach(r => r.onchange = () => { c.querySelectorAll('label').forEach(l => l.classList.remove('sel')); r.parentNode.classList.add('sel'); const v = all[+r.value], fb = c.querySelector('.fb'); fb.className = 'fb ' + (v.good ? 'ok' : 'bad'); fb.innerHTML = v.m; if (v.good) { c.dataset.ok = 1; checkDone(c.closest('.item')); } });
+  return c;
+}
+
+// ---------- Video 1 ----------
+const MCQ1 = [
+  { q: 'Which describes an electric field (Examination Guidelines 2021)?', a: ['A region of space in which an electric charge experiences a force.', 'The force between two charges.', 'A region where a mass experiences a force.'], c: 0, m: 'Word for word from the Examination Guidelines (p. 13).', w: 'A field is a region, and what feels the force is a charge.' },
+  { q: 'The direction of the electric field at a point is…', a: ['the direction a positive test charge would move if placed at that point', 'the direction an electron would move at that point', 'always away from the nearest charge'], c: 0, m: 'CAPS: the direction a positive test charge (+1 C) would move. An electron moves the opposite way.', w: 'The test charge in the definition is positive.' },
+  { q: 'On a field-line sketch, where is the field strongest?', a: ['where the lines are closest together', 'where the lines are furthest apart', 'it is the same everywhere'], c: 0, m: 'Closer lines mean a stronger field (CAPS, guidelines column).', w: 'How do field lines show strength?' },
+  { q: 'Field lines around a negative point charge…', a: ['point radially inwards, towards the charge', 'point radially outwards', 'form closed circles around the charge'], c: 0, m: 'A positive test charge is pulled towards a negative charge, so the arrows point inwards.', w: 'Where would a positive test charge go?' },
+  { q: 'Two field lines may cross…', a: ['never: a point has only one field direction', 'only near a sphere', 'when the field is strong'], c: 0, m: 'A point in the field has one direction only, so lines never cross. Crossing lines lose a mark.', w: 'How many directions can the field have at one point?' }];
+mount({ id: 'd1', v: 'V 1', title: 'What a field is', gen() { return { q: 'Choose the best answer. Say why the others are wrong before you click.', custom: mcqItem(MCQ1, 4) }; } });
+mount({ id: 'd2', v: 'V 1', title: 'Single charge: which sketch earns 3/3?', gen() { return { q: 'Look at shape, direction, and where the lines start. New numbers gives a different charge.', custom: patternItem(pick(['plus', 'minus'])) }; } });
+mount({ id: 'd3', v: 'V 1', title: 'Charged sphere: which sketch earns 3/3?', gen() { return { q: 'Field lines of a charged sphere start on the surface, at right angles to it.', custom: patternItem(pick(['sphere', 'sphereN'])) }; } });
+// ---------- Video 2 ----------
+mount({ id: 'd4', v: 'V 2', title: 'Two charges: which sketch earns 3/3?', gen() { return { q: 'First decide: like or unlike? Then shape, then arrows. New numbers gives another pair.', custom: patternItem(pick(['pm', 'pp', 'mm'])) }; } });
+const MCQ2 = [
+  { q: 'Two equal positive charges. Where is there a point at which a test charge feels no net force?', a: ['midway between them, on the line joining them (a neutral point)', 'nowhere', 'just outside each charge'], c: 0, m: 'Midway the two fields are equal in size and opposite in direction. The pattern shows an empty gap there.', w: 'Look at the gap in the pattern between two like charges.' },
+  { q: 'A learner draws the pattern for two like charges when the charges are unlike. The mark is…', a: ['0 out of 3', '2 out of 3', '1 out of 3'], c: 0, m: 'The wrong pair earns no marks (NSC 2022 memo; EC chief-marker report on NSC Nov 2024).', w: 'Do any of the three criteria survive the wrong pair?' },
+  { q: 'The three marks for a field pattern are for…', a: ['shape; direction; lines not crossing and touching the charges', 'neatness; arrows; labels', 'number of lines; colour; arrows'], c: 0, m: 'NSC memos 2014–2022 and EC Nov 2022 Q6.2.2.', w: 'Think: what does the examiner check first, second and third?' },
+  { q: 'Between a positive and a negative charge, the line on the axis joining their centres is…', a: ['straight, from the positive to the negative charge', 'curved', 'missing'], c: 0, m: 'The DBE 2024 report names the missing straight line between and outside the spheres as an error.', w: 'What does the field do exactly on the line joining them?' }];
+mount({ id: 'd5', v: 'V 2', title: 'Patterns: what the marker checks', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ2, 3) }; } });
+// ---------- Video 3 ----------
+mount({ id: 'd6', v: 'V 3', title: 'The field at a point: E = F/q', gen() {
+  const [pu, pf] = pick(PFX), qv = rnd(1, 9), sg = pick([1, -1]), F = rnd(2, 90) / 100 * (pf === 1e-6 ? 1 : 1e-3), fd = pick(['east', 'west', 'north', 'south']), q = qv * pf, E = F / q, Ed = sg > 0 ? fd : OPP[fd];
+  return { q: `A test charge of <b>${sg > 0 ? '+' : '−'}${qv} ${pu}</b> placed at point P experiences an electrostatic force of <b>${sci(F)} N ${fd}</b>. Calculate the electric field at P.`,
+    steps: [{ label: 'q in coulombs (magnitude) =', ans: q, unit: 'C', fmt: sciF, errs: [{ v: qv, m: `Convert: 1 ${pu} = ${sci(pf)} C.` }, { v: -q, m: 'Magnitudes only: no minus sign in the formula.' }], hint: `${pu === 'µC' ? 'micro' : 'nano'} means ${sci(pf)}.` },
+      { label: 'E = F ÷ q =', ans: E, unit: NC, fmt: sciF, dir: Ed, errs: [{ v: F * q, m: 'E = F ÷ q, not F × q.' }, { v: F / qv, m: 'Convert the charge to coulombs first.' }], hint: sg > 0 ? 'A positive test charge: E points the same way as the force on it.' : 'A negative test charge: the force on it is opposite to the field. E points the other way.' }] };
+} });
+mount({ id: 'd7', v: 'V 3', title: 'The force on a charge in a field: F = qE', gen() {
+  const [pu, pf] = pick(PFX), qv = rnd(1, 9), sg = pick([1, -1]), Ev = rnd(2, 9), Ee = rnd(3, 6), E = Ev * 10 ** Ee, Ed = pick(['east', 'west', 'north', 'south']), q = qv * pf, F = q * E;
+  return { q: `A charge of <b>${sg > 0 ? '+' : '−'}${qv} ${pu}</b> is placed where the electric field is <b>${sci(E)} N·C⁻¹ ${Ed}</b>. Calculate the electrostatic force on it.`,
+    steps: [{ label: 'F = qE =', ans: F, unit: 'N', fmt: sciF, dir: sg > 0 ? Ed : OPP[Ed], errs: [{ v: E / q, m: 'F = qE: multiply.' }, { v: qv * E, m: 'Convert the charge to coulombs first.' }], hint: sg > 0 ? 'Positive charge: the force is in the direction of the field.' : 'Negative charge: the force is opposite to the field.' }] };
+} });
+mount({ id: 'd8', v: 'V 3', title: 'An electron in a field', gen() {
+  const E = rnd(2, 9) * 10 ** rnd(3, 5), Ed = pick(['east', 'west', 'north', 'south']), F = EQ * E, a = F / ME_E;
+  return { q: `An electron is in a uniform electric field of <b>${sci(E)} N·C⁻¹ ${Ed}</b>. Use e = 1.6 × 10⁻¹⁹ C and mₑ = 9.11 × 10⁻³¹ kg. Find the force on it, then its acceleration (ignore gravity).`,
+    steps: [{ label: 'F = qE (magnitude of e) =', ans: F, unit: 'N', fmt: sciF, dir: OPP[Ed], errs: [{ v: E / EQ, m: 'F = qE: multiply.' }], hint: 'An electron is negative: the force is opposite to the field.' },
+      { label: 'a = F ÷ m =', ans: a, unit: 'm·s⁻²', fmt: sciF, dir: OPP[Ed], errs: [{ v: F * ME_E, m: 'a = F ÷ m: divide.' }], hint: 'Newton\'s second law (Week 5): the acceleration is in the direction of the net force.' }] };
+} });
+const MCQ3 = [
+  { q: 'Which definition of the electric field at a point earns both marks?', a: ['The electrostatic force experienced per unit positive charge placed at that point.', 'The force experienced per charge placed at that point.', 'A region of space in which an electric charge experiences a force.'], c: 0, m: 'Examination Guidelines 2021, p. 13. "Unit" and "positive" each carry a mark (NSC memos 2019, 2021). The third option describes the field, not the field at a point: 0/2.', w: 'Look for "per unit positive charge". Is the answer about a point?' },
+  { q: 'A +2 µC test charge at P feels 0.05 N east. It is replaced by a −2 µC charge. The field at P is now…', a: ['unchanged: 2.5 × 10⁴ N·C⁻¹ east', '2.5 × 10⁴ N·C⁻¹ west', 'zero'], c: 0, m: 'E belongs to the point, not to the test charge. Only the force on the new charge flips: 0.05 N west.', w: 'Does the test charge make the field?' },
+  { q: 'The SI unit of electric field is…', a: ['N·C⁻¹ (V·m⁻¹ is also accepted)', 'N·C', 'C·N⁻¹'], c: 0, m: 'E = F ÷ q: newtons per coulomb (Examination Guidelines §5.2.4 accepts V·m⁻¹).', w: 'E = F ÷ q. Divide the units too.' }];
+mount({ id: 'd9', v: 'V 3', title: 'The definition and the unit', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ3, 3) }; } });
+
+// ---------- explorer ----------
+const PRE = [['Positive charge', 'plus'], ['Negative charge', 'minus'], ['+ and −', 'pm'], ['+ and +', 'pp'], ['− and −', 'mm'], ['Charged sphere', 'sphere']];
+let exKey = 'pm', exPt = null;
+PRE.forEach(p => { const b = document.createElement('button'); b.className = 'small'; b.textContent = p[0]; b.onclick = () => { exKey = p[1]; exPt = null; explorer(); }; $('#exPre').appendChild(b); });
+const QN = 2e-9; // each charge ±2 nC; 1 px = 1 mm
+function explorer() {
+  const ch = CFG[exKey]().map(c => ({ ...c, n: c.R ? 4 : 1 }));
+  let svg = fieldSVG(ch, { n: ch.length > 1 ? 12 : 14, w: 400, h: 240 });
+  let out = 'Tap the picture to place a +1 nC test charge.';
+  if (exPt) {
+    const [px, py] = exPt; let ex = 0, ey = 0, inside = false, tot = 0;
+    for (const c of ch) { const dx = (px - c.x) / 1000, dy = (py - c.y) / 1000, r = Math.hypot(dx, dy), R = (c.R || 12) / 1000; if (r < R) inside = true; const s = K * c.q * c.n * QN / (r * r * r); ex += s * dx; ey += s * dy; tot += Math.abs(s) * r; }
+    if (inside) out = 'That point is inside a charge. Tap outside it.';
+    else {
+      const E = Math.hypot(ex, ey), F = 1e-9 * E, ang = Math.atan2(-ey, ex) * 180 / Math.PI;
+      const L = E ? Math.max(18, Math.min(70, 12 * Math.log10(E))) : 0, tx = ex / E, ty = ey / E;
+      svg = svg.replace('</svg>', `<circle cx="${px}" cy="${py}" r="6" fill="#1d8a4e"/>${L ? `<line x1="${px}" y1="${py}" x2="${px + L * tx}" y2="${py + L * ty}" stroke="#1d8a4e" stroke-width="4"/><polygon points="${px + (L + 10) * tx},${py + (L + 10) * ty} ${px + L * tx - 6 * ty},${py + L * ty + 6 * tx} ${px + L * tx + 6 * ty},${py + L * ty - 6 * tx}" fill="#1d8a4e"/>` : ''}</svg>`);
+      const dir = E < 1 ? '' : `at ${Math.round((ang + 360) % 360)}° anticlockwise from east`;
+      out = E < 0.06 * tot ? `<b>E ≈ ${sci(E)} N·C⁻¹</b>: you are at or next to the neutral point. The two fields almost cancel, so the test charge feels (almost) no force.` : `E = <b>${sci(E)} N·C⁻¹</b>, ${dir}. Force on the +1 nC test charge: F = qE = <b>${sci(F)} N</b>, the same direction. A −1 nC charge here would feel the same size force the opposite way.`;
+    }
+  }
+  $('#exFig').innerHTML = svg;
+  $('#exFig').querySelector('svg').onclick = ev => { const s = ev.currentTarget, b = s.getBoundingClientRect(); exPt = [(ev.clientX - b.left) * 400 / b.width, (ev.clientY - b.top) * 240 / b.height]; explorer(); };
+  $('#exOut').innerHTML = out + `<br><small>Each point charge is ${exKey === 'sphere' ? '' : '±2 nC; '}${exKey === 'sphere' ? 'the sphere carries +8 nC; ' : ''}the picture is 40 cm wide.</small>`;
+}
+explorer();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 9: the electric field (describing it, field patterns, the field at a point, E = F/q and F = qE).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+For a field pattern, make me say first whether the charges are like or unlike, then check shape, direction (away from +, towards -), and that lines touch the charges, never cross and never go inside a sphere.
+For calculations, make me convert µC and nC on their own line, substitute magnitudes only (no minus signs), and give the direction of E or F in words. The force on a negative charge is opposite to the field. Point out any missing unit (E in N·C^-1) or direction.
+Definitions (Examination Guidelines 2021): An electric field is a region of space in which an electric charge experiences a force. The electric field at a point is the electrostatic force experienced per unit positive charge placed at that point. The direction of the field at a point is the direction a positive test charge would move if placed at that point.
+Data sheet: k = 9.0 × 10^9 N·m²·C^-2, e = -1.6 × 10^-19 C, me = 9.11 × 10^-31 kg.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. A +2 µC test charge at P feels 0.05 N east: E = 2.5 × 10^4 N·C^-1 east. With -2 µC instead: the force is 0.05 N west, E is unchanged.
+2. 8 µC in a field of 4 × 10^4 N·C^-1: F = 0.32 N, in the direction of the field.
+3. An electron in 5.0 × 10^3 N·C^-1 east: F = 8.0 × 10^-16 N west.
+4. Two equal positive charges: a neutral point midway between them; no line joins them.
+5. A positive and a negative charge: lines from + to -, a straight line along the axis, none crossing.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const GC = 6.67e-11, MEA = 5.98e24, REA = 6.38e6;
+const MQ = [
+  () => { const q = rnd(1, 9), F = rnd(2, 9) / 100; return { t: `W09 · A +${q} µC test charge at a point experiences a force of ${F} N. Calculate the magnitude of the electric field at that point.`, ans: F / (q * 1e-6), unit: NC }; },
+  () => { const q = rnd(1, 9), E = rnd(2, 9) * 1e4; return { t: `W09 · A ${q} nC charge is placed in an electric field of ${sci(E)} N·C⁻¹. Calculate the magnitude of the force on it.`, ans: q * 1e-9 * E, unit: 'N' }; },
+  () => { const E = rnd(2, 9) * 1e3; return { t: `W09 · Calculate the magnitude of the force on an electron in an electric field of ${sci(E)} N·C⁻¹.`, ans: EQ * E, unit: 'N' }; },
+  () => { const a = rnd(1, 9), b = rnd(1, 9), r = pick([0.1, 0.2, 0.3, 0.5]); return { t: `W08 · Point charges of +${a} µC and −${b} µC are ${r} m apart. Calculate the magnitude of the electrostatic force between them.`, ans: K * a * b * 1e-12 / (r * r), unit: 'N' }; },
+  () => { const m = pick([1.0e3, 2.0e3, 5.0e3]), h = pick([400, 1000, 6380]); const r = REA + h * 1e3; return { t: `W07 · Calculate the gravitational force of the Earth on a ${sci(m)} kg satellite ${h} km above the surface.`, ans: GC * MEA * m / (r * r), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w09') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 9 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w09', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci, sci, fieldSVG, CFG };
+</script>
+</body>
+</html>
