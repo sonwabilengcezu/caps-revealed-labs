@@ -4,13 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Week 9 practice: the electric field</title>
 <meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 9 practice page: the electric field, field patterns for point charges and a charged sphere, the field at a point and E = F/q. Pattern checks, step-checked practice with units and directions, a charge bench simulator (drag charges, zoom, full screen), a hints-only tutor card, a home lab and a mastery check.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
 .band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:980px;margin:0 auto}
 header.band{background:var(--navy);color:#fff}
@@ -89,7 +87,7 @@ a{color:var(--blue)}
 .vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
 .vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
 .bench.max .vbtn button.open{display:none}
-.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
 .scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
 .bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
 .bin.hot{background:#fdecea;border-color:#c0392b}
@@ -478,21 +476,21 @@ function bDraw() {
     if (!vis(j)) { const k0 = sgn > 0 ? 6 : P.length - 7; for (let k = k0; k > 1 && k < P.length - 2; k += sgn > 0 ? 1 : -1) if (vis(k)) { j = k; break; } }
     if (vis(j)) { const [x, y] = toPx(P[j][0], P[j][1]), [x2, y2] = toPx(P[j + 1][0], P[j + 1][1]), um = Math.hypot(x2 - x, y2 - y) || 1; arrowHead(ctx, x, y, (x2 - x) / um, (y2 - y) / um, 5, '#c27c0e'); }
   }
-  if (B.P) { const [x, y] = toPx(B.P.x, B.P.y); ctx.strokeStyle = '#7a4cc4'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#7a4cc4'; ctx.font = '800 15px Inter,system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.strokeText('P', x + 15, y - 10); ctx.fillText('P', x + 15, y - 10); }
+  if (B.P) { const [x, y] = toPx(B.P.x, B.P.y); ctx.strokeStyle = '#7a4cc4'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#7a4cc4'; ctx.font = '800 15px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textAlign = 'left'; ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.strokeText('P', x + 15, y - 10); ctx.fillText('P', x + 15, y - 10); }
   for (const c of B.ch) { const [x, y] = toPx(c.x, c.y), r = Math.max(rOf(c) * sc(), 11);
     if (c === B.sel) { ctx.strokeStyle = '#f2b632'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); }
     ctx.fillStyle = c.q > 0 ? '#c0392b' : '#1f6fb2'; ctx.globalAlpha = c.R ? 0.9 : 1; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(Math.min(26, Math.max(13, r * 1.2)))}px Inter,system-ui,sans-serif`; ctx.fillText(c.q > 0 ? '+' : '−', x, y + 1);
-    const lab = `${c.q > 0 ? '+' : '−'}${Math.abs(c.q)} nC`; ctx.font = '700 12px Inter,system-ui,sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineJoin = 'round'; ctx.strokeText(lab, x, y + r + 12); ctx.fillStyle = '#13203a'; ctx.fillText(lab, x, y + r + 12); }
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(Math.min(26, Math.max(13, r * 1.2)))}px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif`; ctx.fillText(c.q > 0 ? '+' : '−', x, y + 1);
+    const lab = `${c.q > 0 ? '+' : '−'}${Math.abs(c.q)} nC`; ctx.font = '700 12px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineJoin = 'round'; ctx.strokeText(lab, x, y + r + 12); ctx.fillStyle = '#13203a'; ctx.fillText(lab, x, y + r + 12); }
   if (B.test.on) { const [x, y] = toPx(B.test.x, B.test.y), f = bE(B.test.x, B.test.y);
     if (!f.inside && f.E > 0) { const tx = f.ex / f.E, ty = f.ey / f.E, L = Math.max(22, Math.min(80, 13 * Math.log10(f.E)));
       arrow(ctx, x, y, L, B.qt * tx, B.qt * ty, '#1d8a4e', 4);
       ctx.setLineDash([5, 4]); arrow(ctx, x, y, L * 0.8, tx, ty, '#c27c0e', 2); ctx.setLineDash([]);
-      ctx.font = '800 13px Inter,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '800 13px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#1d8a4e'; ctx.fillText('F', x + (L + 14) * B.qt * tx, y + (L + 14) * B.qt * ty);
       ctx.fillStyle = '#c27c0e'; ctx.fillText('E', x + (L * 0.8 + 12) * tx + 9 * ty, y + (L * 0.8 + 12) * ty - 9 * tx); }
     ctx.fillStyle = '#1d8a4e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = '800 14px Inter,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(B.qt > 0 ? '+' : '−', x, y + 1); }
+    ctx.fillStyle = '#fff'; ctx.font = '800 14px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(B.qt > 0 ? '+' : '−', x, y + 1); }
   // scale bar: a nice length 60–150 px on screen
   let L = 1; for (const v of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) { L = v; if (v * sc() >= 60) break; }
   $('#bBar').style.width = Math.round(L * sc()) + 'px';

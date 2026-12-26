@@ -5,8 +5,6 @@
 <title>Vector plotter lab</title>
 <meta name="claude:search" content="A follow-along coding lab for Grade 11: nine numbered tasks that turn the vector component method into Python, each with an editable code box, a Run button that runs the code in the browser, the expected output and a hidden answer. Looks like a clean lab worksheet with code cells, similar to a notebook or an online coding exercise.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, a lab worksheet learners work through on a phone
    IDEA a printed lab sheet with live code cells: task number, goal, code, run, check
@@ -17,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--code:light-dark(#0f1726,#0b1019);--codeink:#e6edf7}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}
 header.band{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
@@ -52,15 +50,15 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0
 .try{border-left:4px solid var(--gold);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0}
 details{margin-top:8px}summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .cell{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--code)}
-textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:14px;tab-size:4;white-space:pre;overflow-x:auto;min-height:120px}
+textarea{display:block;width:100%;border:0;resize:vertical;background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;padding:14px;tab-size:4;white-space:pre;overflow-x:auto;min-height:120px}
 textarea:focus{outline:2px solid var(--gold);outline-offset:-2px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:light-dark(#1a2436,#121a28)}
-button{font:600 15px Inter,sans-serif;border-radius:10px;padding:9px 16px;min-height:40px;border:1px solid #3a4a66;background:#22304a;color:#fff;cursor:pointer}
+button{font:600 15px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;border-radius:10px;padding:9px 16px;min-height:40px;border:1px solid #3a4a66;background:#22304a;color:#fff;cursor:pointer}
 button.run{background:var(--green);border-color:var(--green)}
 button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}
 .outs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
-.out{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:13.5px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
-.out b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.out{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:13.5px/1.5 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:64px}
+.out b{display:block;font:600 12.5px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--mute);margin-bottom:4px}
 .out.err{border-color:var(--red)}
 .match{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}
 .match input{width:20px;height:20px}
@@ -70,11 +68,11 @@ button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
 footer{color:var(--mute);font-size:14px}
-code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
+code{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:5px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.task{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}}
 [hidden]{display:none!important}
 .maxbar{display:none}
-.dcode{background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:8px 0;max-height:520px;overflow:auto;outline:none}
+.dcode{background:var(--code);color:var(--codeink);font:14px/1.55 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;padding:8px 0;max-height:520px;overflow:auto;outline:none}
 .dcode:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .dl{display:flex;white-space:pre;padding:0 10px 0 0;border-left:4px solid transparent}
 .dl .ln{display:inline-block;min-width:2.6em;padding-right:10px;text-align:right;color:#6d7a90;user-select:none}
@@ -84,14 +82,14 @@ code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--car
 .dctl input[type=range]{flex:1;min-width:110px;accent-color:var(--gold)}
 .dpos{color:#cfd5e0;font-size:14px;min-width:8.5em}
 .dvars{border-radius:10px;border:1px solid var(--gold);background:var(--card);padding:10px 12px;margin-bottom:10px;font-size:14px}
-.dvars b{display:block;font:600 12.5px Inter,sans-serif;color:var(--mute);margin:8px 0 2px}
+.dvars b{display:block;font:600 12.5px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--mute);margin:8px 0 2px}
 .dwhat{font-weight:700;color:var(--ink)}.dwhat.bad{color:var(--red)}
-.dt{width:100%;border-collapse:collapse;font:13.5px/1.45 'JetBrains Mono',monospace}
+.dt{width:100%;border-collapse:collapse;font:13.5px/1.45 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
 .dt td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .dt td:first-child{width:34%;color:var(--blue);font-weight:600}
 .dt tr.chg td{background:rgba(242,182,50,.25)}.dt tr.new td{background:rgba(29,138,78,.18)}
 .dm{color:var(--mute)}
-.dso{margin:0;white-space:pre-wrap;font:13.5px/1.45 'JetBrains Mono',monospace;max-height:160px;overflow:auto}
+.dso{margin:0;white-space:pre-wrap;font:13.5px/1.45 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;max-height:160px;overflow:auto}
 .work.max .dcode{flex:1;max-height:none;min-height:0;font-size:16px}
 .work.max .dvars{font-size:15px}
 body.maxed{overflow:hidden}
