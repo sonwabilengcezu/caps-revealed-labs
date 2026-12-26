@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weeks 8–11 practice: compound and double angles, equations, 2D and 3D</title>
+<meta name="description" content="CAPS Revealed Grade 12 Mathematics Term 1 Weeks 8–11 practice page: compound angle identities and their derivations, double angles, identities and proofs, trigonometric equations and general solutions, the sine, cosine and area rules in 2D and 3D. Step-checked practice, an angle bench, a 3D bench, a tutor card and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+
+/* ---------- week 8 chem benches ---------- */
+.stage.tall{aspect-ratio:5/3}
+.tw{overflow-x:auto;max-width:100%}
+.dtab{width:100%;border-collapse:collapse;font-size:15px}
+.dtab th,.dtab td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+.dtab td.bp{font-weight:800;font-variant-numeric:tabular-nums}
+.dtab tr.fin td{background:light-dark(#eef8f1,#15291d)}
+.tools input[type=range]{width:min(220px,42vw)}
+.tools select{max-width:13em}
+.mini{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.mini select{font-size:14px;padding:4px}
+.try label{display:block;margin:2px 0}
+.cres{font-weight:800}
+.cres.ok{color:var(--green)}.cres.bad{color:var(--red)}
+.nm-alc{color:#1d8a4e;font-weight:800}.nm-acid{color:#1f6fb2;font-weight:800}
+@media (max-width:559px){#aB .stage{aspect-ratio:560/760;max-height:82vh}#tB .stage{aspect-ratio:560/760;max-height:82vh}}
+.fml{font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Mathematics · Term 1 · Weeks 8–11</div>
+  <h1>Trigonometry: compound and double angles, equations, 2D and 3D</h1>
+  <p>Watched a video? Now do the work. Every step is checked, the angle bench shows each identity holding as you drag the angles, the 3D bench shows which triangle each rule uses, and you get new numbers every time.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#v4">Video 4</a><a href="#angle">Angle bench</a><a href="#tower">3D bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · Compound angles: where the identities come from</li><li><b>Video 2</b> · Double angles: simplify and prove</li><li><b>Video 3</b> · Trig equations with compound and double angles</li><li><b>Video 4</b> · Sine, cosine and area rules in 2D and 3D</li><li><b>Start here</b> · How to learn with CAPS Revealed</li></ul>
+<div class="warn"><b>House rules:</b> a bracket is one angle: cos(450° − β) is not cos 450° − cos β. When a question says <b>derive</b>, start from cos(α − β) and show each line; copying the information sheet earns nothing. sin 2x = 2 sin x cos x, never 2 sin x. Choose the form of cos 2x that matches the rest. <b>Factorise, never divide</b> by a ratio that could be zero. Reject sin x or cos x outside −1 to 1. Give the general solution with <i>k ∈ ℤ</i>, or the angles in the interval asked. Sketch first, with signs. In triangles: label, choose the rule, one triangle at a time, round only at the end (two decimals).<br><b>Typing answers:</b> fractions such as −24/25 and decimals (point or comma) are both fine. Angles in degrees.</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Type each step and press Check, or choose a line. <b>Hint</b> gives the next idea; the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Compound angles</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Double angles: simplify and prove</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Equations and general solutions</h2><div id="items-v3"></div>
+<h2 id="v4" style="font-size:22px">Video 4 · Sine, cosine and area rules in 2D and 3D</h2><div id="items-v4"></div>
+</section>
+
+<section id="angle">
+<h2>Angle bench</h2>
+<p class="sub">Drag the points P and Q around the unit circle (or use the sliders). The readout computes each identity two ways, with the calculator and with the expansion, so you can see they agree for every angle. Switch between α − β, α + β and 2α. New here? Press <b>▶ Guided tour</b>: it walks through the proof of cos(α − β).</p>
+<div class="bench" id="aB">
+ <div class="bhead"><b>Angle bench <small>· Weeks 8–11</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
+  <div class="grp seg fp" id="aMode"><button data-a="minus" class="on">α − β</button><button data-a="plus">α + β</button><button data-a="dbl">2α</button></div>
+  <div class="grp fp"><span class="lbl">α</span><input type="range" id="aA" min="0" max="360" step="1" aria-label="alpha"><span class="lbl">β</span><input type="range" id="aBt" min="0" max="360" step="1" aria-label="beta"></div>
+  <div class="grp fp"><button class="tg" id="aSnap" aria-pressed="false">Snap to 15°</button></div>
+ </div>
+ <div class="gcap" data-cap aria-live="polite"></div>
+ <div class="stage" data-stage tabindex="0" aria-label="Angle bench. Arrow keys pan, + and − zoom.">
+  <canvas role="img" aria-label="Unit circle with points P and Q at angles alpha and beta"></canvas>
+  <div class="vbtn"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="aOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Make cos(α − β) = 0.</b> In α − β mode, drag P and Q until the readout shows 0. How far apart are P and Q (in degrees)? <span class="cres" id="aC0"></span></li>
+   <li><b>Brackets do not multiply out.</b> In α + β mode, set α = β = 60°. Compare cos(α + β) with cos α + cos β. <span class="cres" id="aC1"></span></li>
+   <li><b>The largest sin 2α.</b> In 2α mode, find α between 0° and 90° where sin 2α is as large as possible. <span class="cres" id="aC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="tower">
+<h2>3D bench: the tower problem</h2>
+<p class="sub">A vertical tower PT stands on level ground. A and B are on the ground. Drag the scene to turn it; use the sliders to change AB, the angles at A and B, and the angle of elevation from A. Choose a triangle to see the rule it uses, with the numbers. Predict first: which triangle do you solve first?</p>
+<div class="bench" id="tB">
+ <div class="bhead"><b>3D bench <small>· Weeks 8–11</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
+  <div class="grp seg fp" id="tTri"><button data-t="flat" class="on">Flat ABP</button><button data-t="vert">Vertical APT</button><button data-t="all">Both</button></div>
+  <div class="grp fp"><span class="lbl">AB</span><input type="range" id="tD" min="20" max="120" step="1" aria-label="AB in metres"><span class="lbl">∠A</span><input type="range" id="tAl" min="20" max="100" step="1" aria-label="angle PAB"><span class="lbl">∠B</span><input type="range" id="tBe" min="20" max="100" step="1" aria-label="angle PBA"><span class="lbl">elev.</span><input type="range" id="tGa" min="5" max="60" step="1" aria-label="angle of elevation from A"></div>
+ </div>
+ <div class="gcap" data-cap aria-live="polite"></div>
+ <div class="stage" data-stage tabindex="0" aria-label="3D bench. Drag to turn; arrow keys pan, + and − zoom.">
+  <canvas role="img" aria-label="A vertical tower on level ground with points A and B and the triangles used"></canvas>
+  <div class="vbtn"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="tOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>The video's tower.</b> Set AB = 50 m, ∠PAB = 70°, ∠PBA = 60°, elevation 25°. Work out the height on paper, then check. <span class="cres" id="tC0"></span></li>
+   <li><b>A 30 m tower.</b> Keep AB = 50 m, ∠A = 70°, ∠B = 60°. Which angle of elevation (to the nearest degree) gives a tower close to 30 m? <span class="cres" id="tC1"></span></li>
+   <li><b>No triangle.</b> Make ∠A + ∠B = 180° or more. What happens, and why? <span class="cres" id="tC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence each, why is cos(α + β) = cos α cos β − sin α sin β (start from cos(α − β)), and why must you never divide by cos x when solving? If you can't say it, open the angle bench.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: four from this topic and one Grade 11 skill. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 27-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Go back to your sketch and check x, y, r and the signs.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+
+
+// ---------- helpers for this page ----------
+const R_ = d => d * Math.PI / 180, sD = d => Math.sin(R_(d)), cD = d => Math.cos(R_(d)), tD = d => Math.tan(R_(d)), asD = x => Math.asin(x) * 180 / Math.PI;
+const d2 = x => (Math.round(x * 100) / 100).toFixed(2), dg = x => d2(x) + '°';
+const ch = (label, opts, extra = {}) => Object.assign({ kind: 'choice', label, opts }, extra);
+const okO = (t, m) => ({ t, ok: true, m }), noO = (t, m) => ({ t, ok: false, m });
+// exact values for compound special angles
+const SPEC = {
+  15: { split: '45° − 30°', alt: ['60° − 45°'], c: '(√6 + √2)/4', s: '(√6 − √2)/4' }, 75: { split: '45° + 30°', alt: [], c: '(√6 − √2)/4', s: '(√6 + √2)/4' },
+  105: { split: '60° + 45°', alt: [], c: '(√2 − √6)/4', s: '(√6 + √2)/4' }, 165: { split: '120° + 45°', alt: [], c: '−(√6 + √2)/4', s: '(√6 − √2)/4' } };
+
+// ---------- Video 1 ----------
+mount({ id: 'q1', v: 'V 1', title: 'Derive it, line by line', gen() {
+  if (Math.random() < 0.5) return { q: 'Given cos(α − β) = cos α cos β + sin α sin β, <b>derive</b> the expansion of cos(α + β). Choose each line.', steps: [
+    ch('Line 1', [okO('cos(α + β) = cos[α − (−β)]', 'Yes: write the plus as minus a negative.'), noO('cos(α + β) = cos α + cos β', 'A bracket is one angle: it never multiplies out.'), noO('cos(α + β) = cos α cos β − sin α sin β', 'That is the answer copied from the information sheet. "Derive" means show where it comes from: 0 marks (2024 report).')]),
+    ch('Line 2', [okO('= cos α cos(−β) + sin α sin(−β)', 'Yes: the identity with −β in place of β.'), noO('= cos α cos β + sin α sin β', 'You replaced −β by β too early: cos(−β) = cos β, but sin(−β) = −sin β.'), noO('= cos(α) − cos(−β)', 'Use the expansion, not subtraction.')]),
+    ch('Line 3', [okO('= cos α cos β − sin α sin β', 'Yes: cos(−β) = cos β and sin(−β) = −sin β.'), noO('= cos α cos β + sin α sin β', 'sin(−β) = −sin β: the sign changes.'), noO('= −cos α cos β − sin α sin β', 'cos(−β) = cos β: cosine does not change sign.')])] };
+  return { q: 'Given cos(α − β) = cos α cos β + sin α sin β, <b>derive</b> the expansion of sin(α − β). Choose each line.', steps: [
+    ch('Line 1', [okO('sin(α − β) = cos[90° − (α − β)]', 'Yes: sin θ = cos(90° − θ) turns the sine into a cosine.'), noO('sin(α − β) = sin α − sin β', 'A bracket is one angle.'), noO('sin(α − β) = cos(α − β) − 90°', 'The 90° belongs inside the cosine.')]),
+    ch('Line 2', [okO('= cos[(90° − α) + β]', 'Yes: 90° − α + β, grouped.'), noO('= cos[(90° − α) − β]', '−(α − β) = −α + β: the β becomes +β.'), noO('= cos(90° − α) − cos β', 'Still one angle: expand, do not split.')]),
+    ch('Line 3', [okO('= cos(90° − α) cos β − sin(90° − α) sin β', 'Yes: cos(A + B) = cos A cos B − sin A sin B with A = 90° − α.'), noO('= cos(90° − α) cos β + sin(90° − α) sin β', 'For a plus inside, the expansion has a minus.'), noO('= sin α cos β + cos α sin β', 'Too fast, and the sign is wrong.')]),
+    ch('Line 4', [okO('= sin α cos β − cos α sin β', 'Yes: cos(90° − α) = sin α and sin(90° − α) = cos α. In 2023, almost all candidates could not do this.'), noO('= cos α cos β − sin α sin β', 'cos(90° − α) is sin α, not cos α.'), noO('= sin α sin β − cos α cos β', 'Check the co-functions again.')])] };
+} });
+mount({ id: 'q2', v: 'V 1', title: 'Special angles without a calculator', gen() {
+  const A = pick([15, 75, 105, 165]), f = pick(['cos', 'sin']), E = SPEC[A], val = f === 'cos' ? cD(A) : sD(A), ex = f === 'cos' ? E.c : E.s;
+  const others = Object.values(SPEC).flatMap(o => [o.c, o.s]).filter(v => v !== ex);
+  return { q: `Determine ${f} ${A}° without a calculator.`, steps: [
+    ch(`Write ${A}° with special angles`, [okO(E.split, 'Yes: both are special angles.'), noO(`${A / 3}° × 3`, 'Use a sum or difference of special angles.'), noO(`${A}° = 90° − ${90 - A}°`.replace('−-', '+'), 'That does not give special angles here.')]),
+    ch('Exact value', shuffle([okO(ex, 'Yes. Expand with the compound angle identity and substitute the special-angle values.'), ...shuffle([...new Set(others)]).slice(0, 2).map(o => noO(o, 'Check the sign in the expansion and the quadrant of ' + A + '°.'))]), { keep: true }),
+    { label: `Check on your calculator: ${f} ${A}° = (4 decimals)`, ans: val, show: val.toFixed(4).replace('-', '−'), hint: `Type ${f} ${A} on the calculator in degree mode. It must equal your exact value.` }] };
+} });
+mount({ id: 'q3', v: 'V 1', title: 'From a sketch: sin(A ± B) and cos(A ± B)', gen() {
+  const [a, b, c] = pick(TRIPLES.slice(0, 4)); const qa = rnd(0, 3), sx = [1, -1, -1, 1][qa], sy = [1, 1, -1, -1][qa];
+  const [p, q, r] = pick(TRIPLES.slice(0, 4)); const qb = rnd(0, 3), tx = [1, -1, -1, 1][qb], ty = [1, 1, -1, -1][qb];
+  const x = sx * a, y = sy * b, sA = y / c, cA = x / c, sB = ty * q / r, cB = tx * p / r;
+  const kind = pick(['sin(A − B)', 'sin(A + B)', 'cos(A − B)', 'cos(A + B)']);
+  const v = { 'sin(A − B)': sA * cB - cA * sB, 'sin(A + B)': sA * cB + cA * sB, 'cos(A − B)': cA * cB + sA * sB, 'cos(A + B)': cA * cB - sA * sB }[kind];
+  const wrongSign = { 'sin(A − B)': sA * cB + cA * sB, 'sin(A + B)': sA * cB - cA * sB, 'cos(A − B)': cA * cB - sA * sB, 'cos(A + B)': cA * cB + sA * sB }[kind];
+  return { q: `The point P(${neg(x)} ; ${neg(y)}) lies on the terminal arm of angle A. Angle B is in quadrant ${QN[qb]} with ${pick([0, 1]) ? `sin B = ${fr(ty * q, r)}` : `cos B = ${fr(tx * p, r)}`}. Without a calculator, find ${kind}. Sketch both angles first.`, steps: [
+    { label: 'r for P =', ans: c, hint: `r = √(x² + y²) = √(${x * x} + ${y * y}).` },
+    { label: 'sin A =', ans: sA, show: fr(y, c), hint: 'sin A = y/r. Keep the sign of y.', errs: [{ v: -sA, m: 'Right size, wrong sign: look at the quadrant of P.' }, { v: x / c, m: 'That is x/r, the cosine.' }] },
+    { label: 'cos A =', ans: cA, show: fr(x, c), hint: 'cos A = x/r.', errs: [{ v: -cA, m: 'Check the sign of x.' }] },
+    { label: 'sin B =', ans: sB, show: fr(ty * q, r), hint: `Sketch B in quadrant ${QN[qb]}: the sides are ${p}, ${q}, ${r} with signs from the quadrant.`, errs: [{ v: -sB, m: 'Sign: which quadrant is B in? The 2024 report: many placed B in the wrong quadrant.' }] },
+    { label: 'cos B =', ans: cB, show: fr(tx * p, r), hint: 'cos B = x/r, with the sign of x in that quadrant.', errs: [{ v: -cB, m: 'Sign: check the quadrant of B.' }] },
+    { label: `${kind} =`, ans: v, show: fr(Math.round(v * c * r), c * r), hint: `Use the expansion of ${kind}, then substitute the four values with their signs.`, errs: [{ v: wrongSign, m: 'Check the sign in the middle of the expansion: sin(A ± B) keeps the sign, cos(A ± B) flips it.' }] }] };
+} });
+mount({ id: 'q4', v: 'V 1', title: 'One angle, not two: simplify first', gen() {
+  const B = shuffle([
+    { e: 'cos(450° − β)', a: 'sin β', w: ['cos 450° − cos β', '−sin β'] }, { e: 'sin(360° + β)', a: 'sin β', w: ['sin 360° + sin β', '−sin β'] },
+    { e: 'cos(90° + β)', a: '−sin β', w: ['sin β', 'cos 90° + cos β'] }, { e: 'sin(540° − β)', a: 'sin β', w: ['−sin β', 'sin 540° − sin β'] },
+    { e: 'cos(β − 90°)', a: 'sin β', w: ['−sin β', 'cos β − cos 90°'] }, { e: 'sin(−β − 180°)', a: 'sin β', w: ['−sin β', '−sin β − sin 180°'] }]).slice(0, 3);
+  return { q: 'Simplify each to a single ratio of β. Reduce the angle first (subtract 360° where you can); never split the bracket.', steps: B.map(b => ch(b.e + ' =', shuffle([okO(b.a, 'Yes.'), ...b.w.map(w => noO(w, w.includes('°') ? 'A bracket is one angle: this is the error in the 2023 report.' : 'Check the quadrant and the sign (CAST).'))]), { keep: true })) };
+} });
+
+// ---------- Video 2 ----------
+mount({ id: 'q5', v: 'V 2', title: 'sin 2θ and cos 2θ from one ratio', gen() {
+  const [a, b, c] = pick(TRIPLES.slice(0, 4)); const qn = rnd(0, 3), sx = [1, -1, -1, 1][qn], sy = [1, 1, -1, -1][qn], useS = pick([0, 1]);
+  const s = sy * b / c, co = sx * a / c;
+  return { q: `${useS ? `sin θ = ${fr(sy * b, c)}` : `cos θ = ${fr(sx * a, c)}`} and θ is in quadrant ${QN[qn]}. Without a calculator, find sin 2θ and cos 2θ.`, steps: [
+    { label: useS ? 'cos θ =' : 'sin θ =', ans: useS ? co : s, show: useS ? fr(sx * a, c) : fr(sy * b, c), hint: `Sketch: the sides are ${a}, ${b}, ${c}. Take the sign from quadrant ${QN[qn]}.`, errs: [{ v: useS ? -co : -s, m: 'Sign: which quadrant?' }] },
+    { label: 'sin 2θ =', ans: 2 * s * co, show: fr(2 * sy * b * sx * a, c * c), hint: 'sin 2θ = 2 sin θ cos θ.', errs: [{ v: 2 * s, m: 'sin 2θ is not 2 sin θ: it is 2 sin θ cos θ (2023 and 2024 reports).' }] },
+    { label: 'cos 2θ =', ans: co * co - s * s, show: fr(a * a - b * b, c * c), hint: 'Any form works: 1 − 2 sin²θ is quickest when you know sin θ.', errs: [{ v: 2 * co, m: 'cos 2θ is not 2 cos θ.' }, { v: 1 - 2 * s, m: 'Square the sine: 1 − 2 sin²θ.' }] }] };
+} });
+mount({ id: 'q6', v: 'V 2', title: 'Choose the form of cos 2x', gen() {
+  const B = shuffle([
+    { e: '(1 − cos 2x) / sin x', a: '1 − 2 sin²x', why: 'The rest has only sines; 1 − (1 − 2 sin²x) = 2 sin²x cancels nicely.' },
+    { e: '(1 + cos 2x) / cos x', a: '2 cos²x − 1', why: 'The rest has only cosines; 1 + 2cos²x − 1 = 2cos²x.' },
+    { e: 'cos 2x / (cos x + sin x)', a: 'cos²x − sin²x', why: 'Factorise as a difference of squares and cancel (cos x + sin x).' },
+    { e: 'cos 2x + 3 sin x − 2 = 0', a: '1 − 2 sin²x', why: 'Everything else is in sin x: you get a quadratic in sin x.' },
+    { e: 'cos 2x − cos x = 0', a: '2 cos²x − 1', why: 'Everything else is in cos x: a quadratic in cos x.' }]).slice(0, 3);
+  const F = ['cos²x − sin²x', '2 cos²x − 1', '1 − 2 sin²x'];
+  return { q: 'For each expression, choose the form of cos 2x that makes the next step easiest.', steps: B.map(b => ch(b.e, F.map(f => f === b.a ? okO(f, 'Yes. ' + b.why) : noO(f, 'It is not wrong, but it does not help: ' + b.why)), { keep: true })) };
+} });
+mount({ id: 'q7', v: 'V 2', title: 'Simplify to one ratio', gen() {
+  const B = pick([
+    { e: '(1 − cos 2x) / sin 2x', s: ['2 sin²x / (2 sin x cos x)', 'tan x'], w: ['(1 − cos x) / sin x', '(2 sin²x) / (2 sin x)'], f: x => tD(x) },
+    { e: 'sin 2x / (1 + cos 2x)', s: ['2 sin x cos x / (2 cos²x)', 'tan x'], w: ['sin x / (1 + cos x)', '2 sin x / (2 cos²x)'], f: x => tD(x) },
+    { e: '(sin 2x + sin x) / (cos 2x + cos x + 1)', s: ['sin x(2 cos x + 1) / [cos x(2 cos x + 1)]', 'tan x'], w: ['(sin x + sin x)/(cos x + cos x + 1)', 'sin x / (cos x + 1)'], f: x => tD(x) },
+    { e: '(cos 2x) / (cos x − sin x)', s: ['(cos x − sin x)(cos x + sin x) / (cos x − sin x)', 'cos x + sin x'], w: ['cos x + cos x', '(cos²x)/(cos x)'], f: x => cD(x) + sD(x) }]);
+  const x0 = pick([20, 35, 40, 55, 70]);
+  return { q: `Simplify ${B.e}. Then check your answer with x = ${x0}°.`, steps: [
+    ch('After using the double-angle identities and factorising', shuffle([okO(B.s[0], 'Yes. Now cancel the common factor.'), noO(B.w[0], 'You cannot cancel a 2 inside 2x: 2x is one angle.'), noO(B.w[1], 'sin 2x = 2 sin x cos x, not 2 sin x.')]), { keep: true }),
+    ch('Simplest form', shuffle([okO(B.s[1], 'Yes: cancel factors, never terms.'), noO('1', 'Cancelling terms, not factors (2022 and 2023 reports).'), noO('sin x', 'Check the cancelling again.')]), { keep: true }),
+    { label: `Check: the value at x = ${x0}° (4 decimals) =`, ans: B.f(x0), show: B.f(x0).toFixed(4), hint: 'Work out the original expression and your simplified one on the calculator: they must agree.' }] };
+} });
+mount({ id: 'q8', v: 'V 2', title: 'The hidden double angle', gen() {
+  const k = pick([2, 4, 6, 8, 10]), a = pick(['x', '2x', '3x']), dbl = { x: '2x', '2x': '4x', '3x': '6x' }[a];
+  return { q: `Write ${k} sin ${a} cos ${a} with a double angle, then give its maximum and minimum values.`, steps: [
+    ch('Rewrite', shuffle([okO(`${k / 2} sin ${dbl}`, `Yes: ${k} sin ${a} cos ${a} = ${k / 2} × 2 sin ${a} cos ${a} = ${k / 2} sin ${dbl}.`), noO(`${k} sin ${dbl}`, `2 sin θ cos θ = sin 2θ, so ${k} sin θ cos θ = ${k / 2} sin 2θ.`), noO(`${k / 2} sin ${a}`, 'The angle doubles.')]), { keep: true }),
+    { label: 'Maximum value =', ans: k / 2, hint: 'The largest value of sine is 1.', errs: [{ v: k, m: 'Use the rewritten form: the coefficient is ' + k / 2 + '.' }] },
+    { label: 'Minimum value =', ans: -k / 2, hint: 'The smallest value of sine is −1. Give the value, not the x where it happens (2022 report).' }] };
+} });
+
+// ---------- Video 3 ----------
+mount({ id: 'q9', v: 'V 3', title: 'Factorise, never divide', gen() {
+  const sg = pick([1, -1]), k = pick([1, 2, 3]);
+  return { q: `Solve ${k > 1 ? k + ' ' : ''}sin 2x ${sg > 0 ? '+' : '−'} ${k > 1 ? k + ' ' : ''}cos x = 0. Give the general solution, then the number of solutions with 0° ≤ x ≤ 360°.`, steps: [
+    ch('After sin 2x = 2 sin x cos x', [okO(`cos x (2 sin x ${sg > 0 ? '+' : '−'} 1) = 0`, 'Yes: take out the common factor cos x.'), noO(`2 sin x ${sg > 0 ? '+' : '−'} 1 = 0 (divide by cos x)`, 'Dividing by cos x throws away cos x = 0: you lose solutions.'), noO(`2 sin 2x ${sg > 0 ? '+' : '−'} 1 = 0`, 'Change sin 2x first, then factorise.')]),
+    { label: 'From the second factor: sin x =', ans: -sg / 2, show: fr(-sg, 2), hint: `2 sin x ${sg > 0 ? '+' : '−'} 1 = 0.` },
+    ch('General solution', shuffle([okO(`x = 90° + k·180°, or x = ${sg > 0 ? '210' : '30'}° + k·360°, or x = ${sg > 0 ? '330' : '150'}° + k·360°, k ∈ ℤ`, 'Yes: both factors, with k ∈ ℤ.'), noO(`x = ${sg > 0 ? '210' : '30'}° + k·360° or ${sg > 0 ? '330' : '150'}° + k·360°, k ∈ ℤ`, 'cos x = 0 is missing.'), noO(`x = ${sg > 0 ? '−' : ''}1/2 + k·360°`, 'The equation is about sin x, not x (2024 report).')]), { keep: true }),
+    { label: 'Number of solutions with 0° ≤ x ≤ 360° =', ans: 4, hint: 'cos x = 0 gives 90° and 270°; sin x gives two more.' }] };
+} });
+mount({ id: 'q10', v: 'V 3', title: 'A quadratic in sin x', gen() {
+  const good = pick([[1, 3], [-1, 3], [1, 4], [-1, 4], [2, 5], [-2, 5], [-1, 2], [1, 2]]), bad = pick([[3, 2], [-3, 2], [2, 1], [-2, 1], [5, 3], [-5, 3]]);
+  // (good[1] s − good[0])(bad[1] s − bad[0]) = 0
+  const A = good[1] * bad[1], Bc = -(good[1] * bad[0] + bad[1] * good[0]), Cc = good[0] * bad[0], v = good[0] / good[1], ref = asD(Math.abs(v));
+  const sol = v > 0 ? [ref, 180 - ref] : [180 + ref, 360 - ref];
+  const term = (n, t) => n === 0 ? '' : (n < 0 ? ' − ' : ' + ') + (Math.abs(n) === 1 && t ? '' : Math.abs(n)) + (t ? (Math.abs(n) === 1 ? '' : ' ') + t : '');
+  return { q: `Solve ${A} sin²x${term(Bc, 'sin x')}${term(Cc, '')} = 0 for 0° ≤ x ≤ 360°. Give angles to two decimal places.`, steps: [
+    { label: 'The value of sin x you KEEP =', ans: v, show: fr(good[0], good[1]), hint: `Factorise: (${good[1]} sin x ${good[0] < 0 ? '+ ' + (-good[0]) : '− ' + good[0]})(${bad[1]} sin x ${bad[0] < 0 ? '+ ' + (-bad[0]) : '− ' + bad[0]}) = 0. One root is outside −1 to 1.`, errs: [{ v: bad[0] / bad[1], m: 'Sine can never be outside −1 to 1: reject this one.' }] },
+    { label: 'Reference angle (°) =', ans: ref, show: d2(ref), hint: `sin⁻¹(${fr(Math.abs(good[0]), good[1])}), with the positive value.` },
+    { label: 'Smaller solution (°) =', ans: sol[0], show: d2(sol[0]), hint: v > 0 ? 'Sine positive: quadrants I and II.' : 'Sine negative: quadrants III and IV: 180° + ref and 360° − ref.', errs: v < 0 ? [{ v: asD(v), m: 'A negative angle is outside the interval. Use the quadrants.' }] : [] },
+    { label: 'Larger solution (°) =', ans: sol[1], show: d2(sol[1]), hint: v > 0 ? '180° − ref.' : '360° − ref.' }] };
+} });
+mount({ id: 'q11', v: 'V 3', title: 'Spot the compound angle, then solve', gen() {
+  const a = pick([10, 20, 25, 40]), f = pick(['sin', 'cos']), op = pick(['+', '−']), val = pick(['1/2', '−1/2']), v = val === '1/2' ? 0.5 : -0.5;
+  const lhs = f === 'sin' ? `sin x cos ${a}° ${op} cos x sin ${a}°` : `cos x cos ${a}° ${op === '+' ? '−' : '+'} sin x sin ${a}°`;
+  const ang = `x ${op} ${a}°`;
+  const base = f === 'sin' ? (v > 0 ? [30, 150] : [210, 330]) : (v > 0 ? [60, 300] : [120, 240]);
+  const sh = op === '+' ? -a : a, xs = base.map(b => ((b + sh) % 360 + 360) % 360).sort((p, q) => p - q);
+  return { q: `Solve ${lhs} = ${val.replace('-', '−')} for 0° ≤ x ≤ 360°.`, steps: [
+    ch('The left side is', shuffle([okO(`${f}(${ang})`, 'Yes: the expansion of a compound angle.'), noO(`${f} x ${op} ${f} ${a}°`, 'A compound expansion folds back into one angle, not two.'), noO(`${f === 'sin' ? 'cos' : 'sin'}(${ang})`, 'Compare with the identities on the information sheet.')]), { keep: true }),
+    { label: 'Smaller solution (°) =', ans: xs[0], hint: `${f}(${ang}) = ${val.replace('-', '−')}: find ${ang} in the right quadrants, then ${op === '+' ? 'subtract' : 'add'} ${a}°. Add or subtract 360° to land in the interval.` },
+    { label: 'Larger solution (°) =', ans: xs[1], hint: 'The second quadrant for this ratio and sign.' }] };
+} });
+
+// ---------- Video 4 ----------
+mount({ id: 'q12', v: 'V 4', title: 'Right-angled triangle: which ratio?', gen() {
+  const h = rnd(8, 40), th = rnd(20, 70) + pick([0, 0.5]);
+  return { q: `From a point on level ground, the angle of elevation to the top of a ${h} m pole is ${th}°. Calculate the distance from the point to the foot of the pole.`, steps: [
+    ch('Which ratio?', [okO(`tan ${th}° = ${h} / d`, 'Yes: the pole is opposite the angle, d is adjacent.'), noO(`tan ${th}° = d / ${h}`, 'Opposite over adjacent: the pole is opposite (2024 report: wrong ratio).'), noO(`sin ${th}° = ${h} / d`, 'd is not the hypotenuse.')]),
+    { label: 'd (m, two decimals) =', ans: h / tD(th), show: d2(h / tD(th)), hint: `d = ${h} ÷ tan ${th}°.`, errs: [{ v: h * tD(th), m: `That is ${h} × tan ${th}°: the wrong ratio.` }] }] };
+} });
+mount({ id: 'q13', v: 'V 4', title: 'Cosine rule or sine rule?', gen() {
+  if (Math.random() < 0.5) { const a = rnd(5, 15), b = rnd(6, 18), C = rnd(30, 140); const c = Math.sqrt(a * a + b * b - 2 * a * b * cD(C));
+    return { q: `In △ABC, a = ${a} m, b = ${b} m and Ĉ = ${C}°. Calculate c.`, steps: [
+      ch('Which rule?', [okO('Cosine rule: two sides and the included angle', 'Yes.'), noO('Sine rule', 'You do not know a side and its opposite angle.'), noO('Area rule', 'The area rule gives an area, not a side.')]),
+      { label: 'c² =', ans: c * c, show: d2(c * c), hint: `c² = ${a}² + ${b}² − 2(${a})(${b}) cos ${C}°.`, errs: [{ v: a * a + b * b + 2 * a * b * cD(C), m: 'The cosine rule has a minus: −2ab cos C.' }] },
+      { label: 'c (m, two decimals) =', ans: c, show: d2(c), hint: 'Take the square root.' }] }; }
+  const A = rnd(30, 80), B = rnd(30, 80), a = rnd(8, 25); const b = a * sD(B) / sD(A);
+  return { q: `In △ABC, Â = ${A}°, B̂ = ${B}° and a = ${a} m. Calculate b.`, steps: [
+    ch('Which rule?', [okO('Sine rule: a side and its opposite angle are known', 'Yes: a and Â.'), noO('Cosine rule', 'You only know one side.'), noO('½ × base × height', 'There is no right angle.')]),
+    { label: 'b (m, two decimals) =', ans: b, show: d2(b), hint: `b / sin ${B}° = ${a} / sin ${A}°.`, errs: [{ v: a * sD(A) / sD(B), m: 'Pair each side with its OPPOSITE angle: b with B̂.' }] }] };
+} });
+mount({ id: 'q14', v: 'V 4', title: 'Area rule', gen() {
+  const a = rnd(4, 20), b = rnd(4, 20), C = rnd(25, 150);
+  return { q: `Two sides of a triangle are ${a} m and ${b} m, and the angle between them is ${C}°. Calculate the area.`, steps: [
+    ch('Formula', [okO('Area = ½ab sin C', 'Yes: the angle must be between the two sides.'), noO('Area = ½ × base × height', 'There is no height given and no right angle (2022 report).'), noO('Area = ab sin C', 'Do not forget the ½.')]),
+    { label: 'Area (m², two decimals) =', ans: 0.5 * a * b * sD(C), show: d2(0.5 * a * b * sD(C)), hint: `½ × ${a} × ${b} × sin ${C}°.`, errs: [{ v: a * b * sD(C), m: 'Multiply by ½.' }] }] };
+} });
+mount({ id: 'q15', v: 'V 4', title: '3D: the tower', gen() {
+  const d = rnd(30, 90), al = rnd(45, 85), be = rnd(40, 80), ga = rnd(15, 40); const ap = d * sD(be) / sD(180 - al - be), h = ap * tD(ga);
+  return { q: `A vertical tower PT stands at P on level ground. A and B are on the ground, AB = ${d} m, P̂AB = ${al}° and P̂BA = ${be}°. The angle of elevation of T from A is ${ga}°. Calculate the height of the tower.`, steps: [
+    { label: 'AP̂B (°) =', ans: 180 - al - be, hint: 'Angles of △ABP add up to 180°.' },
+    { label: 'AP (m, two decimals) =', ans: ap, show: d2(ap), hint: `Sine rule in the flat triangle: AP / sin ${be}° = ${d} / sin AP̂B.`, errs: [{ v: d * sD(al) / sD(180 - al - be), m: 'AP is opposite the angle at B, not the angle at A.' }] },
+    { label: 'PT (m, two decimals) =', ans: h, show: d2(h), hint: `Vertical triangle APT, right angle at P: tan ${ga}° = PT / AP.`, errs: [{ v: ap * sD(ga), m: 'AP is adjacent to the angle, PT opposite: use tan.' }] }] };
+} });
+
+// =================== shared bench shell (canvas, zoom, pan, full screen, guided tour) ===================
+const FONT = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const ease = k => { k = clamp01(k); return k * k * (3 - 2 * k); };
+function shell(root, dims) {
+  const S = { root, stage: root.querySelector('[data-stage]'), view: { s: 1, cx: 0, cy: 0 }, draw: () => { }, cw: 0, chh: 0, dpr: 1, base: 1, BW: 1000, BH: 600, portrait: false, onDown: null, onMove: null, steps: [], GT: { i: 0, playing: false, timer: null } };
+  S.cv = S.stage.querySelector('canvas'); S.ctx = S.cv.getContext('2d');
+  S.sc = () => S.base * S.view.s;
+  S.toW = (px, py) => [S.view.cx + (px - S.cw / 2) / S.sc(), S.view.cy + (py - S.chh / 2) / S.sc()];
+  S.resetView = () => { S.view.s = 1; S.view.cx = S.BW / 2; S.view.cy = S.BH / 2; };
+  S.resize = () => { const r = S.stage.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
+    const p = S.cw < 560, [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
+  S.paint = () => { const c = S.ctx, s = S.sc(); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, S.cw, S.chh);
+    c.setTransform(S.dpr * s, 0, 0, S.dpr * s, S.dpr * (S.cw / 2 - S.view.cx * s), S.dpr * (S.chh / 2 - S.view.cy * s)); S.draw(c); };
+  S.visible = () => { const r = S.stage.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  S.zoomAt = (px, py, f) => { const [wx, wy] = S.toW(px, py); S.view.s = Math.max(1, Math.min(6, S.view.s * f)); S.view.cx = wx - (px - S.cw / 2) / S.sc(); S.view.cy = wy - (py - S.chh / 2) / S.sc(); S.paint(); };
+  root.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const z = b.dataset.z; if (z === '0') { S.resetView(); S.paint(); } else S.zoomAt(S.cw / 2, S.chh / 2, z === 'in' ? 1.3 : 1 / 1.3); });
+  root.querySelectorAll('[data-pan]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.pan.split(',').map(Number); S.view.cx += dx * S.BW * 0.12 / S.view.s; S.view.cy += dy * S.BH * 0.12 / S.view.s; S.paint(); });
+  S.stage.addEventListener('keydown', e => { const k = e.key, st = 0.1 / S.view.s; if (k === '+' || k === '=') S.zoomAt(S.cw / 2, S.chh / 2, 1.3); else if (k === '-') S.zoomAt(S.cw / 2, S.chh / 2, 1 / 1.3); else if (k.startsWith('Arrow')) { S.view.cx += (k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0) * S.BW * st; S.view.cy += (k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0) * S.BH * st; S.paint(); } else return; e.preventDefault(); });
+  S.cv.addEventListener('wheel', e => { if (!root.classList.contains('max') && !e.ctrlKey) return; e.preventDefault(); const r = S.cv.getBoundingClientRect(); S.zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  const ptrs = new Map(); let drag = null, pinch = null;
+  S.cv.addEventListener('pointerdown', e => { S.cv.setPointerCapture(e.pointerId); const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: S.view.s, w: S.toW((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; drag = null; return; }
+    const [wx, wy] = S.toW(px, py); if (S.onDown && S.onDown(wx, wy)) { drag = { hook: true }; return; } drag = { px, py, cx: S.view.cx, cy: S.view.cy }; });
+  S.cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; S.view.s = Math.max(1, Math.min(6, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); S.view.cx = pinch.w[0] - (mx - S.cw / 2) / S.sc(); S.view.cy = pinch.w[1] - (my - S.chh / 2) / S.sc(); S.paint(); return; }
+    if (!drag) return; if (drag.hook) { const [wx, wy] = S.toW(px, py); S.onMove && S.onMove(wx, wy); return; }
+    if (S.view.s > 1.001) { S.view.cx = drag.cx - (px - drag.px) / S.sc(); S.view.cy = drag.cy - (py - drag.py) / S.sc(); S.paint(); } });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  S.cv.addEventListener('pointerup', up); S.cv.addEventListener('pointercancel', up);
+  // full screen
+  S.open = () => { if (root.classList.contains('max')) return; root.classList.add('max'); document.body.style.overflow = 'hidden'; try { history.pushState({ bench: root.id }, ''); } catch (e) { } root.querySelector('[data-close]').focus(); requestAnimationFrame(S.resize); };
+  S.shut = fromPop => { if (!root.classList.contains('max')) return; root.classList.remove('max'); document.body.style.overflow = ''; if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(S.resize); root.querySelector('[data-open]').focus({ preventScroll: true }); };
+  root.querySelector('[data-open]').onclick = S.open; root.querySelector('[data-close]').onclick = () => S.shut(false);
+  window.addEventListener('popstate', () => S.shut(true));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') S.shut(false); });
+  new ResizeObserver(() => S.resize()).observe(S.stage);
+  // guided tour
+  const cap = root.querySelector('[data-cap]'), gst = root.querySelector('[data-gstep]'), gplay = root.querySelector('[data-g="play"]');
+  S.goStep = i => { S.GT.i = Math.max(0, Math.min(S.steps.length - 1, i)); const st = S.steps[S.GT.i]; st.set(); cap.textContent = st.cap; gst.textContent = `Step ${S.GT.i + 1} of ${S.steps.length}`; S.paint(); };
+  S.stopPlay = () => { if (!S.GT.playing) return; S.GT.playing = false; clearInterval(S.GT.timer); gplay.textContent = '▶'; gplay.setAttribute('aria-label', 'Play'); };
+  S.play = () => { if (S.GT.i >= S.steps.length - 1) S.goStep(0); S.GT.playing = true; gplay.textContent = '⏸'; gplay.setAttribute('aria-label', 'Pause'); S.GT.timer = setInterval(() => { if (S.GT.i >= S.steps.length - 1) return S.stopPlay(); S.goStep(S.GT.i + 1); }, 7000); };
+  S.setMode = m => { const g = m === 'guide'; root.classList.toggle('guided', g); root.querySelectorAll('[data-mode] button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); if (g) { S.goStep(0); S.play(); } else { S.stopPlay(); S.onFree && S.onFree(); } };
+  root.querySelectorAll('[data-mode] button').forEach(b => b.onclick = () => S.setMode(b.dataset.m));
+  gplay.onclick = () => S.GT.playing ? S.stopPlay() : S.play();
+  root.querySelector('[data-g="back"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i - 1); }; root.querySelector('[data-g="fwd"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i + 1); };
+  return S;
+}
+function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700) { c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+function segText(c, segs, x, y, size, al = 'center') { c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+
+// =================== Angle bench ===================
+const AB_ = (() => {
+  const root = $('#aB'), S = shell(root, p => p ? [560, 600] : [1000, 600]);
+  const A = { a: 110, b: 30, mode: 'minus', snap: false, step: -1, done: [0, 0, 0], tw: null };
+  const f4 = x => (Math.abs(x) < 5e-5 ? 0 : x).toFixed(4).replace('-', '−');
+  const L = () => S.portrait ? { cx: 280, cy: 300, R: 230, F: 1.35 } : { cx: 330, cy: 300, R: 245, F: 1 };
+  const pt = (deg, Y) => [Y.cx + Y.R * cD(deg), Y.cy - Y.R * sD(deg)];
+  function arc(c, Y, a0, a1, r, col, lab) { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); const s = -R_(a0), e = -R_(a1); c.arc(Y.cx, Y.cy, r, s, e, a1 > a0); c.stroke();
+    if (lab) { const m = (a0 + a1) / 2; txt(c, lab, Y.cx + (r + 16 * Y.F) * cD(m), Y.cy - (r + 16 * Y.F) * sD(m), 17 * Y.F, col, 'center', 800); } }
+  function dot(c, x, y, col, lab, F, dx = 14, dy = -14) { c.beginPath(); c.arc(x, y, 9 * F, 0, 6.3); c.fillStyle = col; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); if (lab) txt(c, lab, x + dx * F, y + dy * F, 17 * F, col, 'left', 800); }
+  S.draw = c => { const Y = L(), F = Y.F, al = A.a, be = A.b;
+    c.strokeStyle = '#cfd5df'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(Y.cx - Y.R - 30, Y.cy); c.lineTo(Y.cx + Y.R + 30, Y.cy); c.moveTo(Y.cx, Y.cy - Y.R - 30); c.lineTo(Y.cx, Y.cy + Y.R + 30); c.stroke();
+    c.strokeStyle = '#13203a'; c.lineWidth = 2; c.beginPath(); c.arc(Y.cx, Y.cy, Y.R, 0, 6.3); c.stroke(); txt(c, 'O', Y.cx - 14, Y.cy + 16, 15 * F, '#13203a', 'center', 800); txt(c, 'radius 1', Y.cx + Y.R * 0.5, Y.cy + 18 * F, 13 * F, '#5b667a', 'center', 600);
+    const P = pt(al, Y), Q = pt(be, Y);
+    if (A.mode === 'minus') {
+      c.fillStyle = 'rgba(122,76,196,.10)'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...P); c.lineTo(...Q); c.closePath(); c.fill();
+      c.strokeStyle = '#7a4cc4'; c.lineWidth = 3; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); txt(c, 'PQ', (P[0] + Q[0]) / 2 + 10, (P[1] + Q[1]) / 2 - 10, 16 * F, '#7a4cc4', 'left', 800);
+      arc(c, Y, be, al, 70 * F, '#7a4cc4', 'α − β'); }
+    if (A.mode === 'plus') { const Qm = pt(-be, Y); c.setLineDash([6, 5]); c.strokeStyle = '#1d8a4e'; c.lineWidth = 2; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...Qm); c.stroke(); c.setLineDash([]); dot(c, ...Qm, '#1d8a4e', 'Q′ at −β', F, 14, 18); arc(c, Y, -be, al, 85 * F, '#7a4cc4', 'α + β'); }
+    if (A.mode === 'dbl') { const D = pt(2 * al, Y); c.strokeStyle = '#d96a00'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...D); c.stroke(); dot(c, ...D, '#d96a00', '2α', F); arc(c, Y, 0, 2 * al, 95 * F, '#d96a00', ''); }
+    c.lineWidth = 2.5; c.strokeStyle = '#1f6fb2'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...P); c.stroke(); arc(c, Y, 0, al, 40 * F, '#1f6fb2', 'α');
+    if (A.mode !== 'dbl') { c.strokeStyle = '#1d8a4e'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...Q); c.stroke(); arc(c, Y, 0, be, 55 * F, '#1d8a4e', 'β'); dot(c, ...Q, '#1d8a4e', A.step === 0 ? `Q(cos β ; sin β) = (${f4(cD(be)).slice(0, 6)} ; ${f4(sD(be)).slice(0, 6)})` : 'Q', F); }
+    dot(c, ...P, '#1f6fb2', A.step === 0 ? `P(cos α ; sin α) = (${f4(cD(al)).slice(0, 6)} ; ${f4(sD(al)).slice(0, 6)})` : 'P', F);
+    if (!S.portrait) { const x = 640; let y = 70; const line = (t, col = '#13203a', w = 700, sz = 18) => { txt(c, t, x, y, sz, col, 'left', w); y += 30; };
+      line(`α = ${al}°   β = ${be}°`, '#13203a', 800, 20); y += 6;
+      if (A.mode === 'minus') { line('cos(α − β)', '#7a4cc4', 800); line(`calculator: ${f4(cD(al - be))}`); line('cos α cos β + sin α sin β', '#7a4cc4', 800); line(`= ${f4(cD(al) * cD(be) + sD(al) * sD(be))}  ✓ equal`, '#1d8a4e', 800); y += 10; line(`cos α − cos β = ${f4(cD(al) - cD(be))}`, '#c0392b', 600, 16); line('(not equal: a bracket does not split)', '#c0392b', 600, 14); }
+      if (A.mode === 'plus') { line('cos(α + β)', '#7a4cc4', 800); line(`calculator: ${f4(cD(al + be))}`); line('cos α cos β − sin α sin β', '#7a4cc4', 800); line(`= ${f4(cD(al) * cD(be) - sD(al) * sD(be))}  ✓ equal`, '#1d8a4e', 800); y += 10; line(`cos α + cos β = ${f4(cD(al) + cD(be))}`, '#c0392b', 600, 16); line('(not equal)', '#c0392b', 600, 14); }
+      if (A.mode === 'dbl') { line('sin 2α', '#d96a00', 800); line(`calculator: ${f4(sD(2 * al))}`); line(`2 sin α cos α = ${f4(2 * sD(al) * cD(al))}  ✓`, '#1d8a4e', 800); line(`2 sin α = ${f4(2 * sD(al))}  ✗`, '#c0392b', 600, 16); y += 6; line('cos 2α', '#d96a00', 800); line(`calculator: ${f4(cD(2 * al))}`); line(`cos²α − sin²α = ${f4(cD(al) ** 2 - sD(al) ** 2)}`, '#1d8a4e', 700, 16); line(`2cos²α − 1 = ${f4(2 * cD(al) ** 2 - 1)}`, '#1d8a4e', 700, 16); line(`1 − 2sin²α = ${f4(1 - 2 * sD(al) ** 2)}`, '#1d8a4e', 700, 16); } }
+  };
+  function out() { const al = A.a, be = A.b; let h = `<b>α = ${al}°, β = ${be}°.</b> `;
+    if (A.mode === 'minus') h += `cos(α − β) = ${f4(cD(al - be))}; cos α cos β + sin α sin β = ${f4(cD(al))} × ${f4(cD(be))} + ${f4(sD(al))} × ${f4(sD(be))} = <b>${f4(cD(al) * cD(be) + sD(al) * sD(be))}</b>. sin(α − β) = ${f4(sD(al - be))} = sin α cos β − cos α sin β.`;
+    if (A.mode === 'plus') h += `cos(α + β) = ${f4(cD(al + be))} = cos α cos β − sin α sin β = <b>${f4(cD(al) * cD(be) - sD(al) * sD(be))}</b>. But cos α + cos β = ${f4(cD(al) + cD(be))}. sin(α + β) = ${f4(sD(al + be))} = sin α cos β + cos α sin β.`;
+    if (A.mode === 'dbl') h += `sin 2α = ${f4(sD(2 * al))} = 2 sin α cos α. cos 2α = ${f4(cD(2 * al))} = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α.`;
+    if (A.step >= 1 && A.step <= 4) { const pq = (cD(al) - cD(be)) ** 2 + (sD(al) - sD(be)) ** 2; h += `<br><span class="fml">PQ² = (${f4(cD(al))} − ${f4(cD(be))})² + (${f4(sD(al))} − ${f4(sD(be))})² = ${f4(pq)}; 2 − 2cos(α − β) = ${f4(2 - 2 * cD(al - be))}</span>`; }
+    $('#aOut').innerHTML = h;
+    const mk = (i, ok, msg) => { if (ok && !A.done[i]) { A.done[i] = 1; const o = $('#aC' + i); o.className = 'cres ok'; o.textContent = msg; } };
+    mk(0, A.mode === 'minus' && Math.abs(cD(al - be)) < 0.01, `✓ P and Q are ${((al - be) % 360 + 360) % 360 === 90 || ((al - be) % 360 + 360) % 360 === 270 ? 'exactly' : 'about'} 90° apart (or 270°): cos 90° = 0.`);
+    mk(1, A.mode === 'plus' && al === 60 && be === 60, '✓ cos 120° = −0.5, but cos 60° + cos 60° = 1. Use cos α cos β − sin α sin β = 0.25 − 0.75 = −0.5.');
+    mk(2, A.mode === 'dbl' && al >= 44 && al <= 46, '✓ α = 45°: 2α = 90° and sin 90° = 1, the largest value of sine.'); }
+  function set(a, b, keep) { A.a = ((Math.round(a) % 360) + 360) % 360; A.b = ((Math.round(b) % 360) + 360) % 360; $('#aA').value = A.a; $('#aBt').value = A.b; out(); S.paint(); }
+  function setMode(m) { A.mode = m; $('#aMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.a === m)); out(); S.paint(); }
+  $('#aMode').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.a));
+  $('#aA').oninput = e => set(+e.target.value, A.b); $('#aBt').oninput = e => set(A.a, +e.target.value);
+  $('#aSnap').onclick = () => { A.snap = !A.snap; $('#aSnap').classList.toggle('on', A.snap); $('#aSnap').setAttribute('aria-pressed', A.snap); };
+  let which = null;
+  S.onDown = (wx, wy) => { const Y = L(), P = pt(A.a, Y), Q = pt(A.b, Y), dP = Math.hypot(wx - P[0], wy - P[1]), dQ = Math.hypot(wx - Q[0], wy - Q[1]), r = Math.hypot(wx - Y.cx, wy - Y.cy);
+    if (Math.min(dP, A.mode === 'dbl' ? 1e9 : dQ) < 40 || Math.abs(r - Y.R) < 40) { which = (A.mode === 'dbl' || dP <= dQ) ? 'a' : 'b'; S.onMove(wx, wy); return true; } return false; };
+  S.onMove = (wx, wy) => { const Y = L(); let g = Math.atan2(Y.cy - wy, wx - Y.cx) * 180 / Math.PI; if (A.snap) g = Math.round(g / 15) * 15; which === 'a' ? set(g, A.b) : set(A.a, g); };
+  function tween(a1, b1) { cancelAnimationFrame(A.tw); const a0 = A.a, b0 = A.b, t0 = performance.now(); const f = now => { const k = ease((now - t0 - 400) / 2200); set(a0 + (a1 - a0) * k, b0 + (b1 - b0) * k); if (k < 1) A.tw = requestAnimationFrame(f); }; A.tw = requestAnimationFrame(f); }
+  S.steps = [
+    { cap: 'Two points on a circle of radius 1. P is at angle α, so P = (cos α ; sin α). Q is at angle β, so Q = (cos β ; sin β).', set: () => { A.step = 0; setMode('minus'); set(110, 30); } },
+    { cap: 'Distance formula: PQ² = (cos α − cos β)² + (sin α − sin β)². The readout puts in the numbers.', set: () => { A.step = 1; setMode('minus'); set(110, 30); } },
+    { cap: 'Multiply out and use cos²α + sin²α = 1 and cos²β + sin²β = 1: PQ² = 2 − 2(cos α cos β + sin α sin β).', set: () => { A.step = 2; setMode('minus'); set(110, 30); } },
+    { cap: 'Cosine rule in triangle OPQ, with OP = OQ = 1 and angle POQ = α − β: PQ² = 1 + 1 − 2cos(α − β). Same PQ², so the two right-hand sides are equal.', set: () => { A.step = 3; setMode('minus'); set(110, 30); } },
+    { cap: 'Therefore cos(α − β) = cos α cos β + sin α sin β. Watch the angles change: the two values in the readout stay equal for every α and β.', set: () => { A.step = 4; setMode('minus'); set(110, 30); tween(200, 75); } },
+    { cap: 'From it: cos(α + β) = cos[α − (−β)] = cos α cos β − sin α sin β. Q′ is the point at −β. And cos α + cos β is NOT equal to cos(α + β).', set: () => { A.step = 5; cancelAnimationFrame(A.tw); setMode('plus'); set(60, 60); } },
+    { cap: 'Put β = α: sin 2α = 2 sin α cos α, and cos 2α in three forms. 2 sin α (in red) is not sin 2α.', set: () => { A.step = 6; setMode('dbl'); set(30, 30); tween(70, 70); } }];
+  S.onFree = () => { cancelAnimationFrame(A.tw); A.step = -1; out(); S.paint(); };
+  set(110, 30); S.resetView();
+  return { S, A, set, setMode };
+})();
+
+// =================== 3D bench ===================
+const TB_ = (() => {
+  const root = $('#tB'), S = shell(root, p => p ? [560, 600] : [1000, 600]);
+  const T = { d: 50, al: 70, be: 60, ga: 25, yaw: -30, pitch: 28, tri: 'flat', tw: null, done: [0, 0, 0], last: null };
+  function geo() { const g = 180 - T.al - T.be; if (g <= 0) return null; const ap = T.d * sD(T.be) / sD(g), h = ap * tD(T.ga); return { g, ap, h, A: [0, 0, 0], B: [T.d, 0, 0], P: [ap * cD(T.al), ap * sD(T.al), 0], T: [ap * cD(T.al), ap * sD(T.al), h] }; }
+  function proj(G) { const pts = [G.A, G.B, G.P, G.T], cx = pts.reduce((s, p) => s + p[0], 0) / 4, cy = pts.reduce((s, p) => s + p[1], 0) / 4, cz = G.T[2] / 2;
+    const ext = Math.max(T.d, G.ap, G.h, 30) * 1.15, W = S.BW, H = S.BH, sc = Math.min(W, H) * 0.62 / ext;
+    return p => { const x = p[0] - cx, y = p[1] - cy, z = p[2] - cz, xr = x * cD(T.yaw) - y * sD(T.yaw), yr = x * sD(T.yaw) + y * cD(T.yaw);
+      return [W / 2 + sc * xr, H * 0.56 - sc * (yr * sD(T.pitch) + z * cD(T.pitch))]; }; }
+  S.draw = c => { const G = geo(), F = S.portrait ? 1.35 : 1;
+    if (!G) { txt(c, 'No triangle: ∠A + ∠B must be less than 180°.', S.BW / 2, S.BH / 2, 22 * F, '#c0392b', 'center', 800); return; }
+    const pr = proj(G), A = pr(G.A), B = pr(G.B), P = pr(G.P), Tt = pr(G.T);
+    // ground grid
+    const span = Math.max(T.d, G.ap) * 1.4, gx0 = -span * 0.25, gy0 = -span * 0.35; c.strokeStyle = '#e3e7ee'; c.lineWidth = 1;
+    for (let i = 0; i <= 8; i++) { const u = gx0 + span * 1.3 * i / 8, v = gy0 + span * 1.3 * i / 8; let a = pr([u, gy0, 0]), b = pr([u, gy0 + span * 1.3, 0]); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); a = pr([gx0, v, 0]); b = pr([gx0 + span * 1.3, v, 0]); c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+    const fl = T.tri !== 'vert', vt = T.tri !== 'flat';
+    if (fl) { c.fillStyle = 'rgba(31,111,178,.16)'; c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.lineTo(...P); c.closePath(); c.fill(); }
+    if (vt) { c.fillStyle = 'rgba(217,106,0,.18)'; c.beginPath(); c.moveTo(...A); c.lineTo(...P); c.lineTo(...Tt); c.closePath(); c.fill(); }
+    const seg = (p, q, col, w, dash) => { c.setLineDash(dash || []); c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...p); c.lineTo(...q); c.stroke(); c.setLineDash([]); };
+    seg(A, B, '#1f6fb2', 3); seg(B, P, fl ? '#1f6fb2' : '#97a1b3', fl ? 3 : 1.5, fl ? null : [5, 4]); seg(A, P, '#13203a', 3); seg(A, Tt, vt ? '#d96a00' : '#97a1b3', vt ? 3 : 1.5, vt ? null : [5, 4]); seg(P, Tt, '#13203a', 6);
+    // right angle at P (vertical)
+    if (vt) { const u = [G.A[0] - G.P[0], G.A[1] - G.P[1]], l = Math.hypot(...u), k = Math.min(G.ap, G.h) * 0.12, a = pr([G.P[0] + u[0] / l * k, G.P[1] + u[1] / l * k, 0]), b = pr([G.P[0] + u[0] / l * k, G.P[1] + u[1] / l * k, k]), e = pr([G.P[0], G.P[1], k]); c.strokeStyle = '#d96a00'; c.lineWidth = 2; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineTo(...e); c.stroke(); }
+    const lab = (p, t, col, dx = -14, dy = 16) => txt(c, t, p[0] + dx * F, p[1] + dy * F, 18 * F, col, 'center', 800);
+    lab(A, 'A', '#13203a', -16, 14); lab(B, 'B', '#13203a', 16, 14); lab(P, 'P', '#13203a', 14, 16); lab(Tt, 'T', '#13203a', 0, -16);
+    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    txt(c, `${T.d} m`, mid(A, B)[0], mid(A, B)[1] + 18 * F, 14 * F, '#1f6fb2', 'center', 800);
+    if (fl) { txt(c, `${T.al}°`, A[0] + (P[0] - A[0] + B[0] - A[0]) * 0.12, A[1] + (P[1] - A[1] + B[1] - A[1]) * 0.12, 14 * F, '#1f6fb2', 'center', 800); txt(c, `${T.be}°`, B[0] + (P[0] - B[0] + A[0] - B[0]) * 0.12, B[1] + (P[1] - B[1] + A[1] - B[1]) * 0.12, 14 * F, '#1f6fb2', 'center', 800); }
+    if (vt) { const q = [A[0] + (P[0] - A[0] + Tt[0] - A[0]) * 0.18, A[1] + (P[1] - A[1] + Tt[1] - A[1]) * 0.18]; txt(c, `${T.ga}°`, q[0], q[1], 14 * F, '#d96a00', 'center', 800); txt(c, `h = ${d2(G.h)} m`, mid(P, Tt)[0] + 16 * F, mid(P, Tt)[1], 15 * F, '#13203a', 'left', 800); }
+    txt(c, `AP = ${d2(G.ap)} m`, mid(A, P)[0] + 10 * F, mid(A, P)[1] + 16 * F, 14 * F, '#13203a', 'center', 800);
+    txt(c, 'Drag to turn', S.BW - 14, S.BH - 16, 13 * F, '#97a1b3', 'right', 600);
+  };
+  function out() { const G = geo(); if (!G) { $('#tOut').innerHTML = '<b>No triangle.</b> The angles at A and B add up to 180° or more, so the lines from A and B never meet: there is no point P.';
+      if (!T.done[2]) { T.done[2] = 1; $('#tC2').className = 'cres ok'; $('#tC2').textContent = '✓ The angles of a triangle add to 180°, so ∠A + ∠B must be less than 180°.'; } return; }
+    let h = '';
+    if (T.tri !== 'vert') h += `<b>Flat triangle ABP</b> (sine rule: you know AB and the angle opposite it). AP̂B = 180° − ${T.al}° − ${T.be}° = ${G.g}°. AP / sin ${T.be}° = ${T.d} / sin ${G.g}°, so AP = <b>${d2(G.ap)} m</b>. `;
+    if (T.tri !== 'flat') h += `<b>Vertical triangle APT</b> (right angle at P: use tan). tan ${T.ga}° = PT / AP, so PT = ${d2(G.ap)} × tan ${T.ga}° = <b>${d2(G.h)} m</b>.`;
+    $('#tOut').innerHTML = h;
+    const mk = (i, ok, msg) => { if (ok && !T.done[i]) { T.done[i] = 1; const o = $('#tC' + i); o.className = 'cres ok'; o.textContent = msg; } };
+    mk(0, T.d === 50 && T.al === 70 && T.be === 60 && T.ga === 25, '✓ AP = 56.53 m, then PT = 56.53 × tan 25° = 26.36 m, as in the video.');
+    mk(1, T.d === 50 && T.al === 70 && T.be === 60 && Math.abs(G.h - 30) < 1, `✓ ${T.ga}° gives ${d2(G.h)} m. Exactly: tan γ = 30 / 56.53, so γ = ${d2(Math.atan(30 / 56.5258) * 180 / Math.PI)}°.`); }
+  function sync() { $('#tD').value = T.d; $('#tAl').value = T.al; $('#tBe').value = T.be; $('#tGa').value = T.ga; out(); S.paint(); }
+  [['tD', 'd'], ['tAl', 'al'], ['tBe', 'be'], ['tGa', 'ga']].forEach(([id, k]) => $('#' + id).oninput = e => { T[k] = +e.target.value; out(); S.paint(); });
+  function setTri(t) { T.tri = t; $('#tTri').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); out(); S.paint(); }
+  $('#tTri').querySelectorAll('button').forEach(b => b.onclick = () => setTri(b.dataset.t));
+  S.onDown = (wx, wy) => { T.last = [wx, wy]; return true; };
+  S.onMove = (wx, wy) => { const [lx, ly] = T.last; T.yaw -= (wx - lx) * 0.35; T.pitch = Math.max(5, Math.min(80, T.pitch + (wy - ly) * 0.25)); T.last = [wx, wy]; S.paint(); };
+  function spin(y1, p1) { cancelAnimationFrame(T.tw); const y0 = T.yaw, p0 = T.pitch, t0 = performance.now(); const f = now => { const k = ease((now - t0 - 300) / 2500); T.yaw = y0 + (y1 - y0) * k; T.pitch = p0 + (p1 - p0) * k; S.paint(); if (k < 1) T.tw = requestAnimationFrame(f); }; T.tw = requestAnimationFrame(f); }
+  const vid = () => { T.d = 50; T.al = 70; T.be = 60; T.ga = 25; };
+  S.steps = [
+    { cap: 'The tower PT stands at P. A and B are on the level ground, 50 m apart. ∠PAB = 70°, ∠PBA = 60°. From A, the angle of elevation of T is 25°. Two triangles: one flat, one standing up.', set: () => { vid(); setTri('all'); sync(); spin(-30, 28); } },
+    { cap: 'First the flat triangle ABP. You know AB and the angle opposite it (180° − 70° − 60° = 50°): sine rule. AP = 50 sin 60° / sin 50° = 56.53 m.', set: () => { vid(); setTri('flat'); sync(); spin(-10, 70); } },
+    { cap: 'Now the vertical triangle APT. It has a right angle at P, so use tan: PT = AP tan 25° = 26.36 m.', set: () => { vid(); setTri('vert'); sync(); spin(-95, 12); } },
+    { cap: 'One triangle at a time, and carry AP across. Round only the final answer: 26.36 m. Now try the challenges.', set: () => { vid(); setTri('all'); sync(); spin(-35, 30); } }];
+  S.onFree = () => cancelAnimationFrame(T.tw);
+  sync(); S.resetView();
+  return { S, T, geo, setTri, sync };
+})();
+window.__bench = { AB_, TB_ };
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 1 Weeks 8-11: trigonometry (compound angle identities and their derivations from cos(a - b), double angle identities, simplifying and proving identities, equations with general solutions, and the sine, cosine and area rules in 2D and 3D).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+When a question says derive, make me start from cos(a - b) = cos a cos b + sin a sin b and show every line; copying the information sheet earns no marks. A bracket is one angle: stop me if I split cos(450 - b) into cos 450 - cos b. Make me sketch angles with the signs of x and y before using a point.
+sin 2x = 2 sin x cos x (never 2 sin x). cos 2x has three forms: make me choose the one that fits the rest of the expression. Cancel factors, never terms.
+For equations: make me factorise and never divide by a ratio that could be zero; reject sin x or cos x outside -1 to 1; give the general solution with k an integer, or the angles in the interval asked.
+In triangles: make me label, choose the rule (right angle: sin, cos, tan; two sides and the included angle or three sides: cosine rule; a side and its opposite angle: sine rule; area = 1/2 ab sin C), work one triangle at a time, and round only the final answer to two decimals.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. cos 15 degrees = (root 6 + root 2)/4, about 0.9659.
+2. P(-3 ; -4) on the terminal arm of A, sin B = 4/5, cos B = -3/5: cos 2A = -7/25 and sin(A - B) = 24/25.
+3. sin 2x + cos x = 0: x = 90 + k.180, or x = 210 + k.360, or x = 330 + k.360, k an integer.
+4. 6 sin^2 x + 11 sin x + 3 = 0, 0 to 360 degrees: sin x = -1/3 (reject -3/2); x = 199.47 or 340.53 degrees.
+5. Tower: AB = 50 m, angle PAB = 70, angle PBA = 60, elevation from A = 25 degrees: AP = 56.53 m, PT = 26.36 m.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+// ---------- mastery ----------
+const MQ = [
+  () => { const [a, b, c] = pick(TRIPLES.slice(0, 4)); return { t: `W08 · sin A = ${b}/${c}, cos A = −${a}/${c}, sin B = ${a}/${c}, cos B = ${b}/${c}. Calculate sin(A + B).`, ans: (b * b - a * a) / (c * c), show: fr(b * b - a * a, c * c) }; },
+  () => { const [a, b, c] = pick(TRIPLES.slice(0, 4)); return { t: `W09 · cos θ = ${a}/${c}. Calculate cos 2θ.`, ans: (2 * a * a - c * c) / (c * c), show: fr(2 * a * a - c * c, c * c) }; },
+  () => { const k = pick([2, 4, 6, 8]); return { t: `W09 · What is the maximum value of ${k} sin x cos x?`, ans: k / 2 }; },
+  () => { const a = rnd(5, 15), b = rnd(6, 16), C = rnd(35, 130); return { t: `W10–11 · In △ABC, a = ${a} m, b = ${b} m, Ĉ = ${C}°. Calculate the area in m² (two decimals).`, ans: 0.5 * a * b * sD(C), show: d2(0.5 * a * b * sD(C)) }; },
+  () => { const r = pick([30, 45, 60]), q = pick([2, 3, 4]); const base = [180 - r, 180 + r, 360 - r][q - 2]; return { t: `Gr 11 · Give the angle between 0° and 360° in quadrant ${QN[q - 1]} with reference angle ${r}°.`, ans: base }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat12-w08-11') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || Q.ans}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Trigonometry, Weeks 8–11, mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat12-w08-11', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near, MQ };
+</script>
+</body>
+</html>
