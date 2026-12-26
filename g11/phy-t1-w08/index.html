@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 8 practice: Coulomb's law</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 8 practice page: Coulomb's law, the force between two point charges, ratios, net force on a charge in a line and in two dimensions. Step-checked practice with units, an explorer, a hints-only tutor card, a home lab and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 8</div>
+  <h1>Coulomb's law: the force between charges</h1>
+  <p>Watched a video? Now do the work. Every step you write is checked: the number, the unit and the direction. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#home">Home lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · The force between two charges</li>
+<li><b>Video 2</b> · Ratios, and several charges in a line</li>
+<li><b>Video 3</b> · Charges in two dimensions</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> convert µC, nC and cm on their own line before you substitute. Substitute <b>magnitudes only</b> (no minus signs) and write the direction in words: attraction or repulsion, left or right, north or east. Use the data sheet: k = 9.0 × 10⁹ N·m²·C⁻², e = −1.6 × 10⁻¹⁹ C.<br><b>Typing powers of ten:</b> 2.4e-3, 2.4x10^-3 and 2.4 × 10⁻³ are all accepted.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · The force between two charges</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Ratios, and several charges in a line</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Charges in two dimensions</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Explorer: two point charges</h2>
+<p class="sub">Predict first: what happens to F when you double the distance, double one charge, or flip a sign? Then move the sliders and check. Are the two arrows ever different lengths?</p>
+<div class="card">
+<div class="row" style="gap:8px;margin-bottom:8px" id="exPre"></div>
+<div id="exFig" class="fig" style="max-width:620px"></div>
+<div class="row" style="gap:16px">
+<label>Q₁ (µC) <input type="range" id="exA" min="-6" max="6" step="1" value="2"> <b id="exAv">2</b></label>
+<label>Q₂ (µC) <input type="range" id="exB" min="-6" max="6" step="1" value="-3"> <b id="exBv">-3</b></label>
+<label>r (cm) <input type="range" id="exR" min="5" max="60" step="5" value="30"> <b id="exRv">30</b></label>
+</div>
+<div id="exOut" style="margin-top:10px;font-size:17px"></div>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the method works. If you can't, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: two balloons</h3>
+<p>You need two round balloons, two pieces of thread about 50 cm long, sticky tape, a ruler and dry hair or a woollen jersey. Works best on a dry day.</p>
+<div class="warn"><b>Safety:</b> balloons are a choking risk for small children: keep them and the pieces away from little ones. Do not stand on chairs to hang the threads.</div>
+<ol>
+<li>Blow up both balloons to the same size. Tie a thread to each.</li>
+<li>Tape the free ends of both threads to the edge of a table or a door frame, 2 cm apart, so the balloons hang side by side and touch.</li>
+<li>Rub each balloon on your hair or the jersey for 20 seconds. Let them hang. Measure the distance between their centres.</li>
+<li>Rub only one balloon. Bring your hand (uncharged) near it, then near the other one. Record what happens.</li>
+<li>Rub both again, then move the tape points further apart and closer together. Does the angle of the threads change?</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>Both balloons were rubbed the same way. Why do they push apart?</li>
+<li>The balloons settle at a distance where they stop moving. Name the three forces on each balloon, and explain why it stops there.</li>
+<li>Each balloon carries about 0.05 µC and their centres hang 0.20 m apart. Estimate the force each exerts on the other.</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 6 and 7. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li><a href="https://phet.colorado.edu/en/simulations/coulombs-law" target="_blank" rel="noopener">Coulomb's Law</a>: change the two charges and their distance, and read the force on each. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>The explorer on this page: two point charges in µC, any signs, any distance.</li>
+</ul>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>Rubbing gives both balloons the same kind of charge (both negative from hair or wool). Like charges repel.</li>
+<li>Weight (down), tension in the thread (along the thread) and the electrostatic force of the other balloon (horizontal, away from it). It stops where the three forces add up to zero: the electrostatic force falls off as 1 ÷ r², so further apart it gets weaker until it balances.</li>
+<li>F = kQ₁Q₂ ÷ r² = (9.0 × 10⁹)(5 × 10⁻⁸)(5 × 10⁻⁸) ÷ (0.20)² = 5.6 × 10⁻⁴ N, repulsion. Tiny, but a balloon weighs only about 0.03 N.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 26-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+// ---------- Week 8 constants (NSC data sheet) ----------
+const K = 9.0e9, EQ = 1.6e-19;
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 3) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+const sciF = x => sci(x, 2);
+const ATT = 'attraction', REP = 'repulsion';
+DIRS.length = 0; ['', ATT, REP, 'to the left', 'to the right', 'north', 'south', 'east', 'west'].forEach(d => DIRS.push(d));
+UNITS.length = 0; ['', 'N', 'C', 'm', 'µC', 'cm', '°', 'no unit'].forEach(u => UNITS.push(u));
+const PFX = [['µC', 1e-6], ['nC', 1e-9]];
+// ---------- Video 1 ----------
+const MCQ1 = [
+  { q: 'Which statement of Coulomb\'s law earns both marks?', a: ['The magnitude of the electrostatic force exerted by one point charge on another point charge is directly proportional to the product of the magnitudes of the charges and inversely proportional to the square of the distance between them.', 'The force between two charges is proportional to the charges and inversely proportional to the distance between them.', 'The electrostatic force is directly proportional to the product of the masses and inversely proportional to the square of the distance.'], c: 0, m: 'Examination Guidelines 2021, p. 12. The marks need "product" and "square of the distance". Masses score 0.', w: 'Look for "product" and "square". Charges, not masses.' },
+  { q: 'Q₁ = +3 µC and Q₂ = −2 µC. In F = kQ₁Q₂ ÷ r² you substitute…', a: ['3 × 10⁻⁶ C and 2 × 10⁻⁶ C (magnitudes), then write "attraction"', '3 × 10⁻⁶ C and −2 × 10⁻⁶ C, and a negative answer means attraction', '3 C and 2 C'], c: 0, m: 'Magnitudes only. The direction comes from like/unlike charges, in words. Substituting the minus sign is penalised (NSC 2024 report).', w: 'Convert µC to C, and leave the signs out of the formula.' },
+  { q: 'A +4 µC charge exerts 0.8 N on a −1 µC charge. The force of the −1 µC charge on the +4 µC charge is…', a: ['0.8 N, towards the −1 µC charge', '0.2 N, because its charge is smaller', '3.2 N'], c: 0, m: 'A third-law pair: equal in magnitude, opposite in direction. kQ₁Q₂ ÷ r² is the same number for both.', w: 'Which law says the two forces are equal?' },
+  { q: 'Two balloons both rubbed on hair push each other apart. This shows that…', a: ['they carry the same kind of charge, and like charges repel', 'they carry opposite charges', 'one is charged and the other is neutral'], c: 0, m: 'Like charges repel, unlike charges attract.', w: 'Repulsion needs which kind of pair?' },
+  { q: '15 nC in coulombs is…', a: ['1.5 × 10⁻⁸ C', '1.5 × 10⁻⁵ C', '15 × 10⁻⁶ C'], c: 0, m: 'n = 10⁻⁹: 15 × 10⁻⁹ C = 1.5 × 10⁻⁸ C.', w: 'nano means 10⁻⁹.' }];
+mount({ id: 'd1', v: 'V 1', title: 'The law and the habits', gen() { return { q: 'Choose the best answer. Say why the others are wrong before you click.', custom: mcqItem(MCQ1, 4) }; } });
+mount({ id: 'd2', v: 'V 1', title: 'Force between two point charges', gen() {
+  const [pu, pf] = pick(PFX), q1 = rnd(1, 9), q2 = rnd(1, 9), s1 = pick([1, -1]), s2 = pick([1, -1]), rc = rnd(2, 40, 2), r = rc / 100, Q1 = q1 * pf, Q2 = q2 * pf, F = K * Q1 * Q2 / (r * r);
+  const sg = s => s > 0 ? '+' : '−';
+  return { q: `Point charges of <b>${sg(s1)}${q1} ${pu}</b> and <b>${sg(s2)}${q2} ${pu}</b> are <b>${rc} cm</b> apart. Convert, then calculate the electrostatic force each exerts on the other.`,
+    steps: [{ label: `Q₁ in coulombs (magnitude) =`, ans: Q1, unit: 'C', fmt: sciF, errs: [{ v: q1, m: `Convert: 1 ${pu} = ${sci(pf)} C.` }, { v: -Q1, m: 'Magnitudes only: no minus sign in the formula.' }], hint: `${pu === 'µC' ? 'micro' : 'nano'} means ${sci(pf)}.` },
+      { label: 'r in metres =', ans: r, unit: 'm', fmt: x => (+x.toFixed(3)).toString(), errs: [{ v: rc, m: 'Convert cm to m: ÷ 100.' }], hint: '100 cm = 1 m.' },
+      { label: 'F = kQ₁Q₂ ÷ r² =', ans: F, unit: 'N', fmt: sciF, dir: s1 === s2 ? REP : ATT, errs: [{ v: K * Q1 * Q2 / r, m: 'Square the distance.' }, { v: K * q1 * q2 / (r * r), m: 'Convert the charges to coulombs first.' }, { v: K * Q1 * Q2 / (rc * rc), m: 'Use r in metres.' }], hint: 'Like charges repel, unlike charges attract. Same size on both charges.' }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Find the unknown charge', gen() {
+  const q1 = rnd(2, 8), r = pick([0.1, 0.2, 0.25, 0.3, 0.4]), q2 = rnd(1, 9) * 1e-6, F = K * q1 * 1e-6 * q2 / (r * r);
+  return { q: `A sphere with charge <b>+${q1} µC</b> exerts a repulsive force of <b>${sci(F)} N</b> on a second small sphere <b>${r} m</b> away (centre to centre). Find the charge on the second sphere, and its sign.`,
+    steps: [{ label: 'Q₂ = Fr² ÷ (kQ₁) =', ans: q2, unit: 'C', fmt: sciF, errs: [{ v: F * r / (K * q1 * 1e-6), m: 'Square r.' }, { v: F * r * r / (K * q1), m: 'Convert µC to C for Q₁.' }], hint: 'Make Q₂ the subject first, then substitute.' },
+      { label: 'Q₂ in µC (positive or negative: repulsion means like charges) =', ans: q2 * 1e6, unit: 'µC', fmt: x => '+' + f1(x), tol: 0.06, errs: [{ v: -q2 * 1e6, m: 'Repulsion: like charges. Q₁ is positive.' }], hint: '1 C = 10⁶ µC.' }] };
+} });
+// ---------- Video 2 ----------
+mount({ id: 'd4', v: 'V 2', title: 'Ratio questions', gen() {
+  const F0 = pick([0.9, 1.2, 2.4, 3.6, 0.45]), a = pick([1, 2, 3, 0.5]), b = pick([1, 2, 4, 0.5]), c = pick([2, 3, 0.5, 4]), k = a * b / (c * c);
+  const say = [a !== 1 ? `Q₁ is multiplied by ${a}` : '', b !== 1 ? `Q₂ is multiplied by ${b}` : '', `the distance is multiplied by ${c}`].filter(Boolean).join(', ');
+  return { q: `Two point charges exert a force of <b>${F0} N</b> on each other. Then ${say}. Find the factor, then the new force.`,
+    steps: [{ label: 'Factor = (Q₁ factor × Q₂ factor) ÷ (distance factor)² =', ans: k, unit: 'no unit', fmt: x => (+x.toFixed(4)).toString(), errs: [{ v: a * b / c, m: 'Square the distance factor.' }, { v: a * b * c * c, m: 'Distance is in the denominator: divide by its square.' }], hint: 'F ∝ Q₁Q₂ ÷ r². Write each factor in brackets.' },
+      { label: 'New force =', ans: F0 * k, unit: 'N', fmt: x => (+x.toFixed(4)).toString(), errs: [], hint: 'Multiply the old force by the factor.' }] };
+} });
+mount({ id: 'd5', v: 'V 2', title: 'Three charges in a line', gen() {
+  const qa = rnd(2, 8), qb = rnd(1, 6), qc = rnd(2, 8), x1 = rnd(10, 40, 5), x2 = rnd(10, 40, 5), sC = pick([1, -1]);
+  const F1 = K * qa * qb * 1e-12 / (x1 / 100) ** 2, F2 = K * qb * qc * 1e-12 / (x2 / 100) ** 2;
+  const d1 = 'to the right', d2 = sC > 0 ? 'to the left' : 'to the right';
+  const net = (d1 === d2) ? F1 + F2 : F1 - F2, nd = net >= 0 ? 'to the right' : 'to the left';
+  const fig = `<svg viewBox="0 0 520 120"><line x1="30" y1="60" x2="490" y2="60" stroke="#c5ccd8"/><circle cx="70" cy="60" r="18" fill="#c0392b"/><circle cx="260" cy="60" r="16" fill="#c0392b"/><circle cx="450" cy="60" r="18" fill="${sC > 0 ? '#c0392b' : '#1f6fb2'}"/>
+  <text x="70" y="30" text-anchor="middle" font-size="15" font-family="Inter">A +${qa} µC</text><text x="260" y="30" text-anchor="middle" font-size="15" font-family="Inter">B +${qb} µC</text><text x="450" y="30" text-anchor="middle" font-size="15" font-family="Inter">C ${sC > 0 ? '+' : '−'}${qc} µC</text>
+  <text x="165" y="100" text-anchor="middle" font-size="14" font-family="Inter" fill="#5b667a">${x1} cm</text><text x="355" y="100" text-anchor="middle" font-size="14" font-family="Inter" fill="#5b667a">${x2} cm</text></svg>`;
+  return { fig, q: `Three point charges lie on a straight line as shown. Find the net electrostatic force on <b>B</b>.`,
+    steps: [{ label: 'F(A on B) =', ans: F1, unit: 'N', fmt: sciF, dir: d1, errs: [{ v: K * qa * qb * 1e-12 / ((x1 + x2) / 100) ** 2, m: 'Use the distance from A to B, not A to C.' }], hint: 'A and B are both positive: A pushes B away from A.' },
+      { label: 'F(C on B) =', ans: F2, unit: 'N', fmt: sciF, dir: d2, errs: [{ v: K * qc * qb * 1e-12 / ((x1 + x2) / 100) ** 2, m: 'Use the distance from C to B.' }], hint: sC > 0 ? 'Like charges: C pushes B away from C.' : 'Unlike charges: C pulls B towards C.' },
+      { label: 'F<sub>net</sub> on B (add with signs, right positive) =', ans: Math.abs(net), unit: 'N', fmt: sciF, dir: nd, errs: [{ v: Math.hypot(F1, F2), m: 'These forces act along one line: add or subtract, never Pythagoras.' }, { v: (d1 === d2) ? Math.abs(F1 - F2) : F1 + F2, m: 'Check the direction of each force before you add.' }], hint: 'Choose right as positive, give each force its sign, then add.' }] };
+} });
+mount({ id: 'd6', v: 'V 2', title: 'Where is the net force zero? (Extension)', gen() {
+  const q1 = rnd(1, 4), k2 = pick([4, 9, 16, 25]), q2 = q1 * k2, d = rnd(20, 60, 10), x = d / (1 + Math.sqrt(k2));
+  return { q: `Charges of <b>+${q1} µC</b> and <b>+${q2} µC</b> are fixed <b>${d} cm</b> apart. A small positive test charge is placed on the line between them. How far from the <b>+${q1} µC</b> charge is the net force on it zero?`,
+    steps: [{ label: 'kQ₁q ÷ x² = kQ₂q ÷ (d − x)², so x =', ans: x, unit: 'cm', fmt: f2, errs: [{ v: d / 2, m: 'Halfway, the bigger charge wins. The balance point is nearer the smaller charge.' }, { v: d - x, m: 'That distance is from the larger charge.' }], hint: `Take square roots: (d − x) ÷ x = √(${q2} ÷ ${q1}).` }] };
+} });
+// ---------- Video 3 ----------
+mount({ id: 'd7', v: 'V 3', title: 'Two forces at right angles', gen() {
+  const q = rnd(1, 4), Q1 = rnd(2, 8), Q2 = rnd(2, 8), a = rnd(10, 30, 5), b = rnd(10, 30, 5);
+  const Fe = K * q * Q1 * 1e-12 / (a / 100) ** 2, Fn = K * q * Q2 * 1e-12 / (b / 100) ** 2, Fr = Math.hypot(Fe, Fn), th = Math.atan2(Fn, Fe) * 180 / Math.PI;
+  const fig = `<svg viewBox="0 0 520 240"><circle cx="120" cy="190" r="16" fill="#c0392b"/><circle cx="320" cy="190" r="14" fill="#7a4cc4"/><circle cx="320" cy="40" r="16" fill="#1f6fb2"/>
+  <line x1="120" y1="190" x2="320" y2="190" stroke="#c5ccd8" stroke-dasharray="5 5"/><line x1="320" y1="190" x2="320" y2="40" stroke="#c5ccd8" stroke-dasharray="5 5"/><path d="M304 190 v-16 h16" fill="none" stroke="#5b667a"/>
+  <text x="120" y="226" text-anchor="middle" font-size="15" font-family="Inter">Q₁ +${Q1} µC</text><text x="352" y="210" font-size="15" font-family="Inter">q +${q} µC</text><text x="342" y="45" font-size="15" font-family="Inter">Q₂ −${Q2} µC</text>
+  <text x="220" y="182" text-anchor="middle" font-size="14" font-family="Inter" fill="#5b667a">${a} cm</text><text x="300" y="118" text-anchor="end" font-size="14" font-family="Inter" fill="#5b667a">${b} cm</text>
+  <text x="470" y="40" font-size="14" font-family="Inter" fill="#5b667a">N ↑</text></svg>`;
+  return { fig, q: `Q₁ is west of q and Q₂ is north of q, as shown. Find each force on q, then the net force: magnitude, and the angle north of east.`,
+    steps: [{ label: 'F(Q₁ on q) =', ans: Fe, unit: 'N', fmt: sciF, dir: 'east', errs: [], hint: 'Both positive: Q₁ pushes q away from Q₁.' },
+      { label: 'F(Q₂ on q) =', ans: Fn, unit: 'N', fmt: sciF, dir: 'north', errs: [], hint: 'Unlike charges: Q₂ pulls q towards Q₂.' },
+      { label: 'F<sub>net</sub> = √(F₁² + F₂²) =', ans: Fr, unit: 'N', fmt: sciF, errs: [{ v: Fe + Fn, m: 'Perpendicular forces: use Pythagoras, never add them as numbers.' }], hint: 'Sketch the two arrows tail to head: a right-angled triangle.' },
+      { label: 'Angle north of east: θ = tan⁻¹(F₂ ÷ F₁) =', ans: th, unit: '°', fmt: x => (Math.round(x * 10) / 10).toFixed(1), tol: 0.15, errs: [{ v: 90 - th, m: 'That is the angle east of north. Measure from east.' }], hint: 'Opposite side ÷ adjacent side, measured from the east axis.' }] };
+} });
+const MCQ3 = [
+  { q: 'Two forces on a charge are 0.9 N east and 1.2 N west. The net force is…', a: ['0.3 N west', '1.5 N', '2.1 N east'], c: 0, m: 'Same line: subtract. Pythagoras is only for perpendicular forces.' },
+  { q: 'Two forces on a charge are 0.9 N east and 1.2 N north. The net force is…', a: ['1.5 N at 53.1° north of east', '2.1 N north-east', '0.3 N north'], c: 0, m: '√(0.9² + 1.2²) = 1.5 N; tan⁻¹(1.2 ÷ 0.9) = 53.1° north of east.' },
+  { q: 'Charges +Q and −Q are each a distance d from a charge −q, along two perpendicular lines (+Q to the east of −q, −Q to the north). The net force on −q points…', a: ['between east and south: towards +Q and away from −Q', 'between east and north', 'between west and north'], c: 0, m: '+Q attracts −q (east). −Q repels −q (south). Equal magnitudes: the net force is 45° south of east (NW Nov 2024 Q1.7, the same idea).' },
+  { q: 'A charged sphere hangs on a thread, pushed sideways by another charge. At rest, the three forces on it are…', a: ['weight, tension and the electrostatic force, adding to zero', 'weight and tension only', 'the electrostatic force only'], c: 0, m: 'At rest the net force is zero: the three forces form a closed triangle (W06 equilibrium).' }];
+mount({ id: 'd8', v: 'V 3', title: 'In a line, or at right angles?', gen() { return { q: 'Choose the best answer. Sketch the forces first.', custom: mcqItem(MCQ3, 3) }; } });
+mount({ id: 'd9', v: 'V 3', title: 'A charged sphere on a thread', gen() {
+  const th = pick([10, 15, 20, 25, 30]), Fe = pick([0.02, 0.05, 0.08, 0.1, 0.12]), T = Fe / Math.sin(rad(th)), w = Fe / Math.tan(rad(th));
+  return { q: `A small charged sphere hangs at rest on a light thread. A horizontal electrostatic force of <b>${Fe} N</b> pushes it sideways, and the thread makes <b>${th}°</b> with the vertical. Find the tension, then the weight of the sphere.`,
+    steps: [{ label: 'Horizontal: T sin θ = F<sub>e</sub>, so T =', ans: T, unit: 'N', fmt: sciF, errs: [{ v: Fe / Math.cos(rad(th)), m: 'The angle is with the vertical: the horizontal component of T is T sin θ.' }], hint: 'Resolve T into horizontal and vertical components.' },
+      { label: 'Vertical: T cos θ = w, so w =', ans: w, unit: 'N', fmt: sciF, errs: [{ v: Fe * Math.tan(rad(th)), m: 'w = F<sub>e</sub> ÷ tan θ (vertical component balances the weight).' }], hint: 'The vertical component of T balances the weight.' }] };
+} });
+// ---------- explorer ----------
+const PRE = [['Lesson: +2 µC and −3 µC, 30 cm', 2, -3, 30], ['Two like charges', 4, 4, 20], ['Close together', 1, -1, 5]];
+PRE.forEach(p => { const b = document.createElement('button'); b.className = 'small'; b.textContent = p[0]; b.onclick = () => { $('#exA').value = p[1]; $('#exB').value = p[2]; $('#exR').value = p[3]; explorer(); }; $('#exPre').appendChild(b); });
+function explorer() {
+  const v = id => +$('#' + id).value, A = v('exA'), B = v('exB'), R = v('exR');
+  ['exA', 'exB', 'exR'].forEach(i => $('#' + i + 'v').textContent = $('#' + i).value);
+  const F = K * Math.abs(A * B) * 1e-12 / (R / 100) ** 2, zero = A === 0 || B === 0, rep = A * B > 0;
+  const sep = 100 + 5 * R, x1 = 310 - sep / 2, x2 = 310 + sep / 2, L = zero ? 0 : Math.max(14, Math.min(110, 30 * Math.sqrt(F))), col = q => q > 0 ? '#c0392b' : q < 0 ? '#1f6fb2' : '#9aa3b2';
+  const arr = (x, dir) => L ? `<line x1="${x}" y1="110" x2="${x + dir * L}" y2="110" stroke="#7a4cc4" stroke-width="5"/><polygon points="${x + dir * (L + 14)},110 ${x + dir * L},102 ${x + dir * L},118" fill="#7a4cc4"/>` : '';
+  $('#exFig').innerHTML = `<svg viewBox="0 0 620 220"><circle cx="${x1}" cy="110" r="20" fill="${col(A)}"/><circle cx="${x2}" cy="110" r="20" fill="${col(B)}"/>
+  <text x="${x1}" y="116" text-anchor="middle" font-size="18" fill="#fff" font-family="Inter">${A > 0 ? '+' : A < 0 ? '−' : '0'}</text><text x="${x2}" y="116" text-anchor="middle" font-size="18" fill="#fff" font-family="Inter">${B > 0 ? '+' : B < 0 ? '−' : '0'}</text>
+  ${arr(rep ? x1 - 22 : x1 + 22, rep ? -1 : 1)}${arr(rep ? x2 + 22 : x2 - 22, rep ? 1 : -1)}
+  <line x1="${x1}" y1="190" x2="${x2}" y2="190" stroke="#5b667a" stroke-dasharray="5 5"/><text x="310" y="184" text-anchor="middle" font-size="14" fill="#5b667a" font-family="Inter">r = ${R} cm = ${R / 100} m</text></svg>`;
+  $('#exOut').innerHTML = zero ? 'One charge is zero: no electrostatic force.' : `F = (9.0 × 10⁹)(${Math.abs(A)} × 10⁻⁶)(${Math.abs(B)} × 10⁻⁶) ÷ (${R / 100})² = <b>${sci(F)} N</b> on each charge, <b>${rep ? 'repulsion' : 'attraction'}</b>: equal, opposite, on different charges.`;
+}
+['exA', 'exB', 'exR'].forEach(i => $('#' + i).oninput = explorer); explorer();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 8: Coulomb's law (two charges, ratios, net force in a line and in two dimensions).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me convert µC, nC and cm on their own line before substituting. Make me substitute magnitudes only (no minus signs) and write each direction in words (attraction/repulsion, left/right, north/east). Make me draw each force on the charge of interest before adding. Point out any missing unit or direction. In a line I must add with signs; only perpendicular forces use Pythagoras and tan.
+Use the NSC data sheet: k = 9.0 × 10^9 N·m²·C^-2, e = -1.6 × 10^-19 C.
+Coulomb's law (Examination Guidelines 2021): The magnitude of the electrostatic force exerted by one point charge (Q1) on another point charge (Q2) is directly proportional to the product of the magnitudes of the charges and inversely proportional to the square of the distance (r) between them.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. +2 µC and -3 µC, 0.30 m apart: F = 0.60 N, attraction, on each charge.
+2. Force 0.90 N; one charge doubled and the distance doubled: factor 2 ÷ 2² = 1/2, new force 0.45 N.
+3. Three +100 µC charges in a line, 3 cm apart (EC Nov 2024): on the end charge, 25 000 N + 100 000 N = 125 000 N, away from the other two.
+4. A = +16 µC, B = -4 µC, C = +4 µC, BC = r: no net force on B when AB = 2r.
+5. Perpendicular forces 0.90 N east and 1.8 N north: F(net) = 2.01 N at 63.4° north of east.
+6. Hanging sphere, thread at θ to the vertical: T sin θ = F(e), T cos θ = w.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const GC = 6.67e-11, ME = 5.98e24, RE = 6.38e6;
+const MQ = [
+  () => { const a = rnd(1, 9), b = rnd(1, 9), r = pick([0.1, 0.2, 0.3, 0.5]); return { t: `W08 · Point charges of +${a} µC and −${b} µC are ${r} m apart. Calculate the magnitude of the electrostatic force between them.`, ans: K * a * b * 1e-12 / (r * r), unit: 'N' }; },
+  () => { const F0 = pick([0.4, 0.8, 1.2, 2.0]), a = pick([2, 3]), c = pick([2, 3]); return { t: `W08 · Two charges exert ${F0} N on each other. One charge is multiplied by ${a} and the distance by ${c}. Calculate the new force.`, ans: F0 * a / (c * c), unit: 'N' }; },
+  () => { const F1 = pick([0.6, 0.9, 1.2, 1.5]), F2 = pick([0.8, 1.2, 1.6, 2.0]); return { t: `W08 · A charge experiences ${F1} N east and ${F2} N north from two other charges. Calculate the magnitude of the net force.`, ans: Math.hypot(F1, F2), unit: 'N' }; },
+  () => { const m = pick([1.0e3, 2.0e3, 5.0e3]), h = pick([400, 1000, 6380]); const r = RE + h * 1e3; return { t: `W07 · Calculate the gravitational force of the Earth on a ${sci(m)} kg satellite ${h} km above the surface.`, ans: GC * ME * m / (r * r), unit: 'N' }; },
+  () => { const m1 = rnd(2, 8), m2 = rnd(1, 5); return { t: `W06 · A ${m1} kg block on a smooth table is tied over a pulley to a ${m2} kg hanging block. Calculate the tension in the string.`, ans: m1 * m2 * 9.8 / (m1 + m2), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w08') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 8 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w08', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci, sci };
+</script>
+</body>
+</html>

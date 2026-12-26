@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 8 practice: trig equations and general solutions</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 1 Week 8 practice page: trigonometric equations, reference angles and CAST, general solutions with k ∈ ℤ, compound angles, identities, quadratic trig equations and solutions in an interval. Step-checked practice, an explorer, a hints-only tutor card and a mastery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:nowrap}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 1 · Week 8</div>
+  <h1>Trig equations: one answer, then all of them</h1>
+  <p>Watched a video? Now do the work. Each line you write is checked: the reference angle, the quadrants, the period and the solutions. New numbers every time.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">Links are added here when the videos are released.</p>
+<ul><li><b>Video 1</b> · One turn, then every turn</li><li><b>Video 2</b> · Make it basic first</li><li><b>Video 3</b> · Quadratic equations and solutions in an interval</li><li><b>Start here</b> · How to learn with CAPS Revealed</li></ul>
+<div class="warn"><b>Method:</b> (1) Make it basic: ratio = number. (2) Reference angle from the <b>positive</b> value. (3) CAST gives the quadrants. (4) Add the period: <b>+ k·360°</b> for sin and cos, <b>+ k·180°</b> for tan, and always write <b>k ∈ ℤ</b>. (5) For an interval, try k = 0, ±1, ±2 … and list the solutions that fit.<br>Enter angles in degrees, to two decimals where needed (for example 63.43).</div>
+</section>
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first. <b>Check</b> marks one step, <b>Hint</b> gives the next idea, and the answer appears only after two tries.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · One turn, then every turn</h2><div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Make it basic first</h2><div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Quadratic equations and solutions in an interval</h2><div id="items-v3"></div>
+<div class="card" id="explorer">
+<h3>Explorer: where does y = c meet the graph?</h3>
+<p>Choose the ratio and the value c. Predict how many solutions there are in [−360°; 360°] before you look. The dots are the solutions; the readout gives the reference angle and the general solution.</p>
+<div class="row"><label>ratio <select id="ef"><option>sin</option><option>cos</option><option>tan</option></select></label>
+<label>c <input id="ec" type="range" min="-1.5" max="1.5" step="0.05" value="0.5" style="width:220px"> <b id="vc">0.5</b></label></div>
+<div class="fig" style="max-width:680px"><svg id="eg" viewBox="0 0 680 280"></svg></div>
+<p class="q" id="eout"></p>
+</div>
+</section>
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then say which question you are working on.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back:</b> in one sentence, why is the period of tan 180° and not 360°? If you can't say it, look at the tan graph in the explorer.</p>
+</div>
+</section>
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 6 and 7. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+<section id="media">
+<h2>Simulation</h2>
+<ul><li><a href="https://phet.colorado.edu/en/simulations/trig-tour" target="_blank" rel="noopener">Trig Tour</a>: drag the angle round the unit circle and watch sin, cos and tan repeat. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li><li>The explorer on this page: every solution of ratio = c over two turns.</li></ul>
+</section>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 26-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.01 * Math.abs(a), 0.006);
+const neg = n => n < 0 ? '−' + (-n) : String(n);
+const fr = (p, q) => { const s = p * q < 0 ? '−' : ''; p = Math.abs(p); q = Math.abs(q); const g = gcd(p, q); p /= g; q /= g; return q === 1 ? s + p : `${s}${p}/${q}`; };
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+const parseNum = s => { s = String(s).replace(/−/g, '-').replace(/,/g, '.').replace(/\s/g, ''); const m = s.match(/^(-?[\d.]+)\/(-?[\d.]+)$/); if (m) return parseFloat(m[1]) / parseFloat(m[2]); return s === '' ? NaN : Number(s); };
+const QN = ['I', 'II', 'III', 'IV'];
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]];
+
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" placeholder="number or fraction"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseNum(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number or a fraction such as −3/5 first.');
+    if (!(st.tol ? Math.abs(x - st.ans) <= st.tol : near(x, st.ans))) { tries++; const e = (st.errs || []).find(e => st.tol ? Math.abs(x - e.v) <= st.tol : near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this one. Check the reference angle, the quadrants (CAST) and the period.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.show || neg(st.ans)}.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    P.steps.forEach((s, i) => box.appendChild(s.kind === 'choice' ? choiceStep(s, i + 1) : numStep(s, i + 1)));
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.v.replace(' ', '').toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+
+// ---------- Week 8 tools ----------
+const D = Math.PI / 180, r2 = x => Math.round(x * 100) / 100, s2 = x => { const v = r2(x); return (v < 0 ? '−' : '') + (Math.abs(v) % 1 === 0 ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(2).replace(/0$/, '')); };
+const sgn = x => x < 0 ? '−' : '+';
+const PV = { sin: c => Math.asin(c) / D, cos: c => Math.acos(c) / D, tan: c => Math.atan(c) / D };
+const REF = (f, c) => PV[f](Math.abs(c));
+const PER = f => f === 'tan' ? 180 : 360;
+function inTurn(f, c) { // solutions in [0; 360)
+  const r = REF(f, c), out = [];
+  if (f === 'sin') { if (c >= 0) out.push(r, 180 - r); else out.push(180 + r, 360 - r); }
+  if (f === 'cos') { if (c >= 0) out.push(r, 360 - r); else out.push(180 - r, 180 + r); }
+  if (f === 'tan') { if (c >= 0) out.push(r, 180 + r); else out.push(180 - r, 360 - r); }
+  return [...new Set(out.map(x => r2((x + 360) % 360)))].sort((a, b) => a - b);
+}
+function solveIn(f, c, lo, hi) { // all solutions in [lo; hi]
+  if ((f !== 'tan') && Math.abs(c) > 1) return [];
+  const base = inTurn(f, c), out = [];
+  for (let k = -3; k <= 3; k++) base.forEach(b => { const x = r2(b + 360 * k); if (x >= lo - 1e-9 && x <= hi + 1e-9) out.push(x); });
+  return [...new Set(out)].sort((a, b) => a - b);
+}
+const QUAD = (f, c) => { const t = { sin: c >= 0 ? 'I and II' : 'III and IV', cos: c >= 0 ? 'I and IV' : 'II and III', tan: c >= 0 ? 'I and III' : 'II and IV' }; return t[f]; };
+const QOPTS = ['I and II', 'I and IV', 'I and III', 'II and III', 'II and IV', 'III and IV'];
+const CV = [[0.5, '½'], [-0.5, '−½'], [Math.sqrt(3) / 2, '√3/2'], [-Math.sqrt(3) / 2, '−√3/2'], [Math.SQRT1_2, '1/√2'], [-Math.SQRT1_2, '−1/√2'], [0.3, '0.3'], [-0.6, '−0.6'], [0.75, '0.75'], [-0.42, '−0.42']];
+const TV = [[1, '1'], [-1, '−1'], [Math.sqrt(3), '√3'], [-1 / Math.sqrt(3), '−1/√3'], [2, '2'], [-2.5, '−2.5'], [0.8, '0.8']];
+const pickC = f => pick(f === 'tan' ? TV : CV);
+function genSol(f, c) { // memo-style general solution string
+  const p = PV[f](c), a = s2(p);
+  if (f === 'sin') return `θ = ${a}° + k·360° or θ = ${s2(180 - p)}° + k·360°, k ∈ ℤ`;
+  if (f === 'cos') return `θ = ±${a}° + k·360°, k ∈ ℤ`;
+  return `θ = ${a}° + k·180°, k ∈ ℤ`;
+}
+function genOpts(f, c) { const p = PV[f](c), a = s2(p), right = genSol(f, c);
+  const w = f === 'tan' ? [`θ = ${a}° + k·360°, k ∈ ℤ`, `θ = ${a}° + k·180°`, `θ = ${a}° or ${s2(p + 180)}°`]
+    : f === 'sin' ? [`θ = ${a}° + k·360°, k ∈ ℤ`, `θ = ${a}° + k·180° or θ = ${s2(180 - p)}° + k·180°, k ∈ ℤ`, `θ = ${a}° + k·360° or θ = ${s2(180 - p)}° + k·360°`]
+    : [`θ = ${a}° + k·360°, k ∈ ℤ`, `θ = ±${a}° + k·180°, k ∈ ℤ`, `θ = ${a}° + k·360° or θ = ${s2(180 - p)}° + k·360°, k ∈ ℤ`];
+  const msg = ['Only one family: the second quadrant (or second sign) is missing.', 'Wrong period: sin and cos repeat every 360°, tan every 180°.', '"k ∈ ℤ" is missing: it earns a mark, and without it the list has no meaning.', 'That is the sine pattern; cosine uses ±.'];
+  return [{ t: right, ok: true, m: 'Correct: reference angle, quadrants, period and k ∈ ℤ.' }, ...w.map((t, i) => ({ t, m: f === 'tan' ? ['Tan repeats every 180°, not 360°.', '"k ∈ ℤ" is missing.', 'Those are only two solutions, not the general solution.'][i] : f === 'sin' ? ['Only one family: the second-quadrant family is missing.', 'Wrong period: sin repeats every 360°.', '"k ∈ ℤ" is missing.'][i] : ['Only one family: the −' + a + '° family is missing.', 'Wrong period: cos repeats every 360°.', 'That is the sine pattern; cosine uses ±.'][i] }))];
+}
+const tn = f => `${f} θ`;
+// ---------- Video 1 ----------
+mount({ id: 'm1', v: 'V 1', title: 'Solve in one turn: [0°; 360°]', gen() {
+  const f = pick(['sin', 'cos', 'tan']), [c, ct] = pickC(f), sol = inTurn(f, c);
+  return { q: `Solve <b>${tn(f)} = ${ct}</b> for θ ∈ [0°; 360°]. Give angles to two decimals where needed.`,
+    steps: [{ label: 'Reference angle (from the positive value) =', ans: r2(REF(f, c)), tol: 0.011, show: s2(REF(f, c)) + '°', errs: [{ v: r2(PV[f](c)), m: 'Take the reference angle from the positive value: inverse of |c|.' }], hint: `Calculator: ${f}⁻¹(${s2(Math.abs(c))}).` },
+      { kind: 'choice', label: `Quadrants where ${f} is ${c > 0 ? 'positive' : 'negative'}:`, opts: QOPTS.map(q => ({ t: q, ok: q === QUAD(f, c), m: q === QUAD(f, c) ? 'CAST: correct.' : 'Draw CAST: All, Sin, Tan, Cos from quadrant I anticlockwise.' })), hint: 'CAST: I all positive, II sin, III tan, IV cos.' },
+      { label: 'Smaller solution: θ =', ans: sol[0], tol: 0.011, show: s2(sol[0]) + '°', errs: [], hint: 'Use 180° − ref, 180° + ref or 360° − ref for the quadrant.' },
+      { label: 'Larger solution: θ =', ans: sol[1], tol: 0.011, show: s2(sol[1]) + '°', errs: [{ v: sol[0], m: 'That one you have. Find the second quadrant.' }], hint: 'There are two solutions in one turn.' }] };
+} });
+mount({ id: 'm2', v: 'V 1', title: 'Write the general solution', gen() {
+  const f = pick(['sin', 'cos', 'tan']), [c, ct] = pickC(f), p = PV[f](c);
+  return { q: `Determine the general solution of <b>${tn(f)} = ${ct}</b>.`,
+    steps: [{ kind: 'choice', label: 'The general solution is:', opts: genOpts(f, c), hint: 'Reference angle, CAST, then the period: 360° for sin and cos, 180° for tan. And k ∈ ℤ.' },
+      { label: `Check it: the value from the first family with k = 1 is θ =`, ans: r2(p + PER(f)), tol: 0.011, show: s2(p + PER(f)) + '°', errs: [{ v: r2(p + 360), m: 'Use the period of tan: 180°.' }], hint: `Add one period to ${s2(p)}°.` }] };
+} });
+mount({ id: 'm3', v: 'V 1', title: 'Where the marks go', gen() {
+  return { q: 'Choose the best answer each time.',
+    steps: [{ kind: 'choice', label: 'A learner solves sin θ = ½ in [0°; 360°] and writes only θ = 30°. What is missing?', opts: [{ t: 'θ = 150°, the second-quadrant solution', ok: true, m: 'The calculator gives one angle. Sin is also positive in quadrant II: 180° − 30° = 150°.' }, { t: 'θ = 210°', m: 'Sin is negative in quadrant III.' }, { t: 'Nothing', m: 'There are two solutions in one turn.' }] },
+      { kind: 'choice', label: 'cos θ = −2. The solutions are…', opts: [{ t: 'none: −1 ≤ cos θ ≤ 1, so reject it in writing', ok: true, m: 'Write "no solution" or "invalid" for this factor: it earns the mark.' }, { t: 'θ = 120° and 240°', m: 'That is cos θ = −½.' }, { t: 'θ = 180°', m: 'cos 180° = −1, not −2.' }] },
+      { kind: 'choice', label: 'For tan θ = 1 the general solution is…', opts: [{ t: 'θ = 45° + k·180°, k ∈ ℤ', ok: true, m: 'One family covers quadrants I and III, because tan repeats every 180°.' }, { t: 'θ = 45° + k·360°, k ∈ ℤ', m: 'That misses 225°: the period of tan is 180°.' }, { t: 'θ = 45° + k·180°', m: 'k ∈ ℤ is missing.' }] }] };
+} });
+// ---------- Video 2 ----------
+mount({ id: 'm4', v: 'V 2', title: 'Rearrange first', gen() {
+  const f = pick(['sin', 'cos']), [c, ct] = pick(CV.slice(0, 6)), a = pick([2, 4]), b = rnd(-3, 3);
+  const k = a / 2, neg0 = ct.startsWith('−') ? '−' : '', root = ct.includes('√3') ? '√3' : ct.includes('√2') ? '√2' : '';
+  const ac = root ? `${neg0}${k === 1 ? '' : k}${root}` : s2(a * c);
+  const rhs = root ? `${ac}${b ? ` ${b > 0 ? '+' : '−'} ${Math.abs(b)}` : ''}` : s2(a * c + b);
+  const lhs = `${a} ${tn(f)}${b ? ` ${b > 0 ? '+' : '−'} ${Math.abs(b)}` : ''}`;
+  const s = inTurn(f, c);
+  return { q: `Solve <b>${lhs} = ${rhs}</b> for θ ∈ [0°; 360°]. (Decimals to three places are fine.)`,
+    steps: [{ label: `${f} θ =`, ans: c, show: ct, errs: [{ v: a * c, m: `Divide by ${a}.` }], hint: `${b ? (b > 0 ? 'Subtract ' + b : 'Add ' + (-b)) + ' on both sides, then d' : 'D'}ivide by ${a}.` },
+      { label: 'Smaller solution: θ =', ans: s[0], tol: 0.011, show: s2(s[0]) + '°', errs: [], hint: 'Reference angle, then CAST.' },
+      { label: 'Larger solution: θ =', ans: s[1], tol: 0.011, show: s2(s[1]) + '°', errs: [], hint: 'The second quadrant where the sign fits.' }] };
+} });
+mount({ id: 'm5', v: 'V 2', title: 'A compound angle', gen() {
+  const f = pick(['sin', 'cos', 'tan']), [c, ct] = pick(f === 'tan' ? TV.slice(0, 4) : CV.slice(0, 6)), n = pick([1, 2, 3]), p = pick([10, 20, 30, -15, -40]);
+  const pv = PV[f](c), P = PER(f), br = `${n === 1 ? '' : n}θ ${p > 0 ? '+' : '−'} ${Math.abs(p)}°`;
+  const steps = [{ label: `Calculator value for the bracket: ${br} =`, ans: r2(pv), tol: 0.011, show: s2(pv) + '°', errs: [], hint: `${f}⁻¹(${ct}).` },
+    { label: `First family: θ = (${s2(pv)}° ${p > 0 ? '−' : '+'} ${Math.abs(p)}°) ÷ ${n} =`, ans: r2((pv - p) / n), tol: 0.011, show: s2((pv - p) / n) + '°', errs: [{ v: r2(pv / n - p), m: `Subtract ${p}° first, then divide by ${n}.` }, { v: r2((pv + p) / n), m: `Move ${p}° across: change its sign.` }], hint: `Solve the bracket for θ: subtract ${p}°, then divide by ${n}.` },
+    { label: 'The period for θ is (period ÷ coefficient of θ) =', ans: P / n, tol: 0.011, show: s2(P / n) + '°', errs: [{ v: P, m: `Divide the period by ${n} too: k·${P}° ÷ ${n}.` }], hint: `Add k·${P}° to the bracket before you divide by ${n}.` }];
+  if (f !== 'tan') { const q2 = f === 'sin' ? 180 - pv : -pv; steps.push({ label: `Second family (${f === 'sin' ? '180° − calculator value' : '− calculator value'}): θ =`, ans: r2((q2 - p) / n), tol: 0.011, show: s2((q2 - p) / n) + '°', errs: [], hint: f === 'sin' ? `${s2(180 - pv)}°, then the same steps.` : `−${s2(pv)}°, then the same steps.` }); }
+  return { q: `Determine the general solution of <b>${f}(${br}) = ${ct}</b>.`, steps };
+} });
+mount({ id: 'm6', v: 'V 2', title: 'Use an identity: sin θ = a cos θ', gen() {
+  const a = pick([2, 3, -2, 0.5, -0.75, 1.5]);
+  return { q: `Determine the general solution of <b>sin θ = ${s2(a)} cos θ</b>.`,
+    steps: [{ label: 'Divide by cos θ (cos θ ≠ 0): tan θ =', ans: a, errs: [{ v: 1 / a, m: 'sin θ ÷ cos θ = tan θ: the number stays on the right.' }], hint: 'tan θ = sin θ ÷ cos θ.' },
+      { label: 'Calculator value: θ =', ans: r2(PV.tan(a)), tol: 0.011, show: s2(PV.tan(a)) + '°', errs: [], hint: `tan⁻¹(${s2(a)}).` },
+      { label: 'Period added (degrees) =', ans: 180, tol: 0.5, errs: [{ v: 360, m: 'tan repeats every 180°.' }], hint: 'Which ratio is it now?' }] };
+} });
+// ---------- Video 3 ----------
+mount({ id: 'm7', v: 'V 3', title: 'A quadratic in sin θ or cos θ', gen() {
+  const f = pick(['sin', 'cos']), r1 = pick([0.5, -0.5]), r2v = pick([1, -1, 2, -2]), B = -2 * (r1 + r2v), C = 2 * r1 * r2v;
+  const eq = `2${f}²θ ${B === 0 ? '' : (B > 0 ? '+ ' : '− ') + (Math.abs(B) === 1 ? '' : Math.abs(B))}${B === 0 ? '' : f + ' θ '}${C > 0 ? '+' : '−'} ${Math.abs(C)} = 0`;
+  const valid = Math.abs(r2v) <= 1, sols = [...solveIn(f, r1, 0, 360), ...(valid ? solveIn(f, r2v, 0, 360) : [])];
+  const all = [...new Set(sols)].sort((a, b) => a - b);
+  return { q: `Solve <b>${eq}</b> for θ ∈ [0°; 360°]. Hint: let s = ${f} θ and factorise.`,
+    steps: [{ label: `Root from the factor (2s ${r1 > 0 ? '−' : '+'} 1): ${f} θ =`, ans: r1, show: r1 > 0 ? '½' : '−½', errs: [{ v: -r1, m: 'Check the sign of the factor.' }], hint: 'Factorise: 2s² + bs + c = (2s ± 1)(s ± …).' },
+      { label: `The other root: ${f} θ =`, ans: r2v, errs: [{ v: -r2v, m: 'Check the sign of the factor.' }], hint: 'Expand your factors to check.' },
+      { kind: 'choice', label: `Is ${f} θ = ${neg(r2v)} possible?`, opts: [{ t: valid ? 'yes' : 'no: reject it, because −1 ≤ ' + f + ' θ ≤ 1', ok: true, m: valid ? 'Yes: it gives an angle.' : 'Correct: write "no solution" for this factor.' }, { t: valid ? 'no: reject it' : 'yes', m: valid ? `${neg(r2v)} lies between −1 and 1.` : `${f} never leaves [−1; 1].` }] },
+      { label: 'How many solutions in [0°; 360°]?', ans: all.length, tol: 0.1, errs: [], hint: 'Solve each valid factor in one turn, then count. Closed interval: 0° and 360° count.' },
+      { label: 'The largest solution: θ =', ans: all[all.length - 1], tol: 0.011, show: s2(all[all.length - 1]) + '°', errs: [], hint: 'List every solution in order.' }] };
+} });
+mount({ id: 'm8', v: 'V 3', title: 'From the general solution to an interval', gen() {
+  const f = pick(['sin', 'cos', 'tan']), [c, ct] = pickC(f), [lo, hi] = pick([[-360, 360], [-180, 180], [0, 720], [-90, 270]]), L = solveIn(f, c, lo, hi);
+  if (f === 'tan') { L.length = 0; for (let k = -6; k <= 6; k++) { const x = r2(PV.tan(c) + 180 * k); if (x >= lo && x <= hi) L.push(x); } }
+  return { q: `The general solution of <b>${tn(f)} = ${ct}</b> is ${genSol(f, c)}. Find the solutions in <b>[${neg(lo)}°; ${hi}°]</b>: try k = 0, ±1, ±2, and list the values that fit.`,
+    steps: [{ label: 'How many solutions lie in the interval?', ans: L.length, tol: 0.1, errs: [], hint: 'Write each k you tried and the value it gives. Keep only those inside the interval.' },
+      { label: 'The smallest: θ =', ans: L[0], tol: 0.011, show: s2(L[0]) + '°', errs: [], hint: 'Negative k gives the negative angles.' },
+      { label: 'The largest: θ =', ans: L[L.length - 1], tol: 0.011, show: s2(L[L.length - 1]) + '°', errs: [], hint: 'Positive k gives the larger angles.' }] };
+} });
+// ---------- explorer ----------
+function explorer() {
+  const f = $('#ef').value, c = +$('#ec').value; $('#vc').textContent = c;
+  const X = a => 340 + a * 0.9, Y = v => 140 - v * 70, L = [];
+  let path = '', pen = false; for (let a = -360; a <= 360; a += 1) { const v = f === 'sin' ? Math.sin(a * D) : f === 'cos' ? Math.cos(a * D) : Math.tan(a * D);
+    if (f === 'tan' && Math.abs(v) > 1.9) { pen = false; continue; } path += `${pen ? 'L' : 'M'}${X(a).toFixed(1)},${Y(v).toFixed(1)} `; pen = true; }
+  let sols = f === 'tan' ? [] : solveIn(f, c, -360, 360); if (f === 'tan') for (let k = -3; k <= 3; k++) { const x = r2(PV.tan(c) + 180 * k); if (x >= -360 && x <= 360) sols.push(x); }
+  const grid = [-360, -270, -180, -90, 0, 90, 180, 270, 360].map(a => `<line x1="${X(a)}" y1="20" x2="${X(a)}" y2="260" stroke="#e3e7ee"/><text x="${X(a)}" y="275" font-size="11" text-anchor="middle" fill="#5b667a" font-family="Inter">${a}°</text>`).join('');
+  $('#eg').innerHTML = `${grid}<line x1="${X(-360)}" y1="140" x2="${X(360)}" y2="140" stroke="#5b667a"/><path d="${path}" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+    <line x1="${X(-360)}" y1="${Y(c)}" x2="${X(360)}" y2="${Y(c)}" stroke="#c0392b" stroke-dasharray="6 5"/>${sols.map(a => `<circle cx="${X(a)}" cy="${Y(c)}" r="5" fill="#c0392b"/>`).join('')}`;
+  const ok = f === 'tan' || Math.abs(c) <= 1;
+  $('#eout').innerHTML = ok ? `${f} θ = ${c}: <b>${sols.length}</b> solutions in [−360°; 360°]. Reference angle ${s2(REF(f, c))}°. General solution: ${genSol(f, c)}.<br>In [0°; 360°]: ${solveIn(f, c, 0, 360).length ? solveIn(f, c, 0, 360).map(s => s2(s) + '°').join(', ') : '—'}${f === 'tan' ? ' (and 360° more each turn)' : ''}.`
+    : `${f} θ = ${c}: <b>no solution</b>. ${f} never leaves [−1; 1], so the line y = ${c} never meets the graph. In an answer, write "no solution" for this factor.`;
+  if (f === 'tan') $('#eout').innerHTML = `tan θ = ${c}: <b>${sols.length}</b> solutions in [−360°; 360°], 180° apart. Reference angle ${s2(REF(f, c))}°. General solution: ${genSol(f, c)}.`;
+}
+$('#ef').onchange = explorer; $('#ec').oninput = explorer; explorer();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 1 Week 8: trigonometric equations, general solutions and solutions in an interval.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me follow the method: (1) make it basic (ratio = number) by rearranging, treating a compound angle as one unknown, or using an identity; (2) reference angle from the positive value; (3) CAST for the quadrants; (4) add the period: k·360° for sin and cos, k·180° for tan, always with k ∈ Z; (5) for an interval, list the k values I tried. Make me reject impossible values such as cos θ = −2 in writing. For a compound angle, make me add k·360° to the bracket BEFORE I move the constant and divide.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. sin θ = ½, θ ∈ [0°; 360°]: 30° and 150°. General: θ = 30° + k·360° or 150° + k·360°, k ∈ Z.
+2. cos θ = −½: 120° and 240° in [0°; 360°]; θ = ±120° + k·360°, k ∈ Z.
+3. sin θ = 2cos θ → tan θ = 2 → θ = 63.43° + k·180°, k ∈ Z.
+4. 2sin²θ − sin θ − 1 = 0 → (2sin θ + 1)(sin θ − 1) = 0 → in [0°; 360°]: 90°, 210°, 330°.
+5. sin²x − 3cos²x = 0 (EC Nov 2024) → tan²x = 3 → x = 60° + k·180° or x = −60° + k·180°, k ∈ Z.
+6. 1 − cos θ = 2sin²θ (GP Nov 2023) → (2cos θ + 1)(cos θ − 1) = 0 → θ = k·360°, 120° + k·360°, 240° + k·360°, k ∈ Z.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery (W06 reduction tools) ----------
+const norm = a => ((a % 360) + 360) % 360;
+const quad = a => { const n = norm(a); return n % 90 === 0 ? 0 : Math.floor(n / 90) + 1; };
+const refA = a => { const n = norm(a), q = quad(a); return q === 1 ? n : q === 2 ? 180 - n : q === 3 ? n - 180 : 360 - n; };
+const SGN = { sin: [1, 1, -1, -1], cos: [1, -1, -1, 1], tan: [1, -1, 1, -1] };
+const EXV = { sin: { 30: 0.5, 45: Math.SQRT1_2, 60: Math.sqrt(3) / 2 }, cos: { 30: Math.sqrt(3) / 2, 45: Math.SQRT1_2, 60: 0.5 }, tan: { 30: 1 / Math.sqrt(3), 45: 1, 60: Math.sqrt(3) } };
+const exactVal = (f, a) => SGN[f][quad(a) - 1] * EXV[f][refA(a)];
+const deg = a => a < 0 ? `(−${-a}°)` : ` ${a}°`;
+const MQ = [
+  () => { const [c, ct] = pick(CV.slice(0, 6)), f = pick(['sin', 'cos']); const s = inTurn(f, c); return { t: `W08 · Solve ${f} θ = ${ct} for θ ∈ [0°; 360°]. Enter the LARGER solution, in degrees.`, ans: s[1], show: s2(s[1]) + '°', tol: 0.011 }; },
+  () => { const a = pick([2, 3, -2, 0.5]); return { t: `W08 · sin θ = ${s2(a)} cos θ. The general solution is θ = x + k·180°, k ∈ ℤ, with x the calculator value. Enter x to two decimals.`, ans: r2(PV.tan(a)), show: s2(PV.tan(a)) + '°', tol: 0.011 }; },
+  () => { const r = pick([0.5, -0.5]), f = pick(['sin', 'cos']); const n = solveIn(f, r, 0, 360).length + solveIn(f, 1, 0, 360).length; return { t: `W08 · (2${f} θ ${r > 0 ? '−' : '+'} 1)(${f} θ − 1) = 0. How many solutions are there in [0°; 360°]?`, ans: n, tol: 0.1 }; },
+  () => { const t = pick([10, 20, 25, 35, 40, 55, 70]); return { t: `W07 · sin ${90 - t}° = cos x°, with x acute. Enter x.`, ans: t }; },
+  () => { const [f, a] = pick([['sin', 150], ['cos', 240], ['cos', 120], ['sin', 330], ['sin', -30], ['cos', -60], ['cos', 300], ['sin', 210]]); const v = Math.round(exactVal(f, a) * 2) / 2; return { t: `W06 · Without a calculator: ${f}${deg(a)} =`, ans: v, show: v === 0.5 ? '½' : v === -0.5 ? '−½' : neg(v) }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat-w08') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" placeholder="number or fraction"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseNum(d.querySelector('.num').value), fb = d.querySelector('.fb');
+      const ok = !isNaN(x) && (Q.tol ? Math.abs(x - Q.ans) <= Q.tol : near(x, Q.ans)); if (ok) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${Q.show || neg(Q.ans)}. Practise the matching item above.`); });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 8 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-mat-w08', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near, MQ, inTurn, solveIn, PV };
+</script>
+</body>
+</html>
