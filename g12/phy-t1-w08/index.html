@@ -400,7 +400,7 @@ const B2 = [
 mount({ id: 'd3', v: 'V2', title: 'Chain length, branching and vapour pressure', gen: () => ({ q: 'Three questions. New numbers gives a new set.', custom: mcqItem(B2, 3) }) });
 
 const INV = [
-  { set: 'the boiling points of methane, ethane, propane, butane, pentane, hexane, heptane and octane', i: 'chain length (number of C atoms or molar mass)', d: 'boiling point', c: 'the type of compound: all are alkanes (same homologous series)', con: 'As the chain length increases, the boiling point increases.' },
+  { set: 'the boiling points of methane, ethane, propane, butane, pentane, hexane, heptane and octane', i: 'chain length (number of C atoms)', d: 'boiling point', c: 'the type of compound: all are alkanes (same homologous series)', con: 'As the chain length increases, the boiling point increases.' },
   { set: 'the boiling points of pentane, 2-methylbutane and 2,2-dimethylpropane', i: 'branching (the shape of the chain)', d: 'boiling point', c: 'the molecular formula (C₅H₁₂, so the same molar mass)', con: 'The more branched the chain, the lower the boiling point.' },
   { set: 'the boiling points of ethanol and dimethyl ether', i: 'the type of functional group (type of intermolecular force)', d: 'boiling point', c: 'the molar mass (46 g·mol⁻¹ for both)', con: 'The compound with hydrogen bonds between its molecules (ethanol) has the higher boiling point.' }];
 mount({ id: 'd4', v: 'V2', title: 'Investigation: variables and conclusion', gen: () => { const I = pick(INV), others = INV.filter(x => x !== I);
