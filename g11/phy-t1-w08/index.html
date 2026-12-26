@@ -229,7 +229,7 @@ function mount(def) {
 
 function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
   set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
-    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${d.__nm || (d.__nm = Math.random().toString(36).slice(2))}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
     d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
     c.appendChild(d); });
   return c; }

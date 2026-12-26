@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 10 practice: E = kQ/r² and the net field</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 1 Week 10 practice page: the field of a point charge E = kQ/r², the net electric field of charges in a straight line, the point where the field is zero, and F = qE. Step-checked practice with units and directions, a field bench simulator (charges on a ruler, the field of each charge at P, zoom, full screen), a hints-only tutor card, a home lab and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}@media (max-width:700px){.bench:not(.max) .stage{aspect-ratio:4/3}}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 10</div>
+  <h1>E = kQ/r² and the net field in a line</h1>
+  <p>Watched a video? Now do the work. Every step is checked: the number, the unit and the direction. Each charge's field first, with its own direction; then add with a sign convention. Magnitudes only go into the formula.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#explorer">Field bench</a><a href="#tutor">Tutor card</a><a href="#home">Home lab</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · The field of a point charge: E = kQ/r²</li>
+<li><b>Video 2</b> · The net field in a line</li>
+<li><b>Video 3</b> · Where the field is zero, and F = qE</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> convert µC, nC, cm and mm on their own line. Put <b>magnitudes only</b> into E = kQ/r² (no minus signs) and square r. The field points <b>away from +</b> and <b>towards −</b>, as for a positive test charge at P. For the net field, choose a positive direction, give each field its sign, then add. Charges in a line: never Pythagoras. The unit of E is N·C⁻¹.<br><b>Typing powers of ten:</b> 2.4e-3, 2.4x10^-3 and 2.4 × 10⁻³ are all accepted.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · The field of a point charge: E = kQ/r²</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · The net field in a line</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · Where the field is zero, and F = qE</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="explorer">
+<h2>Field bench</h2>
+<p class="sub">Put up to three charges on the ruler and drag the green probe P along it. Each charge's own field at P is drawn as its own arrow (E₁, E₂, E₃); the readout does the kQ/r² for each and adds them with right (east) positive. Predict first: which field wins at P? Where is E = 0? Then check. New here? Press <b>▶ Guided tour</b>. Pinch, Ctrl + scroll, or + / − to zoom; drag empty space to pan. Open the bench to play full screen.</p>
+<div class="bench" id="bench">
+ <div class="bhead"><b>Field bench <small>· Week 10</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
+ <div class="tools" id="bTools">
+  <div class="grp seg" id="bMode"><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" id="bGuide"><button id="gBack" aria-label="Step back">⏮</button><button id="gPlay" aria-label="Play">▶</button><button id="gFwd" aria-label="Step forward">⏭</button><span id="gStep"></span></div>
+  <div class="grp fp"><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="one">One charge</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="trap">P between: the distance trap</option><option value="out">P outside the pair</option><option value="three">Three in a line</option><option value="empty">Empty ruler</option></select></div>
+  <div class="grp fp" aria-label="Tray: drag onto the ruler, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button></div>
+  <div class="grp seg fp" id="bSize"><span class="lbl">Size</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="8">8</button><span class="lbl" style="margin-left:2px">nC</span></div>
+  <div class="grp fp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg on" id="bParts" aria-pressed="true">E₁ E₂ E₃</button></div>
+  <div class="grp fp"><button class="sm" id="bFlip">At P: +1 nC</button><button class="sm" id="bZero">Find E = 0</button><button class="sm" id="bClear">Clear</button></div>
+  <div class="grp fp"><button class="tg" id="b2D" aria-pressed="false" title="Extension: Grade 12 places charges off the line">2D (Extension)</button></div>
+ </div>
+ <div class="gcap" id="bCap" aria-live="polite"></div>
+ <div class="stage" id="bStage" tabindex="0" aria-label="Bench. Arrow keys pan, + and − zoom.">
+  <canvas id="bCv" role="img" aria-label="Field bench: charges on a ruler, field lines, the probe P and the field of each charge at P"></canvas>
+  <div class="vbtn"><button id="bZin" aria-label="Zoom in">+</button><button id="bZout" aria-label="Zoom out">−</button><button id="bZ0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" id="bMax" aria-label="Open the bench full screen">⤢ Open bench</button></div>
+  <div class="scale"><i id="bBar"></i><span id="bScale"></span></div>
+  <div class="bin" id="bBin" title="Drag here to remove"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b667a" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div>
+ </div>
+ <div class="read" id="bOut" aria-live="polite"></div>
+ <details class="try" id="bTry"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>The distance trap.</b> +3 nC and +1 nC are 40 cm apart; P is 10 cm from the +3 nC. Work out E at P on paper first (careful: how far is P from the +1 nC?). Then drag the probe onto P and compare. <button class="small" data-ch="0">Set up</button> <span class="ok" id="bC0"></span></li>
+   <li><b>Find the zero by hand.</b> +4 nC and +1 nC, 30 cm apart. Predict where E = 0, then drag the probe there (no Find button!). Closer to which charge? <button class="small" data-ch="1">Set up</button> <span class="ok" id="bC1"></span></li>
+   <li><b>Unlike charges: where is E = 0?</b> +4 nC and −1 nC, 10 cm apart. Many learners look between them. Drag the probe until E = 0. <button class="small" data-ch="2">Set up</button> <span class="ok" id="bC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a question, tell the tutor (or a classmate) in one sentence <i>why</i> the two fields add or subtract at P. If you can't, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: the inverse square with a torch</h3>
+<p>E = kQ/r² is an inverse-square law, like light spreading from a small bulb. You need a phone torch (or a small torch), a sheet of squared paper (or paper with a 2 cm × 2 cm square drawn on it), a ruler and a dark room.</p>
+<div class="warn"><b>Safety:</b> do not look into the torch.</div>
+<ol>
+<li>Cut a 2 cm × 2 cm hole in a piece of card. Hold the card 10 cm from the torch and the paper 10 cm behind the card (20 cm from the torch). Count how many squares the light patch covers.</li>
+<li>Move the paper to 30 cm, then 40 cm from the torch (keep the card at 10 cm). Count the squares each time.</li>
+<li>Make a table: distance r, area lit, and (area lit) ÷ r².</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>When r doubles from 20 cm to 40 cm, by what factor does the lit area change? What happens to the brightness of each square?</li>
+<li>Explain why the field of a point charge also falls as 1/r². Use the idea of field lines spreading out.</li>
+<li>The field 20 cm from a charge is 9.0 × 10² N·C⁻¹. Calculate the field at 40 cm and at 60 cm without using k.</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 8 and 9. Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li>The field bench on this page: up to three charges on a ruler, the field of each charge at P drawn separately, the net field and the force on +1 nC, −1 nC or an electron; a Find E = 0 button; a 2D switch for the Grade 12 extension. Opens full screen on a phone.</li>
+<li>Go further: <a href="https://phet.colorado.edu/en/simulations/charges-and-fields" target="_blank" rel="noopener">Charges and Fields</a>. Place charges, drop E-field sensors anywhere (they read V/m, the same as N·C⁻¹). <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+</ul>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>The lit area becomes four times bigger (2² = 4), so each square gets a quarter of the light.</li>
+<li>The same number of field lines leave the charge and spread over a sphere of area 4πr². Double r: four times the area, so a quarter as many lines through each square metre, and E is a quarter.</li>
+<li>At 40 cm (2 × r): 9.0 × 10² ÷ 4 = 2.25 × 10² N·C⁻¹. At 60 cm (3 × r): 9.0 × 10² ÷ 9 = 1.00 × 10² N·C⁻¹.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 26-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+
+
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    if (P.steps) P.steps.forEach(s => { s.errs = (s.errs || []).filter(e => !(s.tol ? Math.abs(e.v - s.ans) <= s.tol : near(e.v, s.ans))); });
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${d.__nm || (d.__nm = Math.random().toString(36).slice(2))}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+// ---------- constants (NSC data sheet) ----------
+const K = 9.0e9, EQ = 1.6e-19, ME_E = 9.11e-31;
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 2) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+const sciF = x => sci(x, 2);
+const NC = 'N·C⁻¹';
+DIRS.length = 0; ['', 'east', 'west', 'north', 'south'].forEach(d => DIRS.push(d));
+UNITS.length = 0; ['', 'N', 'C', NC, 'm·s⁻²', 'µC', 'no unit'].forEach(u => UNITS.push(u));
+const OPP = { east: 'west', west: 'east', north: 'south', south: 'north' };
+const PFX = [['µC', 1e-6], ['nC', 1e-9]];
+
+UNITS.length = 0; ['', 'N', 'C', NC, 'm', 'm·s⁻²', 'no unit'].forEach(u => UNITS.push(u));
+DIRS.length = 0; ['', 'east', 'west'].forEach(d => DIRS.push(d));
+const kQr = (q, r) => K * Math.abs(q) / (r * r);
+const qTxt = (v, pu) => `${v > 0 ? '+' : '−'}${Math.abs(v)} ${pu}`;
+// field of a charge at P along a line: charge at xc, P at xp (m); returns signed E (east +)
+const sE = (q, xc, xp) => { const r = Math.abs(xp - xc), m = kQr(q, r), away = Math.sign(xp - xc); return q > 0 ? m * away : -m * away; };
+const dW = s => s > 0 ? 'east' : 'west';
+const why = (q, xc, xp) => `${q > 0 ? 'Away from' : 'Towards'} a ${q > 0 ? 'positive' : 'negative'} charge. The charge is ${xc < xp ? 'west' : 'east'} of P, so the field at P points ${dW(sE(q, xc, xp))}.`;
+function lineFig(ch, P, o = {}) {   // ch: [{x (m), q (text)}], P: x (m); draws a ruler figure
+  const xs = ch.map(c => c.x).concat([P]), lo = Math.min(...xs), hi = Math.max(...xs), W = 480, H = 130, X = v => 40 + (v - lo) / ((hi - lo) || 1) * (W - 80);
+  let s = `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/><line x1="16" y1="70" x2="${W - 16}" y2="70" stroke="#13203a" stroke-width="1.5"/>`;
+  const pts = ch.map(c => c.x).concat([P]).sort((a, b) => a - b);
+  for (let i = 0; i < pts.length - 1; i++) { const a = X(pts[i]), b = X(pts[i + 1]); const d = Math.round((pts[i + 1] - pts[i]) * 1000) / 10;
+    if (o.hide && o.hide(pts[i], pts[i + 1])) continue;
+    s += `<line x1="${a}" y1="102" x2="${b}" y2="102" stroke="#5b667a"/><line x1="${a}" y1="96" x2="${a}" y2="108" stroke="#5b667a"/><line x1="${b}" y1="96" x2="${b}" y2="108" stroke="#5b667a"/><text x="${(a + b) / 2}" y="122" text-anchor="middle" font-size="14" fill="#13203a" font-family="Inter,system-ui,sans-serif">${d} cm</text>`; }
+  ch.forEach((c, i) => { const pos = !c.q.startsWith('−'); s += `<circle cx="${X(c.x)}" cy="70" r="14" fill="${pos ? '#c0392b' : '#1f6fb2'}"/><text x="${X(c.x)}" y="76" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" font-family="Inter,system-ui,sans-serif">${pos ? '+' : '−'}</text><text x="${X(c.x)}" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#13203a" font-family="Inter,system-ui,sans-serif">${c.n || 'Q' + (i + 1)} = ${c.q}</text>`; });
+  s += `<circle cx="${X(P)}" cy="70" r="5" fill="#7a4cc4"/><text x="${X(P)}" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#7a4cc4" font-family="Inter,system-ui,sans-serif">P</text>`;
+  return s + `<text x="${W - 16}" y="20" text-anchor="end" font-size="12" fill="#5b667a" font-family="Inter,system-ui,sans-serif">east →</text></svg>`;
+}
+const stepE = (lab, q, xc, xp, extraErr = []) => ({ label: lab, ans: Math.abs(sE(q, xc, xp)), unit: NC, fmt: sciF, dir: dW(sE(q, xc, xp)),
+  errs: [{ v: -Math.abs(sE(q, xc, xp)), m: 'Magnitudes only: no minus sign in E = kQ/r². The sign of the charge gives the direction, not a negative E.' }, { v: K * Math.abs(q) / Math.abs(xp - xc), m: 'Square the distance: E = kQ/r².' }, ...extraErr],
+  hint: `E = kQ/r² with r = ${f2(Math.abs(xp - xc))} m. ${why(q, xc, xp)}` });
+const stepNet = (vals) => { const n = vals.reduce((a, b) => a + b, 0), mags = vals.map(Math.abs);
+  return { label: 'E_net (east positive) =', ans: Math.abs(n), unit: NC, fmt: sciF, dir: dW(n),
+    errs: [{ v: mags.reduce((a, b) => a + b, 0), m: 'You added the sizes. Give each field its sign first (east +, west −), then add.' }, { v: Math.hypot(...mags), m: 'Charges in a line: the fields are along the same line, so add with signs. Pythagoras is only for fields at right angles.' }, { v: Math.abs(mags[0] - (mags[1] || 0)), m: 'Check the direction of each field again before you subtract.' }].filter(e => !near(e.v, Math.abs(n))),
+    hint: 'Write each field with its sign: east +, west −. Add them. The sign of the answer gives the direction.' }; };
+
+// ---------- Video 1 ----------
+mount({ id: 'd1', v: 'V 1', title: 'The field of a point charge', gen() {
+  const [pu, pf] = pick(PFX), qv = rnd(1, 9) * pick([1, -1]), rcm = rnd(4, 40), side = pick([1, -1]), q = qv * pf, r = rcm / 100;
+  return { fig: lineFig([{ x: 0, q: qTxt(qv, pu), n: 'Q' }], side * r), q: `Point P is <b>${rcm} cm ${side > 0 ? 'east' : 'west'}</b> of a point charge Q = <b>${qTxt(qv, pu)}</b>. Calculate the electric field at P.`,
+    steps: [{ label: 'Q in coulombs (magnitude) =', ans: Math.abs(q), unit: 'C', fmt: sciF, errs: [{ v: -Math.abs(q), m: 'Magnitudes only: drop the sign here. The sign decides the direction later.' }, { v: Math.abs(qv), m: `Convert: 1 ${pu} = ${sci(pf)} C.` }], hint: `${pu === 'µC' ? 'micro' : 'nano'} means ${sci(pf)}.` },
+      { label: 'r in metres =', ans: r, unit: 'm', fmt: f2, errs: [{ v: rcm, m: 'Convert: 1 cm = 0.01 m.' }], hint: 'Divide centimetres by 100.' },
+      stepE('E = kQ/r² =', q, 0, side * r, [{ v: K * Math.abs(q) / (rcm * rcm), m: 'r must be in metres before you square it.' }])] };
+} });
+mount({ id: 'd2', v: 'V 1', title: 'Inverse square: change r, predict E', gen() {
+  const E0 = rnd(2, 9) * 10 ** rnd(2, 6), r0 = pick([10, 20, 30]), n = pick([2, 3, 4, 0.5]), r1 = r0 * n;
+  return { q: `The electric field ${r0} cm from a point charge is <b>${sci(E0)} N·C⁻¹</b>. Without using k, calculate the field <b>${r1} cm</b> from the same charge.`,
+    steps: [{ label: 'E at the new distance =', ans: E0 / (n * n), unit: NC, fmt: sciF, errs: [{ v: E0 / n, m: 'E ∝ 1/r²: the distance factor is squared.' }, { v: E0 * n * n, m: `Further away means weaker. r × ${n} gives E ÷ ${n * n}.` }, { v: E0 * n, m: 'E ∝ 1/r², so E falls as r grows, by the square of the factor.' }], hint: `r is multiplied by ${n}. E = kQ/r², so E is divided by ${n}² = ${n * n}.` }] };
+} });
+mount({ id: 'd3', v: 'V 1', title: 'Work backwards: r or Q from E', gen() {
+  if (Math.random() < 0.5) { const qv = rnd(1, 9), q = qv * 1e-7, r = rnd(3, 12) / 100, E = kQr(q, r);
+    return { q: `A charge of <b>+${qv} × 10⁻⁷ C</b> sets up an electric field of <b>${sci(E)} N·C⁻¹</b> at point P. Calculate the distance from the charge to P. <small>(NSC Nov 2025 Q7.3 asks this.)</small>`,
+      steps: [{ label: 'r = √(kQ/E) =', ans: r, unit: 'm', fmt: f2, errs: [{ v: r * r, m: 'That is r². Take the square root.' }, { v: Math.sqrt(E / (K * q)), m: 'Upside down: r² = kQ ÷ E.' }], hint: 'Rearrange E = kQ/r² for r² first: r² = kQ ÷ E. Then take the square root.' }] }; }
+  const E = rnd(2, 9) * 10 ** rnd(5, 7), rcm = rnd(5, 150) , r = rcm / 100, Q = E * r * r / K, tow = pick([true, false]);
+  return { q: `The electric field at P, <b>${rcm} cm</b> from the centre of a small charged sphere, is <b>${sci(E)} N·C⁻¹ ${tow ? 'towards' : 'away from'}</b> the sphere. Calculate the magnitude of the charge, then say its sign. <small>(GP Nov 2023 Q7.3 asks this.)</small>`,
+    steps: [{ label: 'Q = Er²/k (magnitude) =', ans: Q, unit: 'C', fmt: sciF, errs: [{ v: E / K, m: 'Rearrange fully: Q = E × r² ÷ k. Do not forget r².' }, { v: E * r / K, m: 'r is squared in E = kQ/r².' }, { v: E * rcm * rcm / K, m: 'Convert cm to m first.' }], hint: `Q = E r² ÷ k, with r = ${f2(r)} m. The field points ${tow ? 'towards' : 'away from'} the sphere, so the sphere is ${tow ? 'negative' : 'positive'}.` }] };
+} });
+const MCQ1 = [
+  { q: 'Q = −3 µC. A learner writes E = (9 × 10⁹)(−3 × 10⁻⁶)/(0.1)². What is wrong?', a: ['The sign must not be substituted: magnitudes only, then the direction in words (towards the negative charge).', 'Nothing: the minus sign shows the direction.', 'k should be 9 × 10⁻⁹.'], c: 0, m: 'Named in all three EC chief-marker reports (NSC 2023, 2024, 2025): "substitute only absolute values" into E = kQ/r².', w: 'Read CAPS: "do not substitute the sign of the charge".' },
+  { q: 'E = kQ/r = (9 × 10⁹)(2 × 10⁻⁶)/(0.20). How many marks for the substitution?', a: ['None for that line: the formula needs r², so the substitution mark is lost', 'Full marks', 'Full marks if the unit is right'], c: 0, m: '"Some omitted the square of the distance" (EC report on NSC Nov 2024). The wrong formula costs the formula and substitution marks.', w: 'Look at the formula on the data sheet.' },
+  { q: 'P is 5 cm from the surface of a charged sphere of radius 3 cm. Which r goes into E = kQ/r²?', a: ['0.08 m: measured from the centre', '0.05 m: measured from the surface', '0.03 m: the radius'], c: 0, m: 'A charged sphere acts like a point charge at its centre.', w: 'Where does the sphere act as if all its charge were?' },
+  { q: 'Which formula gives the field of a point charge?', a: ['E = kQ/r²', 'E = kQ₁Q₂/r²', 'E = kQ/r'], c: 0, m: 'kQ₁Q₂/r² is Coulomb\'s force. Writing it for E is a named error (EC reports on NSC 2023 and 2025).', w: 'A field belongs to ONE charge.' },
+  { q: 'Double the distance from a point charge. The field becomes…', a: ['a quarter as strong', 'half as strong', 'twice as strong'], c: 0, m: 'E ∝ 1/r²: (½)² = ¼.', w: 'Square the factor.' }];
+mount({ id: 'd4', v: 'V 1', title: 'Spot the error', gen() { return { q: 'Choose the best answer. Say why the others are wrong before you click.', custom: mcqItem(MCQ1, 4) }; } });
+
+// ---------- Video 2 ----------
+function twoCharge(outside) {
+  const [pu, pf] = pick(PFX), q1v = rnd(1, 9) * pick([1, -1]), q2v = rnd(1, 9) * pick([1, -1]), D = rnd(10, 40), a = outside ? rnd(5, 20) : rnd(3, D - 3);
+  const x1 = 0, x2 = D / 100, xp = outside ? (D + a) / 100 : a / 100, q1 = q1v * pf, q2 = q2v * pf, e1 = sE(q1, x1, xp), e2 = sE(q2, x2, xp);
+  return { fig: lineFig([{ x: x1, q: qTxt(q1v, pu) }, { x: x2, q: qTxt(q2v, pu) }], xp, { hide: (p, q) => !outside && false }),
+    q: `Q₁ = <b>${qTxt(q1v, pu)}</b> and Q₂ = <b>${qTxt(q2v, pu)}</b> are <b>${D} cm</b> apart, Q₂ east of Q₁. Point P is ${outside ? `<b>${a} cm east of Q₂</b> (outside the pair)` : `between them, <b>${a} cm from Q₁</b>`}. Calculate the net electric field at P.`,
+    steps: [stepE('E₁ (from Q₁) =', q1, x1, xp), stepE('E₂ (from Q₂) =', q2, x2, xp, outside ? [{ v: kQr(q2, (D + a) / 100), m: 'r for Q₂ is the distance from Q₂ to P, not from Q₁.' }] : [{ v: kQr(q2, D / 100), m: 'The distance trap: r is from Q₂ to P, not the whole separation.' }, { v: kQr(q2, a / 100), m: 'That is the distance from Q₁. P is ' + (D - a) + ' cm from Q₂.' }]), stepNet([e1, e2])] };
+}
+mount({ id: 'd5', v: 'V 2', title: 'Two charges, P between them', gen() { return twoCharge(false); } });
+mount({ id: 'd6', v: 'V 2', title: 'Two charges, P outside the pair', gen() { return twoCharge(true); } });
+mount({ id: 'd7', v: 'V 2', title: 'Three charges in a line', gen() {
+  const pu = 'nC', pf = 1e-9, v = [0, 1, 2].map(() => rnd(1, 9) * pick([1, -1])), xs = [0, rnd(10, 20), rnd(30, 40)], xpc = pick([rnd(xs[0] + 3, xs[1] - 3), rnd(xs[1] + 3, xs[2] - 3)]), xp = xpc / 100;
+  const ch = v.map((q, i) => ({ x: xs[i] / 100, q: qTxt(q, pu) })), es = v.map((q, i) => sE(q * pf, xs[i] / 100, xp));
+  return { fig: lineFig(ch, xp), q: `Three point charges lie on a straight line (diagram). Calculate the net electric field at P. <small>(The ATP limit: up to three charges in a line.)</small>`,
+    steps: [0, 1, 2].map(i => stepE(`E${'₁₂₃'[i]} (from Q${'₁₂₃'[i]}) =`, v[i] * pf, xs[i] / 100, xp)).concat([stepNet(es)]) };
+} });
+mount({ id: 'd8', v: 'V 2', title: 'Exam level: the unknown charge', gen() {
+  const qa = rnd(5, 20), a = rnd(2, 4), b = rnd(6, 10), qb = rnd(10, 60), EA = kQr(qa * 1e-9, a / 100), EB = kQr(qb * 1e-9, b / 100), En = EA + EB;
+  return { fig: lineFig([{ x: 0, q: `−${qa} nC`, n: 'A' }, { x: (a + b) / 100, q: '?', n: 'B' }], a / 100),
+    q: `Sphere A carries <b>−${qa} nC</b>. Sphere B, <b>${a + b} cm</b> east of A, has an unknown <b>positive</b> charge. At P, ${a} cm from A and between the spheres, the net field is <b>${sci(En)} N·C⁻¹ west</b>. Calculate the charge on B. <small>(EC Nov 2024 Q7.3, 8 marks, asks this.)</small>`,
+    steps: [{ label: 'E_A at P =', ans: EA, unit: NC, fmt: sciF, dir: 'west', errs: [{ v: -EA, m: 'Magnitudes only.' }], hint: 'A is negative and west of P: the field points towards A, so west.' },
+      { label: 'E_B = E_net − E_A =', ans: EB, unit: NC, fmt: sciF, dir: 'west', errs: [{ v: En + EA, m: 'Both fields point west, so E_net = E_A + E_B. Rearrange: E_B = E_net − E_A.' }], hint: 'B is positive and east of P: its field points away from B, so west. Both west: they add.' },
+      { label: 'Q_B = E_B r² / k =', ans: qb * 1e-9, unit: 'C', fmt: sciF, errs: [{ v: EB * b / K / 100, m: 'Square r, in metres.' }], hint: `r = ${f2(b / 100)} m from B to P.` }] };
+} });
+const MCQ2 = [
+  { q: 'Two charges on a line give fields of 3 × 10⁵ N·C⁻¹ east and 4 × 10⁵ N·C⁻¹ west at P. E_net is…', a: ['1 × 10⁵ N·C⁻¹ west', '5 × 10⁵ N·C⁻¹ (Pythagoras)', '7 × 10⁵ N·C⁻¹ east'], c: 0, m: 'East +: (+3 − 4) × 10⁵ = −1 × 10⁵, so 1 × 10⁵ west. Pythagoras on a line is a named error (EC reports on NSC 2023 and 2024).', w: 'Same line: signs, not Pythagoras.' },
+  { q: 'Q₁ and Q₂ are 0.40 m apart. P is 0.10 m from Q₁, between them. Which r goes into E₂?', a: ['0.30 m', '0.40 m', '0.10 m'], c: 0, m: '"Many candidates are using 3r instead of r" (EC report on NSC Nov 2023). r is from the charge to P.', w: 'Measure from Q₂ to P.' },
+  { q: 'Before adding two fields at P you must first…', a: ['give each field its direction (as for a positive test charge at P) and choose a positive direction', 'add the charges', 'add the distances'], c: 0, m: 'CAPS guidelines: choose a positive direction, then add or subtract each contribution.', w: 'What makes a field a vector?' }];
+mount({ id: 'd9', v: 'V 2', title: 'Adding fields: what the marker checks', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ2, 3) }; } });
+
+// ---------- Video 3 ----------
+mount({ id: 'd10', v: 'V 3', title: 'Where E = 0 between like charges', gen() {
+  const [pu, pf] = pick(PFX), s = pick([1, -1]), q1 = rnd(1, 9), q2 = rnd(1, 9), D = rnd(10, 40), x = D / 100 * Math.sqrt(q1) / (Math.sqrt(q1) + Math.sqrt(q2)), el = Math.random() < 0.4;
+  return { fig: lineFig([{ x: 0, q: qTxt(s * q1, pu) }, { x: D / 100, q: qTxt(s * q2, pu) }], x),
+    q: el ? `Charges of <b>${qTxt(s * q1, pu)}</b> and <b>${qTxt(s * q2, pu)}</b> are <b>${D} cm</b> apart. An electron placed at P, between them on the line, has <b>zero acceleration</b>. How far is P from the ${qTxt(s * q1, pu)} charge? <small>(EC Nov 2019 Q8.5 asks this.)</small>` : `Charges of <b>${qTxt(s * q1, pu)}</b> and <b>${qTxt(s * q2, pu)}</b> are <b>${D} cm</b> apart. Find the point P between them where the net electric field is zero: its distance from the ${qTxt(s * q1, pu)} charge. <small>(GP Jun 2024 Q5.2 asks this.)</small>`,
+    steps: [{ label: 'distance from Q₁ =', ans: x, unit: 'm', fmt: x => (Math.round(x * 1000) / 1000).toFixed(3), tol: 0.0015, errs: [{ v: D / 200, m: 'Midway only if the charges are equal. The zero point is closer to the smaller charge.' }, { v: D / 100 * q1 / (q1 + q2), m: 'Close, but E ∝ 1/r²: set kQ₁/x² = kQ₂/(d − x)² and take square roots.' }], hint: `${el ? 'Zero acceleration means zero force, so zero field. ' : ''}E₁ = E₂: kQ₁/x² = kQ₂/(${f2(D / 100)} − x)². Square-root both sides: √Q₁/x = √Q₂/(${f2(D / 100)} − x).` }] };
+} });
+mount({ id: 'd11', v: 'V 3', title: 'The force at P: F = qE', gen() {
+  const pu = 'nC', pf = 1e-9, q1v = rnd(1, 9) * pick([1, -1]), q2v = rnd(1, 9) * pick([1, -1]), D = rnd(10, 30), a = rnd(3, D - 3), xp = a / 100, e1 = sE(q1v * pf, 0, xp), e2 = sE(q2v * pf, D / 100, xp), En = e1 + e2;
+  const test = pick([['an electron', -EQ], ['a −2 nC charge', -2e-9], ['a +3 nC charge', 3e-9]]);
+  return { fig: lineFig([{ x: 0, q: qTxt(q1v, pu) }, { x: D / 100, q: qTxt(q2v, pu) }], xp), q: `Q₁ = <b>${qTxt(q1v, pu)}</b> and Q₂ = <b>${qTxt(q2v, pu)}</b> are ${D} cm apart; P is ${a} cm from Q₁, between them. Find the net field at P, then the force on <b>${test[0]}</b> placed at P.`,
+    steps: [stepNet([e1, e2]), { label: 'F = qE =', ans: Math.abs(test[1] * En), unit: 'N', fmt: sciF, dir: dW(Math.sign(test[1]) * En), errs: [{ v: Math.abs(En / test[1]), m: 'F = qE: multiply.' }], hint: test[1] < 0 ? 'A negative charge feels a force opposite to E.' : 'A positive charge feels a force in the direction of E.' }] };
+} });
+const MCQ3 = [
+  { q: '+4 µC and −1 µC on a line. Where is the net field zero?', a: ['Outside the pair, beyond the −1 µC (the smaller) charge', 'Between them, nearer the −1 µC charge', 'Nowhere'], c: 0, m: 'Between unlike charges both fields point the same way (towards −), so they can never cancel. Outside, beyond the smaller charge, the fields are opposite and can be equal.', w: 'Between + and −, which way does each field point?' },
+  { q: 'An electron at P has zero acceleration. This means at P…', a: ['the net electric field is zero', 'the electron is at rest for ever', 'the field points towards the electron'], c: 0, m: 'a = 0 → F_net = 0 (Newton II) → E = F/q = 0 (EC Nov 2019 Q8.5).', w: 'Newton\'s second law, then E = F/q.' },
+  { q: 'Two fields at P both point west. One charge is removed. The field at P…', a: ['decreases', 'increases', 'stays the same'], c: 0, m: 'The two fields added; with one gone only one remains (EC Nov 2024 Q7.4: DECREASE).', w: 'Did the two fields add or subtract?' }];
+mount({ id: 'd12', v: 'V 3', title: 'Zero fields and forces: reasoning', gen() { return { q: 'Choose the best answer.', custom: mcqItem(MCQ3, 3) }; } });
+mount({ id: 'd13', v: 'V 3', title: 'Extension (Grade 12): fields at right angles', gen() {
+  const q1 = rnd(1, 9), q2 = rnd(1, 9), a = rnd(10, 30), b = rnd(10, 30), E1 = kQr(q1 * 1e-9, a / 100), E2 = kQr(q2 * 1e-9, b / 100);
+  return { q: `<i>Not in the Grade 11 ATP; NSC Grade 12 asks it (Nov 2018 Q7.5).</i> +${q1} nC sits ${a} cm west of P and +${q2} nC sits ${b} cm south of P. The two fields at P are at right angles. Calculate the magnitude of the net field.`,
+    steps: [{ label: 'E₁ =', ans: E1, unit: NC, fmt: sciF, errs: [], hint: 'kQ/r² with r in metres.' }, { label: 'E₂ =', ans: E2, unit: NC, fmt: sciF, errs: [], hint: 'kQ/r² with r in metres.' },
+      { label: '|E_net| = √(E₁² + E₂²) =', ans: Math.hypot(E1, E2), unit: NC, fmt: sciF, errs: [{ v: E1 + E2, m: 'At right angles: Pythagoras, not plain addition.' }], hint: 'Here (and only here) Pythagoras: the fields are perpendicular.' }] };
+} });
+
+// ---------- field bench (Week 10) ----------
+// World units: millimetres; the ruler runs along y = AX, 0 to 400 mm (40 cm). Charges in nC. Physics in SI: E = kQ/r², superposed.
+const BW = 400, BH = 240, RPT = 12, AX = 120, SNAP = 5;
+const TQ = [{ n: '+1 nC', s: '+1 nC', q: 1e-9 }, { n: '−1 nC', s: '−1 nC', q: -1e-9 }, { n: 'an electron', s: 'electron', q: -1.6e-19 }];
+const B = { ch: [], test: { x: 200, y: AX, on: true }, tq: 0, lines: true, parts: true, line: true, sel: null, size: 2, view: { cx: BW / 2, cy: BH / 2 - 14, s: 1 }, P: null, chal: -1, done: [0, 0, 0] };
+const bench = $('#bench'), stage = $('#bStage'), cv = $('#bCv'), cx2 = cv.getContext('2d');
+let cw = 1, chh = 1, dpr = 1, base = 1, dirty = false;
+const rOf = c => c.R || RPT;
+const sc = () => base * B.view.s;
+const toPx = (x, y) => [(x - B.view.cx) * sc() + cw / 2, (y - B.view.cy) * sc() + chh / 2];
+const toW = (px, py) => [(px - cw / 2) / sc() + B.view.cx, (py - chh / 2) / sc() + B.view.cy];
+const FONT = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+const PCOL = ['#c27c0e', '#0f8b8d', '#7a4cc4'], SUB = '₁₂₃';
+function bResize() { const r = stage.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); base = Math.min(cw / BW, chh / BH) * 0.9; bDraw(); }
+function req() { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; bDraw(); }); } }
+const ordered = () => B.ch.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+function snapObj(o) { if (!B.line) return; o.y = AX; o.x = Math.round(o.x / SNAP) * SNAP; }
+// physics: E in N·C⁻¹ at a point (mm)
+function partE(c, x, y) { const dx = (x - c.x) / 1000, dy = (y - c.y) / 1000, r = Math.hypot(dx, dy); if (r * 1000 < rOf(c) * 0.5) return null; const s = K * c.q * 1e-9 / (r * r * r); return { ex: s * dx, ey: s * dy, E: Math.abs(s) * r, r }; }
+function bE(x, y) {
+  let ex = 0, ey = 0, tot = 0, inside = null;
+  for (const c of B.ch) { const p = partE(c, x, y); if (!p) { inside = c; continue; } ex += p.ex; ey += p.ey; tot += p.E; }
+  return { ex, ey, E: Math.hypot(ex, ey), tot, inside };
+}
+function Ef(x, y) { let ex = 0, ey = 0; for (const c of B.ch) { const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2), R = rOf(c); const s = c.q / Math.max(r2 * r, R * R * R); ex += s * dx; ey += s * dy; } return [ex, ey]; }
+function traceLines() {
+  const ch = B.ch, out = []; if (!ch.length) return out;
+  const [x0, y0] = toW(0, 0), [x1, y1] = toW(cw, chh), m = Math.max(x1 - x0, y1 - y0) * 0.5;
+  const step = 3 / sc(), maxK = 1400;
+  const pos = ch.filter(c => c.q > 0), neg = ch.filter(c => c.q < 0);
+  const runs = pos.length ? pos.map(c => [c, 1]).concat(neg.map(c => [c, -1])) : neg.map(c => [c, -1]);
+  for (const [c, sgn] of runs) {
+    const R = rOf(c), n = Math.min(24, Math.max(6, Math.round(4 * Math.abs(c.q))));
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.5) * 2 * Math.PI / n;
+      let x = c.x + R * Math.cos(a), y = c.y + R * Math.sin(a); const pts = [[x, y]]; let hitQ = 0;
+      for (let k = 0; k < maxK; k++) {
+        const [ex, ey] = Ef(x, y), mm = Math.hypot(ex, ey); if (!mm) break;
+        x += sgn * step * ex / mm; y += sgn * step * ey / mm; pts.push([x, y]);
+        if (x < x0 - m || x > x1 + m || y < y0 - m || y > y1 + m) break;
+        const hit = ch.find(d => d !== c && Math.hypot(x - d.x, y - d.y) < rOf(d)); if (hit) { hitQ = hit.q; break; }
+      }
+      if (pts.length < 3) continue;
+      if (sgn < 0 && pos.length && hitQ > 0) continue;
+      out.push({ P: sgn > 0 ? pts : pts.reverse(), sgn });
+    }
+  }
+  return out;
+}
+function arrowHead(ctx, x, y, tx, ty, s, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x + s * 1.4 * tx, y + s * 1.4 * ty); ctx.lineTo(x - s * tx + s * ty, y - s * ty - s * tx); ctx.lineTo(x - s * tx - s * ty, y - s * ty + s * tx); ctx.closePath(); ctx.fill(); }
+function arrow(ctx, x, y, L, tx, ty, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * tx, y + L * ty); ctx.stroke(); arrowHead(ctx, x + L * tx, y + L * ty, tx, ty, w + 3, col); }
+function label(ctx, t, x, y, col, size = 13, al = 'center') { ctx.font = `800 ${size}px ${FONT}`; ctx.textAlign = al; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.94)'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); }
+function bDraw() {
+  const ctx = cx2; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, chh); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, chh);
+  // ruler (line mode) or bench outline (2D)
+  if (B.line) { const [x0, y] = toPx(-1000, AX), [x1] = toPx(1400, AX); ctx.strokeStyle = '#9aa6bb'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    const step = sc() > 2.2 ? 1 : 10; for (let mm = -600; mm <= 1000; mm += step) { const [x] = toPx(mm, AX); if (x < -5 || x > cw + 5) continue; const big = mm % 50 === 0, mid = mm % 10 === 0;
+      ctx.strokeStyle = '#9aa6bb'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 40); ctx.lineTo(x, y + 40 + (big ? 10 : mid ? 6 : 3)); ctx.stroke();
+      if (big || (mid && sc() > 5.5)) { ctx.font = `600 11px ${FONT}`; ctx.fillStyle = '#5b667a'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(mm / 10).replace('-', '−') + (mm === 0 ? ' cm' : ''), x, y + 53); } }
+    ctx.font = `700 12px ${FONT}`; ctx.fillStyle = '#5b667a'; ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText('east (+) →', cw - 58, y + 68); }
+  else { const [ax, ay] = toPx(0, 0), [bx, by] = toPx(BW, BH); ctx.strokeStyle = '#dfe3ea'; ctx.lineWidth = 1; ctx.setLineDash([6, 5]); ctx.strokeRect(ax, ay, bx - ax, by - ay); ctx.setLineDash([]); }
+  if (B.lines) { ctx.globalAlpha = 0.55; for (const { P, sgn } of traceLines()) {
+    ctx.strokeStyle = '#13203a'; ctx.lineWidth = 1.2; ctx.beginPath(); P.forEach((p, i) => { const [x, y] = toPx(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    let j = Math.max(2, Math.min(P.length - 3, Math.round(P.length * (sgn > 0 ? 0.3 : 0.7))));
+    const vis = k => { const [x, y] = toPx(P[k][0], P[k][1]); return x > 8 && x < cw - 8 && y > 8 && y < chh - 8; };
+    if (!vis(j)) { const k0 = sgn > 0 ? 6 : P.length - 7; for (let k = k0; k > 1 && k < P.length - 2; k += sgn > 0 ? 1 : -1) if (vis(k)) { j = k; break; } }
+    if (vis(j)) { const [x, y] = toPx(P[j][0], P[j][1]), [x2, y2] = toPx(P[j + 1][0], P[j + 1][1]), um = Math.hypot(x2 - x, y2 - y) || 1; arrowHead(ctx, x, y, (x2 - x) / um, (y2 - y) / um, 4.5, '#c27c0e'); }
+  } ctx.globalAlpha = 1; }
+  if (B.P) { const [x, y] = toPx(B.P.x, B.P.y); ctx.strokeStyle = '#7a4cc4'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'P', x, y - 24, '#7a4cc4', 15); }
+  const ord = ordered();
+  for (const c of B.ch) { const [x, y] = toPx(c.x, c.y), r = Math.max(rOf(c) * sc(), 11), i = ord.indexOf(c);
+    if (c === B.sel) { ctx.strokeStyle = '#f2b632'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = c.q > 0 ? '#c0392b' : '#1f6fb2'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `800 ${Math.round(Math.min(26, Math.max(13, r * 1.2)))}px ${FONT}`; ctx.fillText(c.q > 0 ? '+' : '−', x, y + 1);
+    label(ctx, `${ord.length > 1 && i < 3 ? 'Q' + SUB[i] + ' ' : ''}${c.q > 0 ? '+' : '−'}${Math.abs(c.q)} nC`, x, y + r + 13, ord.length > 1 && i < 3 && B.parts ? PCOL[i] : '#13203a', 12); }
+  if (B.test.on) { const t = B.test, [x, y] = toPx(t.x, t.y), f = bE(t.x, t.y), sgn = Math.sign(TQ[B.tq].q);
+    if (B.parts && !f.inside && ord.length) { const ps = ord.map(c => partE(c, t.x, t.y)), mx = Math.max(...ps.map(p => p ? p.E : 0), f.E) || 1;
+      ps.forEach((p, i) => { if (!p || i > 2) return; const L = Math.max(6, 92 * p.E / mx), tx = p.ex / p.E, ty = p.ey / p.E, oy = B.line ? -20 - 15 * i : 0;
+        if (B.line) { arrow(ctx, x, y + oy, L, tx, ty, PCOL[i], 3); label(ctx, 'E' + SUB[i], x + (tx > 0 ? -12 : 12), y + oy, PCOL[i], 13); }
+        else { ctx.globalAlpha = 0.9; arrow(ctx, x, y, L, tx, ty, PCOL[i], 2.5); ctx.globalAlpha = 1; label(ctx, 'E' + SUB[i], x + (L + 12) * tx, y + (L + 12) * ty, PCOL[i], 12); } });
+      if (f.E > 0.02 * f.tot) { const L = Math.max(6, 92 * f.E / mx), tx = f.ex / f.E, ty = f.ey / f.E, oy = B.line ? -20 - 15 * Math.min(3, ord.length) - 3 : 0;
+        arrow(ctx, x, y + oy, L, tx, ty, '#13203a', B.line ? 4 : 3.5); label(ctx, 'E net', x + (B.line ? (tx > 0 ? -22 : 22) : (L + 18) * tx), y + oy + (B.line ? 0 : (L + 18) * ty), '#13203a', 13); }
+    }
+    if (!f.inside && f.E > 0.02 * f.tot && f.E > 0) { const tx = f.ex / f.E, ty = f.ey / f.E, L = 46; arrow(ctx, x, y, L, sgn * tx, sgn * ty, '#1d8a4e', 3); label(ctx, 'F', x + (L + 12) * sgn * tx, y + (L + 12) * sgn * ty - (B.line ? 12 : 0), '#1d8a4e', 13); }
+    ctx.fillStyle = '#1d8a4e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${B.tq === 2 ? 10 : 14}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(B.tq === 2 ? 'e⁻' : sgn > 0 ? '+' : '−', x, y + 1);
+    if (!B.P) label(ctx, 'P', x + 14, y + 16, '#1d8a4e', 13, 'left'); }
+  let L = 1; for (const v of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) { L = v; if (v * sc() >= 60) break; }
+  $('#bStage .scale').style.display = B.line ? 'none' : '';
+  $('#bBar').style.width = Math.round(L * sc()) + 'px';
+  $('#bScale').textContent = `${L >= 10 ? L / 10 + ' cm' : L + ' mm'} · zoom ×${B.view.s.toFixed(1)}`;
+  bRead();
+}
+function dirWords(ex, ey) { const a = (Math.atan2(-ey, ex) * 180 / Math.PI + 360) % 360; for (const [d, w] of [[0, 'east'], [90, 'north'], [180, 'west'], [270, 'south'], [360, 'east']]) if (Math.abs(a - d) < 1.5) return w; return `${Math.round(a)}° anticlockwise from east`; }
+const m3 = x => (x / 1000).toFixed(3);
+const s3 = x => Math.abs(x) >= 1 && Math.abs(x) < 1000 ? String(+x.toPrecision(3)) : sci(x);
+function bRead() {
+  const o = $('#bOut'), t = B.test; let s;
+  if (!B.ch.length) s = 'No charges on the ruler, so E = 0 everywhere. Drag a <b>+</b> or <b>−</b> charge from the tray.';
+  else { const f = bE(t.x, t.y), ord = ordered();
+    if (f.inside) s = 'P is sitting on a charge. Drag it off: E = kQ/r² needs r &gt; 0.';
+    else { const lines = ord.slice(0, 3).map((c, i) => { const p = partE(c, t.x, t.y);
+        return `<span style="color:${B.parts ? PCOL[i] : 'inherit'};font-weight:800">E${SUB[i]}</span> = (9.0 × 10⁹)(${Math.abs(c.q)} × 10⁻⁹) ÷ (${m3(p.r * 1000)})² = <b>${s3(p.E)}</b> N·C⁻¹ ${dirWords(p.ex, p.ey)} <small>(${c.q > 0 ? 'away from +' : 'towards −'})</small>`; });
+      s = lines.join('<br>');
+      const zero = f.E < 0.02 * f.tot;
+      if (B.line && ord.length > 1) { const terms = ord.slice(0, 3).map(c => { const p = partE(c, t.x, t.y); return (p.ex >= 0 ? '+ ' : '− ') + s3(p.E); }).join(' ').replace(/^\+ /, '');
+        s += `<br>East +: E<sub>net</sub> = ${terms} = ${zero ? '<b>0</b> (the fields cancel: E = 0 here)' : `<b>${s3(f.E)} N·C⁻¹ ${dirWords(f.ex, f.ey)}</b>`}`; }
+      else if (ord.length > 1) s += `<br>E<sub>net</sub> = ${zero ? '<b>0</b> (the fields cancel)' : `<b>${s3(f.E)} N·C⁻¹</b>, ${dirWords(f.ex, f.ey)} <small>(vector sum)</small>`}`;
+      if (!zero) { const q = TQ[B.tq].q; s += `<br>F on ${TQ[B.tq].n} at P = qE = <b>${sci(Math.abs(q) * f.E)} N</b>, ${q > 0 ? 'in the direction of E' : '<b>opposite</b> to E'}.`; }
+      if (B.chal === 1 && zero && ord.length === 2 && t.x > ord[0].x && t.x < ord[1].x) mark(1);
+      if (B.chal === 2 && zero && ord.length === 2 && !(t.x > ord[0].x && t.x < ord[1].x)) mark(2);
+      if (B.chal === 0 && B.P && Math.hypot(t.x - B.P.x, t.y - B.P.y) < 3) mark(0); } }
+  o.innerHTML = s;
+}
+function mark(i) { if (B.done[i]) return; B.done[i] = 1; $('#bC' + i).textContent = ['✓ E at P = 2.60 × 10³ N·C⁻¹ east (r for the +1 nC is 0.30 m, not 0.40 m). With µC instead of nC: 2.60 × 10⁶, the lesson\'s answer.', '✓ 20 cm from the +4 nC, 10 cm from the +1 nC: closer to the smaller charge.', '✓ Outside, beyond the −1 nC charge (10 cm past it). Between unlike charges both fields point the same way, so they can never cancel there.'][i]; }
+// ---------- set-ups ----------
+const SET = {
+  one: () => [{ x: 40, q: 4 }], pm: () => [{ x: 50, q: 2 }, { x: 350, q: -3 }], pp: () => [{ x: 50, q: 4 }, { x: 350, q: 1 }],
+  trap: () => [{ x: 0, q: 3 }, { x: 400, q: 1 }], out: () => [{ x: 50, q: 2 }, { x: 250, q: -2 }], three: () => [{ x: 50, q: 2 }, { x: 200, q: -1 }, { x: 350, q: 3 }], empty: () => [] };
+const SETP = { one: 240, pm: 200, pp: 120, trap: 100, out: 350, three: 130, empty: 200 };
+function preset(key) {
+  B.P = null; B.sel = null; B.view = { cx: BW / 2, cy: BH / 2 - 14, s: 1 };
+  if (!B.line) setLine(true);
+  B.ch = SET[key]().map(c => ({ x: c.x, y: AX, q: c.q })); B.test = { x: SETP[key], y: AX, on: true }; req();
+}
+function setLine(on) { B.line = on; $('#b2D').classList.toggle('on', !on); $('#b2D').setAttribute('aria-pressed', !on); $('#bZero').disabled = !on; if (on) { B.ch.forEach(snapObj); snapObj(B.test); B.ch = B.ch.slice(0, 3); } req(); }
+function sizeUI() { const n = B.sel ? Math.abs(B.sel.q) : B.size; $('#bSize').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === n)); }
+$('#bPre').onchange = e => { if (e.target.value) { preset(e.target.value); B.chal = -1; } e.target.value = ''; sizeUI(); };
+$('#bSize').querySelectorAll('button').forEach(b => b.onclick = () => { const n = +b.dataset.n; B.size = n; if (B.sel) B.sel.q = Math.sign(B.sel.q) * n; sizeUI(); req(); });
+const tog = (id, k) => { $(id).onclick = () => { B[k] = !B[k]; $(id).classList.toggle('on', B[k]); $(id).setAttribute('aria-pressed', B[k]); req(); }; };
+tog('#bLines', 'lines'); tog('#bParts', 'parts');
+$('#b2D').onclick = () => setLine(!B.line);
+function setTq(i) { B.tq = i; $('#bFlip').textContent = `At P: ${TQ[i].s}`; }
+$('#bFlip').onclick = () => { setTq((B.tq + 1) % 3); req(); };
+$('#bClear').onclick = () => { B.ch = []; B.sel = null; B.P = null; req(); };
+// zero finder: scan the ruler for sign changes of E_x away from the charges, then bisect
+function zeros() { const out = [], xs = ordered().map(c => c.x), ex = x => bE(x, AX).ex, lo = -3000, hi = 3400, h = 1, gap = RPT + 3;
+  const ok = x => xs.every(c => Math.abs(x - c) > gap);
+  let a = lo, fa = ex(a);
+  for (let b = lo + h; b <= hi; b += h) { const fb = ex(b);
+    if (ok(a) && ok(b) && Math.sign(fa) !== Math.sign(fb) && !xs.some(c => c >= a && c <= b)) { let l = a, r = b; for (let k = 0; k < 40; k++) { const m = (l + r) / 2; Math.sign(ex(m)) === Math.sign(ex(l)) ? l = m : r = m; } const z = (l + r) / 2, f = bE(z, AX); if (f.E < 1e-6 * f.tot && out.every(o => Math.abs(o - z) > 1)) out.push(z); }
+    a = b; fa = fb; }
+  return out; }
+$('#bZero').onclick = () => { stopPlay(); if (!B.line || B.ch.length < 2) { $('#bOut').innerHTML = 'Put at least two charges on the ruler first.'; return; } const z = zeros();
+  if (!z.length) { $('#bOut').innerHTML = 'No point on this line where E = 0: the fields never cancel here. (Equal and opposite charges, for example: between them both fields point the same way, and outside the nearer charge always wins.)'; return; }
+  const best = z.sort((a, b) => Math.abs(a - B.test.x) - Math.abs(b - B.test.x))[0];
+  const half = cw / 2 / sc(); if (best < B.view.cx - half * 0.9 || best > B.view.cx + half * 0.9) B.view.cx = best;
+  tween(best, AX); };
+document.querySelectorAll('#bTry [data-ch]').forEach(b => b.onclick = () => { const i = +b.dataset.ch; if (bench.classList.contains('guided')) setMode('free'); B.chal = i;
+  if (i === 0) { preset('trap'); B.P = { x: 100, y: AX }; B.test = { x: 300, y: AX, on: true }; }
+  if (i === 1) { preset('pp'); B.test = { x: 280, y: AX, on: true }; }
+  if (i === 2) { preset('empty'); B.ch = [{ x: 100, y: AX, q: 4 }, { x: 200, y: AX, q: -1 }]; B.test = { x: 150, y: AX, on: true }; B.view = { cx: 230, cy: BH / 2 - 14, s: 1 }; }
+  sizeUI(); req(); });
+// ---------- view: zoom and pan ----------
+function zoomAt(px, py, f) { const [wx, wy] = toW(px, py); B.view.s = Math.max(0.5, Math.min(8, B.view.s * f)); B.view.cx = wx - (px - cw / 2) / sc(); B.view.cy = wy - (py - chh / 2) / sc(); req(); }
+$('#bZin').onclick = () => zoomAt(cw / 2, chh / 2, 1.4); $('#bZout').onclick = () => zoomAt(cw / 2, chh / 2, 1 / 1.4);
+$('#bZ0').onclick = () => { B.view = { cx: BW / 2, cy: BH / 2 - 14, s: 1 }; req(); };
+const isMouseWheel = e => e.deltaMode === 1 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+cv.addEventListener('wheel', e => { const max = bench.classList.contains('max'); if (!max && !e.ctrlKey) return; e.preventDefault(); stopPlay(); const r = cv.getBoundingClientRect();
+  if (e.ctrlKey || isMouseWheel(e)) zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)));
+  else { B.view.cx += e.deltaX / sc(); B.view.cy += e.deltaY / sc(); req(); } }, { passive: false });
+const panBy = (dx, dy) => { B.view.cx += dx * 60 / sc(); B.view.cy += dy * 60 / sc(); req(); };
+document.querySelectorAll('#bStage [data-pan]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.pan.split(',').map(Number); panBy(dx, dy); });
+stage.addEventListener('keydown', e => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (k) { e.preventDefault(); panBy(...k); } else if (e.key === '+' || e.key === '=') zoomAt(cw / 2, chh / 2, 1.4); else if (e.key === '-') zoomAt(cw / 2, chh / 2, 1 / 1.4); else if (e.key === '0') $('#bZ0').click(); });
+// ---------- pointer: drag charges / probe, pan, pinch, remove ----------
+const ptrs = new Map(); let drag = null, pinch = null;
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const inRect = (el, x, y) => { const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+const overBin = e => inRect($('#bBin'), e.clientX, e.clientY) || !inRect(stage, e.clientX, e.clientY);
+function hitTest(px, py) {
+  if (B.test.on) { const [x, y] = toPx(B.test.x, B.test.y); if (Math.hypot(px - x, py - y) < 22) return { kind: 'test', obj: B.test }; }
+  for (let i = B.ch.length - 1; i >= 0; i--) { const c = B.ch[i], [x, y] = toPx(c.x, c.y); if (Math.hypot(px - x, py - y) < Math.max(rOf(c) * sc(), 22)) return { kind: 'charge', obj: c }; }
+  return null;
+}
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); stopPlay(); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: B.view.s, w: toW(mx, my) }; drag = null; return; }
+  if (ptrs.size > 2) return;
+  const [px, py] = local(e), h = hitTest(px, py), [wx, wy] = toW(px, py);
+  drag = { kind: h ? h.kind : 'pan', obj: h && h.obj, sx: e.clientX, sy: e.clientY, moved: false, vx: B.view.cx, vy: B.view.cy, off: h ? [h.obj.x - wx, h.obj.y - wy] : null };
+  cv.style.cursor = 'grabbing';
+});
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
+    B.view.s = Math.max(0.5, Math.min(8, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); B.view.cx = pinch.w[0] - (mx - cw / 2) / sc(); B.view.cy = pinch.w[1] - (my - chh / 2) / sc(); req(); return; }
+  if (!drag) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.hypot(dx, dy) > 5) drag.moved = true; if (!drag.moved) return;
+  if (drag.kind === 'pan') { B.view.cx = drag.vx - dx / sc(); B.view.cy = drag.vy - dy / sc(); }
+  else { const [wx, wy] = toW(...local(e)), off = overBin(e); drag.obj.x = wx + drag.off[0]; drag.obj.y = wy + drag.off[1];
+    const lifting = drag.kind === 'charge' && (off || Math.abs(drag.obj.y - AX) > 60);
+    if (B.line && !lifting) { const st = B.view.s > 2.5 ? 1 : SNAP; drag.obj.y = AX; drag.obj.x = Math.round(drag.obj.x / st) * st; }
+    $('#bBin').classList.toggle('hot', drag.kind === 'charge' && off); }
+  req();
+});
+function endPtr(e, cancel) {
+  ptrs.delete(e.pointerId); cv.style.cursor = ''; $('#bBin').classList.remove('hot');
+  if (pinch) { if (ptrs.size < 2) pinch = null; drag = null; return; }
+  const d = drag; drag = null; if (!d || cancel) return;
+  if (!d.moved) { const [wx, wy] = toW(...local(e));
+    if (d.kind === 'charge') { if (B.sel === d.obj) { const L = [1, 2, 3, 4, 8], n = L[(L.indexOf(Math.abs(d.obj.q)) + 1) % 5]; d.obj.q = Math.sign(d.obj.q) * n; B.size = n; } else B.sel = d.obj; }
+    else if (d.kind === 'pan') { B.sel = null; B.test.x = wx; B.test.y = wy; snapObj(B.test); }
+  } else if (d.kind === 'charge' && overBin(e)) { B.ch = B.ch.filter(c => c !== d.obj); if (B.sel === d.obj) B.sel = null; }
+  else if (d.kind === 'charge' && B.line) snapObj(d.obj);
+  else if (d.kind === 'test') { if (!inRect(stage, e.clientX, e.clientY)) { B.test.x = B.view.cx; } if (B.line) B.test.y = AX; }
+  sizeUI(); req();
+}
+cv.addEventListener('pointerup', e => endPtr(e, false)); cv.addEventListener('pointercancel', e => endPtr(e, true));
+// ---------- tray: drag from the menu onto the ruler (or tap to add) ----------
+function addAt(kind, wx, wy) {
+  if (B.line && B.ch.length >= 3) { $('#bOut').innerHTML = 'Three charges is the Grade 11 limit on a line (ATP). Remove one first, or switch on <b>2D (Extension)</b>.'; return; }
+  const c = { x: wx, y: wy, q: (kind === 'pos' ? 1 : -1) * B.size }; snapObj(c); B.ch.push(c); B.sel = c;
+  sizeUI(); req();
+}
+function freeSpot() { for (const x of [200, 100, 300, 50, 350, 150, 250]) if (B.ch.every(c => Math.abs(c.x - x) > 40 || (!B.line && Math.abs(c.y - AX) > 40))) return [x, AX]; return [B.view.cx, AX]; }
+document.querySelectorAll('#bTools [data-add]').forEach(b => {
+  let t = null;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); t = { sx: e.clientX, sy: e.clientY, moved: false, g: null }; });
+  b.addEventListener('pointermove', e => { if (!t) return; if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 6) { t.moved = true; t.g = b.cloneNode(true); t.g.classList.add('ghost'); t.g.removeAttribute('data-add'); document.body.appendChild(t.g); }
+    if (t.g) { t.g.style.left = e.clientX + 'px'; t.g.style.top = e.clientY + 'px'; stage.classList.toggle('drop', inRect(stage, e.clientX, e.clientY)); } });
+  const end = (e, cancel) => { if (!t) return; const tt = t; t = null; if (tt.g) tt.g.remove(); stage.classList.remove('drop'); if (cancel) return;
+    if (tt.moved) { if (inRect(stage, e.clientX, e.clientY) && !inRect($('#bBin'), e.clientX, e.clientY)) addAt(b.dataset.add, ...toW(...local(e))); }
+    else addAt(b.dataset.add, ...freeSpot()); };
+  b.addEventListener('pointerup', e => end(e, false)); b.addEventListener('pointercancel', e => end(e, true));
+  b.addEventListener('click', e => { if (e.detail === 0) addAt(b.dataset.add, ...freeSpot()); });
+});
+// ---------- guided tour: Play / Pause / Step back / Step forward ----------
+const GT = { i: 0, playing: false, timer: null, tw: null };
+const STEPS = [
+  { cap: '1 · One +4 nC charge. P is 20 cm away: E = kQ/r² = (9.0 × 10⁹)(4 × 10⁻⁹) ÷ (0.20)² = 900 N·C⁻¹, away from +.', set() { preset('one'); B.test.x = 140; tween(240, AX); } },
+  { cap: '2 · Halve the distance to 10 cm. r² is four times smaller, so E is four times bigger: 3 600 N·C⁻¹.', set() { preset('one'); B.test.x = 240; tween(140, AX); } },
+  { cap: '3 · +2 nC and −3 nC, 30 cm apart. At the midpoint E₁ points away from + (east) and E₂ points towards − (also east). Same direction: add. E net = 800 + 1 200 = 2 000 N·C⁻¹ east.', set() { preset('pm'); B.test.x = 120; tween(200, AX); } },
+  { cap: '4 · The distance trap. P is 10 cm from +3 nC and 30 cm (not 40 cm) from +1 nC. Opposite directions: subtract. E net = 2 700 − 100 = 2 600 N·C⁻¹ east.', set() { preset('trap'); B.test.x = 200; tween(100, AX); } },
+  { cap: '5 · +4 nC and +1 nC, 30 cm apart. Between like charges the fields are opposite, so somewhere they cancel: E = 0 at 20 cm from the +4 nC, closer to the smaller charge.', set() { preset('pp'); B.test.x = 300; tween(250, AX); } },
+  { cap: '6 · Put an electron at P. F = qE: the force on a negative charge is opposite to E. Now try it yourself in Free play.', set() { preset('pm'); B.test.x = 200; setTq(2); } }];
+function tween(x, y) { const t = B.test, x0 = t.x, y0 = t.y, t0 = performance.now(); cancelAnimationFrame(GT.tw);
+  const f = now => { const k = Math.min(1, (now - t0 - 500) / 1400), e = k < 0 ? 0 : k * k * (3 - 2 * k); t.x = x0 + (x - x0) * e; t.y = y0 + (y - y0) * e; bDraw(); if (k < 1) GT.tw = requestAnimationFrame(f); };
+  GT.tw = requestAnimationFrame(f); }
+function goStep(i) { cancelAnimationFrame(GT.tw); GT.i = Math.max(0, Math.min(STEPS.length - 1, i)); setTq(0); B.lines = true; B.parts = true; $('#bLines').classList.add('on'); $('#bParts').classList.add('on');
+  STEPS[GT.i].set(); $('#bCap').textContent = STEPS[GT.i].cap; $('#gStep').textContent = `Step ${GT.i + 1} of ${STEPS.length}`; req(); }
+function stopPlay() { if (!GT.playing) return; GT.playing = false; clearInterval(GT.timer); $('#gPlay').textContent = '▶'; $('#gPlay').setAttribute('aria-label', 'Play'); }
+function play() { if (GT.i >= STEPS.length - 1) goStep(0); GT.playing = true; $('#gPlay').textContent = '⏸'; $('#gPlay').setAttribute('aria-label', 'Pause');
+  GT.timer = setInterval(() => { if (GT.i >= STEPS.length - 1) return stopPlay(); goStep(GT.i + 1); }, 6500); }
+function setMode(m) { const g = m === 'guide'; bench.classList.toggle('guided', g); $('#bMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  if (g) { goStep(0); play(); } else { stopPlay(); cancelAnimationFrame(GT.tw); setTq(0); } req(); }
+$('#bMode').querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$('#gPlay').onclick = () => GT.playing ? stopPlay() : play();
+$('#gBack').onclick = () => { stopPlay(); goStep(GT.i - 1); }; $('#gFwd').onclick = () => { stopPlay(); goStep(GT.i + 1); };
+// ---------- full screen ----------
+function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.body.style.overflow = 'hidden'; try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(bResize); }
+function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.body.style.overflow = ''; if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(bResize); $('#bMax').focus({ preventScroll: true }); }
+$('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false);
+addEventListener('popstate', () => bShut(true)); addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
+new ResizeObserver(bResize).observe(stage);
+preset('pm'); sizeUI(); bResize();
+window.__bench = { B, bE, preset, toPx, toW, bOpen, bShut, zoomAt, req, GT, setMode, zeros, setLine, goStep };
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 1 Week 10: the field of a point charge (E = kQ/r²), the net electric field of up to three charges in a straight line, the point where the net field is zero, and F = qE.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+For every calculation, make me convert µC, nC, cm and mm on their own line, substitute magnitudes only (no minus signs) into E = kQ/r², and square r in metres. For each charge, make me say which way its field points at P (away from +, towards -, as for a positive test charge at P) BEFORE I add.
+For the net field, make me choose a positive direction (for example east +), give each field its sign, then add. If the charges are in a line, stop me if I use Pythagoras. Check that I measured r from each charge to P (not the whole separation).
+For a zero point, make me set the two field magnitudes equal and take square roots; ask me whether it should be closer to the smaller or the larger charge, and whether it lies between the charges or outside.
+F = qE: the force on a negative charge is opposite to E. Point out any missing unit (E in N·C^-1) or direction.
+Data sheet: k = 9.0 × 10^9 N·m²·C^-2, e = -1.6 × 10^-19 C.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. +4 µC, P at 0.20 m: E = 9.0 × 10^5 N·C^-1 away from the charge. At 0.40 m: 2.25 × 10^5 N·C^-1.
+2. +2 µC and -3 µC, 0.30 m apart, P at the midpoint: E1 = 8.0 × 10^5, E2 = 1.2 × 10^6, both towards the -3 µC; E_net = 2.0 × 10^6 N·C^-1 towards the -3 µC.
+3. +3 µC and +1 µC, 0.40 m apart, P 0.10 m from the +3 µC: E1 = 2.7 × 10^6 (away from +3 µC), E2 = 1.0 × 10^5 (r = 0.30 m, opposite); E_net = 2.6 × 10^6 N·C^-1 in the direction away from the +3 µC.
+4. +4 µC and +1 µC, 0.30 m apart: E = 0 at 0.20 m from the +4 µC (between them).
+5. -2 µC, P 0.10 m away: E = 1.80 × 10^6 N·C^-1 towards the charge.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const q = rnd(1, 9), r = rnd(5, 40); return { t: `W10 · Calculate the magnitude of the electric field ${r} cm from a −${q} µC point charge.`, ans: K * q * 1e-6 / (r * r / 1e4), unit: NC }; },
+  () => { const a = rnd(1, 9), b = rnd(1, 9), D = rnd(10, 30), x = rnd(3, D - 3), E = K * 1e-6 * (a / (x * x / 1e4) + b / ((D - x) * (D - x) / 1e4)); return { t: `W10 · +${a} µC and −${b} µC are ${D} cm apart. Calculate the magnitude of the net electric field at a point between them, ${x} cm from the +${a} µC charge.`, ans: E, unit: NC }; },
+  () => { const a = pick([4, 9, 16, 25]), D = rnd(10, 40), x = D / 100 * Math.sqrt(a) / (Math.sqrt(a) + 1); return { t: `W10 · +${a} nC and +1 nC are ${D} cm apart. How far from the +${a} nC charge (between them) is the net electric field zero?`, ans: x, unit: 'm' }; },
+  () => { const q = rnd(1, 9), F = rnd(2, 9) / 100; return { t: `W09 · A +${q} µC test charge at a point experiences a force of ${F} N. Calculate the magnitude of the electric field at that point.`, ans: F / (q * 1e-6), unit: NC }; },
+  () => { const a = rnd(1, 9), b = rnd(1, 9), r = pick([0.1, 0.2, 0.3, 0.5]); return { t: `W08 · Point charges of +${a} µC and −${b} µC are ${r} m apart. Calculate the magnitude of the electrostatic force between them.`, ans: K * a * b * 1e-12 / (r * r), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w10') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${Q.unit === 'm' ? Q.ans.toFixed(3) : sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 10 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w10', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci, sci, sE, zeros };
+</script>
+</body>
+</html>

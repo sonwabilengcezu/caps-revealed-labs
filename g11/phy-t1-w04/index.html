@@ -291,7 +291,7 @@ const MCQ2 = [
 mount({ id: 'd5', v: 'V 2', title: 'Inertia and the first law', gen() {
   const set = [...MCQ2].sort(() => Math.random() - .5).slice(0, 3); const c = document.createElement('div'); c.className = 'mcq';
   set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
-    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}${Math.random()}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${d.__nm || (d.__nm = Math.random().toString(36).slice(2))}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
     d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = 'Not that one. Think about what the net force is, and what mass has to do with inertia.'; } });
     c.appendChild(d); });
   return { q: 'Choose the best answer. Explain your choice to yourself before you click.', custom: c };
