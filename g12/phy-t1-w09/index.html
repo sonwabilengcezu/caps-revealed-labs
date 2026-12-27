@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 9 practice: organic reactions (addition, elimination, substitution)</title>
+<meta name="description" content="CAPS Revealed Grade 12 Physical Sciences Term 1 Week 9 practice page: addition, elimination and substitution reactions of organic compounds, their conditions, major and minor products, cracking, and flow diagrams forwards and backwards. Step-checked practice, a reaction-mapper bench, a look-alike card, a tutor card and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
+
+/* ---------- week 9: reactions ---------- */
+:root{--c-C:light-dark(#2b2b2b,#d9dde5);--c-H:light-dark(#6b7280,#a3acbb);--c-O:light-dark(#d62828,#ff7b72);--c-Br:light-dark(#9b2226,#ff8f8f);--c-I:light-dark(#6a1b9a,#d7a6f0);--c-Cl:light-dark(#1b9e3e,#5fd38a)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.rcard{border:1px solid var(--line);border-left:6px solid;border-radius:10px;padding:8px 12px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.rcard.add{border-left-color:#1f6fb2}.rcard.eli{border-left-color:#c0392b}.rcard.sub{border-left-color:#7a4cc4}
+.rcard b{font-size:18px}.rcard small{color:var(--mute);font-size:14px}
+.chemfig{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 12px;overflow-x:auto}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.eqn .m{display:flex;flex-direction:column;align-items:center;min-width:0}
+.eqn .m svg{display:block;max-width:min(100%,340px);height:auto}
+.eqn .m small{color:var(--mute);font-size:13px;font-weight:600}
+.eqn .op{font-size:22px;font-weight:700;color:var(--mute)}
+.eqn .arr{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mute);max-width:13em;text-align:center;font-weight:600}
+.eqn .arr b{font-size:26px;line-height:1;color:var(--ink)}
+.eqn .arr i{font-style:normal;font-weight:800;color:var(--purple)}
+.eqn .inorg{font-size:19px;font-weight:700}
+.eqn .qbox{border:2px dashed var(--mute);border-radius:8px;padding:8px 16px;font-weight:800;font-size:19px;color:var(--ink)}
+.eqn .fbox{border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700;background:var(--card)}
+.lk{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px}
+@media (max-width:559px){.lk{font-size:14px}.lk th,.lk td{padding:5px 5px}}
+.lk caption{text-align:left;font-weight:800;font-size:17px;margin-bottom:6px}
+.lk th,.lk td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.lk tr:first-child th{background:var(--card)}
+.ty{font-weight:800;padding:1px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.ty.addition{background:#1f6fb2}.ty.elimination{background:#c0392b}.ty.substitution{background:#7a4cc4}
+.read .eqline{font-weight:700;overflow-wrap:anywhere}
+.read .nr{color:var(--red);font-weight:800}
+input.nm,input.fm{width:min(19em,100%)}
+.tw{overflow-x:auto;max-width:100%}
+.cres{font-weight:800}.cres.ok{color:var(--green)}.cres.bad{color:var(--red)}
+.mapq{margin:6px 0 10px;padding-left:1.3em}.mapq li{margin:.2em 0}
+#eB .tools select{max-width:17em}
+@media (max-width:559px){#eB .stage{aspect-ratio:560/820;max-height:86vh}}
+</style>
+<link rel="stylesheet" href="../../lib/bench-ux.css">
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Physical Sciences · Term 1 · Week 9</div>
+  <h1>Organic reactions: addition, elimination, substitution</h1>
+  <p>Watched a video? Now do the work. Every reaction this week is bond bookkeeping: say which bonds break, which bonds form, and what the conditions are. The conditions decide the product: concentrated or dilute, in ethanol or in water, heat or no heat, light or dark.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v1">Video 1</a><a href="#v2">Video 2</a><a href="#v3">Video 3</a><a href="#bench">Reaction mapper</a><a href="#e6">Look-alikes</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a><a href="#media">Simulations</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The three videos for this week, and the one that explains how to learn with the series. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Video 1</b> · Addition reactions: classify by structure, conditions and the major product</li>
+<li><b>Video 2</b> · Elimination and substitution: the conditions decide</li>
+<li><b>Video 3</b> · The reaction map: flow diagrams forwards and backwards</li>
+<li><b>Start here</b> · How to learn with CAPS Revealed</li>
+</ul>
+<div class="warn"><b>House rules:</b> classify by what happens to the structure, not by the reagent. Give the conditions with their marked words: <b>concentrated</b> or <b>dilute</b>, <b>strong base</b>, <b>in ethanol</b> or <b>aqueous</b>, <b>heat</b>, <b>no water present</b>, the <b>catalyst</b>. Write definitions word for word from the Examination Guidelines. Draw every bond; every C has four bonds. Write Cℓ, never CL.</div>
+<div class="rules" aria-label="How to classify a reaction">
+ <div class="rcard add"><b>Addition</b><span>two reactants → one product</span><span>a double bond becomes single (unsaturated → saturated)</span><small>hydrohalogenation, halogenation, hydration, hydrogenation</small></div>
+ <div class="rcard eli"><b>Elimination</b><span>one reactant → two products</span><span>a double bond forms (saturated → unsaturated)</span><small>dehydrohalogenation, dehydration of alcohols, cracking</small></div>
+ <div class="rcard sub"><b>Substitution</b><span>atoms swap places</span><span>no change in saturation</span><small>hydrolysis of haloalkanes, HX with alcohols, halogenation of alkanes</small></div>
+</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each line or choose an answer. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step. Names: type them as in the exam (hyphens and commas count); a typed minus sign or dash is fine, and C2H4 is read as C₂H₄.</p>
+<h2 id="v1" style="font-size:22px">Video 1 · Addition reactions</h2>
+<div id="items-v1"></div>
+<h2 id="v2" style="font-size:22px">Video 2 · Elimination and substitution</h2>
+<div id="items-v2"></div>
+<h2 id="v3" style="font-size:22px">Video 3 · The reaction map and flow diagrams</h2>
+<div id="items-v3"></div>
+</section>
+
+<section id="bench">
+<h2>Reaction mapper</h2>
+<p class="sub">The map has four stations (homologous series); every road between them is a reaction. Choose a starting molecule (tap a station or use the list), then a reagent + conditions card, then <b>▶ React</b>. If the card matches a CAPS reaction, the molecule transforms: amber marks the atoms that leave or change, red bonds break, green bonds form. If the conditions are wrong, the mapper shows what happens instead. <b>Use product ▶</b> carries on from the product, so you can drive a whole flow diagram. New here? Press <b>▶ Guided tour</b>.</p>
+<div class="bench" id="eB">
+ <div class="bhead"><b>Reaction mapper <small>· Week 9</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
+  <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
+  <div class="grp fp" data-key><select id="eMol" aria-label="Starting molecule"></select></div>
+  <div class="grp fp" data-key><select id="eCard" aria-label="Reagent and conditions card"></select></div>
+  <div class="grp fp" data-key><button class="sm go" id="eGo">▶ React</button><button class="sm" id="eNext" disabled>Use product ▶</button></div>
+  <div class="grp fp"><button class="tg" id="eBond" aria-pressed="false">Bond check</button><button class="sm" id="eRe">↺ Replay</button><button class="sm" id="eReset">Start again</button></div>
+ </div>
+ <div class="gcap" data-cap aria-live="polite"></div>
+ <div class="stage" data-stage tabindex="0" aria-label="Reaction mapper. Arrow keys pan, + and − zoom.">
+  <canvas role="img" aria-label="A map of four stations (alkane, alkene, haloalkane, alcohol) joined by reaction roads, and the reaction drawn atom by atom with structural formulae"></canvas>
+  <div class="vbtn"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view" title="Reset view">↺</button><span class="pan"><button data-pan="-1,0" aria-label="Pan left">←</button><button data-pan="0,-1" aria-label="Pan up">↑</button><button data-pan="0,1" aria-label="Pan down">↓</button><button data-pan="1,0" aria-label="Pan right">→</button></span><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="eOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Make a tertiary alcohol.</b> Start at the alkene station and make 2-methylpropan-2-ol as the major product. Which alkene? Which card? <span class="cres" id="eC0"></span></li>
+   <li><b>Same haloalkane, two conditions.</b> Give 2-bromobutane the dilute aqueous NaOH card, then the concentrated KOH in ethanol card. Compare the organic products and the reaction types. <span class="cres" id="eC1"></span></li>
+   <li><b>Close the loop.</b> Propene → 2-bromopropane → propene. Use <b>Use product ▶</b> between the two reactions. <span class="cres" id="eC2"></span></li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="e6">
+<h2>Look-alikes: the examiners' error E6</h2>
+<p class="sub">The 2022 and 2024 examiners' reports: candidates mix up a group that is covalently bonded inside a molecule with an ion, and a halogen with a halide and a haloalkane. Learn the two cards side by side.</p>
+<div class="tw"><table class="lk">
+<caption>Hydroxyl group or hydroxide ion?</caption>
+<tr><th></th><th>Hydroxyl group</th><th>Hydroxide ion</th></tr>
+<tr><th>Written</th><td>–OH (part of a structural formula)</td><td>OH⁻ (with its charge)</td></tr>
+<tr><th>Bonding</th><td>covalent: O is bonded to a C atom and an H atom inside a molecule</td><td>an ion: held to Na⁺ or K⁺ by ionic bonding in NaOH or KOH</td></tr>
+<tr><th>Example</th><td>propan-2-ol, CH₃CH(OH)CH₃ (an alcohol)</td><td>sodium hydroxide, NaOH (Na⁺ and OH⁻)</td></tr>
+<tr><th>Basic?</th><td>no: an alcohol is not a base</td><td>yes: a strong base</td></tr>
+<tr><th>This week</th><td>hydration puts it on; dehydration removes it as H₂O; HX swaps it for X</td><td>dilute and aqueous: substitution (hydrolysis); concentrated in ethanol, heated strongly: elimination</td></tr>
+</table></div>
+<div class="tw"><table class="lk">
+<caption>Halogen, halide ion or haloalkane?</caption>
+<tr><th></th><th>Halogen</th><th>Halide ion</th><th>Haloalkane</th></tr>
+<tr><th>What it is</th><td>the element: a diatomic molecule, <span style="white-space:nowrap">Br–Br</span></td><td>an ion with a negative charge, Br⁻</td><td>an organic compound: Br covalently bonded to a C atom</td></tr>
+<tr><th>Name</th><td>bromine, Br₂</td><td>bromide, in NaBr or KBr</td><td><span style="white-space:nowrap">2-bromopropane</span> (prefix <i>bromo</i>)</td></tr>
+<tr><th>This week</th><td>adds across C=C (halogenation of an alkene); substitutes into an alkane with light or heat</td><td>a product of hydrolysis with NaOH: NaBr (Na⁺ and Br⁻)</td><td>made by HX addition, by HX with an alcohol, or by halogenation of an alkane</td></tr>
+</table></div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> For every arrow of a flow diagram, say three things out loud: the type of reaction (and how you know from the structure), the name of the reaction, and the conditions with their marked words. If one is missing, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Weeks 6 to 8 (spaced recall). Each answer is a count or a position number, so choose "no unit". Pass mark 4 out of 5. Retry gives new questions. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations</h2>
+<ul>
+<li>The <b>reaction mapper</b> on this page: four stations (alkane, alkene, haloalkane, alcohol; the ester station is Week 8), 17 reagent + conditions cards, every CAPS addition, elimination and substitution reaction drawn atom by atom with structural formulae, major and minor products with the H-count reasoning, what wrong conditions do, and flow diagrams you drive yourself. Opens full screen on a phone.</li>
+<li>Week 6 lab: the <a href="../../chem/g12/bromine-water.html">bromine-water test</a> (addition to an alkene at once; substitution into an alkane only in light) and the <a href="../../chem/g12/workbench.html">molecule workbench</a> (build, name and check a molecule).</li>
+<li>Week 8: the <a href="../phy-t1-w08/">boiling-point bench and the ester bench</a> (esterification: the road from the alcohol station to the ester station).</li>
+</ul>
+<p class="sub"><b>Sources on this page.</b> Reactions and conditions: CAPS Physical Sciences Grade 10–12, pp. 108–113 (Grade 12 organic reactions). Definitions word for word: Examination Guidelines Grade 12 Physical Sciences 2021, p. 19. Examiner errors: NSC diagnostic reports 2022–2024. Every equation on this page is generated atom by atom and checked: the atoms balance and every C has four bonds.</p>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 27-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script src="../../chem/lib/chemlab.js"></script>
+<script>
+
+// ---------- page helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+// numbers: decimal comma or point, typographic minus, superscript minus
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[−–‐‑—]/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1'); return s === '' ? NaN : Number(s); }
+// names: any dash or minus sign is a hyphen; no spaces around hyphens and commas
+const normName = s => String(s || '').toLowerCase().replace(/[‐‑–—−]/g, '-').replace(/\s*([-,])\s*/g, '$1').replace(/\s+/g, ' ').replace(/ℓ/g, 'l').trim();
+// formulae: subscript digits typed as normal digits, Cℓ or Cl
+const normF = s => String(s || '').replace(/[₀₁₂₃₄₅₆₇₈₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).replace(/ℓ/g, 'l').replace(/\s/g, '');
+function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
+function numStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseSci(d.querySelector('.num').value);
+    if (isNaN(x)) return say(fb, 'bad', 'Enter a number first.');
+    if (!near(x, st.ans)) { tries++; const e = (st.errs || []).find(e => near(x, e.v)); return say(fb, 'bad', (e ? e.m : 'Not this number. Count again on your structural formula, atom by atom.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.ans}. Now redo it on paper.` : '')); }
+    say(fb, 'ok', st.okm || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item'));
+  };
+  d.__fill = v => { d.querySelector('.num').value = v; };
+  return d;
+}
+function choiceStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  const order = st.keep ? st.opts.map((o, i) => i) : shuffle(st.opts.map((o, i) => i));
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><select class="c" aria-label="${st.label.replace(/<[^>]+>/g, '').replace(/"/g, '')}"><option value="">choose…</option>${order.map(i => `<option value="${i}">${st.opts[i].t}</option>`).join('')}</select><button class="go small chk">Check</button>${st.hint ? '<button class="small hnt">Hint</button>' : ''}</div><div class="fb"></div>`;
+  const fb = d.querySelector('.fb'); if (st.hint) d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => { const v = d.querySelector('.c').value; if (v === '') return say(fb, 'bad', 'Choose one first.'); const o = st.opts[+v];
+    if (o.ok) { say(fb, 'ok', o.m || 'Correct.'); d.dataset.ok = 1; checkDone(d.closest('.item')); } else say(fb, 'bad', o.m || 'Not this one.'); };
+  d.__fill = i => { d.querySelector('.c').value = String(i); };
+  return d;
+}
+// IUPAC name, checked with the shared Chemistry Lab name checker (exam conventions, targeted feedback)
+function nameStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="nm" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="IUPAC name" aria-label="IUPAC name"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const a = normName(d.querySelector('.nm').value), want = normName(st.name);
+    const r = a === want ? { ok: true } : (window.ChemLab ? ChemLab.checkName(a, { name: want }) : { ok: false, msg: 'Not yet.' });
+    if (r.ok) { say(fb, 'ok', st.okm || `Correct: ${st.name}.`); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++; say(fb, 'bad', (r.msg || 'Not yet.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.name}. Now write it on paper.` : ''));
+  };
+  d.__fill = v => { d.querySelector('.nm').value = v; };
+  return d;
+}
+// molecular formula, e.g. C2H4 or C₂H₄
+function formulaStep(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="fm" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="e.g. C2H4" aria-label="molecular formula"><button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb');
+  d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const a = normF(d.querySelector('.fm').value);
+    if (!a) return say(fb, 'bad', 'Type a formula first, e.g. C2H4.');
+    if (a === normF(st.f)) { say(fb, 'ok', `Correct: ${st.f}.`); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++; const lc = a.toLowerCase() === normF(st.f).toLowerCase();
+    say(fb, 'bad', (lc ? 'Right atoms, wrong capitals: element symbols are C and H (capital letters).' : 'Not this formula. Count the C atoms first, then balance the H atoms: the same number on both sides of the arrow.') + (tries >= 2 ? `<br><b>Answer:</b> ${st.f}.` : ''));
+  };
+  d.__fill = v => { d.querySelector('.fm').value = v; };
+  return d;
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+const MAKE = { choice: choiceStep, name: nameStep, formula: formulaStep };
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build_ = () => { const P = def.gen(); box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="chemfig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    (P.steps || []).forEach((s, i) => box.appendChild((MAKE[s.kind] || numStep)(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px'; bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try a new one until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build_; box.appendChild(bar); box.__P = P; };
+  build_(); $('#items-' + def.v.toLowerCase()).appendChild(box); ITEMS.push({ def, box });
+}
+// radio questions: one name per question, so changing your mind clears the old choice
+function mcqSeq(bank, first = 1) { const c = document.createElement('div'); c.className = 'mcq';
+  bank.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step'; const nm = 'q' + Math.random().toString(36).slice(2);
+    d.innerHTML = `<div class="lab">${qi + first}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="${nm}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { delete d.dataset.ok; fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Read the conditions again, word by word.'; } });
+    c.appendChild(d); });
+  return c; }
+const mcqItem = (bank, n) => mcqSeq(shuffle(bank).slice(0, n));
+const ch = (label, opts, extra = {}) => Object.assign({ kind: 'choice', label, opts }, extra);
+const okO = (t, m) => ({ t, ok: true, m }), noO = (t, m) => ({ t, ok: false, m });
+const nmS = (label, name, hint, okm) => ({ kind: 'name', label, name, hint, okm });
+const nuS = (label, ans, hint, errs, okm) => ({ label, ans, hint, errs, okm });
+
+// ===== ENGINE: Week 9 reaction engine (molecule graphs in the chemlab structural format; reactions in the reactions.json morph format) =====
+const DIRV = { R: [1, 0], U: [0, 1], L: [-1, 0], D: [0, -1] };
+const OPPD = { R: 'L', L: 'R', U: 'D', D: 'U' };
+const STEMS = ['', 'meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'oct', 'non', 'dec'];
+const HALO = { Br: 'bromo', Cl: 'chloro', I: 'iodo' };
+const SUBD = s => String(s).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[+d]);
+const ELN = el => el === 'Cl' ? 'Cℓ' : el;
+const nb = (B, i) => B.filter(b => b[0] === i || b[1] === i).map(b => [b[0] === i ? b[1] : b[0], b[2]]);
+const bsum = (B, i) => nb(B, i).reduce((s, [, o]) => s + o, 0);
+function chainSpec(n, o = {}) {
+  const c = [], cc = [];
+  for (let i = 0; i < n; i++) c.push([2 * i, 0]);
+  for (let i = 0; i < n - 1; i++) cc.push([i, i + 1, o.dbl === i ? 2 : 1]);
+  if (o.me != null) { c.push([2 * o.me, 2]); cc.push([o.me, n, o.dblMe ? 2 : 1]); }
+  return { c, cc, sub: o.sub || [] };
+}
+function build(spec) {
+  const A = spec.c.map(([x, y]) => ({ el: 'C', x, y })), B = spec.cc.map(b => b.slice());
+  for (const [ci, g, d] of spec.sub) {
+    if (g === 'OH') { const o = A.push({ el: 'O', on: ci, want: d }) - 1; B.push([ci, o, 1]); const h = A.push({ el: 'H', on: o }) - 1; B.push([o, h, 1]); }
+    else { const x = A.push({ el: g, on: ci, want: d }) - 1; B.push([ci, x, 1]); }
+  }
+  const nC = A.length; for (let i = 0; i < nC; i++) { if (A[i].el !== 'C') continue; let v = bsum(B, i); while (v < 4) { const h = A.push({ el: 'H', on: i }) - 1; B.push([i, h, 1]); v++; } }
+  const g = { A, B }; layout(g); return g;
+}
+const clone = g => ({ A: g.A.map(a => Object.assign({}, a)), B: g.B.map(b => b.slice()) });
+const bondIx = (B, i, j) => B.findIndex(b => (b[0] === i && b[1] === j) || (b[0] === j && b[1] === i));
+const cut = (g, i, j) => { const k = bondIx(g.B, i, j); if (k >= 0) g.B.splice(k, 1); };
+const join = (g, i, j, o = 1) => { g.B.push([i, j, o]); };
+const setO = (g, i, j, o) => { g.B[bondIx(g.B, i, j)][2] = o; };
+const hOn = (g, i) => nb(g.B, i).map(([j]) => j).filter(j => g.A[j].el === 'H');
+const cNb = (g, i) => nb(g.B, i).filter(([j]) => g.A[j].el === 'C');
+function comps(g) { // connected components (ions joined to their counter-ion)
+  const seen = new Array(g.A.length).fill(-1), out = [];
+  g.A.forEach((a, i) => { if (seen[i] >= 0) return; const st = [i], cp = []; seen[i] = out.length; while (st.length) { const k = st.pop(); cp.push(k); for (const [j] of nb(g.B, k)) if (seen[j] < 0) { seen[j] = out.length; st.push(j); } } out.push(cp); });
+  // ion pairs: a lone metal ion goes with a negative component
+  const metal = out.filter(c => c.length === 1 && /Na|K/.test(g.A[c[0]].el)), rest = out.filter(c => !metal.includes(c));
+  for (const m of metal) { const neg = rest.find(c => !c.some(k => g.A[k].el === 'C') && c.some(k => g.A[k].ch === '−') && !c.__pair); if (neg) { neg.unshift(m[0]); neg.__pair = 1; } else rest.push(m); }
+  return rest;
+}
+const isOrg = (g, c) => c.some(k => g.A[k].el === 'C');
+function cDirs(g, i) { const s = new Set(); for (const [j] of cNb(g, i)) { const dx = Math.sign(g.A[j].x - g.A[i].x), dy = Math.sign(g.A[j].y - g.A[i].y); s.add(dx > 0 ? 'R' : dx < 0 ? 'L' : dy > 0 ? 'U' : 'D'); } return s; }
+// layout(): carbons keep their grid positions; every other atom on a carbon gets a free direction (C–C = 2 units, C–X = 1 unit).
+// An atom keeps its old direction if it is still on the same carbon; a new group takes the place of the group that left (want).
+function layout(g) {
+  g.A.forEach((a, i) => {
+    if (a.el !== 'C') return;
+    const used = cDirs(g, i), subs = nb(g.B, i).map(([j]) => j).filter(j => g.A[j].el !== 'C');
+    subs.sort((p, q) => (g.A[p].el === 'H') - (g.A[q].el === 'H'));
+    const pend = [];
+    for (const j of subs) { const b = g.A[j], d = b.on === i ? b.d : null; if (d && !used.has(d)) { used.add(d); } else pend.push(j); }
+    const horiz = [...used].filter(d => d === 'L' || d === 'R'), out = horiz.length === 1 && used.size === 1 ? OPPD[horiz[0]] : null;
+    for (const j of pend) {
+      const b = g.A[j], pref = b.el === 'H' ? ['U', 'D', out, 'L', 'R'] : [b.want, out, 'D', 'U', 'L', 'R'];
+      const d = pref.find(d => d && !used.has(d)) || 'D'; used.add(d); b.d = d; b.on = i; delete b.want;
+    }
+    for (const j of subs) { const b = g.A[j], v = DIRV[b.d]; b.x = a.x + v[0]; b.y = a.y + v[1];
+      if (b.el === 'O') for (const [h] of nb(g.B, j)) if (g.A[h].el === 'H') { const H = g.A[h]; H.on = j; H.d = b.d; H.x = b.x + v[0] * 0.9; H.y = b.y + v[1] * 0.9; } }
+  });
+}
+// small inorganic molecules and ions in a row from (x, y); returns the width
+function layoutSmall(g, cp, x, y) {
+  const ions = cp.filter(k => /Na|K/.test(g.A[k].el)), rest = cp.filter(k => !ions.includes(k));
+  let ends = rest.filter(k => nb(g.B, k).length <= 1), order = [], seen = new Set(), k = ends.length ? ends[0] : rest[0];
+  // H–O–H: start at an H
+  if (rest.some(k => g.A[k].el === 'O') && rest.length === 3) k = rest.find(k => g.A[k].el === 'H');
+  while (k != null && !seen.has(k)) { seen.add(k); order.push(k); const nx = nb(g.B, k).map(([j]) => j).find(j => !seen.has(j) && rest.includes(j)); k = nx; }
+  rest.forEach(k => { if (!seen.has(k)) order.push(k); });
+  const seq = ions.concat(order); let px = x;
+  seq.forEach((k, n) => { if (n) { const p = g.A[seq[n - 1]], q = g.A[k]; px += (ions.includes(seq[n - 1]) ? 1.5 : (p.el === 'H' || q.el === 'H') ? 1 : 1.3); } g.A[k].x = px; g.A[k].y = y; });
+  return px - x;
+}
+// reagents: atoms appended to the graph, laid out later
+const REAG = {
+  HBr: [['H'], ['Br'], [[0, 1, 1]]], HCl: [['H'], ['Cl'], [[0, 1, 1]]], HI: [['H'], ['I'], [[0, 1, 1]]],
+  Br2: [['Br'], ['Br'], [[0, 1, 1]]], Cl2: [['Cl'], ['Cl'], [[0, 1, 1]]], H2: [['H'], ['H'], [[0, 1, 1]]],
+  H2O: [['H'], ['O'], ['H'], [[0, 1, 1], [1, 2, 1]]], NaOH: [['Na', '+'], ['O', '−'], ['H'], [[1, 2, 1]]], KOH: [['K', '+'], ['O', '−'], ['H'], [[1, 2, 1]]]
+};
+function addReag(g, f) { const R = REAG[f], at = R.slice(0, -1), bs = R[R.length - 1], base = g.A.length; at.forEach(([el, ch]) => g.A.push({ el, ch, reag: 1 })); bs.forEach(([i, j, o]) => g.B.push([base + i, base + j, o])); return at.map((_, i) => base + i); }
+// ---------- naming (CAPS/IUPAC conventions, EG 2021 p. 18) ----------
+function formula(g, cp) { const cnt = {}; cp.forEach(k => { const e = g.A[k].el; cnt[e] = (cnt[e] || 0) + 1; }); const ord = ['C', 'H', 'Br', 'Cl', 'I', 'O', 'Na', 'K'].filter(e => cnt[e]); if (!cnt.C) { const n = cp.length; } return ord.map(e => ELN(e) + (cnt[e] > 1 ? SUBD(cnt[e]) : '')).join(''); }
+const INORG = { 'H₂O': 'water', HBr: 'hydrogen bromide', 'HCℓ': 'hydrogen chloride', HI: 'hydrogen iodide', 'Br₂': 'bromine', 'Cℓ₂': 'chlorine', 'H₂': 'hydrogen', BrNa: 'sodium bromide', 'CℓNa': 'sodium chloride', BrK: 'potassium bromide', 'CℓK': 'potassium chloride', HONa: 'sodium hydroxide', HOK: 'potassium hydroxide' };
+function inorgFormula(g, cp) { const f = formula(g, cp); return { 'BrNa': 'NaBr', 'CℓNa': 'NaCℓ', 'BrK': 'KBr', 'CℓK': 'KCℓ', 'HONa': 'NaOH', 'HOK': 'KOH', 'HBr': 'HBr' }[f] || f; }
+function chains(g, cp) {
+  const C = cp.filter(k => g.A[k].el === 'C'); if (C.length === 1) return [[C[0]]];
+  const term = C.filter(k => cNb(g, k).length === 1), out = [];
+  const path = (s, t) => { const prev = { [s]: -1 }, q = [s]; while (q.length) { const k = q.shift(); for (const [j] of cNb(g, k)) if (!(j in prev)) { prev[j] = k; q.push(j); } } const p = []; for (let k = t; k !== -1; k = prev[k]) p.unshift(k); return p; };
+  for (let a = 0; a < term.length; a++) for (let b = a + 1; b < term.length; b++) out.push(path(term[a], term[b]));
+  return out;
+}
+function analyse(g, cp) {
+  const C = cp.filter(k => g.A[k].el === 'C');
+  const ohC = C.filter(k => nb(g.B, k).some(([j]) => g.A[j].el === 'O' && nb(g.B, j).some(([h]) => g.A[h].el === 'H')));
+  const dbl = g.B.filter(([i, j, o]) => o === 2 && g.A[i].el === 'C' && g.A[j].el === 'C' && cp.includes(i));
+  const hal = C.flatMap(k => nb(g.B, k).filter(([j]) => HALO[g.A[j].el]).map(([j]) => [k, g.A[j].el]));
+  return { C, ohC, dbl, hal, series: ohC.length ? 'alcohol' : dbl.length ? 'alkene' : hal.length ? 'haloalkane' : 'alkane' };
+}
+function nameOf(g, cp) { return nameInfo(g, cp).name; }
+function nameInfo(g, cp) {
+  if (!isOrg(g, cp)) return { name: INORG[formula(g, cp)] || formula(g, cp) };
+  const F = analyse(g, cp); let best = null;
+  for (const ch0 of chains(g, cp)) {
+    if (F.ohC.length && !F.ohC.every(k => ch0.includes(k))) continue;
+    if (F.dbl.length && !F.dbl.every(([i, j]) => ch0.includes(i) && ch0.includes(j))) continue;
+    const off = F.C.filter(k => !ch0.includes(k));
+    if (off.some(k => cNb(g, k).length !== 1 || nb(g.B, k).some(([j]) => g.A[j].el !== 'C' && g.A[j].el !== 'H'))) continue; // only plain methyl branches
+    for (const ch of [ch0, ch0.slice().reverse()]) {
+      const pos = k => ch.indexOf(k) + 1, subs = [];
+      off.forEach(k => subs.push([pos(cNb(g, k)[0][0]), 'methyl']));
+      F.hal.filter(([k]) => ch.includes(k)).forEach(([k, el]) => subs.push([pos(k), HALO[el]]));
+      const prin = F.ohC.length ? pos(F.ohC[0]) : F.dbl.length ? Math.min(pos(F.dbl[0][0]), pos(F.dbl[0][1])) : 0;
+      const locs = subs.map(s => s[0]).sort((a, b) => a - b), alpha = subs.slice().sort((a, b) => a[1] < b[1] ? -1 : 1).map(s => s[0]);
+      const key = [ -ch.length, prin, ...locs.map(l => l), 99, ...alpha ];
+      if (!best || cmpKey(key, best.key) < 0) best = { key, ch, subs, prin };
+    }
+  }
+  if (!best) return { name: '?' };
+  const n = best.ch.length, grp = {};
+  best.subs.forEach(([l, s]) => (grp[s] = grp[s] || []).push(l));
+  const omit = n <= 2 && best.subs.length === 1;
+  const pre = Object.keys(grp).sort().map(s => { const L = grp[s].sort((a, b) => a - b); return (omit ? '' : L.join(',') + '-') + ['', '', 'di', 'tri', 'tetra'][L.length] + s; }).join('-');
+  let base = STEMS[n];
+  if (F.series === 'alcohol') base += n <= 2 ? 'anol' : `an-${best.prin}-ol`;
+  else if (F.dbl.length) base += n <= 3 ? 'ene' : `-${best.prin}-ene`;
+  else base += 'ane';
+  return { name: pre + base, ch: best.ch };
+}
+const cmpKey = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] ?? -1, y = b[i] ?? -1; if (x !== y) return x - y; } return 0; };
+// condensed structural formula along the main chain
+function condensed(g, cp) {
+  if (!isOrg(g, cp)) return inorgFormula(g, cp);
+  let ch = nameInfo(g, cp).ch;
+  const het = k => nb(g.B, k).some(([j]) => g.A[j].el === 'O' || HALO[g.A[j].el]);
+  if (ch.length > 1 && het(ch[0]) && ch.filter(het).length === 1) ch = ch.slice().reverse();
+  return ch.map((k, i) => {
+    const h = hOn(g, k).length, at = nb(g.B, k);
+    let s = 'C' + (h ? 'H' + (h > 1 ? SUBD(h) : '') : '');
+    at.filter(([j]) => HALO[g.A[j].el]).forEach(([j]) => s += ELN(g.A[j].el));
+    at.filter(([j]) => g.A[j].el === 'C' && !ch.includes(j)).forEach(() => s += '(CH₃)');
+    if (at.some(([j]) => g.A[j].el === 'O')) s += i === ch.length - 1 ? 'OH' : '(OH)';
+    const nx = ch[i + 1]; if (nx != null) { const o = g.B[bondIx(g.B, k, nx)][2]; if (o === 2) s += '='; }
+    return s;
+  }).join('');
+}
+// ---------- reactions: each returns the product graph and the bookkeeping ----------
+const STATION = s => ({ alkane: 'alkane', alkene: 'alkene', haloalkane: 'haloalkane', alcohol: 'alcohol' })[s];
+function seriesOf(g) { const cp = comps(g).find(c => isOrg(g, c)); return analyse(g, cp).series; }
+function placeReagents(g, newIdx) { // put the reagent below the organic molecule, centred
+  const org = g.A.filter((a, i) => !newIdx.includes(i)), xs = org.map(a => a.x), ys = org.map(a => a.y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, y = Math.min(...ys) - 2.3;
+  const tmp = { A: g.A, B: g.B }; const w = layoutSmall(tmp, newIdx, 0, y); newIdx.forEach(k => g.A[k].x += cx - w / 2);
+}
+function finish(g0, g, meta) {
+  // final layout: organic products keep carbons; inorganic products below
+  layout(g);
+  const cps = comps(g), org = cps.filter(c => isOrg(g, c)), ino = cps.filter(c => !isOrg(g, c));
+  const allOrg = org.flat(), xs = allOrg.map(k => g.A[k].x), ys = allOrg.map(k => g.A[k].y);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2; let y = Math.min(...ys) - 2.3;
+  const ws = ino.map(c => { const w = layoutSmall(g, c, 0, y); return w; }); const tot = ws.reduce((s, w) => s + w, 0) + 2.2 * Math.max(0, ws.length - 1); let px = cx - tot / 2;
+  ino.forEach((c, n) => { c.forEach(k => g.A[k].x += px); px += ws[n] + 2.2; });
+  // reactions.json format
+  const key = (i, j) => Math.min(i, j) + '-' + Math.max(i, j), m0 = new Map(g0.B.map(b => [key(b[0], b[1]), b[2]])), m1 = new Map(g.B.map(b => [key(b[0], b[1]), b[2]]));
+  const keep = [], broken = [], formed = [];
+  for (const [k, o] of m0) { const [i, j] = k.split('-').map(Number); if (m1.has(k)) keep.push([i, j, o, m1.get(k)]); else broken.push([i, j, o]); }
+  for (const [k, o] of m1) if (!m0.has(k)) { const [i, j] = k.split('-').map(Number); formed.push([i, j, o]); }
+  const halo = new Set(); broken.concat(formed).forEach(([i, j]) => { halo.add(i); halo.add(j); }); keep.forEach(([i, j, a, b]) => { if (a !== b) { halo.add(i); halo.add(j); } });
+  const atoms = g.A.map((a, i) => ({ el: a.el, x0: g0.A[i].x, y0: g0.A[i].y, x: a.x, y: a.y, ch0: g0.A[i].ch || '', ch: a.ch || '' }));
+  const prods = org.concat(ino), reacts = comps(g0);
+  return Object.assign({ atoms, keep, broken, formed, halo: [...halo], g0, g,
+    names: [reacts.map(c => nameOf(g0, c)), prods.map(c => nameOf(g, c))],
+    cond: [reacts.map(c => condensed(g0, c)), prods.map(c => condensed(g, c))],
+    main: nameOf(g, org[0]), mainCond: condensed(g, org[0]), mainCp: org[0], series: analyse(g, org[0]).series, orgN: org.length }, meta);
+}
+// addition across the C=C: H (or the first atom) goes to carbon a
+function rxAdd(g0in, f, toA) {
+  const g0 = clone(g0in), [i, j] = g0.B.find(([p, q, o]) => o === 2 && g0.A[p].el === 'C' && g0.A[q].el === 'C');
+  const R = addReag(g0, f); placeReagents(g0, R);
+  const g = clone(g0); const a = toA ? i : j, b = toA ? j : i;
+  setO(g, i, j, 1);
+  if (f === 'H2O') { const [h1, o, h2] = R; cut(g, h1, o); join(g, a, h1); join(g, b, o); g.A[o].want = 'D'; }
+  else { const [x, y] = R; cut(g, x, y); join(g, a, x); join(g, b, y); }
+  return { g0, g, ca: a, cb: b, ci: i, cj: j };
+}
+// elimination: X (Br/Cl/I or the O of OH) leaves from carbon cx with one H from carbon cy
+function rxElim(g0in, cy) {
+  const g0 = clone(g0in), F = analyse(g0, comps(g0).find(c => isOrg(g0, c)));
+  const cx = F.ohC.length ? F.ohC[0] : F.hal[0][0], X = nb(g0.B, cx).map(([j]) => j).find(j => g0.A[j].el === 'O' || HALO[g0.A[j].el]);
+  const g = clone(g0), hs = hOn(g, cy), xd = g.A[X].d, h = hs.find(k => g.A[k].d === xd) ?? hs[0];
+  cut(g, cx, X); cut(g, cy, h); join(g, h, X); setO(g, cx, cy, 2);
+  return { g0, g, cx, cy };
+}
+function elimChoices(g) { const F = analyse(g, comps(g).find(c => isOrg(g, c))); const cx = F.ohC.length ? F.ohC[0] : F.hal.length ? F.hal[0][0] : null; if (cx == null) return null; return { cx, beta: cNb(g, cx).map(([j]) => j).filter(j => hOn(g, j).length) }; }
+function rxSubst(g0in, kind) { // kind: hydrolysis-NaOH, hydrolysis-KOH, hydrolysis-H2O, hx-HBr, hx-HCl, halo-Br2, halo-Cl2
+  const g0 = clone(g0in), F = analyse(g0, comps(g0).find(c => isOrg(g0, c)));
+  let R;
+  if (/^hydrolysis/.test(kind)) {
+    const f = kind.split('-')[1]; R = addReag(g0, f); placeReagents(g0, R);
+    const g = clone(g0), [cx, el] = F.hal[0], X = nb(g.B, cx).map(([j]) => j).find(j => g.A[j].el === el), xd = g.A[X].d;
+    if (f === 'H2O') { const [h1, o] = R; cut(g, cx, X); cut(g, h1, o); join(g, cx, o); join(g, h1, X); g.A[o].want = xd; }
+    else { const [m, o] = R; cut(g, cx, X); join(g, cx, o); g.A[o].want = xd; g.A[o].ch = ''; g.A[X].ch = '−'; }
+    return { g0, g, cx };
+  }
+  if (/^hx/.test(kind)) {
+    const f = kind.split('-')[1]; R = addReag(g0, f); placeReagents(g0, R);
+    const g = clone(g0), cx = F.ohC[0], O = nb(g.B, cx).map(([j]) => j).find(j => g.A[j].el === 'O'), [h, x] = R, od = g.A[O].d;
+    cut(g, cx, O); cut(g, h, x); join(g, cx, x); join(g, O, h); g.A[x].want = od;
+    return { g0, g, cx };
+  }
+  // halogenation of an alkane: replace an end H (the one pointing outwards) on carbon 0
+  const f = kind.split('-')[1]; R = addReag(g0, f); placeReagents(g0, R);
+  const g = clone(g0), cx = F.C[0], hs = hOn(g, cx), h = hs.find(k => g.A[k].d === 'L') ?? hs[0], hd = g.A[h].d, [x1, x2] = R;
+  cut(g, cx, h); cut(g, x1, x2); join(g, cx, x1); join(g, h, x2); g.A[x1].want = hd;
+  return { g0, g, cx };
+}
+function rxCrack(g0in) { // CnH2n+2 → Cn-2H2n-2 + C2H4 (ethene from the end of the chain)
+  const g0 = clone(g0in), C = analyse(g0, comps(g0)[0]).C.slice().sort((a, b) => g0.A[a].x - g0.A[b].x), n = C.length;
+  const g = clone(g0), k = C[n - 3], c1 = C[n - 2], c2 = C[n - 1];
+  const hs = hOn(g, c2), h = hs.find(q => g.A[q].d === 'R') ?? hs[0];
+  cut(g, k, c1); cut(g, c2, h); join(g, k, h); setO(g, c1, c2, 2);
+  g.A[c1].x += 2; g.A[c2].x += 2; g.A[h].d = null;
+  return { g0, g, cx: k };
+}
+// ---------- the cards: what a reagent + conditions card does to each station ----------
+const DEF = {
+  hydrohalogenation: 'the addition of a hydrogen halide to an alkene', halogenation: 'the reaction of a halogen (Br₂, Cℓ₂) with a compound',
+  hydration: 'the addition of water to a compound', hydrogenation: 'the addition of hydrogen to an alkene',
+  dehydrohalogenation: 'the elimination of hydrogen and a halogen from a haloalkane', dehydration: 'elimination of water from an alcohol',
+  cracking: 'the chemical process in which longer chain hydrocarbon molecules are broken down to shorter more useful molecules', hydrolysis: 'the reaction of a compound with water' };
+const RULE = { addition: 'Addition: two reactants become one product; the double bond becomes a single bond (saturated product).', elimination: 'Elimination: one reactant becomes two products; a double bond forms (unsaturated product).', substitution: 'Substitution: atoms swap places; no change in saturation.' };
+const CARDS = [
+  { id: 'HBr', t: 'HBr · no water present', short: 'HBr, no water' },
+  { id: 'HCl', t: 'HCℓ · no water present', short: 'HCℓ, no water' },
+  { id: 'HBraq', t: 'HBr dissolved in water', short: 'HBr in water' },
+  { id: 'Br2', t: 'Br₂ · room temperature, in the dark', short: 'Br₂, dark' },
+  { id: 'Br2hv', t: 'Br₂ · light (sunlight) or heat', short: 'Br₂, light or heat' },
+  { id: 'Cl2', t: 'Cℓ₂ · room temperature, in the dark', short: 'Cℓ₂, dark' },
+  { id: 'Cl2hv', t: 'Cℓ₂ · light or heat', short: 'Cℓ₂, light or heat' },
+  { id: 'H2Ocat', t: 'Excess H₂O · a little H₃PO₄ (catalyst)', short: 'excess H₂O, H₃PO₄ catalyst' },
+  { id: 'H2O', t: 'H₂O only · warm (no catalyst)', short: 'water only, warm' },
+  { id: 'H2Pt', t: 'H₂ · Pt, Pd or Ni catalyst · non-polar solvent', short: 'H₂, Pt/Pd/Ni catalyst' },
+  { id: 'KOHeth', t: 'Concentrated KOH (or NaOH) in ethanol · heat strongly', short: 'conc. KOH in ethanol, heat' },
+  { id: 'NaOHaq', t: 'Dilute aqueous NaOH · warm (haloalkane dissolved in ethanol)', short: 'dilute NaOH(aq), warm' },
+  { id: 'H2SO4', t: 'Excess concentrated H₂SO₄ (or H₃PO₄) · heat', short: 'conc. H₂SO₄, heat' },
+  { id: 'HBrRT', t: 'HBr · room temperature', short: 'HBr, room temperature' },
+  { id: 'HBrHeat', t: 'HBr · heat', short: 'HBr, heat' },
+  { id: 'crackT', t: 'High pressure and temperature · no catalyst', short: 'high p and T, no catalyst' },
+  { id: 'crackC', t: 'Lower pressure and temperature · catalyst', short: 'lower p and T, catalyst' }];
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+function degree(g, cx) { return cNb(g, cx).length; } // 1 primary, 2 secondary, 3 tertiary
+// react(): the outcome of one card on one molecule. Returns {ok, type, sub, major, minor, why, note} or {ok:false, msg}.
+function react(g, cardId) {
+  const s = seriesOf(g), nC = g.A.filter(a => a.el === 'C').length, none = msg => ({ ok: false, msg });
+  const addPair = (f, sub, note) => { const F = analyse(g, comps(g)[0]), [i, j] = F.dbl[0].slice(0, 2), hi = hOn(g, i).length, hj = hOn(g, j).length;
+    const P = finish(...Object.values(rxAdd(g, f, true)).slice(0, 2), {}), Q = finish(...Object.values(rxAdd(g, f, false)).slice(0, 2), {});
+    const sym = P.main === Q.main; let maj = hi >= hj ? P : Q, min = hi >= hj ? Q : P;
+    const hc = [[i, hi], [j, hj]];
+    return { ok: true, type: 'addition', sub, major: maj, minor: sym ? null : min, hc: sym ? null : hc, note, f }; };
+  const elimPair = (sub, note) => { const E = elimChoices(g), outs = E.beta.map(cy => [cy, finish(...Object.values(rxElim(g, cy)).slice(0, 2), {})]);
+    const byName = new Map(); outs.forEach(([cy, r]) => { const h = hOn(g, cy).length; if (!byName.has(r.main) || byName.get(r.main).h > h) byName.set(r.main, { r, h, cy }); });
+    const L = [...byName.values()].sort((a, b) => a.h - b.h);
+    return { ok: true, type: 'elimination', sub, major: L[0].r, minor: L[1] ? L[1].r : null, hc: L.length > 1 ? E.beta.map(cy => [cy, hOn(g, cy).length]) : null, cx: E.cx, note }; };
+  const one = (type, sub, r, note) => ({ ok: true, type, sub, major: finish(r.g0, r.g, {}), minor: null, note });
+  switch (cardId) {
+    case 'HBr': case 'HCl':
+      if (s === 'alkene') return addPair(cardId, 'hydrohalogenation');
+      if (s === 'alcohol') return cardId === 'HBr' ? react(g, 'HBrHeat') : one('substitution', 'hx', rxSubst(g, 'hx-HCl'), degree(g, analyse(g, comps(g)[0]).ohC[0]) === 3 ? 'A tertiary alcohol reacts at room temperature.' : 'A primary or secondary alcohol reacts slowly and needs heat.');
+      return none(s === 'alkane' ? 'No reaction. An alkane has only single bonds: there is no double bond for HX to add across.' : 'No reaction on the CAPS list. A haloalkane already carries a halogen; HX adds to alkenes and substitutes alcohols.');
+    case 'HBraq':
+      if (s === 'alkene') { const r = addPair('H2O', 'hydration', 'Water is present, so the hydrohalogenation condition ("no water must be present") is broken. Excess water with a strong acid (HBr) as catalyst is the hydration condition: the alcohol forms, not the haloalkane.'); r.wrong = 'hydrohalogenation'; return r; }
+      return none(s === 'alcohol' ? 'Use dry HBr (room temperature for a tertiary alcohol, heat for primary and secondary). In water the reaction is not the CAPS one.' : 'No reaction on the CAPS list.');
+    case 'Br2': case 'Cl2':
+      if (s === 'alkene') return addPair(cardId, 'halogenation');
+      if (s === 'alkane') return none('No reaction in the dark. An alkane is saturated: halogenation of an alkane needs light or heat (substitution). This is why bromine water stays orange-brown with an alkane.');
+      return none('No reaction on the CAPS list for this station.');
+    case 'Br2hv': case 'Cl2hv': {
+      const f = cardId.slice(0, 3);
+      if (s === 'alkene') { const r = addPair(f, 'halogenation', 'Light is not needed: an alkene adds the halogen across the double bond at room temperature.'); return r; }
+      if (s === 'alkane') return one('substitution', 'halogenation', rxSubst(g, 'halo-' + f), nC > 2 ? 'Light or heat. In reality a mixture of isomers forms (any H can be replaced); CAPS equations show one product.' : 'Light or heat.');
+      return none('No reaction on the CAPS list for this station.'); }
+    case 'H2Ocat':
+      if (s === 'alkene') return addPair('H2O', 'hydration');
+      if (s === 'alcohol') return none('No reaction: excess water pushes the other way. To remove water from an alcohol (dehydration) you need excess concentrated H₂SO₄ or H₃PO₄ and heat.');
+      if (s === 'haloalkane') return one('substitution', 'hydrolysis', rxSubst(g, 'hydrolysis-H2O'), 'Water alone also hydrolyses a haloalkane, but slowly. The acid catalyst does not help here.');
+      return none('No reaction. An alkane has no double bond to add water across.');
+    case 'H2O':
+      if (s === 'haloalkane') return one('substitution', 'hydrolysis', rxSubst(g, 'hydrolysis-H2O'), 'Hydrolysis with water only is slower than with dilute aqueous NaOH or KOH.');
+      if (s === 'alkene') return none('No reaction without a catalyst. Hydration needs excess water and a small amount of a strong acid (HX or H₃PO₄) as catalyst.');
+      return none('No reaction.');
+    case 'H2Pt':
+      if (s === 'alkene') return addPair('H2', 'hydrogenation');
+      return none(s === 'alkane' ? 'No reaction: an alkane is already saturated.' : 'No reaction on the CAPS list: hydrogenation adds H₂ across a C=C double bond.');
+    case 'KOHeth':
+      if (s === 'haloalkane') return elimPair('dehydrohalogenation', 'A strong base, concentrated, in ethanol, heated strongly: elimination, not substitution.');
+      return none(s === 'alcohol' ? 'No reaction on the CAPS list. To eliminate water from an alcohol, use excess concentrated H₂SO₄ or H₃PO₄ and heat.' : 'No reaction: there is no halogen to eliminate.');
+    case 'NaOHaq':
+      if (s === 'haloalkane') return one('substitution', 'hydrolysis', rxSubst(g, 'hydrolysis-NaOH'), 'Dilute aqueous base, warmed: substitution (hydrolysis). A concentrated strong base in ethanol with strong heating would cause elimination instead.');
+      return none(s === 'alcohol' ? 'No reaction: the –OH group of an alcohol is covalent. It is not a hydroxide ion.' : 'No reaction: no halogen to replace.');
+    case 'H2SO4':
+      if (s === 'alcohol') return elimPair('dehydration');
+      return none(s === 'alkene' ? 'Not a CAPS reaction this week: concentrated H₂SO₄ dehydrates alcohols; an alkene has no –OH to remove.' : 'No reaction on the CAPS list: concentrated H₂SO₄ and heat dehydrate alcohols.');
+    case 'HBrRT':
+      if (s === 'alcohol') { const deg = degree(g, analyse(g, comps(g)[0]).ohC[0]); if (deg === 3) return one('substitution', 'hx', rxSubst(g, 'hx-HBr'), 'A tertiary alcohol reacts with HBr at room temperature.'); return none(`Too slow at room temperature: this is a ${deg === 1 ? 'primary' : 'secondary'} alcohol. Primary and secondary alcohols react slowly with HX and need heat. Try the card "HBr · heat".`); }
+      return react(g, 'HBr');
+    case 'HBrHeat':
+      if (s === 'alcohol') { const deg = degree(g, analyse(g, comps(g)[0]).ohC[0]); return one('substitution', 'hx', rxSubst(g, 'hx-HBr'), deg === 3 ? 'Heat is not needed: a tertiary alcohol reacts at room temperature.' : `A ${deg === 1 ? 'primary' : 'secondary'} alcohol reacts slowly; heating speeds it up.`); }
+      return react(g, 'HBr');
+    case 'crackT': case 'crackC':
+      if (s === 'alkane' && nC >= 6) { const r = one('elimination', 'cracking', rxCrack(g), cardId === 'crackT' ? 'Thermal cracking: high pressure and temperature, no catalyst.' : 'Catalytic cracking: lower pressure and temperature, with a catalyst.'); r.note += ' A long chain gives other pairs too (e.g. a shorter alkane and propene); one pair is shown.'; return r; }
+      if (s === 'alkane') return none('Cracking breaks LONGER chain hydrocarbons into shorter, more useful ones. Choose hexane or octane.');
+      return none('Cracking is done on long-chain alkanes.');
+  }
+  return none('No reaction.');
+}
+const MOLS = {
+  alkane: [['ethane', chainSpec(2)], ['propane', chainSpec(3)], ['hexane', chainSpec(6)], ['octane', chainSpec(8)]],
+  alkene: [['ethene', chainSpec(2, { dbl: 0 })], ['propene', chainSpec(3, { dbl: 0 })], ['but-1-ene', chainSpec(4, { dbl: 0 })], ['but-2-ene', chainSpec(4, { dbl: 1 })], ['2-methylpropene', chainSpec(3, { dbl: 0, me: 1 })]],
+  haloalkane: [['bromoethane', chainSpec(2, { sub: [[1, 'Br']] })], ['2-bromopropane', chainSpec(3, { sub: [[1, 'Br']] })], ['2-chloropropane', chainSpec(3, { sub: [[1, 'Cl']] })], ['1-bromobutane', chainSpec(4, { sub: [[3, 'Br']] })], ['2-bromobutane', chainSpec(4, { sub: [[1, 'Br']] })], ['2-bromo-2-methylpropane', chainSpec(3, { me: 1, sub: [[1, 'Br']] })]],
+  alcohol: [['ethanol', chainSpec(2, { sub: [[1, 'OH']] })], ['propan-1-ol', chainSpec(3, { sub: [[2, 'OH']] })], ['propan-2-ol', chainSpec(3, { sub: [[1, 'OH']] })], ['butan-2-ol', chainSpec(4, { sub: [[1, 'OH']] })], ['2-methylpropan-2-ol', chainSpec(3, { me: 1, sub: [[1, 'OH']] })]]
+};
+// a product graph stripped to one molecule (to continue the flow diagram from it), re-indexed
+function extract(g, cp) { const map = new Map(cp.map((k, n) => [k, n])); const A = cp.map(k => { const a = Object.assign({}, g.A[k]); if (a.on != null) a.on = map.get(a.on); delete a.reag; return a; }); const B = g.B.filter(([i, j]) => map.has(i) && map.has(j)).map(([i, j, o]) => [map.get(i), map.get(j), o]);
+  const xs = A.filter(a => a.el === 'C').map(a => a.x), ys = A.filter(a => a.el === 'C').map(a => a.y), dx = Math.min(...xs), dy = Math.min(...ys); A.forEach(a => { a.x -= dx; a.y -= dy; }); const G = { A, B }; layout(G); return G; }
+// ===== /ENGINE =====
+
+
+// ---------- molecules used on this page ----------
+const SPECS = {}; for (const st in MOLS) for (const [n, s] of MOLS[st]) SPECS[n] = s;
+Object.assign(SPECS, { '2-bromopentane': chainSpec(5, { sub: [[1, 'Br']] }), 'pentan-2-ol': chainSpec(5, { sub: [[1, 'OH']] }), '2-chlorobutane': chainSpec(4, { sub: [[1, 'Cl']] }),
+  '2-bromo-2-methylbutane': chainSpec(4, { me: 1, sub: [[1, 'Br']] }), '2-methylbutan-2-ol': chainSpec(4, { me: 1, sub: [[1, 'OH']] }), 'pent-1-ene': chainSpec(5, { dbl: 0 }),
+  '2-methylbut-1-ene': chainSpec(4, { dbl: 0, me: 1 }), 'butan-1-ol': chainSpec(4, { sub: [[3, 'OH']] }), '2-methylpropane': chainSpec(3, { me: 1 }), '1-bromopropane': chainSpec(3, { sub: [[2, 'Br']] }) });
+const G = n => build(SPECS[n]);
+const RX = (n, card) => react(G(n), card);
+const TYPES = ['addition', 'elimination', 'substitution'];
+const SUBNAME = { hydrohalogenation: 'hydrohalogenation', halogenation: 'halogenation', hydration: 'hydration', hydrogenation: 'hydrogenation', dehydrohalogenation: 'dehydrohalogenation', dehydration: 'dehydration of an alcohol', cracking: 'cracking', hydrolysis: 'hydrolysis', hx: 'HX with an alcohol' };
+const SER = { alkane: 'alkane', alkene: 'alkene', haloalkane: 'haloalkane', alcohol: 'alcohol' };
+const hCount = (g, cp) => cp.filter(k => g.A[k].el === 'H').length;
+const orgOf = g => comps(g).find(c => isOrg(g, c));
+// structural formula (all bonds, all H atoms) drawn with the shared Chemistry Lab drawing code
+function svgMol(g, cp, opts = {}) {
+  const m = extract(g, cp), div = document.createElement('div'), hal = new Set(opts.halo || []);
+  ChemLab.structural(div, { atoms: m.A.map(a => ({ el: a.el, x: a.x, y: a.y })), bonds: m.B, fg: cp.map((k, i) => hal.has(k) ? i : -1).filter(i => i >= 0), name: nameOf(m, comps(m)[0]) }, { ux: 28, uy: 34, halo: hal.size > 0 });
+  return div.innerHTML.replace(/>Cl</g, '>Cℓ<').replace(/fill="#d62828"/g, 'fill="var(--c-O)"').replace(/fill="#9b2226"/g, 'fill="var(--c-Br)"').replace(/fill="#6a1b9a"/g, 'fill="var(--c-I)"').replace(/fill="#1b9e3e"/g, 'fill="var(--c-Cl)"');
+}
+function part(g, cp, opts = {}) { if (!isOrg(g, cp)) return `<span class="inorg">${condensed(g, cp)}</span>`; return `<span class="m">${svgMol(g, cp, opts)}${opts.label === false ? '' : `<small>${opts.label || nameOf(g, cp)}</small>`}</span>`; }
+const ARR = t => `<span class="arr">${t}<b>→</b></span>`;
+// a whole reaction as structural formulae; hide: hide the products behind a "?" box
+function rxFig(r, cardId, o = {}) {
+  const M = r.major, L = comps(M.g0), Rr = comps(M.g);
+  const left = L.map(c => part(M.g0, c, { label: o.hideNames ? false : undefined })).join('<span class="op">+</span>');
+  const right = o.hide ? '<span class="qbox">?</span>' : Rr.map(c => part(M.g, c, { label: o.hideNames ? false : undefined })).join('<span class="op">+</span>');
+  return `<div class="eqn">${left}${ARR(o.cond || CARD[cardId].short)}${right}</div>`;
+}
+const molFig = (n, o = {}) => { const g = G(n); return `<div class="eqn">${part(g, orgOf(g), o)}${o.after || ''}</div>`; };
+const TYPEOPTS = (right, m) => TYPES.map(t => t === right ? okO(t, m) : noO(t, t === 'addition' ? 'Addition joins two reactants into one product and a double bond disappears. Is that what happened?' : t === 'elimination' ? 'Elimination makes two products from one reactant and a double bond appears. Is that what happened?' : 'Substitution swaps one atom or group for another; the saturation does not change. Is that what happened?'));
+const SATOPTS = type => [['addition', 'a double bond becomes a single bond: unsaturated → saturated'], ['elimination', 'a double bond forms: saturated → unsaturated'], ['substitution', 'no change: saturated before and after']].map(([t, s]) => t === type ? okO(s, 'Yes.') : noO(s, 'Look at the C–C bonds before and after the arrow.'));
+// which carbon is which: numbering from the IUPAC name of the reactant
+function cLabel(g, k) { const ch = nameInfo(g, orgOf(g)).ch, i = ch.indexOf(k); return i >= 0 ? 'C' + (i + 1) : 'the CH₃ branch'; }
+
+// ================= Video 1 · addition =================
+const CLASSIFY = [['propene', 'HBr'], ['ethene', 'Br2'], ['but-2-ene', 'H2Ocat'], ['ethene', 'H2Pt'], ['2-bromopropane', 'KOHeth'], ['butan-2-ol', 'H2SO4'], ['hexane', 'crackT'], ['bromoethane', 'NaOHaq'], ['2-methylpropan-2-ol', 'HBrRT'], ['ethane', 'Br2hv'], ['2-bromobutane', 'H2O'], ['propan-2-ol', 'H2SO4'], ['propene', 'H2Ocat'], ['propan-1-ol', 'HBrHeat']];
+mount({ id: 'd1', v: 'V1', title: 'Addition, elimination or substitution?', gen: () => { const [n, c] = pick(CLASSIFY), r = RX(n, c), M = r.major;
+  return { fig: rxFig(r, c), q: `Classify this reaction from the structures. Count the reactants and the products, then look at the C–C bonds.`,
+    steps: [nuS('How many products are shown (organic and inorganic)?', M.names[1].length, 'Count the separate molecules to the right of the arrow.'),
+      ch('Type of reaction', TYPEOPTS(r.type, `Yes: ${RULE[r.type]}`)),
+      ch('What happens to the saturation?', SATOPTS(r.type)),
+      ch('Name of the reaction', shuffle(Object.keys(SUBNAME).filter(k => k !== r.sub)).slice(0, 3).map(k => noO(SUBNAME[k], 'Not this one: match the reagent and conditions to the reaction.')).concat([okO(SUBNAME[r.sub], r.sub in DEF ? `Yes. EG definition: “${DEF[r.sub]}”.` : 'Yes.')]))] }; } });
+
+const ALK = ['ethene', 'propene', 'but-1-ene', 'but-2-ene', '2-methylpropene'], ADDC = ['HBr', 'HCl', 'Br2', 'Cl2', 'H2Ocat', 'H2Pt'];
+const REAGTXT = { HBr: 'HBr', HCl: 'HCℓ', Br2: 'Br₂', Cl2: 'Cℓ₂', H2Ocat: 'H₂O', H2Pt: 'H₂' };
+mount({ id: 'd2', v: 'V1', title: 'Write the product and name it', gen: () => { const n = pick(ALK), c = pick(ADDC), r = RX(n, c), M = r.major, g = G(n);
+  const others = shuffle(ADDC.filter(x => x !== c)).map(x => RX(n, x).major.mainCond).filter(s => s !== M.mainCond && (!r.minor || s !== r.minor.mainCond));
+  const opts = [okO(M.mainCond, r.minor ? 'Yes: the major product.' : 'Yes.')].concat(r.minor ? [noO(r.minor.mainCond, 'That is the MINOR product. H adds to the C atom that already has more H atoms.')] : []).concat([...new Set(others)].slice(0, r.minor ? 2 : 3).map(s => noO(s, 'That product needs a different reagent.')));
+  return { fig: molFig(n, { after: ARR(CARD[c].t) + '<span class="qbox">?</span>' }), q: `<b>${n}</b> (${condensed(g, orgOf(g))}) reacts with <b>${REAGTXT[c]}</b>. Conditions: ${CARD[c].t}.`,
+    steps: [ch('Type of reaction', TYPEOPTS('addition', 'Yes: an alkene adds a small molecule across its double bond.')),
+      ch(r.minor ? 'The major organic product (condensed structural formula)' : 'The organic product (condensed structural formula)', opts),
+      nmS(r.minor ? 'IUPAC name of the major product' : 'IUPAC name of the product', M.main, `Keep the chain of ${n}. Which atoms joined which C atoms? ${r.minor ? 'H goes to the C that already has more H atoms.' : ''} ${M.series === 'alcohol' ? 'Alcohols keep "an": …an-2-ol.' : M.series === 'alkane' ? 'No functional group left: an alkane.' : 'Haloalkanes: prefix bromo/chloro with a position number.'}`),
+      nuS('How many H atoms are in one molecule of the product?', hCount(M.g, M.mainCp), `Start from ${n}: ${hCount(g, orgOf(g))} H atoms. How many H atoms did ${REAGTXT[c]} bring?`)] }; } });
+
+const UNSYM = ['propene', 'but-1-ene', '2-methylpropene', 'pent-1-ene', '2-methylbut-1-ene'];
+mount({ id: 'd3', v: 'V1', title: 'Major or minor? The H-count rule', gen: () => { const n = pick(UNSYM), c = pick(['HBr', 'HCl', 'H2Ocat']), r = RX(n, c), g = G(n), [[i, hi], [j, hj]] = r.hc;
+  const X = c === 'H2Ocat' ? 'the OH group' : c === 'HBr' ? 'Br' : 'Cℓ', li = cLabel(g, i), lj = cLabel(g, j), big = hi > hj ? li : lj, small = hi > hj ? lj : li;
+  return { fig: molFig(n), q: `<b>${n}</b> reacts with ${c === 'H2Ocat' ? 'water (excess H₂O, a little H₃PO₄ as catalyst)' : REAGTXT[c] + ' (no water present)'}. Two products are possible. Count first, then decide.`,
+    steps: [nuS(`How many H atoms are bonded to ${li} (a C atom of the double bond)?`, hi, 'Every C has four bonds. Count the bonds to C atoms (a double bond counts 2); the rest are H atoms.'),
+      nuS(`How many H atoms are bonded to ${lj}?`, hj, 'Same method: four bonds in total.'),
+      ch(`The H atom of ${c === 'H2Ocat' ? 'H₂O' : REAGTXT[c]} bonds to…`, [okO(big, `Yes: the C atom that already has more H atoms (${Math.max(hi, hj)}). ${X} bonds to ${small}.`), noO(small, 'No: that C atom has fewer H atoms. The H goes where there are already more H atoms.')], { keep: true }),
+      nmS('Name the major product', r.major.main, `${X} sits on ${small}. Number the chain so that the functional group gets the lowest number.`),
+      nmS('Name the minor product', r.minor.main, `In the minor product ${X} sits on ${big}.`)] }; } });
+
+const B4 = [
+  { q: 'Which conditions are needed for the <b>hydration</b> of an alkene?', a: ['Excess H₂O with a small amount of a strong acid (HX or H₃PO₄) as catalyst', 'Concentrated H₂SO₄ in excess, heat', 'H₂ with a Pt catalyst', 'Dilute aqueous NaOH, warm'], c: 0, m: 'Right (CAPS): water in excess, a strong acid as catalyst.', w: 'Not that one. Hydration ADDS water. Which conditions push water onto the double bond?' },
+  { q: 'Which catalyst is used for <b>hydrogenation</b>?', a: ['Pt, Pd or Ni (alkene dissolved in a non-polar solvent, in an H₂ atmosphere)', 'H₃PO₄', 'Concentrated H₂SO₄', 'Light'], c: 0, m: 'Right: a metal catalyst, Pt, Pd or Ni.', w: 'Not that one. Hydrogenation needs a metal catalyst.' },
+  { q: 'CAPS hydrohalogenation conditions say "no water must be present". What happens if water is present?', a: ['HX in water is a strong acid in water: that is the condition for hydration, so the alcohol forms instead of the haloalkane', 'Nothing: water speeds up the addition of HX', 'The alkene undergoes substitution', 'The alkene is cracked'], c: 0, m: 'Right. Excess water and a strong acid catalyst are the hydration conditions.', w: 'Not that one. Compare with the hydration conditions.' },
+  { q: 'EG 2021 definition of <b>hydrohalogenation</b>:', a: ['the addition of a hydrogen halide to an alkene', 'the addition of a halogen to an alkene', 'the reaction of a hydrogen halide with an alcohol', 'the elimination of a hydrogen halide from a haloalkane'], c: 0, m: 'Right, word for word.', w: 'Not that one. Hydro + halo + genation: H and a halogen, together as a hydrogen halide, ADDED.' },
+  { q: 'EG 2021 definition of <b>hydration</b>:', a: ['the addition of water to a compound', 'the reaction of a compound with water', 'elimination of water from an alcohol', 'the addition of hydrogen to an alkene'], c: 0, m: 'Right, word for word. Careful: "the reaction of a compound with water" is hydrolysis.', w: 'Not that one. "The reaction of a compound with water" is hydrolysis. Hydration ADDS water.' },
+  { q: 'EG 2021 definition of <b>hydrogenation</b>:', a: ['the addition of hydrogen to an alkene', 'the addition of water to a compound', 'the addition of a hydrogen halide to an alkene', 'the removal of hydrogen from an alkane'], c: 0, m: 'Right, word for word.' },
+  { q: 'EG 2021 definition of <b>halogenation</b>:', a: ['the reaction of a halogen (Br₂, Cℓ₂) with a compound', 'the addition of a hydrogen halide to an alkene', 'the reaction of a halide ion with an alcohol', 'the addition of a halogen to an alkane'], c: 0, m: 'Right, word for word. It covers both addition to an alkene and substitution into an alkane.' },
+  { q: 'Bromine water is added to hex-1-ene at room temperature. It decolourises at once because…', a: ['Br₂ adds across the C=C double bond (addition, halogenation)', 'Br₂ substitutes an H atom (substitution)', 'hex-1-ene is saturated', 'the bromine evaporates'], c: 0, m: 'Right: an unsaturated compound adds bromine quickly, no light needed.', w: 'Not that one. Hex-1-ene has a double bond. What can Br₂ do with it?' },
+  { q: 'Which reagent turns propene into propane?', a: ['H₂ with a Pt, Pd or Ni catalyst', 'H₂O with H₃PO₄', 'HBr, no water', 'Concentrated H₂SO₄, heat'], c: 0, m: 'Right: hydrogenation, an addition reaction.' }];
+mount({ id: 'd4', v: 'V1', title: 'Name the conditions, word for word', gen: () => ({ q: 'Three questions on addition conditions and definitions. New numbers gives a new set.', custom: mcqItem(B4, 3) }) });
+
+// ================= Video 2 · elimination and substitution =================
+const ELIM = ['2-bromobutane', 'butan-2-ol', '2-chlorobutane', '2-bromopentane', 'pentan-2-ol', '2-bromo-2-methylbutane', '2-methylbutan-2-ol'];
+mount({ id: 'd5', v: 'V2', title: 'Elimination: the major and the minor product', gen: () => { const n = pick(ELIM), g = G(n), alc = seriesOf(g) === 'alcohol', c = alc ? 'H2SO4' : 'KOHeth', r = RX(n, c);
+  const hc = r.hc, best = hc.slice().sort((a, b) => a[1] - b[1])[0], cx = cLabel(g, elimChoices(g).cx), lg = alc ? 'OH' : (n.includes('chloro') ? 'Cℓ' : 'Br');
+  const cond = [okO(alc ? CARD.H2SO4.t : CARD.KOHeth.t, 'Yes.'), noO(CARD.NaOHaq.t, alc ? 'A base does not dehydrate an alcohol.' : 'Dilute aqueous base gives SUBSTITUTION (hydrolysis), not elimination.'), noO(CARD.H2Ocat.t, 'Excess water with an acid catalyst ADDS water (hydration).'), noO(alc ? CARD.KOHeth.t : CARD.H2SO4.t, alc ? 'Concentrated base in ethanol eliminates HX from a HALOALKANE, not water from an alcohol.' : 'Concentrated H₂SO₄ dehydrates ALCOHOLS.')];
+  return { fig: molFig(n), q: `<b>${n}</b> undergoes ${alc ? 'dehydration' : 'dehydrohalogenation'}. The ${lg === 'OH' ? 'OH group' : lg + ' atom'} is on ${cx}. The H atom comes from a neighbouring C atom.`,
+    steps: [ch('Conditions', cond)].concat(hc.map(([k, h]) => nuS(`How many H atoms are on ${cLabel(g, k)} (a neighbour of ${cx})?`, h, 'Four bonds per C. Count the C neighbours and the other atoms; the rest are H atoms.'))).concat([
+      ch('H is removed from…', hc.map(([k, h]) => k === best[0] ? okO(cLabel(g, k), `Yes: the neighbour with the FEWEST H atoms (${h}).`) : noO(cLabel(g, k), 'That gives the minor product. For the major product, H leaves the neighbour with the fewest H atoms.')), { keep: true }),
+      nmS('Name the major product', r.major.main, `The double bond forms between ${cx} and ${cLabel(g, best[0])}. Alkenes: no "an" (but-2-ene).`),
+      nmS('Name the minor product', r.minor.main, 'The double bond forms towards the other neighbour.')]) }; } });
+
+const ALKN = n => STEMS[n] + 'ane';
+mount({ id: 'd6', v: 'V2', title: 'Cracking: balance it', gen: () => {
+  if (Math.random() < 0.55) { const n = rnd(8, 14), k = pick([2, 3]), m = n - k, lhs = `C${SUBD(n)}H${SUBD(2 * n + 2)}`;
+    return { q: `An alkane is cracked: ${lhs} → C${SUBD(m)}H${SUBD(2 * m + 2)} + X. X is an alkene. Atoms balance: count C, then H.`,
+      steps: [nuS('How many C atoms are in X?', k, `${n} on the left; ${m} in the alkane.`), nuS('How many H atoms are in X?', 2 * k, `${2 * n + 2} on the left; ${2 * m + 2} in the alkane.`, [{ v: 2 * k + 2, m: 'That would be an alkane (CₙH₂ₙ₊₂). Count again: the H atoms must balance.' }]),
+        { kind: 'formula', label: 'Molecular formula of X', f: `C${SUBD(k)}H${SUBD(2 * k)}`, hint: 'C first, then H. An alkene: CₙH₂ₙ.' },
+        ch('Name of X', [okO(k === 2 ? 'ethene' : 'propene', 'Yes.'), noO(k === 2 ? 'ethane' : 'propane', 'An alkene: the name ends in -ene.'), noO(k === 2 ? 'propene' : 'ethene', 'Count the C atoms.')]),
+        ch('Type of reaction', TYPEOPTS('elimination', 'Yes: one reactant, two products, and a double bond forms (in X).'))] }; }
+  const n = rnd(10, 14), m = n - 4;
+  return { q: `C${SUBD(n)}H${SUBD(2 * n + 2)} is cracked: C${SUBD(n)}H${SUBD(2 * n + 2)} → 2C₂H₄ + Y. Y is an alkane.`,
+    steps: [nuS('How many C atoms are in Y?', m, 'Two ethene molecules hold 4 C atoms.', [{ v: n - 2, m: 'There are TWO C₂H₄ molecules: 4 C atoms.' }]), nuS('How many H atoms are in Y?', 2 * m + 2, 'Two ethene molecules hold 8 H atoms.', [{ v: 2 * n + 2 - 4, m: 'There are TWO C₂H₄ molecules: 8 H atoms.' }]),
+      { kind: 'formula', label: 'Molecular formula of Y', f: `C${SUBD(m)}H${SUBD(2 * m + 2)}`, hint: 'An alkane: CₙH₂ₙ₊₂.' },
+      ch('Name of Y', [okO(ALKN(m), 'Yes.'), noO(STEMS[m] + 'ene', 'Y is an alkane: -ane.'), noO(ALKN(m - 1), 'Count the C atoms again.')])] }; } });
+
+mount({ id: 'd7', v: 'V2', title: 'The cracking definition, word for word', gen: () => { const th = Math.random() < 0.5;
+  return { q: 'EG 2021: Cracking is "the chemical process in which <b>(1)</b> chain <b>(2)</b> molecules are broken down to <b>(3)</b> more useful molecules." The 2023 and 2024 reports: marks were lost on exactly these words.',
+    steps: [ch('(1)', [okO('longer', 'Yes: LONGER chain.'), noO('shorter', 'The long ones are broken: longer.'), noO('branched', 'Not in the definition.')]),
+      ch('(2)', [okO('hydrocarbon', 'Yes: hydrocarbon molecules.'), noO('alkene', 'The starting molecules are alkanes, and the definition says hydrocarbon.'), noO('organic', 'Not the word in the definition.')]),
+      ch('(3)', [okO('shorter', 'Yes: shorter more useful molecules.'), noO('smaller', 'Close, but the EG word is shorter. Definitions are marked word for word.'), noO('saturated', 'The products include alkenes, which are unsaturated.')]),
+      ch(th ? 'Conditions for THERMAL cracking' : 'Conditions for CATALYTIC cracking', [okO(th ? 'high pressure and temperature, no catalyst' : 'lower pressure and temperature, with a catalyst', 'Yes (CAPS).'), noO(th ? 'lower pressure and temperature, with a catalyst' : 'high pressure and temperature, no catalyst', th ? 'That is catalytic cracking.' : 'That is thermal cracking.'), noO('light (sunlight)', 'Light is for the halogenation of alkanes.')])] }; } });
+
+const HALOS = ['bromoethane', '2-bromopropane', '2-chloropropane', '1-bromobutane', '2-bromobutane', '2-bromo-2-methylpropane'];
+const WHY = { KOHeth: '<b>concentrated</b> strong base, <b>in ethanol</b>, <b>heat strongly</b>: elimination', NaOHaq: '<b>dilute</b>, <b>aqueous</b> base, warm: substitution (hydrolysis)', H2O: '<b>water only</b>, warm: substitution (hydrolysis), slower' };
+mount({ id: 'd8', v: 'V2', title: 'Hydrolysis or elimination? Read the conditions', gen: () => { const n = pick(HALOS), c = pick(['KOHeth', 'NaOHaq', 'H2O']), r = RX(n, c), g = G(n);
+  return { fig: molFig(n, { after: ARR(CARD[c].t) + '<span class="qbox">?</span>' }), q: `<b>${n}</b> (${condensed(g, orgOf(g))}) is treated with: <b>${CARD[c].t}</b>.`,
+    steps: [ch('Which words in the conditions decide the reaction?', Object.entries(WHY).map(([k, t]) => k === c ? okO(t, 'Yes.') : noO(t, 'Read the conditions again: concentrated or dilute? ethanol or water?'))),
+      ch('Type of reaction', TYPEOPTS(r.type, r.type === 'elimination' ? 'Yes: H and the halogen leave; a double bond forms.' : 'Yes: the OH group takes the place of the halogen.')),
+      nmS(r.minor ? 'Name the major organic product' : 'Name the organic product', r.major.main, r.type === 'elimination' ? 'An alkene: the double bond forms next to the C that carried the halogen. Major: H from the neighbour with the fewest H.' : 'An alcohol on the same C atom: …an-2-ol or …anol.')] }; } });
+
+const ALCS = ['ethanol', 'propan-1-ol', 'propan-2-ol', 'butan-2-ol', '2-methylpropan-2-ol', '2-methylbutan-2-ol'];
+mount({ id: 'd9', v: 'V2', title: 'HX with an alcohol', gen: () => { const n = pick(ALCS), x = pick(['HBr', 'HCl']), g = G(n), deg = degree(g, analyse(g, orgOf(g)).ohC[0]), r = RX(n, x === 'HBr' ? 'HBrHeat' : 'HCl'), kind = ['', 'primary', 'secondary', 'tertiary'][deg];
+  return { fig: molFig(n), q: `<b>${n}</b> reacts with <b>${REAGTXT[x]}</b>.`,
+    steps: [ch('This alcohol is…', ['primary', 'secondary', 'tertiary'].map(k => k === kind ? okO(k, `Yes: the C atom with the OH is bonded to ${deg} other C atom${deg > 1 ? 's' : ''}.`) : noO(k, 'Count the C atoms bonded to the C that carries the OH group.')), { keep: true }),
+      ch('Conditions', [deg === 3 ? okO('room temperature is enough', 'Yes (CAPS): tertiary alcohols react with HX at room temperature.') : noO('room temperature is enough', 'Only tertiary alcohols react at room temperature.'), deg === 3 ? noO('it reacts slowly: heat is needed', 'A tertiary alcohol reacts at room temperature.') : okO('it reacts slowly: heat is needed', 'Yes (CAPS): primary and secondary alcohols react slowly and need heat.')], { keep: true }),
+      ch('Type of reaction', TYPEOPTS('substitution', 'Yes: the halogen atom takes the place of the OH group; water forms.')),
+      nmS('Name the organic product', r.major.main, `The ${x === 'HBr' ? 'Br' : 'Cℓ'} atom takes the place of the OH group on the same C atom.`)] }; } });
+
+// ================= Video 3 · flow diagrams =================
+const FLOWS = [
+  { s: 'propene', a: ['HBr', 'KOHeth'] }, { s: 'but-1-ene', a: ['H2Ocat', 'HBrHeat'] }, { s: '2-bromo-2-methylpropane', a: ['NaOHaq', 'H2SO4'] },
+  { s: 'ethanol', a: ['H2SO4', 'H2Pt', 'Br2hv'] }, { s: '2-bromobutane', a: ['KOHeth', 'Br2'] }, { s: 'octane', a: ['crackC', 'H2Ocat'], take: ['alkene'] }, { s: 'propan-2-ol', a: ['HBrHeat', 'KOHeth', 'H2Ocat'] }];
+function runFlow(F) { let g = G(F.s); const out = [];
+  F.a.forEach((c, i) => { const r = react(g, c), M = r.major; let cp = M.mainCp; if (F.take && F.take[i] === 'alkene') cp = comps(M.g).find(q => isOrg(M.g, q) && analyse(M.g, q).series === 'alkene');
+    const nm = nameOf(M.g, cp); out.push({ c, r, name: nm, minor: r.minor ? r.minor.main : null, type: r.type }); g = extract(M.g, cp); });
+  return out; }
+mount({ id: 'd10', v: 'V3', title: 'Flow diagram, forwards', gen: () => { const F = pick(FLOWS), out = runFlow(F), L = 'ABC';
+  const fig = `<div class="eqn"><span class="fbox">${F.s}</span>${out.map((o, i) => ARR(`<i>${i + 1}</i> ${CARD[o.c].t}`) + `<span class="qbox">${L[i]}</span>`).join('')}</div>`;
+  return { fig, q: `Work forwards. For each arrow, name the organic product${out.some(o => o.minor) ? ' (the major product where there are two)' : ''} and the type of reaction.${F.take ? ' At arrow 1, A is the alkene formed with the shorter alkane.' : ''}`,
+    steps: out.flatMap((o, i) => [nmS(`${L[i]}: IUPAC name`, o.name, `Arrow ${i + 1}: ${SUBNAME[o.r.sub]}. Which atoms join or leave?`), ch(`Arrow ${i + 1}: type of reaction`, TYPEOPTS(o.type, `Yes: ${SUBNAME[o.r.sub]}.`))]) }; } });
+
+const BACK = [
+  { p: '2-methylpropan-2-ol', note: 'the major product of an addition reaction', r: ['2-methylpropene', 'but-1-ene', '2-methylpropane'], c: ['H2Ocat', 'H2SO4', 'KOHeth'] },
+  { p: 'but-2-ene', note: 'the major product of a dehydrohalogenation', r: ['2-bromobutane', '1-bromobutane', 'butan-2-ol'], c: ['KOHeth', 'NaOHaq', 'H2SO4'] },
+  { p: 'propan-2-ol', note: 'formed by a substitution reaction', r: ['2-bromopropane', '1-bromopropane', 'propene'], c: ['NaOHaq', 'KOHeth', 'H2Pt'] },
+  { p: 'bromoethane', note: 'formed by an addition reaction', r: ['ethene', 'ethane', 'ethanol'], c: ['HBr', 'Br2', 'HBraq'] },
+  { p: 'propene', note: 'formed by the dehydration of an alcohol', r: ['propan-2-ol', '2-bromopropane', 'propane'], c: ['H2SO4', 'KOHeth', 'crackT'] },
+  { p: '2-bromo-2-methylpropane', note: 'formed from an alcohol', r: ['2-methylpropan-2-ol', '2-methylpropene', '2-methylpropane'], c: ['HBrRT', 'NaOHaq', 'Br2hv'] }];
+const BACKMSG = { '1-bromobutane': 'That gives but-1-ene only: its Br is on C1.', 'butan-2-ol': 'An alcohol: that would be dehydration, not dehydrohalogenation.', 'but-1-ene': 'Hydration of but-1-ene gives butan-2-ol.', '2-methylpropane': 'An alkane has no double bond and no functional group to swap.', '1-bromopropane': 'Substitution keeps the position: that gives propan-1-ol.', propene: 'That would be an addition reaction.', ethane: 'An alkane + Br₂ is substitution and needs light.', ethanol: 'That would be a substitution.', '2-bromopropane': 'A haloalkane: that would be dehydrohalogenation.', propane: 'An alkane is not an alcohol.', '2-methylpropene': 'An alkene + HBr is addition, not "from an alcohol".' };
+mount({ id: 'd11', v: 'V3', title: 'Flow diagram, backwards', gen: () => { const B = pick(BACK);
+  return { fig: `<div class="eqn"><span class="qbox">?</span>${ARR('<i>?</i>')}${part(G(B.p), orgOf(G(B.p)))}</div>`, q: `The product is <b>${B.p}</b>, ${B.note}. Work backwards: choose the reactant, then the conditions.`,
+    steps: [ch('Reactant', B.r.map((x, i) => i === 0 ? okO(x, 'Yes.') : noO(x, BACKMSG[x] || 'Not this one.'))),
+      ch('Reagent and conditions', B.c.map((x, i) => i === 0 ? okO(CARD[x].t, 'Yes.') : noO(CARD[x].t, (() => { const r = RX(B.r[0], x); return r.ok ? `That gives ${r.major.main} (${r.type}).` : r.msg; })()))),
+      ch('Type of reaction', TYPEOPTS(RX(B.r[0], B.c[0]).type, 'Yes.'))] }; } });
+
+const ROADS = [
+  { f: 'alkene', t: 'haloalkane', ty: 'addition', c: ['HX (HBr, HCℓ), no water present', 'dilute aqueous NaOH, warm'] },
+  { f: 'haloalkane', t: 'alkene', ty: 'elimination', c: ['concentrated KOH or NaOH in ethanol, heat strongly', 'dilute aqueous NaOH, warm'] },
+  { f: 'alkene', t: 'alcohol', ty: 'addition', c: ['excess H₂O with a little H₃PO₄ (or HX) as catalyst', 'excess concentrated H₂SO₄, heat'] },
+  { f: 'alcohol', t: 'alkene', ty: 'elimination', c: ['excess concentrated H₂SO₄ (or H₃PO₄), heat', 'excess H₂O with a little H₃PO₄ as catalyst'] },
+  { f: 'haloalkane', t: 'alcohol', ty: 'substitution', c: ['dilute aqueous NaOH or KOH, warm (or water, slower)', 'concentrated KOH in ethanol, heat strongly'] },
+  { f: 'alcohol', t: 'haloalkane', ty: 'substitution', c: ['HBr or HCℓ (tertiary: room temperature; primary, secondary: heat)', 'Br₂ in light'] },
+  { f: 'alkene', t: 'alkane', ty: 'addition', c: ['H₂ with a Pt, Pd or Ni catalyst', 'high pressure and temperature, no catalyst'] },
+  { f: 'alkane', t: 'haloalkane', ty: 'substitution', c: ['Br₂ or Cℓ₂ in light or with heat', 'Br₂ in the dark, room temperature'] },
+  { f: 'alkane', t: 'alkene', ty: 'elimination', c: ['cracking: high pressure and temperature (thermal) or a catalyst (catalytic)', 'H₂ with a Pt catalyst'] }];
+mount({ id: 'd12', v: 'V3', title: 'Read the map: type and conditions for each road', gen: () => { const R3 = shuffle(ROADS).slice(0, 3);
+  return { q: `Three roads on the reaction map:<ol class="mapq">${R3.map(r => `<li>${r.f} → ${r.t}</li>`).join('')}</ol>For each, give the type of reaction and the conditions.`,
+    steps: R3.flatMap((r, i) => [ch(`Road ${i + 1} (${r.f} → ${r.t}): type`, TYPEOPTS(r.ty, `Yes: ${RULE[r.ty]}`)), ch(`Road ${i + 1}: conditions`, [okO(r.c[0], 'Yes.'), noO(r.c[1], 'Those conditions belong to another road. Which change does this road make?')])]) }; } });
+
+// =================== shared bench shell (canvas, zoom, pan, full screen, guided tour) ===================
+const FONT = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const ease = k => { k = clamp01(k); return k * k * (3 - 2 * k); };
+function shell(root, dims) {
+  const S = { root, stage: root.querySelector('[data-stage]'), view: { s: 1, cx: 0, cy: 0 }, draw: () => { }, cw: 0, chh: 0, dpr: 1, base: 1, BW: 1000, BH: 600, portrait: false, onDown: null, onMove: null, steps: [], GT: { i: 0, playing: false, timer: null } };
+  S.cv = S.stage.querySelector('canvas'); S.ctx = S.cv.getContext('2d');
+  S.sc = () => S.base * S.view.s;
+  S.toW = (px, py) => [S.view.cx + (px - S.cw / 2) / S.sc(), S.view.cy + (py - S.chh / 2) / S.sc()];
+  S.resetView = () => { S.view.s = 1; S.view.cx = S.BW / 2; S.view.cy = S.BH / 2; };
+  S.resize = () => { const r = S.cv.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
+    const fit = d => Math.min(S.cw / d[0], S.chh / d[1]), p = S.cw < 560 && fit(dims(true)) >= fit(dims(false)), [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
+  S.paint = () => { const c = S.ctx, s = S.sc(); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, S.cw, S.chh);
+    c.setTransform(S.dpr * s, 0, 0, S.dpr * s, S.dpr * (S.cw / 2 - S.view.cx * s), S.dpr * (S.chh / 2 - S.view.cy * s)); S.draw(c); };
+  S.visible = () => { const r = S.stage.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+  S.zoomAt = (px, py, f) => { const [wx, wy] = S.toW(px, py); S.view.s = Math.max(1, Math.min(6, S.view.s * f)); S.view.cx = wx - (px - S.cw / 2) / S.sc(); S.view.cy = wy - (py - S.chh / 2) / S.sc(); S.paint(); };
+  root.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const z = b.dataset.z; if (z === '0') { S.resetView(); S.paint(); } else S.zoomAt(S.cw / 2, S.chh / 2, z === 'in' ? 1.3 : 1 / 1.3); });
+  root.querySelectorAll('[data-pan]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.pan.split(',').map(Number); S.view.cx += dx * S.BW * 0.12 / S.view.s; S.view.cy += dy * S.BH * 0.12 / S.view.s; S.paint(); });
+  S.stage.addEventListener('keydown', e => { const k = e.key, st = 0.1 / S.view.s; if (k === '+' || k === '=') S.zoomAt(S.cw / 2, S.chh / 2, 1.3); else if (k === '-') S.zoomAt(S.cw / 2, S.chh / 2, 1 / 1.3); else if (k.startsWith('Arrow')) { S.view.cx += (k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0) * S.BW * st; S.view.cy += (k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0) * S.BH * st; S.paint(); } else return; e.preventDefault(); });
+  S.cv.addEventListener('wheel', e => { if (!root.classList.contains('max') && !e.ctrlKey) return; e.preventDefault(); const r = S.cv.getBoundingClientRect(); S.zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  const ptrs = new Map(); let drag = null, pinch = null;
+  S.cv.addEventListener('pointerdown', e => { S.cv.setPointerCapture(e.pointerId); const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: S.view.s, w: S.toW((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; drag = null; return; }
+    const [wx, wy] = S.toW(px, py); if (S.onDown && S.onDown(wx, wy)) { drag = { hook: true }; return; } drag = { px, py, cx: S.view.cx, cy: S.view.cy }; });
+  S.cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const r = S.cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; ptrs.set(e.pointerId, [px, py]);
+    if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; S.view.s = Math.max(1, Math.min(6, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); S.view.cx = pinch.w[0] - (mx - S.cw / 2) / S.sc(); S.view.cy = pinch.w[1] - (my - S.chh / 2) / S.sc(); S.paint(); return; }
+    if (!drag) return; if (drag.hook) { const [wx, wy] = S.toW(px, py); S.onMove && S.onMove(wx, wy); return; }
+    if (S.view.s > 1.001) { S.view.cx = drag.cx - (px - drag.px) / S.sc(); S.view.cy = drag.cy - (py - drag.py) / S.sc(); S.paint(); } });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  S.cv.addEventListener('pointerup', up); S.cv.addEventListener('pointercancel', up);
+  // full screen
+  S.open = () => { if (root.classList.contains('max')) return; root.classList.add('max'); document.body.style.overflow = 'hidden'; try { history.pushState({ bench: root.id }, ''); } catch (e) { } root.querySelector('[data-close]').focus(); requestAnimationFrame(S.resize); };
+  S.shut = fromPop => { if (!root.classList.contains('max')) return; root.classList.remove('max'); document.body.style.overflow = ''; if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(S.resize); root.querySelector('[data-open]').focus({ preventScroll: true }); };
+  root.querySelector('[data-open]').onclick = S.open; root.querySelector('[data-close]').onclick = () => S.shut(false);
+  window.addEventListener('popstate', () => S.shut(true));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') S.shut(false); });
+  new ResizeObserver(() => S.resize()).observe(S.stage);
+  // guided tour
+  const cap = root.querySelector('[data-cap]'), gst = root.querySelector('[data-gstep]'), gplay = root.querySelector('[data-g="play"]');
+  S.goStep = i => { S.GT.i = Math.max(0, Math.min(S.steps.length - 1, i)); const st = S.steps[S.GT.i]; st.set(); cap.textContent = st.cap; gst.textContent = `Step ${S.GT.i + 1} of ${S.steps.length}`; S.paint(); };
+  S.stopPlay = () => { if (!S.GT.playing) return; S.GT.playing = false; clearInterval(S.GT.timer); gplay.textContent = '▶'; gplay.setAttribute('aria-label', 'Play'); };
+  S.play = () => { if (S.GT.i >= S.steps.length - 1) S.goStep(0); S.GT.playing = true; gplay.textContent = '⏸'; gplay.setAttribute('aria-label', 'Pause'); S.GT.timer = setInterval(() => { if (S.GT.i >= S.steps.length - 1) return S.stopPlay(); S.goStep(S.GT.i + 1); }, 7000); };
+  S.setMode = m => { const g = m === 'guide'; root.classList.toggle('guided', g); root.querySelectorAll('[data-mode] button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); if (g) { S.goStep(0); S.play(); } else { S.stopPlay(); S.onFree && S.onFree(); } };
+  root.querySelectorAll('[data-mode] button').forEach(b => b.onclick = () => S.setMode(b.dataset.m));
+  gplay.onclick = () => S.GT.playing ? S.stopPlay() : S.play();
+  root.querySelector('[data-g="back"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i - 1); }; root.querySelector('[data-g="fwd"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i + 1); };
+  return S;
+}
+// legible(): a label never renders below 12 CSS px on a small screen (grown by at most 1.8×)
+function legible(c, size) { const t = c.getTransform(), k = Math.hypot(t.a, t.b) / (c.canvas.width / (c.canvas.clientWidth || c.canvas.width)); return size * k >= 12 ? size : Math.min(size * 1.8, 12 / k); }
+// txt(): size < 0 means exactly |size| (already fitted); maxW shrinks a label that would run past its space
+function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700, maxW = 0) { size = size < 0 ? -size : legible(c, size); if (maxW) { c.font = `${w} ${size}px ${FONT}`; const mw = c.measureText(t).width; if (mw > maxW) size *= maxW / mw; } c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+// txtH(): a label with a white halo, readable where it crosses a line or a moving molecule
+function txtH(c, t, x, y, size, col, al = 'center', w = 800) { size = size < 0 ? -size : legible(c, size); c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.lineWidth = Math.max(3, size * 0.28); c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.95)'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
+function segText(c, segs, x, y, size, al = 'center') { size = legible(c, size); c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+// =================== Lab E · reaction mapper ===================
+const CPKC = { C: '#2b2b2b', H: '#6b7280', O: '#d62828', Cl: '#1b9e3e', Br: '#9b2226', I: '#6a1b9a', Na: '#7a4cc4', K: '#7a4cc4' };
+const TCOL = { addition: '#1f6fb2', elimination: '#c0392b', substitution: '#7a4cc4' };
+const capF = s => s[0].toUpperCase() + s.slice(1);
+function wrapTxt(c, t, x, y, maxW, size, col, lh = 1.3, maxL = 4, w = 600) { size = legible(c, size); c.font = `${w} ${size}px ${FONT}`; const lines = []; let cur = '';
+  for (const wd of t.split(' ')) { const tt = cur ? cur + ' ' + wd : wd; if (c.measureText(tt).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = tt; } if (cur) lines.push(cur);
+  const L = lines.slice(0, maxL); if (lines.length > maxL) L[maxL - 1] += ' …'; L.forEach((s, i) => txt(c, s, x, y + i * size * lh, -size, col, 'left', w, maxW)); return L.length * size * lh; }
+const EB = (() => {
+  const root = $('#eB'), S = shell(root, p => p ? [560, 820] : [1000, 600]);
+  const E = { key: 'propene', g: null, card: '', res: null, t: 0, phase: 'idle', t0: 0, dur: 3600, check: false, hist: [], made: [0, 0, 0], c1: new Set(), custom: new Map(), msg: '' };
+  const selM = $('#eMol'), selC = $('#eCard');
+  const STS = ['alkane', 'alkene', 'haloalkane', 'alcohol'];
+  function fillMol() { selM.innerHTML = STS.map(st => `<optgroup label="${capF(st)} station">${MOLS[st].map(([n]) => `<option value="${n}">${n}</option>`).join('')}</optgroup>`).join('') + (E.custom.size ? `<optgroup label="Products you made">${[...E.custom.keys()].map(n => `<option value="p:${n}">${n}</option>`).join('')}</optgroup>` : ''); selM.value = E.key; }
+  selC.innerHTML = '<option value="">Choose a card…</option>' + CARDS.map(c => `<option value="${c.id}">${c.t}</option>`).join('');
+  const startName = () => nameOf(E.g, orgOf(E.g)), startSer = () => seriesOf(E.g);
+  function setMol(key) { E.key = key; E.g = key.startsWith('p:') ? E.custom.get(key.slice(2)) : build(SPECS[key]); selM.value = key; prep(); }
+  function setCard(id) { E.card = id; selC.value = id; prep(); }
+  function prep() { E.res = E.card ? react(E.g, E.card) : null; E.t = 0; E.phase = E.card ? 'ready' : 'idle'; $('#eNext').disabled = true; out(); S.paint(); }
+  function go() { if (!E.card) { E.phase = 'idle'; out('Pick a reagent + conditions card first.'); return; }
+    E.res = react(E.g, E.card); E.t = 0; E.t0 = performance.now();
+    if (!E.res.ok) { E.phase = 'none'; $('#eNext').disabled = true; out(); S.paint(); return; }
+    E.res.road = [startSer(), E.res.sub === 'cracking' ? 'alkene' : E.res.major.series]; E.phase = 'run'; $('#eNext').disabled = false; record(); out(); S.paint(); }
+  function done() { if (!E.res || !E.res.ok) return; E.t = 1; E.phase = 'done'; out(); S.paint(); }
+  function useProduct() { if (!E.res || !E.res.ok) return; const M = E.res.major, nm = M.main;
+    if (SPECS[nm] && STS.some(st => MOLS[st].some(([n]) => n === nm))) { setMol(nm); } else { E.custom.set(nm, extract(M.g, M.mainCp)); E.key = 'p:' + nm; fillMol(); setMol('p:' + nm); }
+    setCard(''); }
+  // ---------- challenges ----------
+  function mark(i, msg) { if (E.made[i]) return; E.made[i] = 1; const o = $('#eC' + i); o.className = 'cres ok'; o.textContent = msg; }
+  function record() { const from = startName(), to = E.res.major.main; E.hist.push({ from, to, card: E.card });
+    if (startSer() === 'alkene' && to === '2-methylpropan-2-ol') mark(0, '✓ 2-methylpropene + water (H₃PO₄ catalyst): H goes to C1, which already has 2 H; OH goes to C2. The tertiary alcohol is the major product.');
+    if (from === '2-bromobutane' && (E.card === 'NaOHaq' || E.card === 'KOHeth')) { E.c1.add(E.card); if (E.c1.size === 2) mark(1, '✓ Dilute aqueous NaOH: substitution (hydrolysis) → butan-2-ol. Concentrated KOH in ethanol, heat strongly: elimination → but-2-ene (major) and but-1-ene (minor).'); }
+    const i = E.hist.findIndex(h => h.from === 'propene' && h.to === '2-bromopropane'); if (i >= 0 && E.hist.slice(i + 1).some(h => h.from === '2-bromopropane' && h.to === 'propene')) mark(2, '✓ Addition (hydrohalogenation), then elimination (dehydrohalogenation): back to propene. Every flow diagram is made of roads like these.'); }
+  // ---------- map ----------
+  const SLAB = { alkane: ['Alkane', 'C–C, C–H'], alkene: ['Alkene', 'C=C'], haloalkane: ['Haloalkane', 'C–X'], alcohol: ['Alcohol', 'C–OH'], ester: ['Ester', 'Week 8'] };
+  const ORDER = ['alkane', 'alkene', 'haloalkane', 'alcohol', 'ester'];
+  const ROADM = [['alkene', 'alkane', 'addition'], ['alkane', 'alkene', 'elimination'], ['alkene', 'haloalkane', 'addition'], ['haloalkane', 'alkene', 'elimination'], ['alkene', 'alcohol', 'addition'], ['alcohol', 'alkene', 'elimination'], ['haloalkane', 'alcohol', 'substitution'], ['alcohol', 'haloalkane', 'substitution'], ['alkane', 'haloalkane', 'substitution'], ['alcohol', 'ester', 'w8']];
+  function MP() { if (S.portrait) return { box: [10, 6, 540, 244], w: 112, h: 48, F: 1.15, pos: { alkane: [0.13, 0.2], alkene: [0.52, 0.2], haloalkane: [0.33, 0.69], alcohol: [0.72, 0.69], ester: [0.89, 0.2] }, leg: [14, 238], row: true };
+    return { box: [8, 8, 372, 584], w: 134, h: 56, F: 1, pos: { alkane: [0.2, 0.09], alkene: [0.8, 0.09], haloalkane: [0.2, 0.47], alcohol: [0.8, 0.47], ester: [0.8, 0.74] }, leg: [22, 468] }; }
+  function sizeNodes(c, M) { const ts = legible(c, 16 * M.F), ss = legible(c, 13 * M.F); c.font = `800 ${ts}px ${FONT}`; let w = M.w; for (const k of ORDER) { w = Math.max(w, c.measureText(SLAB[k][0]).width + 18); } M.w = Math.min(w, M.box[2] * 0.36); M.h = Math.max(M.h, ts * 1.25 + ss * 1.2 + 8); M.ts = ts; M.ss = ss; return M; }
+  const SP = (M, s) => [M.box[0] + M.pos[s][0] * M.box[2], M.box[1] + M.pos[s][1] * M.box[3]];
+  function road(M, f, t) { const [ax, ay] = SP(M, f), [bx, by] = SP(M, t), L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
+    const sg = ORDER.indexOf(f) < ORDER.indexOf(t) ? 1 : -1, nx = -uy * sg, ny = ux * sg, pair = ROADM.some(r => r[0] === t && r[1] === f), off = pair ? 7 * sg : 0;
+    const hw = M.w / 2 + 4, hh = M.h / 2 + 4, ti = Math.min(Math.abs(ux) > 1e-6 ? hw / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-6 ? hh / Math.abs(uy) : 1e9);
+    return { s: [ax + ux * ti + nx * off, ay + uy * ti + ny * off], e: [bx - ux * (ti + 2) + nx * off, by - uy * (ti + 2) + ny * off], ux, uy, nx: nx * sg, ny: ny * sg }; }
+  function arrowLine(c, R, col, w, dash) { c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); c.moveTo(...R.s); c.lineTo(R.e[0] - R.ux * w * 1.6, R.e[1] - R.uy * w * 1.6); c.stroke(); c.setLineDash([]);
+    const hs = 5 + w * 1.4; c.beginPath(); c.moveTo(...R.e); c.lineTo(R.e[0] - R.ux * hs - R.uy * hs * 0.55, R.e[1] - R.uy * hs + R.ux * hs * 0.55); c.lineTo(R.e[0] - R.ux * hs + R.uy * hs * 0.55, R.e[1] - R.uy * hs - R.ux * hs * 0.55); c.closePath(); c.fill(); }
+  function drawMap(c, now) { const M = sizeNodes(c, MP()), F = M.F, act = (E.phase === 'run' || E.phase === 'done') && E.res && E.res.road, cur = startSer();
+    for (const [f, t, ty] of ROADM) { const on = act && act[0] === f && act[1] === t; c.globalAlpha = on ? 1 : act ? 0.32 : 0.75; arrowLine(c, road(M, f, t), ty === 'w8' ? '#97a1b3' : TCOL[ty], on ? 4.5 : 2.2, ty === 'w8' ? [6, 5] : null); c.globalAlpha = 1; }
+    for (const s of ORDER) { const [x, y] = SP(M, s), isCur = s === cur, isTo = act && act[1] === s && E.phase === 'done';
+      rrect(c, x - M.w / 2, y - M.h / 2, M.w, M.h, 12); c.fillStyle = s === 'ester' ? '#f4f6fa' : isCur ? '#fff6dc' : isTo ? '#eef8f1' : '#ffffff'; c.fill();
+      c.setLineDash(s === 'ester' ? [5, 4] : []); c.lineWidth = isCur || isTo ? 3.2 : 1.6; c.strokeStyle = isCur ? '#f2b632' : isTo ? '#1d8a4e' : s === 'ester' ? '#97a1b3' : '#8a94a6'; c.stroke(); c.setLineDash([]);
+      txt(c, SLAB[s][0], x, y - M.h / 2 + 4 + M.ts * 0.62, -M.ts, s === 'ester' ? '#5b667a' : '#13203a', 'center', 800, M.w - 6); txt(c, SLAB[s][1], x, y + M.h / 2 - 4 - M.ss * 0.62, -M.ss, '#5b667a', 'center', 700, M.w - 6); }
+    if (act) { const R = road(M, act[0], act[1]), k = E.phase === 'run' ? ease((E.t - 0.05) / 0.9) : 1, px = R.s[0] + (R.e[0] - R.s[0]) * k, py = R.s[1] + (R.e[1] - R.s[1]) * k;
+      c.beginPath(); c.arc(px, py, 7, 0, 6.3); c.fillStyle = '#f2b632'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#13203a'; c.stroke();
+      const mx = R.s[0] + (R.e[0] - R.s[0]) * 0.45, my = R.s[1] + (R.e[1] - R.s[1]) * 0.45, lab = SUBNAME[E.res.sub], ls = legible(c, 13.5 * F); c.font = `800 ${ls}px ${FONT}`;
+      const lw = Math.min(c.measureText(lab).width, M.box[2] - 8), horiz = Math.abs(R.uy) < 0.35, d = horiz ? M.h / 2 + ls * 0.9 : 20;
+      const lx = Math.max(M.box[0] + lw / 2 + 2, Math.min(M.box[0] + M.box[2] - lw / 2 - 2, mx + R.nx * d)), ly = my + (horiz ? (my > M.box[1] + M.box[3] * 0.45 ? -1 : 1) * d : R.ny * d);
+      txtH(c, lab, lx, ly, -ls * Math.min(1, lw / c.measureText(lab).width), TCOL[E.res.type], 'center', 800); }
+    // legend
+    const [lx, ly] = M.leg, lsz = legible(c, 13 * F); let px = lx; ['addition', 'elimination', 'substitution'].forEach((k, i) => { const y = M.row ? ly : ly + i * lsz * 1.55, x0 = M.row ? px : lx; c.strokeStyle = TCOL[k]; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + 22, y); c.stroke(); txt(c, k, x0 + 28, y, -lsz, '#13203a', 'left', 700); c.font = `700 ${lsz}px ${FONT}`; px += 28 + c.measureText(k).width + 22; });
+    if (!S.portrait) txt(c, 'Tap a station to start there.', M.box[0] + M.box[2] / 2, M.box[1] + M.box[3] - 12, 13.5, '#5b667a', 'center', 600); }
+  // ---------- reaction ----------
+  const RB = () => S.portrait ? [10, 262, 540, 550] : [392, 8, 600, 584];
+  function sceneOf() { if (E.res && E.res.ok) { const M = E.res.major; return { atoms: M.atoms, keep: M.keep, broken: M.broken, formed: M.formed, halo: new Set(M.halo) }; }
+    const A = E.g.A.map(a => ({ el: a.el, x0: a.x, y0: a.y, x: a.x, y: a.y, ch0: a.ch || '', ch: a.ch || '' })); return { atoms: A, keep: E.g.B.map(([i, j, o]) => [i, j, o, o]), broken: [], formed: [], halo: new Set() }; }
+  function drawMol(c, sc, box, t, opts = {}) {
+    const [bx, by, bw, bh] = box, A = sc.atoms, xs = A.flatMap(a => [a.x0, a.x]), ys = A.flatMap(a => [a.y0, a.y]);
+    const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+    const u = Math.min(opts.umax || 46, bw / (maxx - minx + 1.6), bh / (maxy - miny + 1.6)), ox = bx + bw / 2 - (minx + maxx) / 2 * u, oy = by + bh / 2 + (miny + maxy) / 2 * u;
+    const tb = clamp01(t / 0.35), tm = ease((t - 0.3) / 0.45), tf = clamp01((t - 0.7) / 0.3);
+    const P = a => [ox + (a.x0 + (a.x - a.x0) * tm) * u, oy - (a.y0 + (a.y - a.y0) * tm) * u];
+    const line = (i, j, off, col, w, al) => { if (al <= 0.01) return; const [x1, y1] = P(A[i]), [x2, y2] = P(A[j]), L = Math.hypot(x2 - x1, y2 - y1) || 1, ex = (x2 - x1) / L, ey = (y2 - y1) / L, r = u * 0.3, o = off * u;
+      c.globalAlpha = al; c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1 + ex * r - ey * o, y1 + ey * r + ex * o); c.lineTo(x2 - ex * r - ey * o, y2 - ey * r + ex * o); c.stroke(); c.globalAlpha = 1; };
+    const bw0 = Math.max(1.5, u * 0.06), bwx = Math.max(2.2, u * 0.09);
+    const bond = (i, j, o, col, w, al) => { if (o === 2) { line(i, j, -0.07, col, w, al); line(i, j, 0.07, col, w, al); } else line(i, j, 0, col, w, al); };
+    for (const [i, j, o1, o2] of sc.keep) { if (o1 === o2 || t >= 1) bond(i, j, t >= 1 ? o2 : o1, '#3d4452', bw0, 1); else { line(i, j, -0.07, '#3d4452', bw0, 1); if (o1 > o2) line(i, j, 0.07, '#c0392b', bwx, 1 - tb); else line(i, j, 0.07, '#1d8a4e', bwx, tf); } }
+    for (const [i, j, o] of sc.broken) bond(i, j, o, '#c0392b', bwx, 1 - tb);
+    for (const [i, j, o] of sc.formed) bond(i, j, o, '#1d8a4e', bwx, tf);
+    const now = performance.now();
+    if (opts.halo !== false) A.forEach((a, i) => { if (!sc.halo.has(i)) return; const [x, y] = P(a); c.beginPath(); c.arc(x, y, u * 0.42, 0, 6.3); c.fillStyle = `rgba(242,182,50,${E.phase === 'run' ? 0.38 + 0.22 * Math.sin(now / 200) : 0.4})`; c.fill(); });
+    const fz = Math.min(u * 0.75, Math.max(u * 0.56, legible(c, 12)));
+    A.forEach(a => { const [x, y] = P(a), lab = ELN(a.el); c.font = `800 ${fz}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = u * 0.14; c.strokeStyle = '#fff'; c.strokeText(lab, x, y); c.fillStyle = CPKC[a.el] || '#13203a'; c.fillText(lab, x, y);
+      const chg = tf < 0.5 ? a.ch0 : a.ch; if (chg) { const hw = c.measureText(lab).width / 2; c.font = `800 ${Math.max(u * 0.4, legible(c, 12))}px ${FONT}`; c.fillStyle = '#13203a'; c.fillText(chg, x + hw + u * 0.16, y - u * 0.34); } });
+    // bond-count check: every C has four bonds
+    if (opts.check && (t === 0 || t >= 1)) { const cnt = A.map(() => 0); const add = (i, j, o) => { cnt[i] += o; cnt[j] += o; };
+      sc.keep.forEach(([i, j, o1, o2]) => add(i, j, t >= 1 ? o2 : o1)); (t >= 1 ? sc.formed : sc.broken).forEach(([i, j, o]) => add(i, j, o));
+      A.forEach((a, i) => { if (a.el !== 'C') return; const [x, y] = P(a), ok = cnt[i] === 4, r = Math.max(7, u * 0.2); c.beginPath(); c.arc(x + u * 0.38, y - u * 0.38, r, 0, 6.3); c.fillStyle = ok ? '#1d8a4e' : '#c0392b'; c.fill(); c.font = `800 ${r * 1.3}px ${FONT}`; c.fillStyle = '#fff'; c.fillText(String(cnt[i]), x + u * 0.38, y - u * 0.37); }); }
+    // H-count badges for the major/minor reasoning
+    if (opts.hc) opts.hc.forEach(([k, n]) => { const [x, y] = P(A[k]), s = Math.max(legible(c, 13), u * 0.3), tt = `${n} H`; c.font = `800 ${s}px ${FONT}`; const w = c.measureText(tt).width + s * 0.7; rrect(c, x - u * 0.45 - w, y + u * 0.32, w, s * 1.45, s * 0.4); c.fillStyle = '#7a4cc4'; c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(tt, x - u * 0.45 - w / 2, y + u * 0.32 + s * 0.74); });
+    return { u, P };
+  }
+  function drawRx(c, now) { const [x, y, w, h] = RB(), F = S.portrait ? 1.2 : 1;
+    rrect(c, x, y, w, h, 12); c.strokeStyle = '#e3e7ee'; c.lineWidth = 1.5; c.stroke();
+    const nm = startName(), ser = startSer(), s1 = legible(c, 17 * F), s2 = legible(c, 13.5 * F), y1 = y + 8 + s1 * 0.6, y2 = y1 + s1 * 0.75 + s2 * 0.6;
+    txt(c, `${nm} · ${ser}`, x + 12, y1, -s1, '#13203a', 'left', 800, w - 24);
+    const ch2 = wrapTxt(c, E.card ? '+ ' + CARD[E.card].t : 'Pick a reagent + conditions card', x + 12, y2, w - 24, 13.5 * F, E.card ? '#1f6fb2' : '#97a1b3', 1.25, 2, 700);
+    const bs = legible(c, 13.5 * F), es = legible(c, 15 * F), fh = bs * 1.8 + es * 1.7 + 12;
+    const fy = y + h - fh, sy0 = y2 + ch2 - s2 * 0.2, sy1 = fy - 4, sc = sceneOf(), ok = E.res && E.res.ok, minor = ok && E.res.minor && E.phase === 'done';
+    const mh = minor ? (sy1 - sy0) * 0.4 : 0, lh = E.phase === 'done' ? legible(c, 14 * F) * 1.5 : 0, box = [x + 10, sy0, w - 20, sy1 - sy0 - mh - lh];
+    const showHc = ok && E.res.hc && (E.phase === 'ready' || (E.phase === 'run' && E.t < 0.3));
+    drawMol(c, sc, box, E.phase === 'run' || E.phase === 'done' ? E.t : 0, { check: E.check, hc: showHc ? E.res.hc : null, halo: ok && E.phase !== 'idle' });
+    if (E.phase === 'done') txt(c, (E.res.minor ? 'major: ' : E.res.major.orgN > 1 ? 'products: ' : 'product: ') + (E.res.major.orgN > 1 ? E.res.major.names[1].slice(0, E.res.major.orgN).join(' + ') : E.res.major.main), x + w / 2, box[1] + box[3] + lh * 0.45, 14 * F, '#1d8a4e', 'center', 800, w - 30);
+    if (minor) { const mb = [x + 10, sy1 - mh + 26 * F, w - 20, mh - 30 * F], m = E.res.minor, cp = new Set(m.mainCp);
+      rrect(c, x + 8, sy1 - mh + 6, w - 16, mh - 6, 10); c.setLineDash([5, 4]); c.strokeStyle = '#97a1b3'; c.lineWidth = 1.4; c.stroke(); c.setLineDash([]);
+      txt(c, 'minor: ' + m.main, x + 18, sy1 - mh + 20 * F, 13 * F, '#5b667a', 'left', 800, w - 36);
+      const A = m.atoms.map((a, i) => cp.has(i) ? { el: a.el, x0: a.x, y0: a.y, x: a.x, y: a.y, ch0: '', ch: '' } : null), idx = new Map(), A2 = []; A.forEach((a, i) => { if (a) { idx.set(i, A2.length); A2.push(a); } });
+      const keep = m.g.B.filter(([i, j]) => idx.has(i) && idx.has(j)).map(([i, j, o]) => [idx.get(i), idx.get(j), o, o]);
+      drawMol(c, { atoms: A2, keep, broken: [], formed: [], halo: new Set() }, mb, 1, { umax: 36, halo: false, check: E.check }); }
+    if (E.phase === 'none') { const bh = 96 * F; rrect(c, x + 14, sy1 - bh, w - 28, bh, 10); c.fillStyle = '#fdecea'; c.fill(); c.strokeStyle = '#c0392b'; c.lineWidth = 2; c.stroke();
+      txt(c, 'No reaction (or not this one)', x + 26, sy1 - bh + 18 * F, 15 * F, '#c0392b', 'left', 800, w - 52); wrapTxt(c, E.res.msg.split(/(?<=\.) /).slice(0, 2).join(' '), x + 26, sy1 - bh + 42 * F, w - 52, 13 * F, '#13203a', 1.3, 3, 600); }
+    // footer: type, name and equation
+    if (E.phase === 'done') { const r = E.res, lab = r.type.toUpperCase(); c.font = `800 ${bs}px ${FONT}`; const bw = c.measureText(lab).width + bs * 1.2;
+      rrect(c, x + 12, fy + 4, bw, bs * 1.8, bs * 0.9); c.fillStyle = TCOL[r.type]; c.fill(); txt(c, lab, x + 12 + bw / 2, fy + 4 + bs * 0.92, -bs, '#fff', 'center', 800);
+      txt(c, SUBNAME[r.sub], x + 22 + bw, fy + 4 + bs * 0.92, -es, '#13203a', 'left', 800, w - bw - 40);
+      const M = r.major, eq = `${M.cond[0].join(' + ')} → ${M.cond[1].join(' + ')}`; txt(c, eq, x + 12, fy + 4 + bs * 1.8 + es * 0.9, -es, '#13203a', 'left', 700, w - 24);
+    } else if (E.phase === 'run') txt(c, 'Red: bonds break · green: bonds form', x + 12, fy + fh / 2, 14 * F, '#5b667a', 'left', 700, w - 24);
+    else if (E.phase === 'ready') txt(c, 'Predict the type, then press ▶ React', x + 12, fy + fh / 2, 14 * F, '#5b667a', 'left', 700, w - 24);
+  }
+  S.draw = c => { const now = performance.now(); if (E.phase === 'run') { E.t = Math.min(1, (now - E.t0) / E.dur); if (E.t >= 1) { E.phase = 'done'; out(); } } drawMap(c, now); drawRx(c, now); };
+  // ---------- readout ----------
+  function why() { const r = E.res, g = E.g; if (!r.hc) return `Product: <b>${r.major.main}</b>${r.major.names[1].length > 1 ? ' + ' + r.major.names[1].slice(1).join(' + ') : ''}.`;
+    const L = k => cLabel(g, k), hs = r.hc.map(([k, n]) => `${L(k)} has ${n} H`).join(', ');
+    if (r.type === 'addition') { const [[i, hi], [j, hj]] = r.hc, big = hi > hj ? L(i) : L(j); return `<b>Major or minor?</b> ${hs}. The H atom adds to the C atom that already has more H atoms (${big}). Major: <b>${r.major.main}</b>; minor: ${r.minor.main}.`; }
+    const mn = r.hc.slice().sort((a, b) => a[1] - b[1])[0]; return `<b>Major or minor?</b> The leaving group is on ${L(r.cx)}. Its neighbours: ${hs}. H is removed from the neighbour with the fewest H atoms (${L(mn[0])}). Major: <b>${r.major.main}</b>; minor: ${r.minor.main}.`; }
+  function out(extra) { const o = $('#eOut'), nm = startName(), f = formula(E.g, orgOf(E.g));
+    if (extra) { o.innerHTML = `<b>${extra}</b>`; return; }
+    if (E.phase === 'idle') { o.innerHTML = `<b>Start:</b> ${nm} (${startSer()}, ${f}). Now pick a reagent + conditions card.`; return; }
+    if (E.phase === 'ready') { o.innerHTML = `<b>Start:</b> ${nm} (${startSer()}) · <b>card:</b> ${CARD[E.card].t}. Predict: addition, elimination or substitution? Then press ▶ React.`; return; }
+    if (E.phase === 'none') { o.innerHTML = `<span class="nr">No reaction (or not this one).</span> ${E.res.msg}`; return; }
+    if (E.phase === 'run') { o.innerHTML = `<b>Reacting…</b> Watch the amber atoms: they leave or change. Red: bonds break; green: bonds form.`; return; }
+    const r = E.res, M = r.major, d = DEF[r.sub];
+    o.innerHTML = `${r.wrong ? '<span class="nr">Wrong condition for hydrohalogenation.</span> ' : ''}<span class="ty ${r.type}">${capF(r.type)}</span> <b>${SUBNAME[r.sub]}</b>${d ? `: “${d}” (EG 2021)` : ''}.<br><b>Conditions:</b> ${CARD[E.card].t}.<br><span class="eqline">${M.cond[0].join(' + ')} → ${M.cond[1].join(' + ')}</span><br>${RULE[r.type]}<br>${why()}${r.note ? `<br><small>${r.note}</small>` : ''}`; }
+  // ---------- controls ----------
+  selM.onchange = () => setMol(selM.value); selC.onchange = () => setCard(selC.value);
+  $('#eGo').onclick = go; $('#eRe').onclick = () => { if (E.card) go(); }; $('#eNext').onclick = useProduct; $('#eReset').onclick = () => { E.custom.clear(); E.key = 'propene'; fillMol(); setMol('propene'); setCard(''); };
+  $('#eBond').onclick = () => { E.check = !E.check; $('#eBond').classList.toggle('on', E.check); $('#eBond').setAttribute('aria-pressed', E.check); S.paint(); };
+  S.onDown = (wx, wy) => { const M = sizeNodes(S.ctx, MP()); for (const s of ORDER) { const [x, y] = SP(M, s); if (Math.abs(wx - x) <= M.w / 2 && Math.abs(wy - y) <= M.h / 2) {
+      if (s === 'ester') { out('Ester station: alcohol + carboxylic acid → ester + water (esterification, Week 8). Not a reaction this week.'); return true; }
+      const L = MOLS[s].map(([n]) => n), i = L.indexOf(E.key); setMol(i >= 0 ? L[(i + 1) % L.length] : L[0]); return true; } } return false; };
+  const T = (m, c, mode) => () => { setMol(m); setCard(c); if (mode) { go(); if (mode === 'done') done(); } };
+  S.steps = [
+    { cap: 'Choose a station. Each station is a homologous series; each road is a reaction (blue addition, red elimination, purple substitution). Tap a station or use the molecule list. Here: the alkene station, propene.', set: T('propene', '') },
+    { cap: 'Pick a reagent + conditions card: HBr, no water present. Before reacting, count: C1 has 2 H atoms, C2 has 1 H atom (the purple labels). Amber marks the atoms that will change.', set: T('propene', 'HBr') },
+    { cap: 'React. Watch the halo: the H–Br bond and one bond of the C=C break (red); C–H and C–Br form (green). The car drives the road from alkene to haloalkane.', set: T('propene', 'HBr', 'go') },
+    { cap: 'Read the type: ADDITION. Two reactants became one product; the double bond became single. Hydrohalogenation: "the addition of a hydrogen halide to an alkene".', set: T('propene', 'HBr', 'done') },
+    { cap: 'Major and minor: H adds to the C atom that already has more H atoms (C1). So Br goes to C2. Major: 2-bromopropane. Minor (dashed box): 1-bromopropane.', set: T('propene', 'HBr', 'done') },
+    { cap: 'Try the wrong condition. 2-bromopropane with DILUTE AQUEOUS NaOH, warm: substitution (hydrolysis). The OH takes the place of Br: propan-2-ol, not propene. The hydroxide ion becomes a hydroxyl group.', set: T('2-bromopropane', 'NaOHaq', 'go') },
+    { cap: 'Now the elimination condition: CONCENTRATED KOH IN ETHANOL, heat strongly. H and Br leave; a double bond forms: propene + HBr. The loop propene → 2-bromopropane → propene is closed.', set: T('2-bromopropane', 'KOHeth', 'go') },
+    { cap: 'Two possible alkenes: butan-2-ol with excess concentrated H₂SO₄, heat. H is removed from the neighbour with the FEWEST H atoms (C3 has 2, C1 has 3): but-2-ene is the major product, but-1-ene the minor.', set: T('butan-2-ol', 'H2SO4', 'go') }];
+  S.onFree = () => { if (E.phase === 'run') done(); };
+  fillMol(); setMol('propene'); S.resetView();
+  return { S, E, setMol, setCard, go, done, useProduct };
+})();
+(function loop() { if (EB.S.visible()) EB.S.paint(); requestAnimationFrame(loop); })();
+window.__bench = { EB };
+
+// ---------- tutor card (verified solutions generated by the same engine that draws the bench) ----------
+const plain = s => String(s).replace(/[₀₁₂₃₄₅₆₇₈₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).replace(/ℓ/g, 'l');
+const eqP = (n, c) => { const r = RX(n, c), M = r.major; return plain(`${M.cond[0].join(' + ')} -> ${M.cond[1].join(' + ')}`) + ` (${plain(CARD[c].short)}): ${r.type}, ${SUBNAME[r.sub]}; ${r.minor ? `major ${r.major.main}, minor ${r.minor.main}` : `product ${r.major.main}`}.`; };
+$('#tutorText').textContent = `You are my Grade 12 Physical Sciences tutor for CAPS Revealed Term 1 Week 9: organic reactions (addition, elimination and substitution), their conditions, major and minor products, and flow diagrams.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Classification: addition = two reactants become one product (a double bond becomes single); elimination = one reactant becomes two products (a double bond forms); substitution = atoms swap places (no change in saturation). Make me say how I know from the structures.
+Conditions are marked word for word: concentrated or dilute, strong base, in ethanol or aqueous, heat, no water present, the catalyst. Stop me if I leave one out.
+Major products: in addition of HX or H2O, the H atom goes to the C atom that already has more H atoms. In elimination, the H atom is removed from the C atom with the fewest H atoms.
+Definitions (Examination Guidelines 2021, word for word): hydrohalogenation "the addition of a hydrogen halide to an alkene"; halogenation "the reaction of a halogen (Br2, Cl2) with a compound"; hydration "the addition of water to a compound"; hydrogenation "the addition of hydrogen to an alkene"; dehydrohalogenation "the elimination of hydrogen and a halogen from a haloalkane"; dehydration of alcohols "elimination of water from an alcohol"; cracking "the chemical process in which longer chain hydrocarbon molecules are broken down to shorter more useful molecules"; hydrolysis "the reaction of a compound with water".
+Do not let me confuse the hydroxyl group (-OH, covalent, in a molecule) with the hydroxide ion (OH-, in NaOH), or a halogen (Br2) with a halide ion (Br-) and a haloalkane.
+Structural formulae: every C has four bonds and every H is drawn. Names: hyphens between numbers and letters, commas between numbers.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. ${eqP('propene', 'HBr')}
+2. ${eqP('2-bromobutane', 'KOHeth')}
+3. ${eqP('2-bromopropane', 'NaOHaq')}
+4. ${eqP('butan-2-ol', 'H2SO4')}
+5. ${eqP('2-methylpropan-2-ol', 'HBrRT')}
+6. ${eqP('but-1-ene', 'H2Ocat')}
+7. Cracking: C10H22 -> C8H18 + C2H4 (C: 10 = 8 + 2; H: 22 = 18 + 4).
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+
+// ---------- mastery check: three from Week 9, spaced recall from Weeks 6–8 ----------
+const UNITS = ['', 'no unit'], NU = 'no unit';
+const alcName = m => STEMS[m] + (m <= 2 ? 'anol' : 'an-1-ol'), acidName = n => STEMS[n] + 'anoic acid';
+const MQ9 = [
+  () => { const n = rnd(8, 14); return { t: `W09 · C${SUBD(n)}H${SUBD(2 * n + 2)} is cracked: C${SUBD(n)}H${SUBD(2 * n + 2)} → C₂H₄ + Y, where Y is an alkane. How many H atoms are in one molecule of Y?`, ans: 2 * (n - 2) + 2, unit: NU }; },
+  () => { const [a, c] = pick([['propene', 'HBr'], ['but-1-ene', 'HBr'], ['2-methylpropene', 'HBr'], ['propene', 'HCl'], ['pent-1-ene', 'HBr'], ['2-methylbut-1-ene', 'HCl']]), M = RX(a, c).major, g = M.g, x = M.mainCp.find(k => HALO[g.A[k].el]), cx = nb(g.B, x)[0][0];
+    return { t: `W09 · ${REAGTXT[c]} adds to ${a}. In the MAJOR product, how many H atoms are bonded to the C atom that carries the ${c === 'HBr' ? 'Br' : 'Cℓ'} atom?`, ans: hOn(g, cx).length, unit: NU }; },
+  () => { const [a, c] = pick([['butan-2-ol', 'H2SO4'], ['2-bromobutane', 'KOHeth'], ['1-bromobutane', 'KOHeth'], ['pentan-2-ol', 'H2SO4'], ['2-bromopentane', 'KOHeth'], ['butan-1-ol', 'H2SO4']]), nm = RX(a, c).major.main;
+    return { t: `W09 · ${a} undergoes elimination (${CARD[c].short}). The major product is an alk-?-ene. What is the position number of the double bond?`, ans: +nm.match(/-(\d+)-ene/)[1], unit: NU }; },
+  () => { const [a, c] = pick([['propene', 'HBr'], ['butan-2-ol', 'H2SO4'], ['bromoethane', 'NaOHaq'], ['ethane', 'Br2hv'], ['hexane', 'crackT'], ['ethene', 'H2Ocat'], ['propan-2-ol', 'HBrHeat'], ['but-2-ene', 'Br2']]), r = RX(a, c);
+    return { t: `W09 · ${a} reacts (${CARD[c].short}). How many products, organic and inorganic, are in the balanced equation?`, ans: r.major.names[1].length, unit: NU }; },
+  () => { const a = pick(['ethene', 'propene', 'but-1-ene', 'but-2-ene', '2-methylpropene', 'pent-1-ene']), M = RX(a, 'H2Pt').major; return { t: `W09 · ${a} reacts with H₂ (Pt catalyst). How many H atoms are in one molecule of the product?`, ans: hCount(M.g, M.mainCp), unit: NU }; }];
+const MQ8 = [
+  () => { const n = rnd(2, 8); return { t: `W08 · Balance the equation for the complete combustion of ${STEMS[n]}ane using the smallest whole numbers. What is the coefficient of O₂?`, ans: n % 2 ? (3 * n + 1) / 2 : 3 * n + 1, unit: NU }; },
+  () => { const m = rnd(1, 8), n = rnd(1, 8); return { t: `W08 · ${alcName(m)} reacts with ${acidName(n)}. How many H atoms are in one molecule of the ester formed?`, ans: 2 * (m + n), unit: NU }; }];
+const MQ67 = [
+  () => { const [nm, h] = pick([['2-methylpentane', 14], ['butan-2-ol', 10], ['3-methylhexane', 16], ['propan-2-ol', 8], ['2,2-dimethylbutane', 14], ['pentan-3-one', 10], ['butanal', 8]]); return { t: `W07 · How many H atoms are in one molecule of ${nm}?`, ans: h, unit: NU }; },
+  () => { const [nm, k] = pick([['hexanoic acid', 6], ['2-methylpropane', 4], ['ethyl propanoate', 5], ['but-1-ene', 4], ['3-ethylpentane', 7], ['propanal', 3]]); return { t: `W06 · How many C atoms are in one molecule of ${nm}?`, ans: k, unit: NU }; }];
+const MQ = MQ9.concat(MQ8, MQ67);
+function mastery() {
+  const box = $('#mastery'); const Qs = shuffle(MQ9).slice(0, 3).map(f => f()).concat([pick(MQ8)(), pick(MQ67)()]); let prev = ''; try { prev = localStorage.getItem('capsrev-phy12-w09') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="answer ${i + 1}"><select class="u" aria-label="unit ${i + 1}">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + ': a count has no unit (choose "no unit").' : `Answer: ${Q.ans}. Go back to the matching item above (or the reaction mapper) and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 9 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy12-w09', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, near, MQ, parseSci, normName, normF, react, build, SPECS, nameOf, condensed, comps, RX, FLOWS, runFlow, BACK, CARDS };
+</script>
+<script src="../../lib/bench-ux.js" defer></script>
+</body>
+</html>

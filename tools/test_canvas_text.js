@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const args = process.argv.slice(2); const filt = args.find(a => !a.startsWith('--')) || '';
 const MINPX = +((args.find(a => a.startsWith('--min=')) || '--min=12').split('=')[1]);
-const PAGES = ['g11/phy-t1-w09/index.html', 'g11/phy-t1-w10/index.html', 'g12/mat-t1-w08-11/index.html', 'g12/phy-t1-w08/index.html'].filter(p => p.includes(filt));
+const PAGES = ['g11/phy-t1-w09/index.html', 'g11/phy-t1-w10/index.html', 'g12/mat-t1-w08-11/index.html', 'g12/phy-t1-w08/index.html', 'g12/phy-t1-w09/index.html'].filter(p => p.includes(filt));
 function serve() { const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   return new Promise(r => s.listen(0, '127.0.0.1', () => r(s))); }
