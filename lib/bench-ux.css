@@ -126,3 +126,24 @@ html.benchopen,html.benchopen body{overflow:hidden;overscroll-behavior:none}
 /* dark mode: controls follow the page theme (27-12-2026 fix: white buttons with light text were unreadable) */
 .bench.max .tools .grp[data-mode] button:not(.on),.bench.max .tools #bMode button:not(.on){color:var(--mute)}
 .bench.max .tools select{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+
+/* ---------- slim controls in page mode too (27-12-2026, presenter: still chunky outside full screen) ---------- */
+.bench button,.bench select{font-size:13.5px;line-height:1.1;border-radius:9px;padding:5px 10px;min-height:34px}
+.bench button{position:relative}
+.bench button::after{content:"";position:absolute;inset:-5px -3px}
+.bench .tools{gap:6px}
+.bench .tools .grp[data-mode],.bench .tools #bMode{gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px}
+.bench .tools .grp[data-mode] button,.bench .tools #bMode button{border-color:transparent;background:transparent;min-height:30px;padding:4px 10px;font-weight:700;color:var(--mute)}
+.bench .tools .grp[data-mode] button.on,.bench .tools #bMode button.on{background:light-dark(#ffffff,#2a3346);color:light-dark(var(--blue),#8fc3f2);box-shadow:0 1px 2px rgba(19,32,58,.25)}
+.bench .tools .sm:not(.go):not(.on),.bench .tools .tg:not(.on){background:var(--bg);color:var(--ink);border-color:var(--line)}
+.bench .tools select{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:4px 26px 4px 9px;max-width:100%}
+.bench .grp .lbl{font-size:12.5px}
+.bench .tools button:has(+input[type=range]),.bench .tools input[type=range]+button{width:30px;height:30px;min-height:30px;min-width:30px;padding:0;border-radius:50%}
+.bench .vbtn{gap:2px}
+.bench .vbtn button:not(.open){min-width:32px;min-height:32px;width:32px;height:32px;padding:0;font-size:15px;border-radius:50%;background:rgba(255,255,255,.85);border-color:transparent;color:#4a5568;box-shadow:0 0 0 1px rgba(19,32,58,.08)}
+.bench .vbtn button.open{min-height:32px;padding:4px 11px;font-size:13px;border-radius:999px}
+.bench .stage canvas{top:38px;height:calc(100% - 38px)}
+.bench .guide button{min-width:36px;min-height:34px;padding:4px 8px;font-size:14px}
+.bench .read{font-size:14px;line-height:1.4}
+.bench .tools button{white-space:nowrap}.bench .tools .grp{flex-wrap:wrap}.bench .tools input[type=range]{flex:1 1 70px;min-width:60px}
+@media (pointer:coarse){.bench .tools button,.bench .tools select,.bench .guide button{min-height:34px}.bench .tools .seg button,.bench .tools .tg,.bench .tools .sm{min-height:34px;min-width:34px}}
