@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Term 1 revision: find your gaps</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 1 revision (Weeks 9-10): a self-marked drill with fresh numbers on six topics, a tally that shows your weakest topic, an inequality explorer, a hints-only tutor card and links to every Term 1 practice page.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b,.ex{color:var(--blue);font-weight:700;white-space:normal;overflow-wrap:anywhere}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:8em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}.fb.bad{display:block;background:var(--bad)}.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.nl{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:560px;margin:6px 0}
+.nl svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.fig{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:420px;margin:6px 0 10px}
+.fig svg{display:block;width:100%;height:auto}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}.pass{color:var(--green)}
+footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
+</style>
+<style>
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.tl{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.tl b{display:block;font-size:14px}.tl .pc{font-size:22px;font-weight:800}
+.tl.red{border-color:var(--red);background:var(--bad)}.tl.green{border-color:var(--green);background:var(--ok)}
+.ans{display:none;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.ans.show{display:block}
+.mk{display:none;gap:8px;margin-top:8px}.mk.show{display:flex}
+canvas#ex{width:100%;max-width:640px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none}
+.sl{display:flex;align-items:center;gap:8px;margin:6px 0}.sl input{flex:1}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 1 · Weeks 9–10</div>
+  <h1>Term 1 revision: find your gaps</h1>
+  <p>Rereading feels like revision but finds nothing. Testing finds the gaps. Answer each question on paper, show the answer, and mark yourself honestly. After twelve questions the tally shows which topic to reopen.</p>
+  <div class="loop"><a href="#drill"><b>1</b>Drill</a><a href="#tally"><b>2</b>Tally</a><a href="#explorer"><b>3</b>Explorer</a><a href="#tutor"><b>4</b>Tutor card</a><a href="#lessons"><b>5</b>Reopen a lesson</a></div>
+</div></header>
+<nav class="bar"><a href="#drill">Drill</a><a href="#tally">Tally</a><a href="#explorer">Explorer</a><a href="#tutor">Tutor card</a><a href="#lessons">Lesson pages</a></nav>
+<main class="band"><div class="wrap">
+<section id="drill">
+<h2><span class="tag">1</span>Drill: mixed Term 1 questions</h2>
+<p class="sub">Your guess first: which topic will cost you the most marks? Keep it in mind, then compare with the tally.</p>
+<div class="item">
+ <div class="head"><b id="qTopic">—</b><span class="vchip" id="qCount">0 of 12</span></div>
+ <div class="q" id="qText">Press <b>New question</b>.</div>
+ <div class="row"><button class="go" id="bNew">New question</button><button id="bShow" disabled>Show the answer</button></div>
+ <div class="ans" id="qAns"></div>
+ <div class="mk" id="mk"><button id="bRight" style="border-color:var(--green)">✓ I got it right</button><button id="bWrong" style="border-color:var(--red)">✗ I got it wrong</button></div>
+ <div class="row" style="margin-top:10px"><label>Topic: <select id="sTopic"><option value="">mixed</option></select></label></div>
+</div>
+</section>
+<section id="tally">
+<h2><span class="tag">2</span>Tally</h2>
+<p class="sub">Red: below 60 % after at least two questions on that topic. Reopen that week's page and its Exam Mastery video.</p>
+<div class="tally" id="tGrid"></div>
+<button class="small" id="bReset">Reset the tally</button>
+</section>
+<section id="explorer">
+<h2><span class="tag">3</span>Explorer: where is the parabola below the axis?</h2>
+<p class="sub">y = x² + bx + c. Move b and c. The shaded part of the x-axis is where y &lt; 0. Predict first, then check. Where are the critical values? What happens when the discriminant is negative?</p>
+<canvas id="ex" width="640" height="400" aria-label="Graph of a parabola with the region where y is negative shaded"></canvas>
+<div class="sl"><span>b</span><input type="range" id="rb" min="-6" max="6" step="1" value="-1"><b id="vb">−1</b></div>
+<div class="sl"><span>c</span><input type="range" id="rc" min="-9" max="9" step="1" value="-6"><b id="vc">−6</b></div>
+<p id="exOut" class="q"></p>
+</section>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then paste the drill question you are stuck on.</p>
+<div class="warn">AI can be wrong. The answers on this page win. Never use AI in a test. Ask for a hint, not the answer.</div>
+<pre class="tutor">You are a patient Grade 11 Mathematics tutor (South African CAPS, Term 1). I am revising: exponents and surds, quadratic and simultaneous equations, quadratic inequalities, the nature of roots, and trigonometry (reduction formulae, identities, general solutions).
+Rules: never give me the final answer. Ask me for my next line, then tell me only whether that line is right and give one hint.
+Always check that I: use prime bases and one exponent law per line; check every root of a surd equation; write the equation in standard form before reading a, b and c; give both coordinates in simultaneous equations; use critical values and a sketch for inequalities; remember k ≠ 0 when k is the coefficient of x²; check the sign with CAST; end identity proofs with = RHS; add k·360° (tan: k·180°) and k ∈ ℤ to general solutions.</pre>
+<button class="small" id="bCopy">Copy the tutor card</button>
+</div>
+<section id="lessons">
+<h2><span class="tag">5</span>Reopen a lesson</h2>
+<ul>
+<li>Exponents and surds, quadratic equations: the Weeks 1–3 videos (playlist link in the video description).</li>
+<li><a href="../mat-t1-w04/">Week 4: inequalities and simultaneous equations</a></li>
+<li><a href="../mat-t1-w05/">Week 5: nature of roots</a></li>
+<li><a href="../mat-t1-w06/">Week 6: trig, CAST and identities</a></li>
+<li><a href="../mat-t1-w07/">Week 7: reduction formulae and co-functions</a></li>
+<li><a href="../mat-t1-w08/">Week 8: trig equations and general solutions</a></li>
+</ul>
+<p>Then one timed paper under test conditions: about one minute per mark.</p>
+</section>
+<footer><p>CAPS Revealed · SVD STEM Institute · Teaching and Training Division. Questions written in the style of the DBE Grade 11 papers; answers computed in the page.</p></footer>
+</div></main>
+<script>
+const $=s=>document.querySelector(s), ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const f2=x=>{const r=Math.round(x*100)/100;return (r<0?'−':'')+Math.abs(r).toFixed(2)};
+const cx=n=>n===0?'':(n<0?'− ':'+ ')+(Math.abs(n)===1?'':Math.abs(n))+'x';
+const sg=n=>n<0?'− '+(-n):'+ '+n, nm=n=>n<0?'−'+(-n):String(n);
+const TOPICS=[
+ ['exp','Exponents',()=>{const b=pick([2,3,5]),p=ri(2,3),e=ri(2,3);const base=b**p;// (b^p)^(e/p) / b^(-1)
+   return {q:`Simplify without a calculator: <b>${base}<sup>${e}/${p}</sup> ÷ ${b}<sup>−1</sup></b>`,a:`${base} = ${b}<sup>${p}</sup>, so ${base}<sup>${e}/${p}</sup> = ${b}<sup>${e}</sup>.<br>${b}<sup>${e}</sup> ÷ ${b}<sup>−1</sup> = ${b}<sup>${e}+1</sup> = ${b}<sup>${e+1}</sup> = <b>${b**(e+1)}</b>`}}],
+ ['surd','Surd equations',()=>{let r=ri(2,6),s=-ri(1,4);// sqrt(x + c) = x with roots r and s: x^2 - x - c = 0 needs r+s=1 -> use general: sqrt(px+q)=x, x^2-px-q=0, roots r,s: p=r+s, q=-rs
+   const p=r+s,q=-r*s; if(p<=0) return TOPICS[1][2](); const inner=(p===1?'x':p+'x')+' '+sg(q);
+   return {q:`Solve: <b>√(${inner}) = x</b>`,a:`Square: ${inner} = x². Standard form: x² ${cx(-p)} ${sg(-q)} = 0 → (x − ${r})(x ${sg(-s)}) = 0 → x = ${r} or x = ${nm(s)}.<br>Check: x = ${r}: √${p*r+q} = ${r} ✓. x = ${nm(s)}: √${p*s+q} = ${Math.sqrt(p*s+q)} ≠ ${nm(s)} ✗.<br><b>x = ${r}</b> only.`}}],
+ ['quad','Quadratic formula',()=>{let a,b,c,D;do{a=ri(1,3);b=ri(-6,6);c=ri(-6,-1);D=b*b-4*a*c}while(Number.isInteger(Math.sqrt(D)));
+   const x1=(-b+Math.sqrt(D))/(2*a),x2=(-b-Math.sqrt(D))/(2*a);
+   return {q:`Solve correct to two decimal places: <b>${a===1?'':a}x² ${cx(b)} ${sg(c)} = 0</b>`,a:`a = ${a}, b = ${nm(b)}, c = ${nm(c)}. x = (−b ± √(b² − 4ac)) ÷ 2a = (${nm(-b)} ± √${D}) ÷ ${2*a}.<br><b>x = ${f2(x1)} or x = ${f2(x2)}</b>`}}],
+ ['sim','Simultaneous equations',()=>{const r=ri(1,4),s=-ri(1,3),m=ri(1,2),k=ri(-2,3);// y = m x + k and y = x^2 + B x + C with intersections at r, s: x^2+(B-m)x+(C-k)=(x-r)(x-s)
+   const B=m-(r+s),C=k+r*s;const yr=m*r+k,ys=m*s+k;const L=(m===1?'x':m+'x')+(k?' '+sg(k):''),Q='x²'+(B?' '+cx(B):'')+(C?' '+sg(C):'');
+   return {q:`Solve simultaneously: <b>y = ${L}</b> and <b>y = ${Q}</b>`,a:`Substitute: ${L} = ${Q} → x² ${cx(-(r+s))} ${sg(r*s)} = 0 → (x − ${r})(x ${sg(-s)}) = 0.<br>x = ${r}: y = ${nm(yr)}; x = ${nm(s)}: y = ${nm(ys)}.<br><b>(${r}; ${nm(yr)}) and (${nm(s)}; ${nm(ys)})</b>`}}],
+ ['ineq','Inequalities and roots',()=>{if(Math.random()<0.5){const r=ri(1,5),s=-ri(1,5),lt=Math.random()<0.5;const b=-(r+s),c=r*s;
+   return {q:`Solve: <b>x² ${b?cx(b)+' ':''}${sg(c)} ${lt?'&lt;':'≥'} 0</b>`,a:`Critical values: (x − ${r})(x ${sg(-s)}) = 0 → x = ${nm(s)} or x = ${r}. Sketch: parabola opens upward.<br><b>${lt?`${nm(s)} &lt; x &lt; ${r}`:`x ≤ ${nm(s)} or x ≥ ${r}`}</b>`}}
+   const b=pick([2,4,6,8]),c=ri(1,3);const k=b*b/(4*c);if(!Number.isInteger(k))return TOPICS[4][2]();
+   return {q:`For which value(s) of k does <b>kx² − ${b}x + ${c} = 0</b> have equal roots? For which values are the roots real?`,a:`Δ = b² − 4ac = ${b*b} − ${4*c}k.<br>Equal roots: Δ = 0 → <b>k = ${k}</b>. Real roots: Δ ≥ 0 → <b>k ≤ ${k}, k ≠ 0</b> (k = 0 is not a quadratic).`}}],
+ ['trig','Trigonometry',()=>{if(Math.random()<0.5){const [f,v,ang,qd]=pick([['cos','−½',[120,240],'II and III'],['sin','−½',[210,330],'III and IV'],['cos','½',[60,300],'I and IV'],['sin','½',[30,150],'I and II'],['sin','√3/2',[60,120],'I and II'],['cos','−√3/2',[150,210],'II and III']]);const ref=v.includes('√3')?(f==='sin'?60:30):(f==='sin'?30:60);
+   return {q:`Give the general solution: <b>${f} θ = ${v}</b>`,a:`Reference angle from the positive value: ${ref}°. Quadrants ${qd} (CAST).<br><b>θ = ${ang[0]}° + k·360° or θ = ${ang[1]}° + k·360°, k ∈ ℤ</b>`}}
+   const [e,val,w]=pick([['sin 150° · tan 225° ÷ cos(−60°)','1','½ × 1 ÷ ½'],['cos 300° · sin 210° ÷ tan 135°','¼','½ × (−½) ÷ (−1)'],['tan 315° · cos 120° ÷ sin 330°','−1','(−1)(−½) ÷ (−½)'],['sin 240° · cos 330° ÷ cos 180°','¾','(−√3/2)(√3/2) ÷ (−1)']]);
+   return {q:`Without a calculator: <b>${e}</b>`,a:`Reduce each angle on its own line (CAST for the sign): ${w} = <b>${val}</b>`}}],
+];
+TOPICS.forEach(([k,n])=>{const o=document.createElement('option');o.value=k;o.textContent=n;$('#sTopic').appendChild(o)});
+let T={};try{T=JSON.parse(localStorage.getItem('crW910')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('crW910',JSON.stringify(T))}catch(e){}};
+let cur=null,n=0;
+function draw(){const g=$('#tGrid');g.innerHTML='';let tot=0;TOPICS.forEach(([k,nmT])=>{const r=T[k]||[0,0];tot+=r[1];const pc=r[1]?Math.round(100*r[0]/r[1]):null;const d=document.createElement('div');d.className='tl'+(r[1]>=2?(pc<60?' red':' green'):'');d.innerHTML=`<b>${nmT}</b><span class="pc">${pc===null?'–':pc+' %'}</span> <small>${r[0]} of ${r[1]}</small>`;g.appendChild(d)});$('#qCount').textContent=`${Math.min(tot,12)} of 12`+(tot>=12?' · done: read the tally':'')}
+$('#bNew').onclick=()=>{const k=$('#sTopic').value;const t=k?TOPICS.find(x=>x[0]===k):pick(TOPICS);const g=t[2]();cur=t[0];$('#qTopic').textContent=t[1];$('#qText').innerHTML=g.q;$('#qAns').innerHTML=g.a;$('#qAns').classList.remove('show');$('#mk').classList.remove('show');$('#bShow').disabled=false};
+$('#bShow').onclick=()=>{$('#qAns').classList.add('show');$('#mk').classList.add('show');$('#bShow').disabled=true};
+const mark=ok=>{if(!cur)return;const r=T[cur]||[0,0];r[1]++;if(ok)r[0]++;T[cur]=r;save();draw();$('#mk').classList.remove('show');cur=null};
+$('#bRight').onclick=()=>mark(true);$('#bWrong').onclick=()=>mark(false);
+$('#bReset').onclick=()=>{T={};save();draw()};
+$('#bCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('pre.tutor').textContent);$('#bCopy').textContent='Copied'};
+draw();
+// explorer
+const cv=$('#ex'),X=cv.getContext('2d');
+function ex(){const b=+$('#rb').value,c=+$('#rc').value;$('#vb').textContent=nm(b);$('#vc').textContent=nm(c);const W=cv.width,H=cv.height,sx=W/16,sy=H/24,ox=W/2,oy=H*0.42;const P=(x,y)=>[ox+x*sx,oy-y*sy];
+ X.clearRect(0,0,W,H);X.fillStyle='#fff';X.fillRect(0,0,W,H);X.strokeStyle='#dfe3ea';X.lineWidth=1;for(let i=-8;i<=8;i++){X.beginPath();X.moveTo(...P(i,-14));X.lineTo(...P(i,10));X.stroke()}
+ X.strokeStyle='#13203a';X.lineWidth=2;X.beginPath();X.moveTo(0,oy);X.lineTo(W,oy);X.stroke();X.beginPath();X.moveTo(ox,0);X.lineTo(ox,H);X.stroke();
+ const D=b*b-4*c;let txt;if(D>0){const r1=(-b-Math.sqrt(D))/2,r2=(-b+Math.sqrt(D))/2;X.fillStyle='rgba(192,57,43,.25)';X.fillRect(P(r1,0)[0],oy-8,(r2-r1)*sx,16);X.fillStyle='#c0392b';[r1,r2].forEach(r=>{X.beginPath();X.arc(...P(r,0),6,0,7);X.fill()});
+  txt=`Critical values ${f2(r1)} and ${f2(r2)}. y &lt; 0 for <b>${f2(r1)} &lt; x &lt; ${f2(r2)}</b>; y &gt; 0 outside them. Δ = ${D} &gt; 0: two real roots.`}
+ else if(D===0)txt=`Δ = 0: the parabola touches the axis at x = ${f2(-b/2)}. y &lt; 0 nowhere; y ≥ 0 for every x.`;else txt=`Δ = ${D} &lt; 0: no real roots. The parabola is above the axis, so y &lt; 0 has <b>no solution</b>.`;
+ X.strokeStyle='#1f6fb2';X.lineWidth=3;X.beginPath();for(let x=-8;x<=8;x+=0.05){const [px,py]=P(x,x*x+b*x+c);x===-8?X.moveTo(px,py):X.lineTo(px,py)}X.stroke();
+ X.fillStyle='#13203a';X.font='bold 16px sans-serif';X.fillText(`y = x² ${b?cx(b)+' ':''}${c?sg(c):''}`,12,22);$('#exOut').innerHTML=txt}
+$('#rb').oninput=ex;$('#rc').oninput=ex;ex();
+</script>
