@@ -110,6 +110,16 @@ html{scroll-padding-top:76px}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <link rel="stylesheet" href="../../lib/bench-ux.css">
+<style>
+/* ---------- Let go (Extension): two charged balls released (merged 27-12-2026) ---------- */
+.relbar{display:none;flex-wrap:wrap;gap:6px 10px;align-items:center;width:100%}
+.bench.rel .relbar{display:flex}
+.bench.rel .tools .grp.fp,.bench.rel #bMode,.bench.rel .guide,.bench.rel .try,.bench.rel .morebtn{display:none!important}
+.bench .relbar .rs{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.bench .relbar .rs select{width:auto;max-width:7.4em;padding:4px 22px 4px 8px}
+.bench .relbar .rgo{font-size:14px}
+.bench.rel.running .rs select{opacity:.5;pointer-events:none}
+</style>
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 10</div>
@@ -157,6 +167,16 @@ html{scroll-padding-top:76px}
   <div class="grp fp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg on" id="bParts" aria-pressed="true">E₁ E₂ E₃</button></div>
   <div class="grp fp"><button class="sm" id="bFlip">At P: +1 nC</button><button class="sm" id="bZero">Find E = 0</button><button class="sm" id="bClear">Clear</button></div>
   <div class="grp fp"><button class="tg" id="b2D" aria-pressed="false" title="Extension: Grade 12 places charges off the line">2D (Extension)</button></div>
+  <div class="grp" data-key><button class="tg" id="bRel" aria-pressed="false" title="Extension: let the two charges go and watch what the forces do">Let go (Extension)</button></div>
+  <div class="relbar" id="rBar" data-key>
+   <label class="rs"><span>Q₁</span><select id="rQ1" aria-label="Charge Q1"></select></label>
+   <label class="rs"><span>m₁</span><select id="rM1" aria-label="Mass of ball 1"></select></label>
+   <label class="rs"><span>Q₂</span><select id="rQ2" aria-label="Charge Q2"></select></label>
+   <label class="rs"><span>m₂</span><select id="rM2" aria-label="Mass of ball 2"></select></label>
+   <label class="rs"><span>r</span><select id="rR" aria-label="Starting distance between the centres"></select></label>
+   <label class="rs"><span>Speed</span><select id="rSp" aria-label="Playback speed"><option value="0.25">¼ ×</option><option value="1" selected>real</option><option value="4">4 ×</option></select></label>
+   <button class="go rgo" id="rGo">▶ Let go</button><button class="rgo" id="rReset">↺ Reset</button>
+  </div>
  </div>
  <div class="gcap" id="bCap" aria-live="polite"></div>
  <div class="stage" id="bStage" tabindex="0" aria-label="Bench. Arrow keys pan, + and − zoom.">
@@ -512,6 +532,7 @@ function bDraw() {
     ctx.fillStyle = '#1d8a4e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = `800 ${B.tq === 2 ? 10 : 14}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(B.tq === 2 ? 'e⁻' : sgn > 0 ? '+' : '−', x, y + 1);
     if (!B.P) label(ctx, 'P', x + 14, y + 16, '#1d8a4e', 13, 'left'); }
+  if (R.on) relDraw(ctx);
   let L = 1; for (const v of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) { L = v; if (v * sc() >= 60) break; }
   $('#bStage .scale').style.display = B.line ? 'none' : '';
   $('#bBar').style.width = Math.round(L * sc()) + 'px';
@@ -522,6 +543,7 @@ function dirWords(ex, ey) { const a = (Math.atan2(-ey, ex) * 180 / Math.PI + 360
 const m3 = x => (x / 1000).toFixed(3);
 const s3 = x => Math.abs(x) >= 1 && Math.abs(x) < 1000 ? String(+x.toPrecision(3)) : sci(x);
 function bRead() {
+  if (R.on) return relRead();
   const o = $('#bOut'), t = B.test; let s;
   if (!B.ch.length) s = 'No charges on the ruler, so E = 0 everywhere. Drag a <b>+</b> or <b>−</b> charge from the tray.';
   else { const f = bE(t.x, t.y), ord = ordered();
@@ -613,7 +635,7 @@ cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
   if (pinch && ptrs.size >= 2) { const [a, b] = [...ptrs.values()], r = cv.getBoundingClientRect(), mx = (a[0] + b[0]) / 2 - r.left, my = (a[1] + b[1]) / 2 - r.top;
     B.view.s = Math.max(0.5, Math.min(8, pinch.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); B.view.cx = pinch.w[0] - (mx - cw / 2) / sc(); B.view.cy = pinch.w[1] - (my - chh / 2) / sc(); req(); return; }
-  if (!drag) return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.hypot(dx, dy) > 5) drag.moved = true; if (!drag.moved) return;
+  if (!drag) return; if (R.on && R.running && drag.kind !== 'pan') return; const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.hypot(dx, dy) > 5) drag.moved = true; if (!drag.moved) return;
   if (drag.kind === 'pan') { B.view.cx = drag.vx - dx / sc(); B.view.cy = drag.vy - dy / sc(); }
   else { const [wx, wy] = toW(...local(e)), off = overBin(e); drag.obj.x = wx + drag.off[0]; drag.obj.y = wy + drag.off[1];
     const lifting = drag.kind === 'charge' && (off || Math.abs(drag.obj.y - AX) > 60);
@@ -625,10 +647,11 @@ function endPtr(e, cancel) {
   ptrs.delete(e.pointerId); cv.style.cursor = ''; $('#bBin').classList.remove('hot');
   if (pinch) { if (ptrs.size < 2) pinch = null; drag = null; return; }
   const d = drag; drag = null; if (!d || cancel) return;
+  if (R.on && R.running && d.kind !== 'pan') return;
   if (!d.moved) { const [wx, wy] = toW(...local(e));
     if (d.kind === 'charge') { if (B.sel === d.obj) { const L = [1, 2, 3, 4, 8], n = L[(L.indexOf(Math.abs(d.obj.q)) + 1) % 5]; d.obj.q = Math.sign(d.obj.q) * n; B.size = n; } else B.sel = d.obj; }
     else if (d.kind === 'pan') { B.sel = null; B.test.x = wx; B.test.y = wy; snapObj(B.test); }
-  } else if (d.kind === 'charge' && overBin(e)) { B.ch = B.ch.filter(c => c !== d.obj); if (B.sel === d.obj) B.sel = null; }
+  } else if (d.kind === 'charge' && overBin(e) && !R.on) { B.ch = B.ch.filter(c => c !== d.obj); if (B.sel === d.obj) B.sel = null; }
   else if (d.kind === 'charge' && B.line) snapObj(d.obj);
   else if (d.kind === 'test') { if (!inRect(stage, e.clientX, e.clientY)) { B.test.x = B.view.cx; } if (B.line) B.test.y = AX; }
   sizeUI(); req();
@@ -680,7 +703,85 @@ function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.cl
 $('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false);
 addEventListener('popstate', () => bShut(true)); addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
 new ResizeObserver(bResize).observe(stage);
+// ---------- PROTOTYPE: "Let go" (extension) — two charged balls released from rest ----------
+// Physics in SI: F = kQ1Q2/r² on EACH ball (Newton's third law pair), a = F/m (Newton's second law),
+// velocity-Verlet integration with a fixed step of 2 × 10⁻⁵ s, played back in real time (or ¼ ×, 4 ×).
+// Model: point charges on two small balls of radius 12 mm, no gravity or friction (e.g. floating, or on an air table), charges stay on the balls.
+const R = { on: false, running: false, t: 0, start: null, msg: '', raf: 0, last: 0, F0: 0, a0: 0, end: '' };
+const RBALL = 12, DT = 2e-5, MASSES = [0.1, 0.2, 0.5, 1, 2, 5], QS = [-8, -4, -3, -2, -1, 1, 2, 3, 4, 8], RS = [3, 5, 10, 15, 20, 30];
+const gTxt = g => `${g} g`;
+const kgTxt = g => `(${sci(g / 1000)})`;
+(function relUI() {
+  const fill = (id, vals, f) => { $(id).innerHTML = vals.map(v => `<option value="${v}">${f(v)}</option>`).join(''); };
+  fill('#rQ1', QS, v => (v > 0 ? '+' : '−') + Math.abs(v) + ' nC'); fill('#rQ2', QS, v => (v > 0 ? '+' : '−') + Math.abs(v) + ' nC');
+  fill('#rM1', MASSES, gTxt); fill('#rM2', MASSES, gTxt);
+  $('#rR').innerHTML = RS.map(v => `<option value="${v}">${v} cm</option>`).join('') + '<option value="">other</option>';
+})();
+function relPair() { return ordered(); }
+function relSetup(q1, q2, m1, m2, rcm) { const d = rcm * 10, xm = 200;
+  B.ch = [{ x: xm - d / 2, y: AX, q: q1, m: m1, v: 0 }, { x: xm + d / 2, y: AX, q: q2, m: m2, v: 0 }]; B.sel = null; B.P = null; B.view = { cx: BW / 2, cy: BH / 2 - 14, s: 1 };
+  R.t = 0; R.end = ''; R.start = null; relSync(); req(); }
+function relSync() { const [a, b] = relPair(); if (!a || !b) return; $('#rQ1').value = a.q; $('#rQ2').value = b.q; $('#rM1').value = a.m; $('#rM2').value = b.m;
+  const rcm = Math.round((b.x - a.x) * 10) / 100; $('#rR').value = RS.includes(rcm) ? rcm : ''; }
+function relFromUI() { if (R.running) return; const [a, b] = relPair(); const rcm = +$('#rR').value;
+  if ($('#rR').value === '') { a.q = +$('#rQ1').value; b.q = +$('#rQ2').value; a.m = +$('#rM1').value; b.m = +$('#rM2').value; R.t = 0; R.end = ''; R.start = null; req(); return; }
+  relSetup(+$('#rQ1').value, +$('#rQ2').value, +$('#rM1').value, +$('#rM2').value, rcm); }
+['#rQ1', '#rQ2', '#rM1', '#rM2', '#rR'].forEach(id => $(id).onchange = relFromUI);
+// signed force on ball a due to ball b along the line (east +), N
+function relForce(a, b) { const dx = (a.x - b.x) / 1000, r = Math.abs(dx); return K * (a.q * 1e-9) * (b.q * 1e-9) * Math.sign(dx) / (r * r); }
+function relStep(dt) { const [a, b] = B.ch; // velocity Verlet, positions mm, velocities m·s⁻¹
+  const fa = relForce(a, b), aa = fa / (a.m / 1000), ab = -fa / (b.m / 1000);
+  a.x += (a.v * dt + 0.5 * aa * dt * dt) * 1000; b.x += (b.v * dt + 0.5 * ab * dt * dt) * 1000;
+  const fa2 = relForce(a, b), aa2 = fa2 / (a.m / 1000), ab2 = -fa2 / (b.m / 1000);
+  a.v += 0.5 * (aa + aa2) * dt; b.v += 0.5 * (ab + ab2) * dt; R.t += dt; }
+function relCheck() { const [a, b] = relPair(), gap = b.x - a.x;
+  if (gap <= 2 * RBALL) return `The balls touch at t = ${R.t.toFixed(2)} s. Real balls would share their charge here, so the model stops.`;
+  for (const c of B.ch) { const [px] = toPx(c.x, c.y); if (px < 0 || px > cw) return `A ball has left the screen at t = ${R.t.toFixed(2)} s. Repulsion keeps pushing, but more weakly as r grows (1/r²).`; }
+  if (R.t > 60) return 'Stopped after 60 s.'; return ''; }
+function relLoop(now) { if (!R.running) return; const real = Math.min(0.05, (now - R.last) / 1000); R.last = now;
+  let simT = real * +$('#rSp').value, n = 0; while (simT > 1e-12 && n < 20000) { const h = Math.min(DT, simT); relStep(h); simT -= h; n++; const e = relCheck(); if (e) { R.end = e; relStop(); break; } }
+  bDraw(); if (R.running) R.raf = requestAnimationFrame(relLoop); }
+function relGo() { if (R.running) { relStop(); bDraw(); return; } const [a, b] = relPair(); if (!a || !b) return;
+  if (b.x - a.x <= 2 * RBALL) { R.end = 'The balls overlap. Drag them apart first.'; req(); return; }
+  if (R.end && R.start) relReset(); // second press after a finished run: start again from the same set-up
+  if (!R.start) { R.start = B.ch.map(c => ({ ...c, v: 0 })); R.t = 0; B.ch.forEach(c => c.v = 0); const F = Math.abs(relForce(a, b)); R.F0 = F; R.a0 = Math.max(F / (a.m / 1000), F / (b.m / 1000)); }
+  R.end = ''; R.running = true; bench.classList.add('running'); $('#rGo').textContent = '⏸ Pause'; R.last = performance.now(); R.raf = requestAnimationFrame(relLoop); }
+function relStop() { R.running = false; cancelAnimationFrame(R.raf); bench.classList.remove('running'); $('#rGo').textContent = R.end ? '▶ Again' : '▶ Go on'; }
+function relReset() { relStop(); if (R.start) B.ch = R.start.map(c => ({ ...c })); R.start = null; R.t = 0; R.end = ''; $('#rGo').textContent = '▶ Let go'; relSync(); req(); }
+$('#rGo').onclick = relGo; $('#rReset').onclick = relReset;
+function setRel(on) { if (on === R.on) return; if (bench.classList.contains('guided')) setMode('free'); relStop(); R.on = on; bench.classList.toggle('rel', on);
+  $('#bRel').classList.toggle('on', on); $('#bRel').setAttribute('aria-pressed', on);
+  if (on) { if (!B.line) setLine(true); B.test.on = false; relSetup(2, 3, 0.2, 1, 10); $('#rGo').textContent = '▶ Let go'; }
+  else { B.test.on = true; R.start = null; preset('pm'); }
+  req(); }
+$('#bRel').onclick = () => setRel(!R.on);
+function relLabel(ctx, t, x, y, col, al) { ctx.font = `800 12px ${FONT}`; const w = ctx.measureText(t).width + 4; x = al === 'right' ? Math.max(w, Math.min(cw - 3, x)) : Math.max(3, Math.min(cw - w, x)); label(ctx, t, x, y, col, 12, al); }
+function relDraw(ctx) { const [a, b] = relPair(); if (!a || !b) return;
+  const F = Math.abs(relForce(a, b)), s1 = Math.sign(relForce(a, b)), F0 = R.F0 || F, acc = [F / (a.m / 1000), F / (b.m / 1000)], a0 = R.start ? R.a0 : Math.max(...acc);
+  const r = Math.max(RBALL * sc(), 11), gapPx = (b.x - a.x) * sc(), attract = s1 > 0;
+  // arrows start at each ball; for attraction they point at each other, so keep each one inside its half of the gap (same factor for both: ratios stay true)
+  const room = attract ? Math.max(10, gapPx / 2 - r - 4) : 130;
+  const Lf0 = Math.max(14, Math.min(120, 56 * F / F0)), La0 = acc.map(v => Math.max(8, Math.min(130, 70 * v / a0)));
+  const kF = Math.min(1, room / Lf0), kA = Math.min(1, room / Math.max(...La0));
+  [a, b].forEach((c, i) => { const [x, y] = toPx(c.x, c.y), dir = i === 0 ? s1 : -s1, sub = SUB[i], al = i === 0 ? 'right' : 'left', lx = x + (i === 0 ? 10 : -10);
+    arrow(ctx, x, y - r - 16, Lf0 * kF, dir, 0, '#1d8a4e', 3.5); relLabel(ctx, `F${sub} ${sci(F)} N`, lx, y - r - 32, '#1d8a4e', al);
+    arrow(ctx, x, y - r - 52, La0[i] * kA, dir, 0, '#7a4cc4', 2.5); relLabel(ctx, `a${sub} ${sci(acc[i])} m·s⁻²`, lx, y - r - 68, '#7a4cc4', al);
+    relLabel(ctx, `m${sub} = ${c.m} g`, lx, y - r - 86, '#13203a', al); });
+  ctx.font = `700 13px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#13203a';
+  ctx.fillText(`t = ${R.t.toFixed(2)} s${+$('#rSp').value !== 1 ? `  (played at ${$('#rSp').selectedOptions[0].text})` : ''}`, 8, 8); }
+function relRead() { const o = $('#bOut'), [a, b] = relPair(); if (!a || !b) { o.innerHTML = ''; return; }
+  const rm = (b.x - a.x) / 1000, F = Math.abs(relForce(a, b)), rep = a.q * b.q > 0, d1 = rep ? 'west' : 'east', d2 = rep ? 'east' : 'west';
+  const a1 = F / (a.m / 1000), a2 = F / (b.m / 1000), qs = c => `${Math.abs(c.q)} × 10⁻⁹`;
+  let s = `F = kQ₁Q₂/r² = (9.0 × 10⁹)(${qs(a)})(${qs(b)}) ÷ (${rm.toFixed(3)})² = <b>${sci(F)} N</b> on <b>each</b> ball (${rep ? 'repulsion' : 'attraction'}): F₁ ${d1}, F₂ ${d2}. Equal size, opposite directions.`;
+  s += `<br>a₁ = F ÷ m₁ = ${sci(F)} ÷ ${kgTxt(a.m)} = <b>${sci(a1)} m·s⁻²</b> ${d1}; a₂ = F ÷ m₂ = ${sci(F)} ÷ ${kgTxt(b.m)} = <b>${sci(a2)} m·s⁻²</b> ${d2}.`;
+  if (R.start) { const p = (a.m / 1000) * a.v + (b.m / 1000) * b.v, vw = v => `${sci(Math.abs(v))} m·s⁻¹ ${v >= 0 ? 'east' : 'west'}`;
+    s += `<br>t = ${R.t.toFixed(2)} s · r = ${rm.toFixed(3)} m · v₁ = ${Math.abs(a.v) < 1e-12 ? '0' : vw(a.v)} · v₂ = ${Math.abs(b.v) < 1e-12 ? '0' : vw(b.v)} · m₁v₁ + m₂v₂ = ${Math.abs(p) <= 1e-6 * ((a.m / 1000) * Math.abs(a.v) + (b.m / 1000) * Math.abs(b.v)) ? '0' : sci(p)} <small>(Grade 12 link: momentum is conserved)</small>`; }
+  else s += `<br><small>Model: no gravity or friction (think of balls floating in space, or on an air table); 12 mm balls; the charges stay on the balls. Press ▶ Let go.</small>`;
+  if (rm * 1000 <= 2 * RBALL && !R.end) s += '<br><b>The balls overlap: drag them apart.</b>';
+  if (R.end) s += `<br><b>${R.end}</b>`;
+  o.innerHTML = s; if (!R.running) relSync(); }
 preset('pm'); sizeUI(); bResize();
+window.__rel = { R, setRel, relGo, relReset, relSetup, relStep, relForce };
 window.__bench = { B, bE, preset, toPx, toW, bOpen, bShut, zoomAt, req, GT, setMode, zeros, setLine, goStep };
 
 // ---------- tutor card ----------
