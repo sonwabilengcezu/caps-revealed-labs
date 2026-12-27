@@ -491,7 +491,7 @@ function bDraw() {
     let j = Math.max(2, Math.min(P.length - 3, Math.round(P.length * (sgn > 0 ? 0.3 : 0.7))));
     const vis = k => { const [x, y] = toPx(P[k][0], P[k][1]); return x > 8 && x < cw - 8 && y > 8 && y < chh - 8; };
     if (!vis(j)) { const k0 = sgn > 0 ? 6 : P.length - 7; for (let k = k0; k > 1 && k < P.length - 2; k += sgn > 0 ? 1 : -1) if (vis(k)) { j = k; break; } }
-    if (vis(j)) { const [x, y] = toPx(P[j][0], P[j][1]), [x2, y2] = toPx(P[j + 1][0], P[j + 1][1]), um = Math.hypot(x2 - x, y2 - y) || 1; arrowHead(ctx, x, y, (x2 - x) / um, (y2 - y) / um, 4.5, '#c27c0e'); }
+    if (vis(j)) { const [x, y] = toPx(P[j][0], P[j][1]), [x2, y2] = toPx(P[Math.min(j + 1, P.length - 1)][0], P[Math.min(j + 1, P.length - 1)][1]), um = Math.hypot(x2 - x, y2 - y) || 1; arrowHead(ctx, x, y, (x2 - x) / um, (y2 - y) / um, 4.5, '#c27c0e'); }
   } ctx.globalAlpha = 1; }
   if (B.P) { const [x, y] = toPx(B.P.x, B.P.y); ctx.strokeStyle = '#7a4cc4'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'P', x, y - 24, '#7a4cc4', 15); }
   const ord = ordered();

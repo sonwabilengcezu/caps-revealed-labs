@@ -33,11 +33,10 @@ html.benchopen,html.benchopen body{overflow:hidden;overscroll-behavior:none}
 .bench .vbtn{top:3px;right:3px;left:3px;justify-content:flex-end;flex-wrap:nowrap}
 .bench.max .vbtn .pan{display:flex}
 
-/* touch: everything at least 44 px; secondary controls behind "More" on small screens */
+/* touch: controls look compact (34-36 px) but each keeps a hit area of at least 44 px (invisible ::after pad) */
 @media (pointer:coarse){
-  .bench.max button,.bench.max select{min-height:44px}
-  .bench.max .vbtn button,.bench.max .guide button,.bench.max .seg button,.bench.max .tools .sm,.bench.max .tools .tg,.bench.max .tools .chip{min-width:44px;min-height:44px}
-  .bench.max input[type=range]{min-height:44px}
+  .bench.max button,.bench.max select{min-height:36px}
+  .bench.max input[type=range]{min-height:36px}
 }
 @media (max-width:700px),(max-height:540px){
   .bench.max .morebtn{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -73,4 +72,53 @@ html.benchopen,html.benchopen body{overflow:hidden;overscroll-behavior:none}
   .bench.max .stage canvas{top:0;height:100%;width:calc(100% - 52px)}
   .bench.max .vbtn{top:3px;bottom:3px;left:auto;right:3px;flex-direction:column;justify-content:flex-start}
   .bench.max .vbtn .pan{flex-direction:column}
+}
+
+/* ---------- slim controls (27-12-2026, presenter review on Samsung A36): minimal, uncluttered, still easy to hit ---------- */
+.bench.max button,.bench.max select{font-size:13.5px;line-height:1.1;border-radius:9px;padding:5px 10px;min-height:34px}
+.bench.max button{position:relative}
+.bench.max button::after{content:"";position:absolute;inset:-5px -3px}            /* hit area >= 44 px */
+.bench.max .bhead{min-height:38px}
+.bench.max .bhead b{font-size:15px}
+.bench.max .bhead .bx{min-width:36px;min-height:36px;font-size:16px;padding:0;border-color:transparent;background:transparent}
+/* mode switch: one segmented pill instead of two boxed buttons */
+.bench.max .tools .grp[data-mode],.bench.max .tools #bMode{gap:0;background:#eef1f6;border-radius:10px;padding:2px}
+.bench.max .tools .grp[data-mode] button,.bench.max .tools #bMode button{border-color:transparent;background:transparent;min-height:30px;padding:4px 10px;font-weight:700}
+.bench.max .tools .grp[data-mode] button.on,.bench.max .tools #bMode button.on{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(19,32,58,.18)}
+/* secondary buttons: ghost style; primary action keeps its colour */
+.bench.max .tools .sm:not(.go):not(.on),.bench.max .tools .tg:not(.on),.bench.max .morebtn{background:#fff;border-color:#dfe3ea}
+.bench.max .morebtn{min-width:36px;padding:5px 9px}
+.bench.max .tools select{max-width:13em;padding:4px 26px 4px 9px;min-height:34px}
+.bench.max .tools{gap:6px;padding-top:6px}
+.bench.max .tools input[type=range]{flex:1 1 90px;min-width:80px}
+.bench.max .tools .grp{flex-wrap:nowrap;min-width:0}
+.bench.max .guide button{min-width:36px;min-height:34px;padding:4px 8px;font-size:14px}
+/* zoom / pan: small translucent icons, no boxes */
+.bench.max .vbtn{gap:2px}
+.bench.max .vbtn button{min-width:32px;min-height:32px;width:32px;height:32px;padding:0;font-size:15px;border-radius:50%;background:rgba(255,255,255,.85);border-color:transparent;color:#4a5568;box-shadow:0 0 0 1px rgba(19,32,58,.08)}
+.bench.max .stage canvas{top:38px;height:calc(100% - 38px)}
+/* caption and readout: a little smaller, tables tighter */
+.bench.max .gcap{font-size:14px;padding:6px 9px}
+.bench.max .caphead .cs{font-size:13px}
+.bench.max .caphead button{min-width:36px;min-height:32px;font-size:14px}
+.bench.max .read{font-size:13.5px;line-height:1.35}
+.bench.max .read table{font-size:12.5px}
+.bench.max .read th,.bench.max .read td{padding:3px 5px}
+.bench.max .try{font-size:14px}
+@media (orientation:landscape) and (max-height:540px),(orientation:landscape) and (min-width:900px){
+  .bench.max .stage canvas{top:0;height:100%;width:calc(100% - 40px)}
+  .bench.max .vbtn{right:2px}
+  .bench.max .rail{width:clamp(280px,34vw,400px)}
+  .bench.max .tools button{white-space:nowrap}
+}
+/* slim controls, pass 2: no clipped labels; slider steppers as small round ghosts */
+.bench.max .tools select{max-width:100%}
+.bench.max .tools .grp{flex-wrap:wrap}
+.bench.max .tools .grp>.sm:only-child,.bench.max .tools .sm{white-space:nowrap}
+.bench.max .tools .grp button.sm{min-width:30px}
+.bench.max .tools button:has(+input[type=range]),.bench.max .tools input[type=range]+button{width:30px;height:30px;min-height:30px;min-width:30px;padding:0;border-radius:50%}
+.bench.max .morebtn,.bench.max .tools .sm,.bench.max .tools .tg:not(.on){box-shadow:none}
+@media (orientation:landscape) and (max-height:540px){
+  .bench.max .tools input[type=range]{flex:1 1 60px;min-width:56px}
+  .bench.max button,.bench.max select{padding:4px 8px}
 }
