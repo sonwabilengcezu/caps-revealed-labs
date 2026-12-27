@@ -136,9 +136,10 @@ const PAIRS = [
   ['methyl methanoate', 'ethanoic acid', 'functional'], ['propanal', 'propanone', 'functional'], ['butanal', 'butanone', 'functional'], ['propanoic acid', 'methyl ethanoate', 'functional'], ['propanoic acid', 'ethyl methanoate', 'functional'], ['butanoic acid', 'ethyl ethanoate', 'functional']];
 const WHY = { chain: 'Chain isomers: same molecular formula, but different types of chains (a branch appears).', positional: 'Positional isomers: same molecular formula, but the side chain, substituent or functional group sits in a different position on the parent chain.', functional: 'Functional isomers: same molecular formula, but different functional groups (different homologous series).' };
 let q4 = null;
-function new4() { q4 = rnd(PAIRS); const a = C.byName(q4[0]), b = C.byName(q4[1]); C.structural($('q4a'), a, { halo: true }); C.structural($('q4b'), b, { halo: true }); $('q4f').innerHTML = `Both: ${C.formulaHTML(a.molecular)}${a.molecular === b.molecular ? '' : ' (check data)'}`; $('f4').textContent = ''; $('f4').className = 'fb'; }
+function new4() { q4 = rnd(PAIRS); const a = C.byName(q4[0]), b = C.byName(q4[1]); C.structural($('q4a'), a, { halo: true }); C.structural($('q4b'), b, { halo: true }); $('q4f').innerHTML = `Both: ${C.formulaHTML(a.molecular)}${a.molecular === b.molecular ? '' : ' (check data)'}`; $('f4').textContent = ''; $('f4').className = 'fb'; markIso(null); }
+const markIso = b => document.querySelectorAll('[data-k]').forEach(x => { if (!x.closest('#series')) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); } });
 $('n4').onclick = new4;
-document.querySelectorAll('[data-k]').forEach(b => { if (!b.closest('#series')) b.addEventListener('click', () => { const ok = b.dataset.k === q4[2]; $('f4').textContent = (ok ? 'Correct. ' : 'Not quite. ') + WHY[q4[2]] + ` (${q4[0]} and ${q4[1]})`; $('f4').className = 'fb ' + (ok ? 'ok' : 'bad'); }); });
+document.querySelectorAll('[data-k]').forEach(b => { if (!b.closest('#series')) b.addEventListener('click', () => { markIso(b); const ok = b.dataset.k === q4[2]; $('f4').textContent = (ok ? 'Correct. ' : 'Not quite. ') + WHY[q4[2]] + ` (${q4[0]} and ${q4[1]})`; $('f4').className = 'fb ' + (ok ? 'ok' : 'bad'); }); });
 
 // Task 5: mastery
 $('m5').onclick = () => {

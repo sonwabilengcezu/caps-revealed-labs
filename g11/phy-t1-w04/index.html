@@ -49,6 +49,7 @@ button.small{font-size:14px;padding:5px 10px}
 .mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
 .palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.palette button::before{content:'☐';margin-right:6px}.palette button.on::before{content:'☑'}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
 pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
 .warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
@@ -253,9 +254,9 @@ mount({ id: 'd3', v: 'V 1', title: 'Build the free-body diagram', gen() {
     { k: 'x3', t: 'Inertia', ok: false, m: 'Inertia is a property of the box, not a force.' },
     { k: 'x4', t: 'Pull of the box on the Earth', ok: false, m: 'That acts <b>on the Earth</b>. Only forces acting on the box belong in its diagram.' }].sort(() => Math.random() - .5);
   const c = document.createElement('div');
-  c.innerHTML = `<div class="palette">${forces.map(f => `<button class="small" data-k="${f.k}">${f.t}</button>`).join('')}</div>
+  c.innerHTML = `<div class="palette">${forces.map(f => `<button class="small" data-k="${f.k}" aria-pressed="false">${f.t}</button>`).join('')}</div>
    <div class="row"><span>Friction acts</span><select class="fd"><option></option><option>to the right (direction of motion)</option><option>to the left (opposite to motion)</option></select><button class="go small fbchk">Check my diagram</button></div><div class="fb"></div>`;
-  c.querySelectorAll('.palette button').forEach(b => b.onclick = () => b.classList.toggle('on'));
+  c.querySelectorAll('.palette button').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.classList.toggle('on')));
   c.querySelector('.fbchk').onclick = () => {
     const on = new Set([...c.querySelectorAll('.palette .on')].map(b => b.dataset.k)), fb = c.querySelector('.fb');
     const bad = forces.find(f => !f.ok && on.has(f.k)); const miss = forces.filter(f => f.ok && !on.has(f.k));
@@ -268,7 +269,7 @@ mount({ id: 'd3', v: 'V 1', title: 'Build the free-body diagram', gen() {
     say('ok', `Correct: four forces on the box. Weight down, normal force up (perpendicular to the floor), applied force at ${th}° above the horizontal, kinetic friction opposite to the motion. Draw them from the dot that represents the box.`);
     c.dataset.ok = 1; c.closest('.item').querySelector('.done').style.display = 'inline';
   };
-  return { fig: crateFig(th, 'F'), q: `A rope pulls a crate to the right across a rough floor at ${th}° above the horizontal. Select <b>every force acting on the crate</b>, and nothing else.`, custom: c };
+  return { fig: crateFig(th, 'F'), q: `A rope pulls a crate to the right across a rough floor at ${th}° above the horizontal. Select <b>every force acting on the crate</b>, and nothing else (select all that apply; tap again to clear).`, custom: c };
 } });
 
 // ---------- Video 2 ----------
