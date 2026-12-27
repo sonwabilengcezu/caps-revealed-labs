@@ -58,6 +58,9 @@ ol li,ul li{margin:.3em 0}
 footer{color:var(--mute);font-size:14px}
 a{color:var(--blue)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <body>
 <header class="band"><div class="wrap">
@@ -158,7 +161,7 @@ const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), 0.006);
 function stepRow(st, n) {
   const d = document.createElement('div'); d.className = 'step';
   d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
-    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
     <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
     ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
     <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
@@ -167,7 +170,7 @@ function stepRow(st, n) {
   const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
   d.querySelector('.hnt').onclick = () => say('hint', st.hint);
   d.querySelector('.chk').onclick = () => {
-    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseFloat(raw);
+    const raw = d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim(), x = parseFloat(raw);
     const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
     const r = judge(st, x, u, dir);
     if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
@@ -343,10 +346,10 @@ const MQ = [
   () => { const m = rnd(10, 40), mu = pick([0.2, 0.3, 0.4, 0.5]); return { t: `W03 · A ${m} kg crate slides on a horizontal floor (no other vertical forces). μ_k = ${mu}. Calculate the kinetic friction.`, ans: mu * m * G, unit: 'N' }; }];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w05') || ''; } catch (e) { }
-  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
     `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
   $('#retry').onclick = mastery;
-  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
       const okn = !isNaN(x) && near(x, Q.ans), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${f2(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
     const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 5 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
     if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-phy-w05', t); } catch (e) { } } };

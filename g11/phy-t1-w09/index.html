@@ -105,6 +105,9 @@ a{color:var(--blue)}
 .stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
 @media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <body>
 <header class="band"><div class="wrap">
@@ -241,7 +244,7 @@ const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs
 function stepRow(st, n) {
   const d = document.createElement('div'); d.className = 'step';
   d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
-    <input class="num" type="text" inputmode="decimal" placeholder="number" aria-label="number">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
     <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
     ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
     <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
@@ -250,7 +253,7 @@ function stepRow(st, n) {
   const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
   d.querySelector('.hnt').onclick = () => say('hint', st.hint);
   d.querySelector('.chk').onclick = () => {
-    const raw = d.querySelector('.num').value.replace(',', '.').trim(), x = parseSci(raw);
+    const raw = d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim(), x = parseSci(raw);
     const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
     const r = judge(st, x, u, dir);
     if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
@@ -661,7 +664,7 @@ const MQ = [
   () => { const m = pick([1.0e3, 2.0e3, 5.0e3]), h = pick([400, 1000, 6380]); const r = REA + h * 1e3; return { t: `W07 · Calculate the gravitational force of the Earth on a ${sci(m)} kg satellite ${h} km above the surface.`, ans: GC * MEA * m / (r * r), unit: 'N' }; }];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-phy-w09') || ''; } catch (e) { }
-  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"><select class="u">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
     `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
   $('#retry').onclick = mastery;
   $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');

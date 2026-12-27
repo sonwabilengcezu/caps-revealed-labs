@@ -49,6 +49,9 @@ pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line)
 .warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
 .score{font-size:22px;font-weight:800}.pass{color:var(--green)}
 footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <body>
 <header class="band"><div class="wrap">

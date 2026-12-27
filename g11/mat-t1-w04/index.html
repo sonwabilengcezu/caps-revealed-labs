@@ -49,6 +49,9 @@ pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line)
 .warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
 .score{font-size:22px;font-weight:800}.pass{color:var(--green)}
 footer{color:var(--mute);font-size:14px}a{color:var(--blue)}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <body>
 <header class="band"><div class="wrap">
@@ -108,7 +111,7 @@ const SIGNS = { '<': '<', '<=': '≤', '>': '>', '>=': '≥' };
 function say(fb, cls, m) { fb.className = 'fb ' + cls; fb.innerHTML = m; }
 function numStep(st, n) {
   const d = document.createElement('div'); d.className = 'step';
-  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number">${st.unit ? `<select class="u"><option value="">unit…</option><option value="rand">rand (R)</option><option value="none">no unit</option></select>` : ''}<button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number">${st.unit ? `<select class="u"><option value="">unit…</option><option value="rand">rand (R)</option><option value="none">no unit</option></select>` : ''}<button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
   let tries = 0; const fb = d.querySelector('.fb');
   d.querySelector('.hnt').onclick = () => say(fb, 'hint', st.hint);
   d.querySelector('.chk').onclick = () => {
@@ -268,7 +271,7 @@ const MQ = [
   () => { const k = pick([[8, '2/3', 4], [27, '2/3', 9], [16, '3/4', 8], [32, '3/5', 8], [81, '3/4', 27]]); return { t: `W01 · Simplify ${k[0]}^(${k[1]}) without a calculator.`, ans: k[2] }; }];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-mat-w04') || ''; } catch (e) { }
-  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="decimal" placeholder="number"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
   $('#retry').onclick = mastery;
   $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace('−', '-').replace(',', '.')), fb = d.querySelector('.fb');
       if (!isNaN(x) && near(x, Q.ans)) { s++; say(fb, 'ok', 'Correct.'); } else say(fb, 'bad', `Answer: ${neg(Q.ans)}. Practise the matching item above.`); });

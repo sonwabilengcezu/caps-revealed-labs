@@ -123,6 +123,9 @@ a{color:var(--blue)}
 .nm-alc{color:#1d8a4e;font-weight:800}.nm-acid{color:#1f6fb2;font-weight:800}
 @media (max-width:559px){#aB .stage{aspect-ratio:560/760;max-height:82vh}#tB .stage{aspect-ratio:560/760;max-height:82vh}}
 .fml{font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 <body>
 <header class="band"><div class="wrap">

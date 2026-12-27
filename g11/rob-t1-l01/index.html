@@ -108,6 +108,9 @@ body.maxed{overflow:hidden}
 @media(max-width:860px){.work.max{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.2fr) minmax(0,1fr)}}
 @media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}textarea{font-size:13px}}
 @media print{nav,.tools,button{display:none}header.band{background:#fff;color:#000}.hero p,.chip{color:#000}textarea{color:#000;background:#fff;border:1px solid #ccc}.cell{background:#fff}}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
 
 <header class="band"><div class="wrap hero">
