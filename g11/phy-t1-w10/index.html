@@ -109,6 +109,7 @@ a{color:var(--blue)}
 html{scroll-padding-top:76px}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
+<link rel="stylesheet" href="../../lib/bench-ux.css">
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 10</div>
@@ -150,8 +151,8 @@ html{scroll-padding-top:76px}
  <div class="tools" id="bTools">
   <div class="grp seg" id="bMode"><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
   <div class="guide" id="bGuide"><button id="gBack" aria-label="Step back">⏮</button><button id="gPlay" aria-label="Play">▶</button><button id="gFwd" aria-label="Step forward">⏭</button><span id="gStep"></span></div>
-  <div class="grp fp"><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="one">One charge</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="trap">P between: the distance trap</option><option value="out">P outside the pair</option><option value="three">Three in a line</option><option value="empty">Empty ruler</option></select></div>
-  <div class="grp fp" aria-label="Tray: drag onto the ruler, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button></div>
+  <div class="grp fp" data-key><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="one">One charge</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="trap">P between: the distance trap</option><option value="out">P outside the pair</option><option value="three">Three in a line</option><option value="empty">Empty ruler</option></select></div>
+  <div class="grp fp" data-key aria-label="Tray: drag onto the ruler, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button></div>
   <div class="grp seg fp" id="bSize"><span class="lbl">Size</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="8">8</button><span class="lbl" style="margin-left:2px">nC</span></div>
   <div class="grp fp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg on" id="bParts" aria-pressed="true">E₁ E₂ E₃</button></div>
   <div class="grp fp"><button class="sm" id="bFlip">At P: +1 nC</button><button class="sm" id="bZero">Find E = 0</button><button class="sm" id="bClear">Clear</button></div>
@@ -437,7 +438,7 @@ const toPx = (x, y) => [(x - B.view.cx) * sc() + cw / 2, (y - B.view.cy) * sc() 
 const toW = (px, py) => [(px - cw / 2) / sc() + B.view.cx, (py - chh / 2) / sc() + B.view.cy];
 const FONT = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
 const PCOL = ['#c27c0e', '#0f8b8d', '#7a4cc4'], SUB = '₁₂₃';
-function bResize() { const r = stage.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); base = Math.min(cw / BW, chh / BH) * 0.9; bDraw(); }
+function bResize() { const r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); base = Math.min(cw / BW, chh / BH) * 0.9; bDraw(); }
 function req() { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; bDraw(); }); } }
 const ordered = () => B.ch.slice().sort((a, b) => a.x - b.x || a.y - b.y);
 function snapObj(o) { if (!B.line) return; o.y = AX; o.x = Math.round(o.x / SNAP) * SNAP; }
@@ -475,14 +476,14 @@ function traceLines() {
 }
 function arrowHead(ctx, x, y, tx, ty, s, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x + s * 1.4 * tx, y + s * 1.4 * ty); ctx.lineTo(x - s * tx + s * ty, y - s * ty - s * tx); ctx.lineTo(x - s * tx - s * ty, y - s * ty + s * tx); ctx.closePath(); ctx.fill(); }
 function arrow(ctx, x, y, L, tx, ty, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * tx, y + L * ty); ctx.stroke(); arrowHead(ctx, x + L * tx, y + L * ty, tx, ty, w + 3, col); }
-function label(ctx, t, x, y, col, size = 13, al = 'center') { ctx.font = `800 ${size}px ${FONT}`; ctx.textAlign = al; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.94)'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); }
+function label(ctx, t, x, y, col, size = 13, al = 'center') { ctx.font = `800 ${size}px ${FONT}`; if (al === 'center') { const hw = ctx.measureText(t).width / 2 + 3; x = Math.max(hw, Math.min(cw - hw, x)); } /* keep labels on the canvas */ ctx.textAlign = al; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.94)'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); }
 function bDraw() {
   const ctx = cx2; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, chh); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, chh);
   // ruler (line mode) or bench outline (2D)
   if (B.line) { const [x0, y] = toPx(-1000, AX), [x1] = toPx(1400, AX); ctx.strokeStyle = '#9aa6bb'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
     const step = sc() > 2.2 ? 1 : 10; for (let mm = -600; mm <= 1000; mm += step) { const [x] = toPx(mm, AX); if (x < -5 || x > cw + 5) continue; const big = mm % 50 === 0, mid = mm % 10 === 0;
       ctx.strokeStyle = '#9aa6bb'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 40); ctx.lineTo(x, y + 40 + (big ? 10 : mid ? 6 : 3)); ctx.stroke();
-      if (big || (mid && sc() > 5.5)) { ctx.font = `600 11px ${FONT}`; ctx.fillStyle = '#5b667a'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(mm / 10).replace('-', '−') + (mm === 0 ? ' cm' : ''), x, y + 53); } }
+      if (big || (mid && sc() > 5.5)) { ctx.font = `600 12px ${FONT}`; ctx.fillStyle = '#5b667a'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; const rt = String(mm / 10).replace('-', '−') + (mm === 0 ? ' cm' : ''), rw = ctx.measureText(rt).width / 2; if (x - rw >= 0 && x + rw <= cw) ctx.fillText(rt, x, y + 53); } }
     ctx.font = `700 12px ${FONT}`; ctx.fillStyle = '#5b667a'; ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText('east (+) →', cw - 58, y + 68); }
   else { const [ax, ay] = toPx(0, 0), [bx, by] = toPx(BW, BH); ctx.strokeStyle = '#dfe3ea'; ctx.lineWidth = 1; ctx.setLineDash([6, 5]); ctx.strokeRect(ax, ay, bx - ax, by - ay); ctx.setLineDash([]); }
   if (B.lines) { ctx.globalAlpha = 0.55; for (const { P, sgn } of traceLines()) {
@@ -643,7 +644,7 @@ function freeSpot() { for (const x of [200, 100, 300, 50, 350, 150, 250]) if (B.
 document.querySelectorAll('#bTools [data-add]').forEach(b => {
   let t = null;
   b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); t = { sx: e.clientX, sy: e.clientY, moved: false, g: null }; });
-  b.addEventListener('pointermove', e => { if (!t) return; if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 6) { t.moved = true; t.g = b.cloneNode(true); t.g.classList.add('ghost'); t.g.removeAttribute('data-add'); document.body.appendChild(t.g); }
+  b.addEventListener('pointermove', e => { if (!t) return; if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 6) { t.moved = true; t.g = b.cloneNode(true); t.g.classList.add('ghost'); t.g.removeAttribute('data-add'); (document.fullscreenElement || document.body).appendChild(t.g); }
     if (t.g) { t.g.style.left = e.clientX + 'px'; t.g.style.top = e.clientY + 'px'; stage.classList.toggle('drop', inRect(stage, e.clientX, e.clientY)); } });
   const end = (e, cancel) => { if (!t) return; const tt = t; t = null; if (tt.g) tt.g.remove(); stage.classList.remove('drop'); if (cancel) return;
     if (tt.moved) { if (inRect(stage, e.clientX, e.clientY) && !inRect($('#bBin'), e.clientX, e.clientY)) addAt(b.dataset.add, ...toW(...local(e))); }
@@ -720,5 +721,6 @@ function mastery() {
 mastery();
 window.__test = { ITEMS, judge, near, MQ, parseSci, sci, sE, zeros };
 </script>
+<script src="../../lib/bench-ux.js" defer></script>
 </body>
 </html>

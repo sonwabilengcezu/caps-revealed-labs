@@ -127,6 +127,7 @@ a{color:var(--blue)}
 html{scroll-padding-top:76px}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
+<link rel="stylesheet" href="../../lib/bench-ux.css">
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">CAPS Revealed · Grade 12 Mathematics · Term 1 · Weeks 8–11</div>
@@ -159,8 +160,8 @@ html{scroll-padding-top:76px}
  <div class="tools">
   <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
   <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
-  <div class="grp seg fp" id="aMode"><button data-a="minus" class="on">α − β</button><button data-a="plus">α + β</button><button data-a="dbl">2α</button></div>
-  <div class="grp fp"><span class="lbl">α</span><input type="range" id="aA" min="0" max="360" step="1" aria-label="alpha"><span class="lbl">β</span><input type="range" id="aBt" min="0" max="360" step="1" aria-label="beta"></div>
+  <div class="grp seg fp" data-key id="aMode"><button data-a="minus" class="on">α − β</button><button data-a="plus">α + β</button><button data-a="dbl">2α</button></div>
+  <div class="grp fp" data-key><span class="lbl">α</span><input type="range" id="aA" min="0" max="360" step="1" aria-label="alpha"><span class="lbl">β</span><input type="range" id="aBt" min="0" max="360" step="1" aria-label="beta"></div>
   <div class="grp fp"><button class="tg" id="aSnap" aria-pressed="false">Snap to 15°</button></div>
  </div>
  <div class="gcap" data-cap aria-live="polite"></div>
@@ -187,8 +188,8 @@ html{scroll-padding-top:76px}
  <div class="tools">
   <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
   <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
-  <div class="grp seg fp" id="tTri"><button data-t="flat" class="on">Flat ABP</button><button data-t="vert">Vertical APT</button><button data-t="all">Both</button></div>
-  <div class="grp fp"><span class="lbl">AB</span><input type="range" id="tD" min="20" max="120" step="1" aria-label="AB in metres"><span class="lbl">∠A</span><input type="range" id="tAl" min="20" max="100" step="1" aria-label="angle PAB"><span class="lbl">∠B</span><input type="range" id="tBe" min="20" max="100" step="1" aria-label="angle PBA"><span class="lbl">elev.</span><input type="range" id="tGa" min="5" max="60" step="1" aria-label="angle of elevation from A"></div>
+  <div class="grp seg fp" data-key id="tTri"><button data-t="flat" class="on">Flat ABP</button><button data-t="vert">Vertical APT</button><button data-t="all">Both</button></div>
+  <div class="grp fp" data-key><span class="lbl">AB</span><input type="range" id="tD" min="20" max="120" step="1" aria-label="AB in metres"><span class="lbl">∠A</span><input type="range" id="tAl" min="20" max="100" step="1" aria-label="angle PAB"><span class="lbl">∠B</span><input type="range" id="tBe" min="20" max="100" step="1" aria-label="angle PBA"><span class="lbl">elev.</span><input type="range" id="tGa" min="5" max="60" step="1" aria-label="angle of elevation from A"></div>
  </div>
  <div class="gcap" data-cap aria-live="polite"></div>
  <div class="stage" data-stage tabindex="0" aria-label="3D bench. Drag to turn; arrow keys pan, + and − zoom.">
@@ -442,8 +443,8 @@ function shell(root, dims) {
   S.sc = () => S.base * S.view.s;
   S.toW = (px, py) => [S.view.cx + (px - S.cw / 2) / S.sc(), S.view.cy + (py - S.chh / 2) / S.sc()];
   S.resetView = () => { S.view.s = 1; S.view.cx = S.BW / 2; S.view.cy = S.BH / 2; };
-  S.resize = () => { const r = S.stage.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
-    const p = S.cw < 560, [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
+  S.resize = () => { const r = S.cv.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
+    const fit = d => Math.min(S.cw / d[0], S.chh / d[1]), p = S.cw < 560 && fit(dims(true)) >= fit(dims(false)), [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
   S.paint = () => { const c = S.ctx, s = S.sc(); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, S.cw, S.chh);
     c.setTransform(S.dpr * s, 0, 0, S.dpr * s, S.dpr * (S.cw / 2 - S.view.cx * s), S.dpr * (S.chh / 2 - S.view.cy * s)); S.draw(c); };
   S.visible = () => { const r = S.stage.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
@@ -480,8 +481,13 @@ function shell(root, dims) {
   root.querySelector('[data-g="back"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i - 1); }; root.querySelector('[data-g="fwd"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i + 1); };
   return S;
 }
-function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700) { c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-function segText(c, segs, x, y, size, al = 'center') { c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
+// legible(): a label never renders below 12 CSS px on a small screen (grown by at most 1.8×)
+function legible(c, size) { const t = c.getTransform(), k = Math.hypot(t.a, t.b) / (c.canvas.width / (c.canvas.clientWidth || c.canvas.width)); return size * k >= 12 ? size : Math.min(size * 1.8, 12 / k); }
+// txt(): size < 0 means exactly |size| (already fitted); maxW shrinks a label that would run past its space
+function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700, maxW = 0) { size = size < 0 ? -size : legible(c, size); if (maxW) { c.font = `${w} ${size}px ${FONT}`; const mw = c.measureText(t).width; if (mw > maxW) size *= maxW / mw; } c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+// txtH(): a label with a white halo, readable where it crosses a line of the drawing
+function txtH(c, t, x, y, size, col, al = 'center', w = 800) { size = size < 0 ? -size : legible(c, size); c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.lineWidth = Math.max(3, size * 0.28); c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.95)'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
+function segText(c, segs, x, y, size, al = 'center') { size = legible(c, size); c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 
@@ -494,20 +500,23 @@ const AB_ = (() => {
   const pt = (deg, Y) => [Y.cx + Y.R * cD(deg), Y.cy - Y.R * sD(deg)];
   function arc(c, Y, a0, a1, r, col, lab) { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); const s = -R_(a0), e = -R_(a1); c.arc(Y.cx, Y.cy, r, s, e, a1 > a0); c.stroke();
     if (lab) { const m = (a0 + a1) / 2; txt(c, lab, Y.cx + (r + 16 * Y.F) * cD(m), Y.cy - (r + 16 * Y.F) * sD(m), 17 * Y.F, col, 'center', 800); } }
-  function dot(c, x, y, col, lab, F, dx = 14, dy = -14) { c.beginPath(); c.arc(x, y, 9 * F, 0, 6.3); c.fillStyle = col; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); if (lab) txt(c, lab, x + dx * F, y + dy * F, 17 * F, col, 'left', 800); }
+  function dot(c, x, y, col, lab, F, dx = 14, dy = -14, al = 'left') { c.beginPath(); c.arc(x, y, 9 * F, 0, 6.3); c.fillStyle = col; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); if (!lab) return;
+    const ls = String(lab).split('|'), sz = legible(c, (ls.length > 1 ? 15 : 17) * F); ls.forEach((t, j) => txtH(c, t, x + dx * F, y + dy * F + (j - (dy < 0 ? ls.length - 1 : 0)) * sz * 1.2, -sz, col, al, 800)); }
+  // label side for a point on the unit circle: towards the centre horizontally, above or below by quadrant
+  const side = (Y, p, F) => { const r = p[0] >= Y.cx; return [r ? -14 : 14, p[1] <= Y.cy ? -16 : 18, r ? 'right' : 'left']; };
   S.draw = c => { const Y = L(), F = Y.F, al = A.a, be = A.b;
     c.strokeStyle = '#cfd5df'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(Y.cx - Y.R - 30, Y.cy); c.lineTo(Y.cx + Y.R + 30, Y.cy); c.moveTo(Y.cx, Y.cy - Y.R - 30); c.lineTo(Y.cx, Y.cy + Y.R + 30); c.stroke();
     c.strokeStyle = '#13203a'; c.lineWidth = 2; c.beginPath(); c.arc(Y.cx, Y.cy, Y.R, 0, 6.3); c.stroke(); txt(c, 'O', Y.cx - 14, Y.cy + 16, 15 * F, '#13203a', 'center', 800); txt(c, 'radius 1', Y.cx + Y.R * 0.5, Y.cy + 18 * F, 13 * F, '#5b667a', 'center', 600);
     const P = pt(al, Y), Q = pt(be, Y);
     if (A.mode === 'minus') {
       c.fillStyle = 'rgba(122,76,196,.10)'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...P); c.lineTo(...Q); c.closePath(); c.fill();
-      c.strokeStyle = '#7a4cc4'; c.lineWidth = 3; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); txt(c, 'PQ', (P[0] + Q[0]) / 2 + 10, (P[1] + Q[1]) / 2 - 10, 16 * F, '#7a4cc4', 'left', 800);
+      c.strokeStyle = '#7a4cc4'; c.lineWidth = 3; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); { const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2, vx = Y.cx - mx, vy = Y.cy - my, vn = Math.hypot(vx, vy) || 1; txtH(c, 'PQ', mx - vx / vn * 16 * F, my - vy / vn * 16 * F, 16 * F, '#7a4cc4', 'center', 800); } // just outside the chord, clear of the angle and point labels
       arc(c, Y, be, al, 70 * F, '#7a4cc4', 'α − β'); }
     if (A.mode === 'plus') { const Qm = pt(-be, Y); c.setLineDash([6, 5]); c.strokeStyle = '#1d8a4e'; c.lineWidth = 2; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...Qm); c.stroke(); c.setLineDash([]); dot(c, ...Qm, '#1d8a4e', 'Q′ at −β', F, 14, 18); arc(c, Y, -be, al, 85 * F, '#7a4cc4', 'α + β'); }
     if (A.mode === 'dbl') { const D = pt(2 * al, Y); c.strokeStyle = '#d96a00'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...D); c.stroke(); dot(c, ...D, '#d96a00', '2α', F); arc(c, Y, 0, 2 * al, 95 * F, '#d96a00', ''); }
     c.lineWidth = 2.5; c.strokeStyle = '#1f6fb2'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...P); c.stroke(); arc(c, Y, 0, al, 40 * F, '#1f6fb2', 'α');
-    if (A.mode !== 'dbl') { c.strokeStyle = '#1d8a4e'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...Q); c.stroke(); arc(c, Y, 0, be, 55 * F, '#1d8a4e', 'β'); dot(c, ...Q, '#1d8a4e', A.step === 0 ? `Q(cos β ; sin β) = (${f4(cD(be)).slice(0, 6)} ; ${f4(sD(be)).slice(0, 6)})` : 'Q', F); }
-    dot(c, ...P, '#1f6fb2', A.step === 0 ? `P(cos α ; sin α) = (${f4(cD(al)).slice(0, 6)} ; ${f4(sD(al)).slice(0, 6)})` : 'P', F);
+    if (A.mode !== 'dbl') { c.strokeStyle = '#1d8a4e'; c.beginPath(); c.moveTo(Y.cx, Y.cy); c.lineTo(...Q); c.stroke(); arc(c, Y, 0, be, 55 * F, '#1d8a4e', 'β'); const qs = A.step === 0 ? side(Y, Q, F) : (Math.hypot(P[0] - Q[0], P[1] - Q[1]) < 40 * F ? [14, 22, 'left'] : [14, -14, 'left']); dot(c, ...Q, '#1d8a4e', A.step === 0 ? `Q(cos β ; sin β)|= (${f4(cD(be)).slice(0, 6)} ; ${f4(sD(be)).slice(0, 6)})` : 'Q', F, ...qs); }
+    dot(c, ...P, '#1f6fb2', A.step === 0 ? `P(cos α ; sin α)|= (${f4(cD(al)).slice(0, 6)} ; ${f4(sD(al)).slice(0, 6)})` : 'P', F, ...(A.step === 0 ? side(Y, P, F) : [14, -14, 'left']));
     if (!S.portrait) { const x = 640; let y = 70; const line = (t, col = '#13203a', w = 700, sz = 18) => { txt(c, t, x, y, sz, col, 'left', w); y += 30; };
       line(`α = ${al}°   β = ${be}°`, '#13203a', 800, 20); y += 6;
       if (A.mode === 'minus') { line('cos(α − β)', '#7a4cc4', 800); line(`calculator: ${f4(cD(al - be))}`); line('cos α cos β + sin α sin β', '#7a4cc4', 800); line(`= ${f4(cD(al) * cD(be) + sD(al) * sD(be))}  ✓ equal`, '#1d8a4e', 800); y += 10; line(`cos α − cos β = ${f4(cD(al) - cD(be))}`, '#c0392b', 600, 16); line('(not equal: a bracket does not split)', '#c0392b', 600, 14); }
@@ -642,5 +651,6 @@ function mastery() {
 mastery();
 window.__test = { ITEMS, near, MQ };
 </script>
+<script src="../../lib/bench-ux.js" defer></script>
 </body>
 </html>

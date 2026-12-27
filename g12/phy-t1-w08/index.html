@@ -121,11 +121,12 @@ a{color:var(--blue)}
 .cres{font-weight:800}
 .cres.ok{color:var(--green)}.cres.bad{color:var(--red)}
 .nm-alc{color:#1d8a4e;font-weight:800}.nm-acid{color:#1f6fb2;font-weight:800}
-@media (max-width:559px){#cB .stage{aspect-ratio:560/760;max-height:82vh}#dB .stage{aspect-ratio:560/1000;max-height:86vh}.dtab .mc{display:none}.dtab{font-size:14px}}
+@media (max-width:559px){#cB .stage{aspect-ratio:560/850;max-height:82vh}#dB .stage{aspect-ratio:560/1000;max-height:86vh}.dtab .mc{display:none}.dtab{font-size:14px}}
 /* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
 html{scroll-padding-top:76px}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
+<link rel="stylesheet" href="../../lib/bench-ux.css">
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">CAPS Revealed · Grade 12 Physical Sciences · Term 1 · Week 8</div>
@@ -167,8 +168,8 @@ html{scroll-padding-top:76px}
  <div class="tools">
   <div class="grp seg" data-mode><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
   <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
-  <div class="grp fp"><select id="cSet" aria-label="Set of compounds"><option value="chain">Chain length: methane to octane</option><option value="branch">Branching: the three C₅H₁₂ isomers</option><option value="fg">Functional group: five 2-carbon compounds</option></select></div>
-  <div class="grp fp"><button class="sm" id="cHeat">▶ Heat</button><button class="sm" id="cDown" aria-label="Cooler">−</button><input type="range" id="cT" aria-label="Temperature"><button class="sm" id="cUp" aria-label="Warmer">+</button><button class="sm" id="cCool">Cool down</button></div>
+  <div class="grp fp" data-key><select id="cSet" aria-label="Set of compounds"><option value="chain">Chain length: methane to octane</option><option value="branch">Branching: the three C₅H₁₂ isomers</option><option value="fg">Functional group: five 2-carbon compounds</option></select></div>
+  <div class="grp fp" data-key><button class="sm" id="cHeat">▶ Heat</button><button class="sm" id="cDown" aria-label="Cooler">−</button><input type="range" id="cT" aria-label="Temperature"><button class="sm" id="cUp" aria-label="Warmer">+</button><button class="sm" id="cCool">Cool down</button></div>
   <div class="grp fp"><button class="tg on" id="cImf" aria-pressed="true">Forces</button></div>
  </div>
  <div class="gcap" data-cap aria-live="polite"></div>
@@ -197,7 +198,7 @@ html{scroll-padding-top:76px}
   <div class="guide" data-guide><button data-g="back" aria-label="Step back">⏮</button><button data-g="play" aria-label="Play">▶</button><button data-g="fwd" aria-label="Step forward">⏭</button><span data-gstep></span></div>
   <div class="grp fp"><span class="lbl">Alcohol</span><select id="dAlc" aria-label="Alcohol"></select></div>
   <div class="grp fp"><span class="lbl">Acid</span><select id="dAcid" aria-label="Carboxylic acid"></select></div>
-  <div class="grp fp"><button class="sm" id="dBack">◀ Back</button><button class="sm go" id="dNext">Next step ▶</button><button class="sm" id="dReset">Start again</button></div>
+  <div class="grp fp" data-key><button class="sm" id="dBack">◀ Back</button><button class="sm go" id="dNext">Next step ▶</button><button class="sm" id="dReset">Start again</button></div>
  </div>
  <div class="gcap" data-cap aria-live="polite"></div>
  <div class="stage" data-stage tabindex="0" aria-label="Ester bench. Arrow keys pan, + and − zoom.">
@@ -449,8 +450,8 @@ function shell(root, dims) {
   S.sc = () => S.base * S.view.s;
   S.toW = (px, py) => [S.view.cx + (px - S.cw / 2) / S.sc(), S.view.cy + (py - S.chh / 2) / S.sc()];
   S.resetView = () => { S.view.s = 1; S.view.cx = S.BW / 2; S.view.cy = S.BH / 2; };
-  S.resize = () => { const r = S.stage.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
-    const p = S.cw < 560, [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
+  S.resize = () => { const r = S.cv.getBoundingClientRect(); if (!r.width) return; S.dpr = Math.min(2, window.devicePixelRatio || 1); S.cw = r.width; S.chh = r.height; S.cv.width = Math.round(S.cw * S.dpr); S.cv.height = Math.round(S.chh * S.dpr);
+    const fit = d => Math.min(S.cw / d[0], S.chh / d[1]), p = S.cw < 560 && fit(dims(true)) >= fit(dims(false)), [W, H] = dims(p); if (p !== S.portrait || W !== S.BW || H !== S.BH) { S.portrait = p; S.BW = W; S.BH = H; S.resetView(); } S.base = Math.min(S.cw / S.BW, S.chh / S.BH) * 0.98; S.paint(); };
   S.paint = () => { const c = S.ctx, s = S.sc(); c.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); c.fillStyle = '#fff'; c.fillRect(0, 0, S.cw, S.chh);
     c.setTransform(S.dpr * s, 0, 0, S.dpr * s, S.dpr * (S.cw / 2 - S.view.cx * s), S.dpr * (S.chh / 2 - S.view.cy * s)); S.draw(c); };
   S.visible = () => { const r = S.stage.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
@@ -487,8 +488,13 @@ function shell(root, dims) {
   root.querySelector('[data-g="back"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i - 1); }; root.querySelector('[data-g="fwd"]').onclick = () => { S.stopPlay(); S.goStep(S.GT.i + 1); };
   return S;
 }
-function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700) { c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
-function segText(c, segs, x, y, size, al = 'center') { c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
+// legible(): a label never renders below 12 CSS px on a small screen (grown by at most 1.8×)
+function legible(c, size) { const t = c.getTransform(), k = Math.hypot(t.a, t.b) / (c.canvas.width / (c.canvas.clientWidth || c.canvas.width)); return size * k >= 12 ? size : Math.min(size * 1.8, 12 / k); }
+// txt(): size < 0 means exactly |size| (already fitted); maxW shrinks a label that would run past its space
+function txt(c, t, x, y, size, col = '#13203a', al = 'center', w = 700, maxW = 0) { size = size < 0 ? -size : legible(c, size); if (maxW) { c.font = `${w} ${size}px ${FONT}`; const mw = c.measureText(t).width; if (mw > maxW) size *= maxW / mw; } c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(t, x, y); }
+// txtH(): a label with a white halo, readable where it crosses a line or a moving molecule
+function txtH(c, t, x, y, size, col, al = 'center', w = 800) { size = size < 0 ? -size : legible(c, size); c.font = `${w} ${size}px ${FONT}`; c.textAlign = al; c.textBaseline = 'middle'; c.lineWidth = Math.max(3, size * 0.28); c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,255,255,.95)'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
+function segText(c, segs, x, y, size, al = 'center') { size = legible(c, size); c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'left'; const W = segs.reduce((s, g) => s + c.measureText(g[0]).width, 0); let px = al === 'center' ? x - W / 2 : x; for (const [t, col] of segs) { c.fillStyle = col; c.fillText(t, px, y); px += c.measureText(t).width; } return W; }
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
 // =================== Lab C · boiling-point bench ===================
@@ -517,12 +523,12 @@ const CSETS = {
 };
 const EL = { C: ['#3d4452', 1], O: ['#d0342c', 1], Cl: ['#2e9e4f', 1.25], H: ['#ffffff', 0.7] };
 const CB = (() => {
-  const root = $('#cB'), S = shell(root, p => p ? [560, 760] : [1000, 600]);
+  const root = $('#cB'), S = shell(root, p => p ? [560, 800] : [1000, 600]);
   const C = { set: 'chain', T: -180, heating: false, imf: true, mol: [], last: performance.now(), done: [0, 0, 0], tw: null };
   const slider = $('#cT');
   function L() { // layout
     if (!S.portrait) return { th: [40, 90, 70, 500], tubes: [110, 610, 170, 430], gr: [660, 70, 980, 450], F: 1 };
-    return { th: [20, 70, 60, 380], tubes: [75, 545, 120, 330], gr: [80, 500, 535, 700], F: 1.45 }; }
+    return { th: [20, 70, 60, 380], tubes: [95, 545, 120, 330], gr: [80, 500, 535, 700], F: 1.45 }; }
   function setup(key, keepT) { C.set = key; const s = CSETS[key]; $('#cSet').value = key; slider.min = s.lo; slider.max = s.hi; slider.step = 1; if (!keepT) C.T = s.lo; slider.value = C.T; C.lastR = null; C.heating = false; $('#cHeat').textContent = '▶ Heat';
     C.mol = s.items.map(() => Array.from({ length: 5 }, (_, k) => ({ fx: 0.2 + 0.6 * ((k * 0.37) % 1), fy: 0.25 + 0.15 * k, ph: Math.random() * 6.3, p: 0 }))); out(); }
   function setT(t, noPaint) { const s = CSETS[C.set]; C.T = Math.max(s.lo, Math.min(s.hi, t)); const r = Math.round(C.T); if (r !== C.lastR) { C.lastR = r; slider.value = r; out(); } if (!noPaint) S.paint(); }
@@ -558,21 +564,22 @@ const CB = (() => {
       if (C.imf) { c.setLineDash([4 * F, 3 * F]); for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) { const P = pos[a], Q = pos[b]; if (M[a].p > 0.05 || M[b].p > 0.05 || Math.hypot(P.x - Q.x, P.y - Q.y) > w * 0.75) continue;
         c.strokeStyle = it.im === 'L' ? '#97a1b3' : it.im === 'D' ? '#7a4cc4' : '#1f6fb2'; c.lineWidth = it.w * F; c.beginPath(); c.moveTo(P.x, P.y); c.lineTo(Q.x, Q.y); c.stroke(); } c.setLineDash([]); }
       const gx = it.g.a.map(q => q[0]), gw = Math.max(...gx) - Math.min(...gx) + 0.9, sp2 = Math.min(sp, w * 0.8 / gw); pos.forEach((P, j) => P.a > 0 && glyph(c, it.g, P.x, P.y, sp2, P.r, P.a));
-      const lines = (C.set === 'chain' ? it.lb : it.lb).split('|'); lines.forEach((t, j) => txt(c, t, cx, yb + (28 + j * 15) * F, (C.set === 'chain' ? 14 : 12.5) * F, '#13203a', 'center', 700));
-      if (boiled) txt(c, fmtT(it.bp), cx, yt - 14 * F, 13 * F, '#1d8a4e', 'center', 800); });
+      // one-line formulas of a long set alternate between two rows, so each may be up to two tubes wide
+      const lines = it.lb.split('|'), zig = k > 4 && lines.length === 1, lsz = Math.min(legible(c, (C.set === 'chain' ? 14 : 12.5) * F), gap * (zig ? 0.5 : 0.3)); lines.forEach((t, j) => txt(c, t, cx, yb + 28 * F + (j + (zig && i % 2 ? 1 : 0)) * lsz * 1.15, -lsz, '#13203a', 'center', 700, gap * (zig ? 1.9 : 0.96)));
+      if (boiled) { const bsz = legible(c, 13 * F), bt = fmtT(it.bp); c.font = `800 ${bsz}px ${FONT}`; const hw = c.measureText(bt).width / 2; txtH(c, bt, Math.max(cx, x0 + hw), yt - 12 * F - (k > 4 && i % 2 ? bsz * 1.25 : 0), -Math.min(bsz, bsz * (k > 4 ? gap * 1.9 : gap * 0.96) / (2 * hw)), '#1d8a4e', 'center', 800); } });
     // graph
-    const [gx0, gy0, gx1, gy1] = Y.gr; c.strokeStyle = '#13203a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy1); c.lineTo(gx1, gy1); c.stroke();
+    const [gx0, gy0, gx1, gy1] = Y.gr, gcol = (gx1 - gx0) / k, xsz = legible(c, 10.5 * F); c.strokeStyle = '#13203a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy1); c.lineTo(gx1, gy1); c.stroke();
     const glo = C.set === 'branch' ? 0 : C.set === 'chain' ? -200 : -100, ghi = C.set === 'branch' ? 40 : C.set === 'chain' ? 150 : 125, GY = t => gy1 - (t - glo) / (ghi - glo) * (gy1 - gy0), GX = i => gx0 + (gx1 - gx0) * (i + 0.5) / k;
     const gt = ghi - glo > 100 ? 50 : 10; for (let t = Math.ceil(glo / gt) * gt; t <= ghi; t += gt) { const y = GY(t); c.strokeStyle = '#e3e7ee'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx0, y); c.lineTo(gx1, y); c.stroke(); txt(c, (t < 0 ? '−' : '') + Math.abs(t), gx0 - 6, y, 11 * F, '#5b667a', 'right', 600); }
     if (C.set !== 'branch' && glo < 0) { c.strokeStyle = '#13203a'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx0, GY(0)); c.lineTo(gx1, GY(0)); c.stroke(); }
     txt(c, 'Boiling point (°C)', gx0, gy0 - 16 * F, 13 * F, '#13203a', 'left', 800);
-    txt(c, C.set === 'chain' ? 'Number of C atoms' : C.set === 'branch' ? 'More branched →' : 'Compound (2 C atoms each)', (gx0 + gx1) / 2, gy1 + (C.set === 'chain' ? 38 : 46) * F, 12.5 * F, '#5b667a', 'center', 700);
+    txt(c, C.set === 'chain' ? 'Number of C atoms' : C.set === 'branch' ? 'More branched →' : 'Compound (2 C atoms each)', (gx0 + gx1) / 2, gy1 + 14 * F + (C.set === 'chain' ? 1 : 2) * xsz * 1.15 + 10 * F, 12.5 * F, '#5b667a', 'center', 700, gx1 - gx0);
     const yT = GY(Math.max(glo, Math.min(ghi, C.T))); c.setLineDash([6, 4]); c.strokeStyle = '#c0392b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(gx0, yT); c.lineTo(gx1, yT); c.stroke(); c.setLineDash([]);
-    const pts = []; s.items.forEach((it, i) => { const x = GX(i); (C.set === 'chain' ? [String(it.x)] : it.lb.split('|')).forEach((t, j) => txt(c, t, x, gy1 + (14 + j * 12) * F, 10.5 * F, '#13203a', 'center', 700)); if (C.T >= it.bp) { pts.push([x, GY(it.bp)]); } });
+    const pts = []; s.items.forEach((it, i) => { const x = GX(i); (C.set === 'chain' ? [String(it.x)] : it.lb.split('|')).forEach((t, j) => txt(c, t, x, gy1 + 14 * F + j * xsz * 1.15, -xsz, '#13203a', 'center', 700, gcol * 0.96)); if (C.T >= it.bp) { pts.push([x, GY(it.bp)]); } });
     if (C.set === 'chain' && pts.length > 1) { c.strokeStyle = '#1f6fb2'; c.lineWidth = 2; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
-    s.items.forEach((it, i) => { if (C.T < it.bp) return; const x = GX(i), y = GY(it.bp); c.beginPath(); c.arc(x, y, 5.5 * F, 0, 6.3); c.fillStyle = it.im === 'L' ? '#5b667a' : it.im === 'D' ? '#7a4cc4' : '#1f6fb2'; c.fill(); txt(c, fmtT(it.bp), x, y - 13 * F, 11 * F, '#13203a', 'center', 800); });
+    s.items.forEach((it, i) => { if (C.T < it.bp) return; const x = GX(i), y = GY(it.bp); c.beginPath(); c.arc(x, y, 5.5 * F, 0, 6.3); c.fillStyle = it.im === 'L' ? '#5b667a' : it.im === 'D' ? '#7a4cc4' : '#1f6fb2'; c.fill(); const pt = fmtT(it.bp); let psz = legible(c, 11 * F); c.font = `800 ${psz}px ${FONT}`; const pw = c.measureText(pt).width; if (pw > gcol * 1.8) psz *= gcol * 1.8 / pw; const phw = Math.min(pw, gcol * 1.8) / 2; txtH(c, pt, Math.max(x, gx0 + phw + 3), y - 13 * F, -psz, '#13203a', 'center', 800); }); // neighbouring points sit at different heights, so a label may be wider than its column
     // legend
-    if (C.imf) { const lx = S.portrait ? 80 : 660, ly = S.portrait ? 430 : 520; [['L', 'London'], ['D', 'dipole–dipole'], ['H', 'hydrogen bond']].forEach(([key, t], j) => { const x = lx + j * (S.portrait ? 155 : 112); c.setLineDash([4, 3]); c.strokeStyle = key === 'L' ? '#97a1b3' : key === 'D' ? '#7a4cc4' : '#1f6fb2'; c.lineWidth = key === 'L' ? 1.5 : key === 'D' ? 2 : 3; c.beginPath(); c.moveTo(x, ly); c.lineTo(x + 22, ly); c.stroke(); c.setLineDash([]); txt(c, t, x + 26, ly, 11.5 * F, '#13203a', 'left', 600); }); }
+    if (C.imf) { const lx = S.portrait ? 80 : 110, ly = S.portrait ? 430 : 566; const lsz2 = legible(c, 11.5 * F); let lxx = lx; [['L', 'London'], ['D', 'dipole–dipole'], ['H', 'hydrogen bond']].forEach(([key, t], j) => { const x = lxx; c.font = `600 ${lsz2}px ${FONT}`; lxx += 26 + c.measureText(t).width + 16 * F; c.setLineDash([4, 3]); c.strokeStyle = key === 'L' ? '#97a1b3' : key === 'D' ? '#7a4cc4' : '#1f6fb2'; c.lineWidth = key === 'L' ? 1.5 : key === 'D' ? 2 : 3; c.beginPath(); c.moveTo(x, ly); c.lineTo(x + 22, ly); c.stroke(); c.setLineDash([]); txt(c, t, x + 26, ly, -lsz2, '#13203a', 'left', 600); }); }
   };
   S.onDown = (wx, wy) => { const Y = L(); if (wx > Y.th[0] - 25 && wx < Y.th[0] + 50 && wy > Y.th[1] - 20 && wy < Y.th[3] + 30) { S.onMove(wx, wy); return true; } return false; };
   S.onMove = (wx, wy) => { const Y = L(), s = CSETS[C.set], fr = 1 - (wy - Y.th[1]) / (Y.th[3] - Y.th[1]); setT(s.lo + fr * (s.hi - s.lo)); };
@@ -655,8 +662,11 @@ const DB = (() => {
       txt(c, 'ester layer on top', LX, by + 54 * F, 12 * F, '#9a6a00', 'center', 700);
       for (let k = 0; k < 3; k++) { c.strokeStyle = '#7a4cc4'; c.lineWidth = 2.2; c.beginPath(); c.arc(LX + 95 * F, by - 10 * F, (18 + k * 10) * F, Math.PI * 0.9 + Math.sin(t * 2) * 0.15, Math.PI * 1.35 + Math.sin(t * 2) * 0.15); c.stroke(); }
       txt(c, 'waft', LX + 70 * F, by - 52 * F, 13 * F, '#7a4cc4', 'center', 800);
-      const sm = SMELL[D.m + ',' + D.n]; rrect(c, LX - 120 * F, by + bh + 16 * F, 240 * F, 46 * F, 10); c.fillStyle = '#fff8e5'; c.fill(); c.strokeStyle = '#f2b632'; c.lineWidth = 2; c.stroke();
-      txt(c, sm ? 'Smell: ' + sm : 'Smell: sweet or fruity', LX, by + bh + 39 * F, (sm && sm.length > 26 ? 11.5 : 13.5) * F, '#13203a', 'center', 800); }
+      // smell card: one line if it fits at a legible size, otherwise "Smell:" over the smell, in a taller card
+      const sm = SMELL[D.m + ',' + D.n], st = sm ? 'Smell: ' + sm : 'Smell: sweet or fruity', ssz = legible(c, 13.5 * F); c.font = `800 ${ssz}px ${FONT}`; const two = c.measureText(st).width > 228 * F;
+      rrect(c, LX - 120 * F, by + bh + 16 * F, 240 * F, (two ? 30 : 0) * F + 46 * F, 10); c.fillStyle = '#fff8e5'; c.fill(); c.strokeStyle = '#f2b632'; c.lineWidth = 2; c.stroke();
+      if (two) { txt(c, 'Smell:', LX, by + bh + 34 * F, -ssz, '#13203a', 'center', 800); txt(c, sm, LX, by + bh + 34 * F + ssz * 1.2, -ssz, '#13203a', 'center', 800, 228 * F); }
+      else txt(c, st, LX, by + bh + 39 * F, -ssz, '#13203a', 'center', 800); }
     // ---- molecules ----
     if (D.st === 0) { txt(c, 'The reaction appears here', S.portrait ? 280 : 670, S.portrait ? 760 : 260, 16 * F, '#97a1b3', 'center', 700); return; }
     const R = S.portrait ? [20, 640, 520, 290] : [345, 70, 640, 380], span = D.span[1] - D.span[0] + 1, d = Math.min(46 * F, R[2] / span, R[3] / 5.6), ox = R[0] + (R[2] - (span - 1) * d) / 2 - D.span[0] * d, oy = R[1] + 1.9 * d;
@@ -673,9 +683,9 @@ const DB = (() => {
     const lf = Math.max(12 * F, d * 0.38), ly = oy - 1.75 * d;
     if (D.p < 0.85) { if (D.st >= 2) txt(c, 'carboxylic acid', ox + (D.n - 1) / 2 * d + 0.5 * d, ly, lf, '#1f6fb2', 'center', 800); txt(c, 'alcohol', ox + (D.ox + 1 + (D.m + 1) / 2) * d - D.shift * ease((D.p - 0.5) / 0.35) * d, ly, lf, '#1d8a4e', 'center', 800); }
     else { txt(c, 'ester', ox + (D.span[1] - D.shift - 1) / 2 * d, ly, lf, '#13203a', 'center', 800); txt(c, 'water', ox + (D.n + 1) * d, oy + 3.75 * d, lf, '#c0392b', 'center', 800); }
-    if (D.st >= 4) { const yy = Math.min(oy + 4.9 * d, R[1] + R[3] + 40 * F), fs = 19;
+    if (D.st >= 4) { const yy = Math.min(oy + 4.9 * d, R[1] + R[3] + 40 * F, S.BH - 44 * F), fs = 19;
       if (D.p >= 0.85) segText(c, [[STEM[D.m] + 'yl ', '#1d8a4e'], [STEM[D.n] + 'anoate', '#1f6fb2']], R[0] + R[2] / 2, yy, fs * F);
-      if (D.p >= 0.85) txt(c, esterCond(D.m, D.n), R[0] + R[2] / 2, yy + 30 * F, 15 * F, '#13203a', 'center', 700); }
+      if (D.p >= 0.85) txt(c, esterCond(D.m, D.n), R[0] + R[2] / 2, yy + 30 * F, 15 * F, '#13203a', 'center', 700, R[2] * 0.96); }
   };
   $('#dAlc').onchange = e => { D.m = +e.target.value; build(); setStage(Math.min(D.st, 3)); };
   $('#dAcid').onchange = e => { D.n = +e.target.value; build(); setStage(Math.min(D.st, 3)); };
@@ -736,5 +746,6 @@ function mastery() {
 mastery();
 window.__test = { ITEMS, judge, near, MQ, parseSci };
 </script>
+<script src="../../lib/bench-ux.js" defer></script>
 </body>
 </html>

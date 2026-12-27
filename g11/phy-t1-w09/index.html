@@ -109,6 +109,7 @@ a{color:var(--blue)}
 html{scroll-padding-top:76px}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
 </style>
+<link rel="stylesheet" href="../../lib/bench-ux.css">
 <body>
 <header class="band"><div class="wrap">
   <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 1 · Week 9</div>
@@ -150,8 +151,8 @@ html{scroll-padding-top:76px}
  <div class="tools" id="bTools">
   <div class="grp seg" id="bMode"><button data-m="guide">▶ Guided tour</button><button data-m="free" class="on">Free play</button></div>
   <div class="guide" id="bGuide"><button id="gBack" aria-label="Step back">⏮</button><button id="gPlay" aria-label="Play">▶</button><button id="gFwd" aria-label="Step forward">⏭</button><span id="gStep"></span></div>
-  <div class="grp fp"><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="plus">Single +</option><option value="minus">Single −</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="mm">− and −</option><option value="sphere">Charged sphere</option><option value="empty">Empty bench</option></select></div>
-  <div class="grp fp" aria-label="Tray: drag onto the bench, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button><button class="chip tst" data-add="test" aria-label="Add the test charge">test</button></div>
+  <div class="grp fp" data-key><select id="bPre" aria-label="Set-up"><option value="">Set-up…</option><option value="plus">Single +</option><option value="minus">Single −</option><option value="pm">+ and −</option><option value="pp">+ and +</option><option value="mm">− and −</option><option value="sphere">Charged sphere</option><option value="empty">Empty bench</option></select></div>
+  <div class="grp fp" data-key aria-label="Tray: drag onto the bench, or tap to add"><span class="lbl">Tray</span><button class="chip pos" data-add="pos" aria-label="Add a positive charge">+</button><button class="chip neg" data-add="neg" aria-label="Add a negative charge">−</button><button class="chip tst" data-add="test" aria-label="Add the test charge">test</button></div>
   <div class="grp seg fp" id="bSize"><span class="lbl">Size</span><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button><span class="lbl" style="margin-left:2px">nC</span></div>
   <div class="grp fp"><button class="tg on" id="bLines" aria-pressed="true">Lines</button><button class="tg" id="bArrows" aria-pressed="false">Arrows</button></div>
   <div class="grp fp"><button class="sm" id="bFlip">Test: +1 nC</button><button class="sm" id="bClear">Clear</button></div>
@@ -425,7 +426,7 @@ const rOf = c => c.R || RPT;
 const sc = () => base * B.view.s;
 const toPx = (x, y) => [(x - B.view.cx) * sc() + cw / 2, (y - B.view.cy) * sc() + chh / 2];
 const toW = (px, py) => [(px - cw / 2) / sc() + B.view.cx, (py - chh / 2) / sc() + B.view.cy];
-function bResize() { const r = stage.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); base = Math.min(cw / BW, chh / BH) * 0.96; bDraw(); }
+function bResize() { const r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(2, window.devicePixelRatio || 1); cw = r.width; chh = r.height; cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); base = Math.min(cw / BW, chh / BH) * 0.96; bDraw(); }
 function req() { if (!dirty) { dirty = true; requestAnimationFrame(() => { dirty = false; bDraw(); }); } }
 // physics: E in N·C⁻¹ at a point (mm); sphere: no field inside (conductor)
 function bE(x, y, skip) {
@@ -490,8 +491,10 @@ function bDraw() {
       arrow(ctx, x, y, L, B.qt * tx, B.qt * ty, '#1d8a4e', 4);
       ctx.setLineDash([5, 4]); arrow(ctx, x, y, L * 0.8, tx, ty, '#c27c0e', 2); ctx.setLineDash([]);
       ctx.font = '800 13px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#1d8a4e'; ctx.fillText('F', x + (L + 14) * B.qt * tx, y + (L + 14) * B.qt * ty);
-      ctx.fillStyle = '#c27c0e'; ctx.fillText('E', x + (L * 0.8 + 12) * tx + 9 * ty, y + (L * 0.8 + 12) * ty - 9 * tx); }
+      // E and F labels: kept on the canvas, with a white halo so they stay readable over field lines and charges
+      const tag = (t, col, px, py) => { px = Math.max(8, Math.min(cw - 8, px)); py = Math.max(9, Math.min(chh - 9, py)); ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.94)'; ctx.strokeText(t, px, py); ctx.fillStyle = col; ctx.fillText(t, px, py); };
+      tag('F', '#1d8a4e', x + (L + 14) * B.qt * tx, y + (L + 14) * B.qt * ty);
+      tag('E', '#c27c0e', x + (L * 0.8 + 12) * tx + 9 * ty, y + (L * 0.8 + 12) * ty - 9 * tx); }
     ctx.fillStyle = '#1d8a4e'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '800 14px Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(B.qt > 0 ? '+' : '−', x, y + 1); }
   // scale bar: a nice length 60–150 px on screen
@@ -599,7 +602,7 @@ function freeSpot() { const [cx, cy] = [B.view.cx, B.view.cy]; for (let k = 0; k
 document.querySelectorAll('#bTools [data-add]').forEach(b => {
   let t = null;
   b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); t = { sx: e.clientX, sy: e.clientY, moved: false, g: null }; });
-  b.addEventListener('pointermove', e => { if (!t) return; if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 6) { t.moved = true; t.g = b.cloneNode(true); t.g.classList.add('ghost'); t.g.removeAttribute('data-add'); document.body.appendChild(t.g); }
+  b.addEventListener('pointermove', e => { if (!t) return; if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 6) { t.moved = true; t.g = b.cloneNode(true); t.g.classList.add('ghost'); t.g.removeAttribute('data-add'); (document.fullscreenElement || document.body).appendChild(t.g); }
     if (t.g) { t.g.style.left = e.clientX + 'px'; t.g.style.top = e.clientY + 'px'; stage.classList.toggle('drop', inRect(stage, e.clientX, e.clientY)); } });
   const end = (e, cancel) => { if (!t) return; const tt = t; t = null; if (tt.g) tt.g.remove(); stage.classList.remove('drop'); if (cancel) return;
     if (tt.moved) { if (inRect(stage, e.clientX, e.clientY) && !inRect($('#bBin'), e.clientX, e.clientY)) addAt(b.dataset.add, ...toW(...local(e))); }
@@ -676,5 +679,6 @@ function mastery() {
 mastery();
 window.__test = { ITEMS, judge, near, MQ, parseSci, sci, fieldSVG, CFG };
 </script>
+<script src="../../lib/bench-ux.js" defer></script>
 </body>
 </html>

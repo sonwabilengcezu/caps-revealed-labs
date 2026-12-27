@@ -30,6 +30,9 @@ const PROFILES = { phone: { ...devices['iPhone 13'], defaultBrowserType: undefin
 async function check(browser, base, rel, prof) {
   const ctx = await browser.newContext({ ...PROFILES[prof], permissions: ['clipboard-read', 'clipboard-write'] });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
+  // benches ask for real full screen on touch devices; Playwright cannot resize a full-screen window, so test the
+  // overlay fallback here (what iPhone Safari gets). tools/test_fullscreen.js covers the Fullscreen API path.
+  await ctx.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
   const page = await ctx.newPage(); const F = []; const W = [];
   page.on('pageerror', e => F.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR_FAILED/.test(m.text())) F.push('console: ' + m.text().slice(0, 160)); });
@@ -159,6 +162,7 @@ async function check(browser, base, rel, prof) {
     const B = sel => page.locator(`#${bid} ${sel}`).first();
     for (const [lab, sel] of [['zoom in', '[aria-label="Zoom in"]'], ['zoom out', '[aria-label="Zoom out"]'], ['pan left', '[aria-label="Pan left"]'], ['pan up', '[aria-label="Pan up"]'], ['reset', '[aria-label="Reset view"]']]) {
       const b = B(sel); if (!(await b.count())) continue;
+      if (!(await b.isVisible())) { const mb = page.locator(`#${bid} .morebtn`).filter({ visible: true }); if (await mb.count() && (await mb.first().getAttribute('aria-expanded')) === 'false') { await tap(mb.first()); await page.waitForTimeout(150); } }
       if (!(await b.isVisible())) { F.push(`${tag}: ${lab} button not visible in full screen`); continue; }
       const s0 = await snap(); try { await tap(b); } catch (e) { F.push(`${tag}: ${lab} not tappable (${e.message.split('\n')[0].slice(0, 60)})`); continue; }
       await page.waitForTimeout(250); const s1 = await snap(); if (s0 && s0 === s1 && lab !== 'reset') F.push(`${tag}: ${lab} did not change the drawing`);
