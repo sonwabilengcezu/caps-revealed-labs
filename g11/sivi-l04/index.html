@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 4 · Sivi decides</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 4: if and else with Sivi; on a ramp at constant speed the motor balances mg sin θ plus kinetic friction μk mg cos θ; how steep is too steep, and how many parcels can Sivi carry.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261228h">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 4 · Sivi decides</h1>
+   <p>Robots choose. A sensor asks a question, the answer is True or False, and <code>if</code> and <code>else</code> pick what happens next. This week Sivi meets ramps: Physical Sciences tells it how hard the motors must push to climb, and the program decides whether to try.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 4</span>
+    <span class="chip">Builds on Physical Sciences T1: forces on an inclined plane · Mathematics T1: inequalities</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Sensors and ramps</a><a href="#words">Words</a><a href="#story">How steep may a ramp be?</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>make Sivi choose with <code>if</code> and <code>else</code>, using a sensor's True/False answer;</li>
+   <li>compare numbers with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, and tell <code>=</code> (store) from <code>==</code> (compare);</li>
+   <li>indent an <code>else</code> correctly and leave a loop early with <code>break</code>;</li>
+   <li>draw the forces on a robot on a ramp and show that, at constant speed, <b>F = mg sin θ + μ<sub>k</sub>mg cos θ</b>;</li>
+   <li>find the steepest ramp Sivi can climb by testing, and solve a <b>linear inequality</b> for the number of parcels it can carry.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Ramp Rescue</b>: one program that measures the ramp in front of Sivi, works out the force needed, and decides: climb, or take the long way round. It must rescue the stranded parcel in three worlds with different ramps. It earns <b>Badge 4 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b>: the code keys mean you hardly need the phone keyboard. On a computer, the editor indents for you: after a colon, Enter moves the next line in; Enter on an empty indented line steps back out.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Sensors give Sivi choices</h2>
+ <p class="lead">A <b>sensor</b> turns something in the world into a number or a yes/no answer that the program can test. Sivi has three: a <b>distance sensor</b> at the front (is there a wall?), a <b>floor sensor</b> underneath (is there a parcel? which floor?), and a <b>tilt sensor</b> that reads the angle of the ramp just ahead. A real tilt sensor is an <b>accelerometer</b>, the same chip that turns your phone's screen when you rotate it.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">The forces on a ramp</h3>
+   <p>On a ramp tilted at θ, the weight <b>mg</b> has two components: <b>mg sin θ</b> down the slope and <b>mg cos θ</b> into the ramp. The ramp pushes back with the normal force <b>N = mg cos θ</b>, so kinetic friction is <b>f<sub>k</sub> = μ<sub>k</sub>mg cos θ</b>, also down the slope while Sivi climbs.</p>
+   <p>At <b>constant speed</b> the net force is zero (Newton's first law), so the motor must push up the slope with <b>F = mg sin θ + μ<sub>k</sub>mg cos θ</b>. Sivi's motors give at most <b>15 N</b>. If F would be bigger, the wheels spin.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Force needed (m = 2.0 kg, tiles μ<sub>k</sub> = 0.30, model values)</h3>
+   <table><tr><th>Ramp θ</th><th>mg sin θ + μ<sub>k</sub>mg cos θ</th><th>Climb?</th></tr>
+   <tr><td>0°</td><td>5.88 N</td><td>yes</td></tr><tr><td>10°</td><td>9.19 N</td><td>yes</td></tr><tr><td>20°</td><td>12.23 N</td><td>yes</td></tr>
+   <tr><td>28°</td><td>14.39 N</td><td>yes</td></tr><tr><td>30°</td><td>14.89 N</td><td>yes, just</td></tr><tr><td>31°</td><td>15.13 N</td><td>no</td></tr><tr><td>35°</td><td>16.06 N</td><td>no</td></tr></table>
+   <p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: the 15 N limit and μ<sub>k</sub> are chosen, not measured. Every number in this table was computed by running the formula above.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms"><div class="term"><div class="ti">❓</div><div><b>Condition</b><p>A question with the answer True or False. Sensors and comparisons give conditions.</p><span>In Sivi: <code>markers_present()</code>, <code>need &lt;= motor_max()</code></span></div></div><div class="term"><div class="ti">🔀</div><div><b>if</b><p>Run the indented lines only when the condition is True; otherwise skip them.</p><span>In Sivi: <code>if markers_present():</code></span></div></div><div class="term"><div class="ti">↩️</div><div><b>else</b><p>The lines to run when the if condition is False. It lines up with its if.</p><span>In Sivi: <code>else:</code> → take the long way</span></div></div><div class="term"><div class="ti">⚖️</div><div><b>Comparison</b><p><code>==</code> equal, <code>!=</code> not equal, <code>&lt;</code> <code>&gt;</code> less or greater, <code>&lt;=</code> <code>&gt;=</code> or equal. The answer is True or False.</p><span>In Sivi: <code>12.23 &lt;= 15</code> is True</span></div></div><div class="term"><div class="ti">🟰</div><div><b>= or ==</b><p>One equals sign stores a value in a variable; two compare two values.</p><span>In Sivi: <code>angle = 20</code> vs <code>angle == 20</code></span></div></div><div class="term"><div class="ti">🚪</div><div><b>break</b><p>Leave the loop at once; Python carries on after the loop.</p><span>In Sivi: stop at the first angle that is too steep</span></div></div><div class="term"><div class="ti">📐</div><div><b>Tilt sensor</b><p>Measures how steeply something is tilted. In real robots and phones it is an accelerometer.</p><span>In Sivi: <code>ramp_angle()</code></span></div></div><div class="term"><div class="ti">⛰️</div><div><b>Inclined plane</b><p>A flat surface tilted at an angle θ to the horizontal: a ramp.</p><span>In Sivi: the 20° ramp</span></div></div><div class="term"><div class="ti">↘️</div><div><b>Weight components</b><p>On a ramp, mg splits into mg sin θ down the slope and mg cos θ into the ramp.</p><span>In Sivi: 20°: 6.70 N and 18.42 N</span></div></div><div class="term"><div class="ti">⬆️</div><div><b>Normal force on a ramp</b><p>The ramp pushes back at right angles to its surface: N = mg cos θ, less than mg.</p><span>In Sivi: 20°: N = 18.42 N</span></div></div><div class="term"><div class="ti">🧽</div><div><b>Friction on a ramp</b><p>Kinetic friction f<sub>k</sub> = μ<sub>k</sub>N = μ<sub>k</sub>mg cos θ, against the motion: down the slope while Sivi climbs.</p><span>In Sivi: 20°: 5.53 N</span></div></div><div class="term"><div class="ti">🔋</div><div><b>Motor limit</b><p>The largest push the motors can give. If a climb needs more, the wheels spin.</p><span>In Sivi: 15 N</span></div></div><div class="term"><div class="ti">🧮</div><div><b>Linear inequality</b><p>Like an equation, but with ≤, ≥, &lt; or &gt;. Solve it the same way; flip the sign only when you multiply or divide by a negative number.</p><span>In Sivi: (2.0 + 0.5n) × 5.376 ≤ 15</span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>How steep may a ramp be?</h2>
+ <div class="credit">
+  <p>Sivi can climb a 30° ramp. People in wheelchairs need far gentler ones, and South African law says exactly how gentle. The National Building Regulations, Part S (<b>SANS 10400-S</b>, "Facilities for persons with disabilities"), say a ramp must have a gradient <b>not steeper than 1:12</b>: at most 1 m up for every 12 m along.</p>
+  <p>That is tan θ = 1/12, so θ is only about <b>4.8°</b>. A 1:12 ramp may rise at most 500 mm before a level landing, which makes it at most 6 m long; gentler ramps may run further (1:20 up to 15 m). Engineers turn a person's strength and safety into a number, and the building must pass the test: an <code>if</code> written into the law.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Source: SANS 10400-S:2011 (Edition 3), <i>The application of the National Building Regulations, Part S: Facilities for persons with disabilities</i>, SABS, clause 4.8.2 (a) and Table 2. The angle 4.8° = tan⁻¹(1/12) is our calculation.</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world, commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>, one block = <b>1 m</b>. New this week: <b>ramps</b> (shaded blocks with chevrons and their angle; uphill is the way the chevrons point). Each parcel in the bag adds <b>0.5 kg</b>.</p>
+   <p><b>Python rules for decisions:</b> <code>if condition:</code> and <code>else:</code> end with a colon; their lines are indented four spaces; <code>else</code> lines up with its <code>if</code>. One <code>=</code> stores a value; two, <code>==</code>, compare. <code>break</code> leaves a loop at once.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>move()</code>, <code>turn_left()</code>, <code>pick_marker()</code>, <code>put_marker()</code></td><td>as before</td></tr>
+   <tr><td><code>front_is_clear()</code>, <code>markers_present()</code></td><td>True or False, from the distance and floor sensors</td></tr>
+   <tr><td><code>ramp_angle()</code></td><td>tilt sensor: the angle of the ramp just ahead, in degrees (0 if none)</td></tr>
+   <tr><td><code>motor_max()</code></td><td>the largest force the motors can give: 15 N</td></tr>
+   <tr><td><code>mass()</code>, <code>total_mass()</code>, <code>bag_count()</code></td><td>2.0 kg; 2.0 kg + 0.5 kg per parcel carried; parcels in the bag</td></tr>
+   <tr><td><code>mu_k()</code>, <code>g</code>, <code>math.sin</code>, <code>math.cos</code>, <code>math.radians</code></td><td>friction coefficient, 9.8 m·s⁻², and the maths toolbox (<code>import math</code>)</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Step through at least once and watch which lines Python <b>skips</b>: when a condition is False, the yellow line jumps over the indented lines.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Ramp Rescue</h2>
+ <p>Three worlds, three ramps: 20°, 35° and 28°. One program must rescue the parcel in all of them. Plan first: where must Sivi stand to measure the ramp, and what are the two routes?</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>What does Python do with the lines under <code>if markers_present():</code> when there is no parcel?<details><summary>Answer</summary><p>It skips them: the condition is False, so the indented lines do not run, and Python carries on with the next line at the same indent as the if.</p></details></li><li>Sivi (2.0 kg) is on a 20° ramp. Find the component of its weight down the slope, the normal force and the kinetic friction (μ<sub>k</sub> = 0.30).<details><summary>Answer</summary><p>mg sin θ = 2.0 × 9.8 × sin 20° = 6.70 N down the slope; N = mg cos θ = 2.0 × 9.8 × cos 20° = 18.42 N; f<sub>k</sub> = μ<sub>k</sub>N = 0.30 × 18.42 = 5.53 N. At constant speed F = 6.70 + 5.53 = 12.23 N.</p></details></li><li>How many 0.5 kg parcels can Sivi carry up a 15° ramp? Each kilogram needs 9.8 × (sin 15° + 0.30 cos 15°) = 5.376 N, and the motors give at most 15 N.<details><summary>Answer</summary><p>(2.0 + 0.5n) × 5.376 ≤ 15 ⇒ 2.0 + 0.5n ≤ 2.790 ⇒ 0.5n ≤ 0.790 ⇒ n ≤ 1.58. n is a whole number of parcels, so at most <b>1 parcel</b>.</p></details></li><li>What is wrong with <code>if angle = 20:</code>?<details><summary>Answer</summary><p>One = stores a value, which is not allowed in an if. To compare, write <code>if angle == 20:</code>.</p></details></li><li>A wheelchair ramp must not be steeper than 1:12 (SANS 10400-S). What angle is that?<details><summary>Answer</summary><p>tan θ = 1/12 ⇒ θ = tan⁻¹(1/12) ≈ 4.76°: far gentler than Sivi's 30°.</p></details></li><li>In Task 4, why is a loop with <code>break</code> a good way to find the steepest ramp?<details><summary>Answer</summary><p>The loop tests the angles in order; the first one that needs more than 15 N is too steep, so there is no reason to test any more: break stops the loop there, and the angle before it is the answer.</p></details></li></ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: if and else on an Arduino (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and add a <b>potentiometer</b> (middle pin to A0, outer pins to 5V and GND). Turn the knob: it stands in for a tilt sensor. The built-in LED comes on when the "ramp" is too steep.</p>
+<pre class="out">void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  int reading = analogRead(A0);    // 0 to 1023
+  if (reading > 600) {             // too steep
+    digitalWrite(LED_BUILTIN, HIGH);
+  } else {
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+}</pre>
+   <p>C++ puts the condition in brackets and the block in curly braces <code>{ }</code>; Python uses a colon and the indent instead. The idea is the same.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. The ultrasonic sensor (HC-SR04P) measures the distance to a wall: <code>if distance &lt; 20: stop</code> is the real-robot version of <code>front_is_clear()</code>. That is Lesson 5's job.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Forces on a ramp: weight components mg sin θ and mg cos θ, N = mg cos θ, f<sub>k</sub> = μ<sub>k</sub>N; constant speed ⇒ F<sub>net</sub> = 0</td><td>Physical Sciences Gr 11 T1 · Newton's laws: force diagrams and free-body diagrams for objects on an inclined plane; normal force; static and kinetic friction; Newton's first law</td></tr>
+  <tr><td>Parcels Sivi can carry: (2.0 + 0.5n) × 5.376 ≤ 15 ⇒ n ≤ 1.58</td><td>Mathematics Gr 11 T1 · equations and inequalities: solving linear inequalities</td></tr>
+  <tr><td>1:12 ramps: tan θ = 1/12 ⇒ θ ≈ 4.8°</td><td>Mathematics Gr 10 · trigonometric ratios (revision)</td></tr>
+  <tr><td>if/else, comparisons, break, testing angles in a loop, Arduino if/else</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 4 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261228h"></script>
+<script>
+const LESSON = {"id": "L4", "tasks": [{"n": 1, "title": "if: only when there is a parcel", "world": {"cols": 7, "rows": 1, "sivi": [1, 1, "east"], "markers": {"2,1": 1, "4,1": 1, "5,1": 1}}, "goalCheck": {"markers": {}}, "disp": false, "goal": "Drive to the end of the corridor and pick up a parcel <b>only on the blocks where one is lying</b>.", "why": "<code>pick_marker()</code> on an empty block is an error. <code>if markers_present():</code> asks the floor sensor first: the indented line runs <b>only when the answer is True</b>. On the other blocks Python skips it.", "code": "for step in range(6):\n    move()\n    if markers_present():\n        pick_marker()\nprint('Parcels in the bag:', bag_count())\n", "q": "How many times does the loop body run, and how many times does <code>pick_marker()</code> run?", "a": "The body runs 6 times (range(6)). pick_marker() runs only 3 times: on blocks 2, 4 and 5, where markers_present() is True.", "kind": "task", "try": "Delete the if line and move <code>pick_marker()</code> back to the left by one level. Run it. What happens on block 3, and why?", "expected": "Parcels in the bag: 3"}, {"n": 2, "title": "if and else: wall or no wall", "world": {"cols": 4, "rows": 3, "sivi": [1, 1, "east"], "walls": [[1, 1, "north"], [2, 1, "north"], [3, 1, "north"], [4, 2, "west"], [4, 3, "west"]]}, "target": [4, 3], "goalCheck": {"sivi_at": [4, 3]}, "disp": false, "goal": "The corridor turns a corner. Drive Sivi to the green square with <b>one</b> loop that decides at every step.", "why": "<code>else:</code> holds the lines to run when the condition is <b>False</b>. Each pass Sivi does exactly one of the two: drive on, or turn and drive. Notice that <code>else</code> sits at the <b>same indent</b> as its <code>if</code>.", "code": "for step in range(5):\n    if front_is_clear():\n        move()\n    else:\n        turn_left()\n        move()\nprint('Sivi is at', position())\n", "q": "On which pass does Sivi run the else block?", "a": "On the 4th pass: after three moves Sivi is at (4, 1), the edge is in front, front_is_clear() is False, so it turns left and drives north.", "kind": "task", "try": "Make the loop run 6 times. Where does Sivi end up, and what stops it?", "expected": "Sivi is at (4, 3)"}, {"n": 3, "title": "Decide with numbers: climb or not?", "worlds": [{"cols": 5, "rows": 1, "sivi": [2, 1, "east"], "ramps": {"3,1": [20, "east"]}}, {"cols": 5, "rows": 1, "sivi": [2, 1, "east"], "ramps": {"3,1": [35, "east"]}}], "worldLabel": "Ramp", "disp": false, "goal": "Sivi faces a ramp. Work out the force it needs to drive up at constant speed, and let the program <b>decide</b>: climb only if the motors are strong enough. Try both ramps.", "why": "Up a ramp at constant speed the net force is zero, so the motor must balance two forces down the slope: the component of the weight, <b>mg sin θ</b>, and kinetic friction, <b>μ<sub>k</sub>N = μ<sub>k</sub>mg cos θ</b>. So <b>F = mg sin θ + μ<sub>k</sub>mg cos θ</b>. <code>&lt;=</code> compares two numbers and answers True or False.", "code": "import math\nangle = ramp_angle()\nneed = mass() * g * (math.sin(math.radians(angle)) + mu_k() * math.cos(math.radians(angle)))\nprint(f'Ramp ahead: {angle} degrees. Force needed: {need:.2f} N')\nif need <= motor_max():\n    print('Climb!')\n    move()\n    move()\nelse:\n    print('Too steep: Sivi stays put.')\n", "q": "On the 35° ramp the force needed is 16.06 N. What would happen if Sivi tried anyway?", "a": "The motors give at most 15 N, less than the 16.06 N needed, so the wheels spin and Sivi cannot climb: there is a net force down the slope.", "kind": "task", "try": "Change <code>&lt;=</code> to <code>&gt;=</code>. What does Sivi do on each ramp now, and why is that wrong?", "expected": "Ramp ahead: 20 degrees. Force needed: 12.23 N\nClimb!"}, {"n": 4, "title": "How steep is too steep?", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Find the <b>steepest ramp</b> Sivi can climb, by testing every whole angle from 0° to 45°.", "why": "Solving mg sin θ + μ<sub>k</sub>mg cos θ ≤ F for θ by algebra needs trigonometry you have not met yet. A computer can simply <b>test</b> every angle. The loop tries 0°, 1°, 2°, … and <code>break</code> leaves the loop at the first angle that needs more than 15 N.", "code": "import math\nfor angle in range(0, 46):\n    need = mass() * g * (math.sin(math.radians(angle)) + mu_k() * math.cos(math.radians(angle)))\n    if need > motor_max():\n        print('Too steep from', angle, 'degrees:', round(need, 2), 'N')\n        break\nprint('Steepest ramp Sivi can climb:', angle - 1, 'degrees')\n", "q": "Why does the last line print <code>angle - 1</code>?", "a": "The loop stops at the first angle that is too steep (31°). The one before it, 30°, is the steepest Sivi can climb.", "kind": "task", "try": "Sivi carries one parcel (0.5 kg). Change <code>mass()</code> to <code>(mass() + 0.5)</code>. How steep can it climb now?", "expected": "Too steep from 31 degrees: 15.13 N\nSteepest ramp Sivi can climb: 30 degrees"}, {"n": 5, "title": "Bug hunt: an else in the wrong place", "world": {"cols": 4, "rows": 3, "sivi": [1, 1, "east"], "walls": [[1, 1, "north"], [2, 1, "north"], [3, 1, "north"], [4, 2, "west"], [4, 3, "west"]]}, "target": [4, 2], "goalCheck": {"sivi_at": [4, 2]}, "disp": false, "goal": "This program should drive to the corner and turn north, ending at the green square. Python refuses to run it. Find the bug.", "why": "Python reads the <b>indent</b> to know which lines belong together. An <code>else</code> must line up with its <code>if</code>, and its own lines go one level in. The error message names the line Python could not understand.", "code": "for step in range(5):\n    if front_is_clear():\n        move()\n        else:\n        turn_left()\n", "q": "A learner writes <code>if angle = 20:</code>. What goes wrong?", "a": "Python stops with a SyntaxError. One equals sign stores a value; to compare, use two: <code>if angle == 20:</code>.", "kind": "task", "expected": null}, {"n": 6, "kind": "mission", "title": "Ramp Rescue", "badgeId": "L4", "badge": "Lesson 4 · Ramp Rescue", "worlds": [{"cols": 6, "rows": 2, "sivi": [1, 1, "east"], "markers": {"5,1": 1}, "ramps": {"3,1": [20, "east"], "3,2": [10, "east"]}, "walls": [[1, 1, "north"], [3, 1, "north"], [4, 1, "north"], [6, 1, "north"]]}, {"cols": 6, "rows": 2, "sivi": [1, 1, "east"], "markers": {"5,1": 1}, "ramps": {"3,1": [35, "east"], "3,2": [10, "east"]}, "walls": [[1, 1, "north"], [3, 1, "north"], [4, 1, "north"], [6, 1, "north"]]}, {"cols": 6, "rows": 2, "sivi": [1, 1, "east"], "markers": {"5,1": 1}, "ramps": {"3,1": [28, "east"], "3,2": [10, "east"]}, "walls": [[1, 1, "north"], [3, 1, "north"], [4, 1, "north"], [6, 1, "north"]]}], "worldLabel": "Ramp", "disp": false, "goalCheck": {"markers": {}, "ifs": 1}, "goal": "A parcel is stranded on the top deck at (5, 1). Rescue it. The ramp straight ahead is different in each world. Climb it if Sivi can; if it is too steep, take <b>the long way</b>: up the gentle 10° ramp on the top row. The checker runs your program in all <b>three worlds</b>.", "why": "One program must work in every world, so it has to <b>decide</b>. Measure the ramp with <code>ramp_angle()</code> when Sivi is in front of it, work out the force, and choose with <code>if</code> and <code>else</code>. A function for the force keeps the decision line short.", "code": "# Ramp Rescue: climb the ramp ahead if Sivi can; otherwise take the long way round (the 10° ramp on the top row).\n# You can use: ramp_angle(), motor_max(), total_mass(), mu_k(), g, and math.sin, math.cos, math.radians\nimport math\n\nmove()\n\n\n\npick_marker()\nprint('Parcel rescued at', position())\n", "q": "Why must <code>ramp_angle()</code> be read after the first <code>move()</code>?", "a": "The sensor measures the ramp just in front of Sivi. At the start the block in front is flat, so it reads 0 and every ramp would look climbable.", "expected": null}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

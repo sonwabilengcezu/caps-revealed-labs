@@ -17,6 +17,10 @@ MAX_LINES = 200000
 FLOORS = {'tiles': {'mu_s': 0.40, 'mu_k': 0.30}, 'carpet': {'mu_s': 0.70, 'mu_k': 0.55}}
 SIVI_MASS = 2.0
 G = 9.8
+# Ramps (Lesson 4 on): MODEL VALUES. The motors can push with at most MOTOR_MAX newtons along the ground; each parcel
+# in the bag adds PARCEL_MASS kilograms. Driving up a ramp at constant speed needs F = m g sin(theta) + mu_k m g cos(theta).
+MOTOR_MAX = 15.0
+PARCEL_MASS = 0.5
 
 
 class SiviError(Exception):
@@ -41,6 +45,11 @@ class World:
             x, y = (int(v) for v in k.split(','))
             self.floors[(x, y)] = name
         self.mass = float(spec.get('mass', SIVI_MASS))
+        # ramps: "x,y": [angle in degrees, uphill direction]
+        self.ramps = {}
+        for k, v in spec.get('ramps', {}).items():
+            x, y = (int(q) for q in k.split(','))
+            self.ramps[(x, y)] = (float(v[0]), v[1])
         self.walls = set()
         for x, y, side in spec.get('walls', []):
             self.add_wall(int(x), int(y), side)
@@ -105,10 +114,29 @@ class World:
             self.frame('bump', ln, f'Sivi bumped into a wall at ({self.x}, {self.y}) facing {self.d}.')
             raise SiviError(f'Line {ln}: Sivi cannot move: a wall is in front at ({self.x}, {self.y}) facing {self.d}.')
         dx, dy = STEP[self.d]
+        r = self.ramps.get((self.x + dx, self.y + dy))
+        if r and r[1] == self.d:
+            need = self.force_up(r[0], (self.x + dx, self.y + dy))
+            if need > MOTOR_MAX + 1e-9:
+                self.frame('bump', ln, f'The wheels spin: the {r[0]:g}° ramp needs {need:.2f} N, the motors give at most {MOTOR_MAX:g} N.')
+                raise SiviError(f'Line {ln}: Sivi cannot climb the {r[0]:g}° ramp: it needs {need:.2f} N, but the motors give at most {MOTOR_MAX:g} N.')
         self.x += dx
         self.y += dy
         self.dist += 1
         self.frame('move', ln)
+
+    def total_mass(self):
+        return self.mass + PARCEL_MASS * (0 if self.bag == math.inf else self.bag)
+
+    def force_up(self, angle, cell):
+        t = math.radians(angle); mu = FLOORS[self.floors.get(cell, 'tiles')]['mu_k']
+        return self.total_mass() * G * (math.sin(t) + mu * math.cos(t))
+
+    def ramp_angle(self):
+        dx, dy = STEP[self.d]
+        r = self.ramps.get((self.x + dx, self.y + dy))
+        a = r[0] if r and r[1] == self.d and not self.blocked(self.x, self.y, self.d) else 0
+        return int(a) if float(a).is_integer() else a
 
     def turn_left(self):
         self.count()
@@ -178,6 +206,9 @@ def api(w):
         'mu_k': lambda: FLOORS[w.floors.get((w.x, w.y), 'tiles')]['mu_k'],
         'mu_s': lambda: FLOORS[w.floors.get((w.x, w.y), 'tiles')]['mu_s'],
         'mass': lambda: w.mass, 'g': G,
+        'ramp_angle': w.ramp_angle, 'ramp_ahead': lambda: w.ramp_angle() > 0,
+        'motor_max': lambda: MOTOR_MAX, 'total_mass': w.total_mass,
+        'bag_count': lambda: (0 if w.bag == math.inf else w.bag),
         'math': math,
     }
 
@@ -224,6 +255,14 @@ def check(w, goal):
             nl = 0
         if nl < goal['loops']:
             bad.append(f"Use a loop (for or while): the corridor's length is unknown, so a list of move() lines cannot work in every world.")
+    if goal.get('ifs'):
+        import ast
+        try:
+            ni = sum(isinstance(n, ast.If) for n in ast.walk(ast.parse(getattr(w, 'code', '') or '')))
+        except SyntaxError:
+            ni = 0
+        if ni < goal['ifs']:
+            bad.append('Use an if (with else): the ramp is different in each world, so Sivi has to decide which way to go.')
     if 'printed' in goal:
         text = ''.join(w.out)
         for p in goal['printed']:

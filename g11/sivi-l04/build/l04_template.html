@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 4 · Sivi decides</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 4: if and else with Sivi; on a ramp at constant speed the motor balances mg sin θ plus kinetic friction μk mg cos θ; how steep is too steep, and how many parcels can Sivi carry.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261228h">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 4 · Sivi decides</h1>
+   <p>Robots choose. A sensor asks a question, the answer is True or False, and <code>if</code> and <code>else</code> pick what happens next. This week Sivi meets ramps: Physical Sciences tells it how hard the motors must push to climb, and the program decides whether to try.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 4</span>
+    <span class="chip">Builds on Physical Sciences T1: forces on an inclined plane · Mathematics T1: inequalities</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Sensors and ramps</a><a href="#words">Words</a><a href="#story">How steep may a ramp be?</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>make Sivi choose with <code>if</code> and <code>else</code>, using a sensor's True/False answer;</li>
+   <li>compare numbers with <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, and tell <code>=</code> (store) from <code>==</code> (compare);</li>
+   <li>indent an <code>else</code> correctly and leave a loop early with <code>break</code>;</li>
+   <li>draw the forces on a robot on a ramp and show that, at constant speed, <b>F = mg sin θ + μ<sub>k</sub>mg cos θ</b>;</li>
+   <li>find the steepest ramp Sivi can climb by testing, and solve a <b>linear inequality</b> for the number of parcels it can carry.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Ramp Rescue</b>: one program that measures the ramp in front of Sivi, works out the force needed, and decides: climb, or take the long way round. It must rescue the stranded parcel in three worlds with different ramps. It earns <b>Badge 4 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b>: the code keys mean you hardly need the phone keyboard. On a computer, the editor indents for you: after a colon, Enter moves the next line in; Enter on an empty indented line steps back out.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Sensors give Sivi choices</h2>
+ <p class="lead">A <b>sensor</b> turns something in the world into a number or a yes/no answer that the program can test. Sivi has three: a <b>distance sensor</b> at the front (is there a wall?), a <b>floor sensor</b> underneath (is there a parcel? which floor?), and a <b>tilt sensor</b> that reads the angle of the ramp just ahead. A real tilt sensor is an <b>accelerometer</b>, the same chip that turns your phone's screen when you rotate it.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">The forces on a ramp</h3>
+   <p>On a ramp tilted at θ, the weight <b>mg</b> has two components: <b>mg sin θ</b> down the slope and <b>mg cos θ</b> into the ramp. The ramp pushes back with the normal force <b>N = mg cos θ</b>, so kinetic friction is <b>f<sub>k</sub> = μ<sub>k</sub>mg cos θ</b>, also down the slope while Sivi climbs.</p>
+   <p>At <b>constant speed</b> the net force is zero (Newton's first law), so the motor must push up the slope with <b>F = mg sin θ + μ<sub>k</sub>mg cos θ</b>. Sivi's motors give at most <b>15 N</b>. If F would be bigger, the wheels spin.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Force needed (m = 2.0 kg, tiles μ<sub>k</sub> = 0.30, model values)</h3>
+   <table><tr><th>Ramp θ</th><th>mg sin θ + μ<sub>k</sub>mg cos θ</th><th>Climb?</th></tr>
+   <tr><td>0°</td><td>5.88 N</td><td>yes</td></tr><tr><td>10°</td><td>9.19 N</td><td>yes</td></tr><tr><td>20°</td><td>12.23 N</td><td>yes</td></tr>
+   <tr><td>28°</td><td>14.39 N</td><td>yes</td></tr><tr><td>30°</td><td>14.89 N</td><td>yes, just</td></tr><tr><td>31°</td><td>15.13 N</td><td>no</td></tr><tr><td>35°</td><td>16.06 N</td><td>no</td></tr></table>
+   <p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: the 15 N limit and μ<sub>k</sub> are chosen, not measured. Every number in this table was computed by running the formula above.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>How steep may a ramp be?</h2>
+ <div class="credit">
+  <p>Sivi can climb a 30° ramp. People in wheelchairs need far gentler ones, and South African law says exactly how gentle. The National Building Regulations, Part S (<b>SANS 10400-S</b>, "Facilities for persons with disabilities"), say a ramp must have a gradient <b>not steeper than 1:12</b>: at most 1 m up for every 12 m along.</p>
+  <p>That is tan θ = 1/12, so θ is only about <b>4.8°</b>. A 1:12 ramp may rise at most 500 mm before a level landing, which makes it at most 6 m long; gentler ramps may run further (1:20 up to 15 m). Engineers turn a person's strength and safety into a number, and the building must pass the test: an <code>if</code> written into the law.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Source: SANS 10400-S:2011 (Edition 3), <i>The application of the National Building Regulations, Part S: Facilities for persons with disabilities</i>, SABS, clause 4.8.2 (a) and Table 2. The angle 4.8° = tan⁻¹(1/12) is our calculation.</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world, commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>, one block = <b>1 m</b>. New this week: <b>ramps</b> (shaded blocks with chevrons and their angle; uphill is the way the chevrons point). Each parcel in the bag adds <b>0.5 kg</b>.</p>
+   <p><b>Python rules for decisions:</b> <code>if condition:</code> and <code>else:</code> end with a colon; their lines are indented four spaces; <code>else</code> lines up with its <code>if</code>. One <code>=</code> stores a value; two, <code>==</code>, compare. <code>break</code> leaves a loop at once.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>move()</code>, <code>turn_left()</code>, <code>pick_marker()</code>, <code>put_marker()</code></td><td>as before</td></tr>
+   <tr><td><code>front_is_clear()</code>, <code>markers_present()</code></td><td>True or False, from the distance and floor sensors</td></tr>
+   <tr><td><code>ramp_angle()</code></td><td>tilt sensor: the angle of the ramp just ahead, in degrees (0 if none)</td></tr>
+   <tr><td><code>motor_max()</code></td><td>the largest force the motors can give: 15 N</td></tr>
+   <tr><td><code>mass()</code>, <code>total_mass()</code>, <code>bag_count()</code></td><td>2.0 kg; 2.0 kg + 0.5 kg per parcel carried; parcels in the bag</td></tr>
+   <tr><td><code>mu_k()</code>, <code>g</code>, <code>math.sin</code>, <code>math.cos</code>, <code>math.radians</code></td><td>friction coefficient, 9.8 m·s⁻², and the maths toolbox (<code>import math</code>)</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Step through at least once and watch which lines Python <b>skips</b>: when a condition is False, the yellow line jumps over the indented lines.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Ramp Rescue</h2>
+ <p>Three worlds, three ramps: 20°, 35° and 28°. One program must rescue the parcel in all of them. Plan first: where must Sivi stand to measure the ramp, and what are the two routes?</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: if and else on an Arduino (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and add a <b>potentiometer</b> (middle pin to A0, outer pins to 5V and GND). Turn the knob: it stands in for a tilt sensor. The built-in LED comes on when the "ramp" is too steep.</p>
+<pre class="out">void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  int reading = analogRead(A0);    // 0 to 1023
+  if (reading > 600) {             // too steep
+    digitalWrite(LED_BUILTIN, HIGH);
+  } else {
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+}</pre>
+   <p>C++ puts the condition in brackets and the block in curly braces <code>{ }</code>; Python uses a colon and the indent instead. The idea is the same.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. The ultrasonic sensor (HC-SR04P) measures the distance to a wall: <code>if distance &lt; 20: stop</code> is the real-robot version of <code>front_is_clear()</code>. That is Lesson 5's job.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Forces on a ramp: weight components mg sin θ and mg cos θ, N = mg cos θ, f<sub>k</sub> = μ<sub>k</sub>N; constant speed ⇒ F<sub>net</sub> = 0</td><td>Physical Sciences Gr 11 T1 · Newton's laws: force diagrams and free-body diagrams for objects on an inclined plane; normal force; static and kinetic friction; Newton's first law</td></tr>
+  <tr><td>Parcels Sivi can carry: (2.0 + 0.5n) × 5.376 ≤ 15 ⇒ n ≤ 1.58</td><td>Mathematics Gr 11 T1 · equations and inequalities: solving linear inequalities</td></tr>
+  <tr><td>1:12 ramps: tan θ = 1/12 ⇒ θ ≈ 4.8°</td><td>Mathematics Gr 10 · trigonometric ratios (revision)</td></tr>
+  <tr><td>if/else, comparisons, break, testing angles in a loop, Arduino if/else</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 4 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261228h"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
