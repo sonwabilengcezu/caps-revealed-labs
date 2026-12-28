@@ -249,3 +249,4 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
 .task.launch.compact.f-world.kbd .ckeys{display:flex}
 .task.launch.kbd .tbody{padding:2px 6px}
 .ck.ty{position:sticky;right:0;box-shadow:-8px 0 10px var(--bg)}
+.wsel{display:inline-flex;gap:4px;flex-wrap:wrap}.wbtn.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}

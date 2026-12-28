@@ -12,6 +12,13 @@ MAX_ACTIONS = 2000
 MAX_LINES = 200000
 
 
+# Floors (Lesson 3 on): effective friction coefficients for Sivi's wheels on each floor. MODEL VALUES for the simulation,
+# not measured: tiles grip less than carpet. Sivi's mass with its battery pack is 2.0 kg; g = 9.8 m/s^2 (CAPS data sheet).
+FLOORS = {'tiles': {'mu_s': 0.40, 'mu_k': 0.30}, 'carpet': {'mu_s': 0.70, 'mu_k': 0.55}}
+SIVI_MASS = 2.0
+G = 9.8
+
+
 class SiviError(Exception):
     """Sivi refuses an action (a wall, no marker...) or the program runs too long."""
 
@@ -29,6 +36,11 @@ class World:
         for k, n in spec.get('markers', {}).items():
             x, y = (int(v) for v in k.split(','))
             self.markers[(x, y)] = int(n)
+        self.floors = {}
+        for k, name in spec.get('floors', {}).items():
+            x, y = (int(v) for v in k.split(','))
+            self.floors[(x, y)] = name
+        self.mass = float(spec.get('mass', SIVI_MASS))
         self.walls = set()
         for x, y, side in spec.get('walls', []):
             self.add_wall(int(x), int(y), side)
@@ -162,6 +174,10 @@ def api(w):
         'position': lambda: (w.x, w.y),
         'displacement': lambda: (w.x - w.start[0], w.y - w.start[1]),
         'distance_travelled': lambda: w.dist,
+        'floor': lambda: w.floors.get((w.x, w.y), 'tiles'),
+        'mu_k': lambda: FLOORS[w.floors.get((w.x, w.y), 'tiles')]['mu_k'],
+        'mu_s': lambda: FLOORS[w.floors.get((w.x, w.y), 'tiles')]['mu_s'],
+        'mass': lambda: w.mass, 'g': G,
         'math': math,
     }
 
@@ -199,6 +215,15 @@ def check(w, goal):
         for name in defs:
             if name not in used:
                 bad.append(f"You defined {name}() but never called it. A definition only teaches the word; a call uses it.")
+    if goal.get('loops'):
+        import ast
+        try:
+            tree = ast.parse(getattr(w, 'code', '') or '')
+            nl = sum(isinstance(n, (ast.For, ast.While)) for n in ast.walk(tree))
+        except SyntaxError:
+            nl = 0
+        if nl < goal['loops']:
+            bad.append(f"Use a loop (for or while): the corridor's length is unknown, so a list of move() lines cannot work in every world.")
     if 'printed' in goal:
         text = ''.join(w.out)
         for p in goal['printed']:

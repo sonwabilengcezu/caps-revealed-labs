@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 3 · Sivi on repeat</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 3: for and while loops with Sivi; constant velocity means motor force equals friction (static and kinetic friction, tiles and carpet).">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261228f">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 3 · Sivi on repeat</h1>
+   <p>Robots repeat. A loop lets one short block of code run many times, even when you do not know how many times in advance. And when Sivi drives at a steady speed, Physical Sciences tells us exactly how hard its motors must push.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 3</span>
+    <span class="chip">Builds on Physical Sciences T1: Newton's first law, friction</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Motors and grip</a><a href="#words">Words</a><a href="#story">The loom that looped</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>repeat code a <b>fixed</b> number of times with <code>for</code> and <code>range()</code>, and follow the <b>loop variable</b>;</li>
+   <li>repeat <b>until</b> a sensor says stop with <code>while</code>, and count with a <b>counter</b>;</li>
+   <li>put loops inside loops and inside functions (<b>nested</b> loops, composition);</li>
+   <li>find and fix an <b>off-by-one</b> error;</li>
+   <li>explain why constant velocity means <b>F<sub>motor</sub> = f<sub>k</sub> = μ<sub>k</sub>mg</b>, and why starting needs more (static friction).</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Corridor Cleaner</b>: one program that clears every parcel from corridors of different, unknown lengths, and reports the largest motor force Sivi needed. It earns <b>Badge 3 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">Start with <a href="../sivi-l01/">Lesson 1</a> and <a href="../sivi-l02/">Lesson 2</a> if you are new. On a phone, use <b>🚀 Launch</b>: the code keys under the code mean you hardly need the phone keyboard.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Motors, gearboxes, wheels, and grip</h2>
+ <p class="lead">Sivi's <b>actuators</b> are two small DC motors. A motor spins fast but weakly, so a <b>gearbox</b> trades speed for turning force (torque), and the <b>wheel</b> turns that torque into a push along the floor. The floor pushes back: <b>friction</b>. How much depends on the floor and how hard Sivi presses on it.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Two kinds of friction</h3>
+   <p><b>Static friction</b> holds a robot still until the push is big enough: at most f<sub>s,max</sub> = μ<sub>s</sub>N. Once it moves, <b>kinetic friction</b> f<sub>k</sub> = μ<sub>k</sub>N acts against the motion. On a level floor the normal force N = mg.</p>
+   <p>To <b>start</b>, the motor must beat μ<sub>s</sub>mg. To keep a <b>constant speed</b>, it must exactly balance μ<sub>k</sub>mg: no net force, no acceleration (Newton's first law).</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Sivi's floors (model values)</h3>
+   <table><tr><th>Floor</th><th>μ<sub>s</sub></th><th>μ<sub>k</sub></th><th>f<sub>k</sub> for m = 2.0 kg</th></tr>
+   <tr><td>tiles</td><td>0.40</td><td>0.30</td><td>0.30 × 2.0 × 9.8 = 5.88 N</td></tr>
+   <tr><td>carpet</td><td>0.70</td><td>0.55</td><td>0.55 × 2.0 × 9.8 = 10.78 N</td></tr></table>
+   <p style="font-size:13px;color:var(--mute)">These are model values chosen for Sivi's world, not measurements: real values depend on the tyre, the floor and the load. For a wheeled robot, "friction" here stands for all the resistance to motion (rolling resistance and the gearbox), modelled as one coefficient.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson, with the ones from Lessons 1 and 2 still in use.</p>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The loom that looped</h2>
+ <div class="credit">
+  <p>In 1804 Joseph-Marie Jacquard in France patented a loom attachment controlled by a chain of punched cards: one card for each row of the pattern. Lace the cards edge to edge into a loop, and the same pattern repeats as long as the loom runs.</p>
+  <p>Charles Babbage in England saw the idea and designed his Analytical Engine to be driven by punched cards too, with a mechanism that could repeat a deck of cards: a loop in brass and steel. He even owned a portrait of Jacquard woven in silk by a Jacquard loom. In 1843 Ada Lovelace published her notes on the Engine; her Note G set out, step by step, how the Engine could calculate the Bernoulli numbers, with groups of operations that repeat. It is often called the first published computer program (historians note that Babbage had written programs for the Engine before). The Engine was never built.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: IEEE Computer Society, <i>Joseph-Marie Jacquard</i>; Columbia University Computing History, <i>The Jacquard Loom</i>; Bodleian Libraries (Oxford), <i>Ada Lovelace and the Analytical Engine</i> (2018); Science History Institute, <i>The French Connection</i> (2015); E. Kim and B. Toole, <i>Scientific American</i> (1999).</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world, commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>, one block = <b>1 m</b>. New this week: some blocks are <b>carpet</b> (rust red); the rest are tiles. Sivi's mass is <b>2.0 kg</b> and g = <b>9.8 m·s⁻²</b>.</p>
+   <p><b>Python rules for loops:</b> <code>for name in range(n):</code> and <code>while condition:</code> end with a colon; the body is indented four spaces; <code>range(n)</code> gives 0, 1, …, n − 1; a while loop checks its condition <b>before</b> every pass.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>move()</code>, <code>turn_left()</code>, <code>pick_marker()</code>, <code>put_marker()</code></td><td>as before</td></tr>
+   <tr><td><code>front_is_clear()</code></td><td>front sensor: True if there is no wall ahead</td></tr>
+   <tr><td><code>markers_present()</code></td><td>floor sensor: True if a parcel is on this block</td></tr>
+   <tr><td><code>floor()</code></td><td>'tiles' or 'carpet' for the block Sivi is on</td></tr>
+   <tr><td><code>mu_k()</code>, <code>mu_s()</code></td><td>kinetic and static friction coefficients of that floor</td></tr>
+   <tr><td><code>mass()</code>, <code>g</code></td><td>2.0 kg and 9.8 m·s⁻²</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Step through at least once in every task and watch the yellow line jump <b>back up</b> to the loop header after each pass, while the loop variable's chip changes.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Corridor Cleaner</h2>
+ <p>Three corridors, three lengths, piles of one to three parcels, some carpet. One program must work in all of them. Plan first: what repeats, and what tells each loop to stop?</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: loops on an Arduino (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and paste this. The <code>for</code> loop blinks three times; then the board rests; <code>loop()</code> itself repeats for ever.</p>
+<pre class="out">void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  for (int i = 0; i < 3; i++) {     // three quick blinks
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(150);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(150);
+  }
+  delay(1000);                      // rest, then loop() starts again
+}</pre>
+   <p>C++ writes the loop as start; condition; step: <code>int i = 0; i &lt; 3; i++</code> is the same as Python's <code>range(3)</code>.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. A real robot's motor driver sets the motor's power with <b>PWM</b> (switching it on and off very fast). On carpet you need a higher setting for the same speed: the friction is bigger. A real robot measures its speed with wheel sensors and adjusts the power by itself: that is feedback, in Lesson 6.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Task 4, mission: constant velocity ⇒ F<sub>net</sub> = 0 ⇒ F<sub>motor</sub> = f<sub>k</sub> = μ<sub>k</sub>N</td><td>Physical Sciences Gr 11 T1 · Newton's laws: Newton's first law; frictional force, static and kinetic friction, f<sub>s,max</sub> = μ<sub>s</sub>N, f<sub>k</sub> = μ<sub>k</sub>N; normal force on a horizontal surface</td></tr>
+  <tr><td>Task 2: the square is a closed path, Σ Δx = Σ Δy = 0</td><td>Physical Sciences Gr 11 T1 · vectors in two dimensions (revision)</td></tr>
+  <tr><td>Loops, counters, nested loops, off-by-one, Arduino loops</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 3 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261228f"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
