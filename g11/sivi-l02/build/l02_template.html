@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 2 · Teach Sivi new words</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 2: functions, parameters, return values and composition with Sivi; a closed path has zero resultant.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261228c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 2 · Teach Sivi new words</h1>
+   <p>How engineers build big programs from small, named parts. You teach Sivi new words (functions), build words from words (composition), and send Sivi on a round trip that ends exactly where it started.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 2</span>
+    <span class="chip">Builds on Physical Sciences T1: closed vector diagrams, components</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">How engineers build</a><a href="#words">Words</a><a href="#story">The first library</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li><b>decompose</b> a job into smaller jobs, and give each one a name;</li>
+   <li><b>define</b> and <b>call</b> functions in Python, with <b>parameters</b> and <b>return values</b>;</li>
+   <li>build bigger functions from smaller ones (<b>composition</b>) and follow the <b>call stack</b> in the debugger;</li>
+   <li>find an <b>indentation</b> bug by stepping through;</li>
+   <li>explain why a <b>closed path</b> has a zero resultant: Σ Δx = 0 and Σ Δy = 0.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Round Trip</b>: a program made of your own functions that sends Sivi to three stops and home again, and proves with its own numbers that the trip's resultant is 0 m. It earns <b>Badge 2 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New to Sivi? Start with <a href="../sivi-l01/">Lesson 1 · Meet Sivi</a>. Every task has <b>Run ▶</b>, <b>🐞 Step through</b> and <b>🚀 Launch</b> (full screen; turn your phone sideways). The world can be zoomed, and shown in <b>2D or 3D</b>.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>How engineers build big things</h2>
+ <p class="lead">No one writes a robot's program as one long list. A Mars rover's software is built from thousands of small, named, tested parts. Engineers <b>decompose</b> the big job into smaller jobs until each one is easy, give each a name, test it, and then <b>compose</b> the parts into the whole.</p>
+ <div class="grid2">
+  <div>
+   <p>This is the plan for today's mission as a <b>call tree</b>: the top box is the whole job; each box is made of the boxes under it. The bottom row are the words Sivi already knows.</p>
+   <p>Two ideas make it work:</p>
+   <ul><li><b>Abstraction</b>: once <code>turn_right()</code> works, you use it without thinking about the three left turns inside.</li>
+   <li><b>Reuse</b>: write it once, call it many times. One fix repairs every use.</li></ul>
+  </div>
+  <div>CALLTREE_SVG</div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. Learn them: they come back in every lesson from now on.</p>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The first library of reusable code</h2>
+ <div class="credit">
+  <p>In 1949 the EDSAC computer at the University of Cambridge in England ran its first program. Programs were punched on paper tape, and the same pieces of work (a square root, printing a number) had to be punched again and again. A research student, <b>David Wheeler</b>, found a better way: write each piece once as a <b>subroutine</b>, keep the tapes in a library, and copy them into any program that needs them. The program jumps into the subroutine and comes back when it is done; the jump was called the <b>"Wheeler jump"</b>. The library tapes were kept in a steel cabinet in the lab.</p>
+  <p>In 1951 Maurice Wilkes, David Wheeler and Stanley Gill published <i>The Preparation of Programs for an Electronic Digital Computer</i>, the first book on programming, built around that library. A year later, in the USA, Grace Hopper collected her own subroutines on tape, gave each a call number, and wrote the A-0 system that put programs together from them. Every <code>def</code> you write today stands on their idea.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: IEEE Computer Society, <i>Computer Pioneers: David J. Wheeler</i>; M. Campbell-Kelly, "In Praise of Wilkes, Wheeler, and Gill", <i>Communications of the ACM</i> (2011); Centre for Computing History, "Grace Hopper completes the A-0 compiler" (1952).</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world and commands</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>: x east, y north, (1, 1) bottom left, one block = <b>1 m</b>. Every <code>move()</code> is a displacement of 1 m. Sivi still knows only these words. Today you teach it more.</p>
+   <p><b>Python rules for functions:</b> <code>def name():</code> ends with a colon; the body is indented by <b>four spaces</b>; a function must be defined above the line that first calls it; a <b>return</b> ends the function and hands back a value.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command</th><th>What Sivi does</th></tr>
+   <tr><td><code>move()</code></td><td>drives one block forward</td></tr>
+   <tr><td><code>turn_left()</code></td><td>quarter turn anticlockwise</td></tr>
+   <tr><td><code>pick_marker()</code> / <code>put_marker()</code></td><td>picks up / puts down a parcel</td></tr>
+   <tr><td><code>position()</code></td><td>returns the tuple (x, y)</td></tr>
+   <tr><td><code>displacement()</code></td><td>returns the tuple (Δx, Δy) from the start, in metres</td></tr>
+   <tr><td><code>distance_travelled()</code></td><td>returns the metres driven</td></tr>
+   <tr><td><code>facing_south()</code> (and east, north, west)</td><td>returns True or False</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Use <b>🐞 Step through</b> at least once in every task: watch the yellow line jump into a function at a <b>call</b>, and back out at the <b>return</b>. The 📚 chip is the <b>call stack</b>: the functions Sivi is inside right now.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Round Trip</h2>
+ <p>Three parcels, three stops, one trip home. Plan on paper first: draw the route, split it into legs, write a precondition and a postcondition for each leg, then code one function per leg. The checker looks at the world <i>and</i> at your program.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: a function on an Arduino (free, online)</h3>
+   <p>Open <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and paste this sketch. <code>pulse(onMs, offMs)</code> is a function with two parameters, written once and called with different arguments: a long beat, then a short one.</p>
+<pre class="out">void pulse(int onMs, int offMs) {   // a function with two parameters
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(onMs);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(offMs);
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  pulse(600, 200);   // long beat
+  pulse(150, 600);   // short beat
+}</pre>
+   <p>C++ (Arduino) and Python look different, but the idea is the same: <b>define once, call with arguments</b>. In C++ the type comes first (<code>int onMs</code>), and <code>void</code> means "returns nothing".</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. On a real two-wheel robot, <code>turn_left()</code> is itself a function: it spins one wheel forward and one back for a measured time. Real turns are never exactly 90°, which is why real robots also need sensors (Lessons 5 and 6). Composition is the same: <code>turn_right()</code> on a real robot is still built from smaller, tested parts.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Mission Round Trip: Σ Δx = 0, Σ Δy = 0, R = 0 m for a closed path</td><td>Physical Sciences Gr 11 T1 · Vectors in two dimensions: resultant of vectors, closed vector diagrams (vectors in equilibrium); resolving a vector into components</td></tr>
+  <tr><td>Task 4: R = √(Δx² + Δy²), θ = tan⁻¹(Δy/Δx)</td><td>Physical Sciences Gr 11 T1 · resultant of perpendicular vectors; Mathematics Gr 11 trigonometry</td></tr>
+  <tr><td>Mission question: average velocity of a round trip</td><td>Physical Sciences Gr 10 · motion in one dimension: distance, displacement, speed, velocity (revision)</td></tr>
+  <tr><td>Functions, parameters, return values, composition, call stack, Arduino functions</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 2 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261228c"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 2 · Teach Sivi new words</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 2: functions, parameters, return values and composition with Sivi; a closed path has zero resultant.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261228c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 2 · Teach Sivi new words</h1>
+   <p>How engineers build big programs from small, named parts. You teach Sivi new words (functions), build words from words (composition), and send Sivi on a round trip that ends exactly where it started.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 2</span>
+    <span class="chip">Builds on Physical Sciences T1: closed vector diagrams, components</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">How engineers build</a><a href="#words">Words</a><a href="#story">The first library</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li><b>decompose</b> a job into smaller jobs, and give each one a name;</li>
+   <li><b>define</b> and <b>call</b> functions in Python, with <b>parameters</b> and <b>return values</b>;</li>
+   <li>build bigger functions from smaller ones (<b>composition</b>) and follow the <b>call stack</b> in the debugger;</li>
+   <li>find an <b>indentation</b> bug by stepping through;</li>
+   <li>explain why a <b>closed path</b> has a zero resultant: Σ Δx = 0 and Σ Δy = 0.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Round Trip</b>: a program made of your own functions that sends Sivi to three stops and home again, and proves with its own numbers that the trip's resultant is 0 m. It earns <b>Badge 2 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New to Sivi? Start with <a href="../sivi-l01/">Lesson 1 · Meet Sivi</a>. Every task has <b>Run ▶</b>, <b>🐞 Step through</b> and <b>🚀 Launch</b> (full screen; turn your phone sideways). The world can be zoomed, and shown in <b>2D or 3D</b>.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>How engineers build big things</h2>
+ <p class="lead">No one writes a robot's program as one long list. A Mars rover's software is built from thousands of small, named, tested parts. Engineers <b>decompose</b> the big job into smaller jobs until each one is easy, give each a name, test it, and then <b>compose</b> the parts into the whole.</p>
+ <div class="grid2">
+  <div>
+   <p>This is the plan for today's mission as a <b>call tree</b>: the top box is the whole job; each box is made of the boxes under it. The bottom row are the words Sivi already knows.</p>
+   <p>Two ideas make it work:</p>
+   <ul><li><b>Abstraction</b>: once <code>turn_right()</code> works, you use it without thinking about the three left turns inside.</li>
+   <li><b>Reuse</b>: write it once, call it many times. One fix repairs every use.</li></ul>
+  </div>
+  <div><svg viewBox="0 0 560 300" role="img" aria-label="Call tree of the Round Trip program" style="width:100%;height:auto"><line x1="280.0" y1="47" x2="80" y2="93" stroke="#8a96ad" stroke-width="2"/><line x1="280.0" y1="47" x2="215" y2="93" stroke="#8a96ad" stroke-width="2"/><line x1="280.0" y1="47" x2="350" y2="93" stroke="#8a96ad" stroke-width="2"/><line x1="280.0" y1="47" x2="480" y2="93" stroke="#8a96ad" stroke-width="2"/><line x1="215" y1="127" x2="300" y2="161" stroke="#8a96ad" stroke-width="2"/><line x1="480" y1="127" x2="300" y2="161" stroke="#8a96ad" stroke-width="2"/><line x1="480" y1="127" x2="470" y2="161" stroke="#8a96ad" stroke-width="2"/><line x1="300" y1="195" x2="190" y2="253" stroke="#8a96ad" stroke-width="2"/><line x1="470" y1="195" x2="190" y2="253" stroke="#8a96ad" stroke-width="2"/><line x1="80" y1="127" x2="80" y2="238" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="215" y1="127" x2="215" y2="238" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="350" y1="127" x2="350" y2="238" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="480" y1="127" x2="480" y2="238" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="80" y1="238" x2="480" y2="238" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="70" y1="238" x2="70" y2="253" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="190" y1="238" x2="190" y2="253" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="320" y1="238" x2="320" y2="253" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="450" y1="238" x2="450" y2="253" stroke="#b9c2d3" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="200.0" y="13" width="160" height="34" rx="9" fill="#13203a"/><text x="280.0" y="35" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="#f2b632">Round Trip</text><rect x="24.0" y="93" width="112" height="34" rx="9" fill="#1a1aa3"/><text x="80" y="115" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">go_to_A()</text><rect x="159.0" y="93" width="112" height="34" rx="9" fill="#1a1aa3"/><text x="215" y="115" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">go_to_B()</text><rect x="294.0" y="93" width="112" height="34" rx="9" fill="#1a1aa3"/><text x="350" y="115" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">go_to_C()</text><rect x="424.0" y="93" width="112" height="34" rx="9" fill="#1a1aa3"/><text x="480" y="115" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">go_home()</text><rect x="235.0" y="161" width="130" height="34" rx="9" fill="#1f6fb2"/><text x="300" y="183" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">turn_right()</text><rect x="405.0" y="161" width="130" height="34" rx="9" fill="#1f6fb2"/><text x="470" y="183" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#fff">turn_around()</text><rect x="8.0" y="253" width="124" height="34" rx="9" fill="#f2b632"/><text x="70" y="275" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#13203a">move()</text><rect x="128.0" y="253" width="124" height="34" rx="9" fill="#f2b632"/><text x="190" y="275" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#13203a">turn_left()</text><rect x="258.0" y="253" width="124" height="34" rx="9" fill="#f2b632"/><text x="320" y="275" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#13203a">pick_marker()</text><rect x="388.0" y="253" width="124" height="34" rx="9" fill="#f2b632"/><text x="450" y="275" text-anchor="middle" font-family="JetBrains Mono,ui-monospace,monospace" font-size="13" font-weight="700" fill="#13203a">displacement()</text><text x="8" y="296" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#8a96ad">gold = words Sivi already knows · blue = words you teach it · dashed = each leg also uses these</text></svg></div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. Learn them: they come back in every lesson from now on.</p>
+ <div class="terms"><div class="term"><div class="ti">🪓</div><div><b>Decomposition</b><p>Splitting a big job into smaller jobs until each one is easy to do and to test.</p><span>In Sivi: Round Trip → four legs → small turns and moves</span></div></div><div class="term"><div class="ti">🏷️</div><div><b>Function</b><p>A named block of steps that does one job. You write it once and use it many times.</p><span>In Sivi: <code>turn_right()</code></span></div></div><div class="term"><div class="ti">✍️</div><div><b>Define (def)</b><p>Teach Python a new function: its name, its parameters and its body. Defining runs nothing.</p><span>In Sivi: <code>def turn_right():</code></span></div></div><div class="term"><div class="ti">📞</div><div><b>Call</b><p>Use a function: Python jumps into its body, runs it, and comes back to the line after the call.</p><span>In Sivi: <code>turn_right()</code></span></div></div><div class="term"><div class="ti">📦</div><div><b>Body</b><p>The indented lines under <code>def</code>. Indentation (four spaces) is how Python knows they belong to the function.</p><span>In Sivi: the three <code>turn_left()</code> lines</span></div></div><div class="term"><div class="ti">🔌</div><div><b>Parameter</b><p>An input slot in the definition: a variable that gets its value when the function is called.</p><span>In Sivi: <code>def report(name):</code></span></div></div><div class="term"><div class="ti">🎯</div><div><b>Argument</b><p>The actual value you pass in a call. It fills the parameter.</p><span>In Sivi: <code>report('Stop A')</code></span></div></div><div class="term"><div class="ti">↩️</div><div><b>Return value</b><p>The value a function hands back with <code>return</code>. The call is replaced by it.</p><span>In Sivi: <code>R = distance_from_home()</code></span></div></div><div class="term"><div class="ti">🧩</div><div><b>Composition</b><p>Building bigger things from smaller ones: functions from functions, and data from data.</p><span>In Sivi: <code>step_back()</code> from <code>turn_around()</code> from <code>turn_left()</code></span></div></div><div class="term"><div class="ti">🧺</div><div><b>Tuple</b><p>Several values composed into one value, in brackets. Unpack it into separate variables.</p><span>In Sivi: <code>x, y = position()</code></span></div></div><div class="term"><div class="ti">🫥</div><div><b>Abstraction</b><p>Using a part by its name and its job, without thinking about how it works inside.</p><span>In Sivi: calling <code>turn_right()</code> without counting left turns</span></div></div><div class="term"><div class="ti">📚</div><div><b>Call stack</b><p>The list of functions that are running right now, each waiting for the one it called.</p><span>In Sivi: 📚 inside <code>turn_around()</code> ← <code>step_back()</code></span></div></div><div class="term"><div class="ti">📋</div><div><b>Pre- and postcondition</b><p>What must be true before a function runs, and what is true after it.</p><span>In Sivi: pre: home, facing east · post: on A, facing north</span></div></div><div class="term"><div class="ti">⭕</div><div><b>Closed path</b><p>A path that ends where it started. Its resultant displacement is zero: Σ Δx = 0 and Σ Δy = 0.</p><span>In Sivi: Round Trip: 14 m driven, R = 0.00 m</span></div></div><div class="term"><div class="ti">📐</div><div><b>Components</b><p>The parts of a vector along x and y. Add vectors by adding their components.</p><span>In Sivi: <code>dx, dy = displacement()</code></span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The first library of reusable code</h2>
+ <div class="credit">
+  <p>In 1949 the EDSAC computer at the University of Cambridge in England ran its first program. Programs were punched on paper tape, and the same pieces of work (a square root, printing a number) had to be punched again and again. A research student, <b>David Wheeler</b>, found a better way: write each piece once as a <b>subroutine</b>, keep the tapes in a library, and copy them into any program that needs them. The program jumps into the subroutine and comes back when it is done; the jump was called the <b>"Wheeler jump"</b>. The library tapes were kept in a steel cabinet in the lab.</p>
+  <p>In 1951 Maurice Wilkes, David Wheeler and Stanley Gill published <i>The Preparation of Programs for an Electronic Digital Computer</i>, the first book on programming, built around that library. A year later, in the USA, Grace Hopper collected her own subroutines on tape, gave each a call number, and wrote the A-0 system that put programs together from them. Every <code>def</code> you write today stands on their idea.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: IEEE Computer Society, <i>Computer Pioneers: David J. Wheeler</i>; M. Campbell-Kelly, "In Praise of Wilkes, Wheeler, and Gill", <i>Communications of the ACM</i> (2011); Centre for Computing History, "Grace Hopper completes the A-0 compiler" (1952).</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world and commands</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>: x east, y north, (1, 1) bottom left, one block = <b>1 m</b>. Every <code>move()</code> is a displacement of 1 m. Sivi still knows only these words. Today you teach it more.</p>
+   <p><b>Python rules for functions:</b> <code>def name():</code> ends with a colon; the body is indented by <b>four spaces</b>; a function must be defined above the line that first calls it; a <b>return</b> ends the function and hands back a value.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command</th><th>What Sivi does</th></tr>
+   <tr><td><code>move()</code></td><td>drives one block forward</td></tr>
+   <tr><td><code>turn_left()</code></td><td>quarter turn anticlockwise</td></tr>
+   <tr><td><code>pick_marker()</code> / <code>put_marker()</code></td><td>picks up / puts down a parcel</td></tr>
+   <tr><td><code>position()</code></td><td>returns the tuple (x, y)</td></tr>
+   <tr><td><code>displacement()</code></td><td>returns the tuple (Δx, Δy) from the start, in metres</td></tr>
+   <tr><td><code>distance_travelled()</code></td><td>returns the metres driven</td></tr>
+   <tr><td><code>facing_south()</code> (and east, north, west)</td><td>returns True or False</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Use <b>🐞 Step through</b> at least once in every task: watch the yellow line jump into a function at a <b>call</b>, and back out at the <b>return</b>. The 📚 chip is the <b>call stack</b>: the functions Sivi is inside right now.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Round Trip</h2>
+ <p>Three parcels, three stops, one trip home. Plan on paper first: draw the route, split it into legs, write a precondition and a postcondition for each leg, then code one function per leg. The checker looks at the world <i>and</i> at your program.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>What is the difference between defining a function and calling it?<details><summary>Answer</summary><p>Defining (<code>def</code>) teaches Python the name and the body; nothing runs. Calling it (<code>name()</code>) runs the body, every time it is called.</p></details></li><li><code>def f(n):</code> … and later <code>f(3)</code>. Which is the parameter and which is the argument?<details><summary>Answer</summary><p><code>n</code> is the parameter (the slot in the definition); <code>3</code> is the argument (the value passed in the call).</p></details></li><li>Sivi drives 3 m east, 2 m north, 5 m west, 2 m south and 2 m east. Give the distance travelled and the resultant displacement.<details><summary>Answer</summary><p>Distance 14 m. Components: Σ Δx = 3 − 5 + 2 = 0 m, Σ Δy = 2 − 2 = 0 m, so R = 0 m: a closed path.</p></details></li><li>Three force vectors acting on a body form a closed triangle, head to tail. What is the resultant force, and what does it tell you about the body?<details><summary>Answer</summary><p>The resultant is zero: the forces are in equilibrium, so the body stays at rest or moves at constant velocity (Newton's first law).</p></details></li><li>A function <code>turn_right()</code> has the third <code>turn_left()</code> without indentation. What does Sivi actually do when you call it?<details><summary>Answer</summary><p>Only two left turns, a turn-around (180°). The unindented line is not in the body: it ran once, when Python read the definition.</p></details></li><li>Why do engineers give each function one job?<details><summary>Answer</summary><p>It can be tested on its own, given a clear name, reused, and fixed in one place. Big programs become compositions of small tested parts.</p></details></li></ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: a function on an Arduino (free, online)</h3>
+   <p>Open <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and paste this sketch. <code>pulse(onMs, offMs)</code> is a function with two parameters, written once and called with different arguments: a long beat, then a short one.</p>
+<pre class="out">void pulse(int onMs, int offMs) {   // a function with two parameters
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(onMs);
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(offMs);
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  pulse(600, 200);   // long beat
+  pulse(150, 600);   // short beat
+}</pre>
+   <p>C++ (Arduino) and Python look different, but the idea is the same: <b>define once, call with arguments</b>. In C++ the type comes first (<code>int onMs</code>), and <code>void</code> means "returns nothing".</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. On a real two-wheel robot, <code>turn_left()</code> is itself a function: it spins one wheel forward and one back for a measured time. Real turns are never exactly 90°, which is why real robots also need sensors (Lessons 5 and 6). Composition is the same: <code>turn_right()</code> on a real robot is still built from smaller, tested parts.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Mission Round Trip: Σ Δx = 0, Σ Δy = 0, R = 0 m for a closed path</td><td>Physical Sciences Gr 11 T1 · Vectors in two dimensions: resultant of vectors, closed vector diagrams (vectors in equilibrium); resolving a vector into components</td></tr>
+  <tr><td>Task 4: R = √(Δx² + Δy²), θ = tan⁻¹(Δy/Δx)</td><td>Physical Sciences Gr 11 T1 · resultant of perpendicular vectors; Mathematics Gr 11 trigonometry</td></tr>
+  <tr><td>Mission question: average velocity of a round trip</td><td>Physical Sciences Gr 10 · motion in one dimension: distance, displacement, speed, velocity (revision)</td></tr>
+  <tr><td>Functions, parameters, return values, composition, call stack, Arduino functions</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 2 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261228c"></script>
+<script>
+const LESSON = {"id": "L2", "tasks": [{"n": 1, "title": "A new word: turn_right()", "world": {"cols": 6, "rows": 4, "sivi": [1, 4, "east"]}, "disp": false, "goal": "Teach Sivi the word <code>turn_right()</code>, then use it to drive around the corner to (3, 2).", "why": "<code>def</code> <b>defines</b> a function: a name for a block of steps. The indented lines are its <b>body</b>. Defining teaches Sivi the word but runs nothing: step through and watch Python skip the body at line 1. Each <b>call</b> <code>turn_right()</code> jumps into the body, runs it, and comes back.", "code": "def turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\nmove()\nmove()\nturn_right()\nmove()\nmove()\nprint('Sivi is at', position(), 'facing', 'south' if facing_south() else 'not south')\n", "q": "Delete the three call lines but keep the <code>def</code> block. What does Sivi do, and why?", "a": "Nothing: a definition only teaches the word. The body runs only when the function is called.", "kind": "task", "try": "Call <code>turn_right()</code> twice in a row at the end. Which way does Sivi face? How many <code>turn_left()</code> steps did the motors really do?", "expected": "Sivi is at (3, 2) facing south"}, {"n": 2, "title": "Words built from words", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Build <code>turn_around()</code> and <code>step_back()</code> out of smaller words, then use them.", "why": "This is <b>composition</b>: small functions combined into bigger ones. <code>step_back()</code> is made of <code>turn_around()</code>, <code>move()</code> and <code>turn_around()</code>, and <code>turn_around()</code> is made of two <code>turn_left()</code>. Step through and watch the <b>call stack</b> chip: Sivi can be inside <code>turn_around()</code> while it is inside <code>step_back()</code>.", "code": "def turn_around():\n    turn_left()\n    turn_left()\n\ndef step_back():\n    turn_around()\n    move()\n    turn_around()\n\nmove()\nmove()\nmove()\nstep_back()\nprint('Sivi is at', position())\nprint('Distance travelled:', distance_travelled(), 'm')\n", "q": "How many <code>turn_left()</code> steps does one <code>step_back()</code> make the motors do?", "a": "Four: two inside each <code>turn_around()</code>, and <code>step_back()</code> calls <code>turn_around()</code> twice.", "kind": "task", "try": "Write <code>turn_right()</code> using <code>turn_around()</code> and one <code>turn_left()</code>. Is it shorter? Is it the same motion?", "expected": "Sivi is at (3, 1)\nDistance travelled: 4 m"}, {"n": 3, "title": "Parameters: one word, many stops", "world": {"cols": 7, "rows": 4, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Write <code>report(name)</code> once and use it at three stops.", "why": "<code>name</code> is a <b>parameter</b>: an input slot. Each call fills it with an <b>argument</b>, like <code>'Stop A'</code>. <code>position()</code> returns <b>two numbers combined into one value</b>, a <b>tuple</b> (x, y), and <code>x, y = position()</code> unpacks it. That is composition for data: a position is built from its components, just like a vector.", "code": "def report(name):\n    x, y = position()\n    print(f'{name}: Sivi is at ({x}, {y})')\n\nmove()\nmove()\nreport('Stop A')\nturn_left()\nmove()\nmove()\nreport('Stop B')\nmove()\nreport('Stop C')\n", "q": "Inside <code>report</code>, what is <code>name</code> during the second call?", "a": "'Stop B': the argument of that call. Each call gets its own value.", "kind": "task", "try": "Give <code>report</code> a second parameter, <code>parcels</code>, and print it too: <code>report('Stop A', 2)</code>.", "expected": "Stop A: Sivi is at (3, 1)\nStop B: Sivi is at (3, 3)\nStop C: Sivi is at (3, 4)"}, {"n": 4, "title": "Return a value: how far from home?", "world": {"cols": 8, "rows": 5, "sivi": [1, 1, "east"]}, "disp": true, "goal": "Write two functions that <b>return</b> numbers: the size and the direction of Sivi's displacement.", "why": "<code>return</code> sends a value back to the line that called the function, and the call is replaced by that value. <code>distance_from_home()</code> composes Pythagoras from the components: R = √(Δx² + Δy²). <code>direction()</code> gives tan⁻¹(Δy/Δx) in degrees north of east. One job per function: easy to test, easy to reuse.", "code": "def distance_from_home():\n    dx, dy = displacement()\n    return math.sqrt(dx**2 + dy**2)\n\ndef direction():\n    dx, dy = displacement()\n    return math.degrees(math.atan2(dy, dx))\n\nmove()\nmove()\nmove()\nmove()\nmove()\nturn_left()\nmove()\nmove()\nR = distance_from_home()\ntheta = direction()\nprint(f'R = {R:.2f} m at {theta:.2f} degrees north of east')\nprint('Distance travelled:', distance_travelled(), 'm')\n", "q": "Why is <code>R = distance_from_home()</code> better than writing the square root formula out every time?", "a": "It is written and tested once, it has a name that says what it means, and every later program can reuse it; if it is wrong, there is one place to fix it.", "kind": "task", "try": "Predict first, then run: change the route to 2 m east and 5 m north. What are R and the angle now?", "expected": "R = 5.39 m at 21.80 degrees north of east\nDistance travelled: 7 m"}, {"n": 5, "title": "Bug hunt: one space too few", "world": {"cols": 6, "rows": 4, "sivi": [1, 4, "east"], "walls": [[3, 4, "east"]]}, "target": [3, 2], "goalCheck": {"sivi_at": [3, 2], "facing": "south"}, "disp": false, "goal": "Sivi should end at the green square (3, 2) facing south. It does not. Step through, find the bug, fix it.", "why": "In Python the <b>indentation</b> (the spaces at the start of a line) says which lines belong to the body. One line in this program has lost its spaces. Step through slowly and watch when that line runs: during the definition, not during the call.", "code": "def turn_right():\n    turn_left()\n    turn_left()\nturn_left()\n\nmove()\nmove()\nturn_right()\nmove()\nmove()\n", "q": "Why did the unindented line run before Sivi moved at all?", "a": "It is not part of the body, so it is an ordinary program line: Python ran it in order, straight after reading the definition, and the \"turn_right\" left only two left turns (a turn-around).", "kind": "task", "expected": null, "solved_out": ""}, {"n": 6, "kind": "mission", "title": "Round Trip", "badgeId": "L2", "badge": "Lesson 2 · Round Trip", "world": {"cols": 7, "rows": 5, "sivi": [1, 1, "east"], "markers": {"3,2": 1, "5,4": 1, "2,3": 1}}, "target": [1, 1], "disp": true, "goalCheck": {"sivi_at": [1, 1], "facing": "east", "markers": {}, "exact_markers": true, "defines": ["turn_right"], "min_functions": 3, "printed": ["R = 0.00 m"]}, "goal": "Collect the three parcels at A (3, 2), B (5, 4) and C (2, 3), then come home to (1, 1) facing east. Build your program from at least <b>three functions you define</b>, one of them <code>turn_right()</code>.", "why": "Plan first: split the trip into legs, one function per leg (<code>go_to_A()</code>, <code>go_to_B()</code>, <code>go_to_C()</code>, <code>go_home()</code>), each built from small words. A good leg function has a <b>precondition</b> (where Sivi starts and which way it faces) and a <b>postcondition</b> (where it ends): write them as comments. The physics: a closed path ends where it started, so the components add to zero, Σ Δx = 0 and Σ Δy = 0, and the resultant is 0 m, however far Sivi drove.", "code": "# Round Trip: one function per leg, built from small words.\n# Write turn_right() first.\n\n\n\n\n# Report the trip (keep these lines at the end):\ndx, dy = displacement()\nprint('Distance travelled:', distance_travelled(), 'm')\nprint(f'Components: dx = {dx} m, dy = {dy} m')\nprint(f'Resultant displacement: R = {math.hypot(dx, dy):.2f} m')\n", "q": "Sivi drove a long way but R = 0.00 m. Is the average velocity for the trip zero too?", "a": "Yes: average velocity is displacement ÷ time, and the displacement is zero. The average speed (distance ÷ time) is not zero.", "expected": null, "solved_out": "Distance travelled: 14 m\nComponents: dx = 0 m, dy = 0 m\nResultant displacement: R = 0.00 m"}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
