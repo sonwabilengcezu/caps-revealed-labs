@@ -1,0 +1,237 @@
+# Sivi's world: a grid robot for "Launchpad with Sivi" (SVD STEM Institute, CAPS Revealed).
+# Sivi is inspired by Karel the Robot, created by Richard E. Pattis at Stanford University (book, 1981).
+# This file is original code. It runs the learner's program and records every action as a frame
+# that the page animates. Coordinates: x = avenue (east), y = street (north), (1, 1) is the bottom-left corner.
+import sys, math
+
+DIRS = ['east', 'north', 'west', 'south']
+STEP = {'east': (1, 0), 'north': (0, 1), 'west': (-1, 0), 'south': (0, -1)}
+OPP = {'east': 'west', 'west': 'east', 'north': 'south', 'south': 'north'}
+MAX_ACTIONS = 2000
+MAX_LINES = 200000
+
+
+class SiviError(Exception):
+    """Sivi refuses an action (a wall, no marker...) or the program runs too long."""
+
+
+class World:
+    def __init__(self, spec):
+        self.cols = int(spec.get('cols', 6))
+        self.rows = int(spec.get('rows', 4))
+        s = spec.get('sivi', [1, 1, 'east'])
+        self.x, self.y, self.d = int(s[0]), int(s[1]), s[2]
+        self.start = (self.x, self.y)
+        self.bag = spec.get('bag', 0)  # number of markers Sivi carries; 'inf' = unlimited
+        self.bag = math.inf if self.bag == 'inf' else int(self.bag)
+        self.markers = {}
+        for k, n in spec.get('markers', {}).items():
+            x, y = (int(v) for v in k.split(','))
+            self.markers[(x, y)] = int(n)
+        self.walls = set()
+        for x, y, side in spec.get('walls', []):
+            self.add_wall(int(x), int(y), side)
+        self.frames = []
+        self.out = []
+        self.actions = 0
+        self.dist = 0
+        self.frame('start', None)
+
+    def add_wall(self, x, y, side):
+        dx, dy = STEP[side]
+        self.walls.add((x, y, side))
+        self.walls.add((x + dx, y + dy, OPP[side]))
+
+    def blocked(self, x, y, side):
+        dx, dy = STEP[side]
+        nx, ny = x + dx, y + dy
+        if nx < 1 or ny < 1 or nx > self.cols or ny > self.rows:
+            return True
+        return (x, y, side) in self.walls
+
+    def line(self):
+        f = sys._getframe(1)
+        while f is not None:
+            if f.f_code.co_filename == '<sivi>':
+                return f.f_lineno
+            f = f.f_back
+        return None
+
+    def frame(self, act, line, msg=None):
+        self.frames.append({'a': act, 'x': self.x, 'y': self.y, 'd': self.d, 'line': line,
+                            'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
+                            'bag': None if self.bag == math.inf else self.bag,
+                            'out': len(self.out), 'msg': msg})
+
+    def count(self):
+        self.actions += 1
+        if self.actions > MAX_ACTIONS:
+            raise SiviError('Sivi stopped after 2 000 actions. Is there a loop that never ends?')
+
+    # ---- actions ----
+    def move(self):
+        self.count()
+        ln = self.line()
+        if self.blocked(self.x, self.y, self.d):
+            self.frame('bump', ln, f'Sivi bumped into a wall at ({self.x}, {self.y}) facing {self.d}.')
+            raise SiviError(f'Line {ln}: Sivi cannot move: a wall is in front at ({self.x}, {self.y}) facing {self.d}.')
+        dx, dy = STEP[self.d]
+        self.x += dx
+        self.y += dy
+        self.dist += 1
+        self.frame('move', ln)
+
+    def turn_left(self):
+        self.count()
+        self.d = DIRS[(DIRS.index(self.d) + 1) % 4]
+        self.frame('turn', self.line())
+
+    def pick_marker(self):
+        self.count()
+        ln = self.line()
+        if self.markers.get((self.x, self.y), 0) == 0:
+            self.frame('bump', ln, f'No marker to pick up at ({self.x}, {self.y}).')
+            raise SiviError(f'Line {ln}: Sivi found no marker to pick up at ({self.x}, {self.y}).')
+        self.markers[(self.x, self.y)] -= 1
+        self.bag += 1
+        self.frame('pick', ln)
+
+    def put_marker(self):
+        self.count()
+        ln = self.line()
+        if self.bag <= 0:
+            self.frame('bump', ln, 'Sivi has no markers in the bag.')
+            raise SiviError(f'Line {ln}: Sivi has no markers in the bag to put down.')
+        self.markers[(self.x, self.y)] = self.markers.get((self.x, self.y), 0) + 1
+        self.bag -= 1
+        self.frame('put', ln)
+
+    # ---- sensors (questions Sivi can ask) ----
+    def front_is_clear(self):
+        return not self.blocked(self.x, self.y, self.d)
+
+    def left_is_clear(self):
+        return not self.blocked(self.x, self.y, DIRS[(DIRS.index(self.d) + 1) % 4])
+
+    def right_is_clear(self):
+        return not self.blocked(self.x, self.y, DIRS[(DIRS.index(self.d) + 3) % 4])
+
+    def markers_present(self):
+        return self.markers.get((self.x, self.y), 0) > 0
+
+
+class _Out:
+    def __init__(self, w):
+        self.w = w
+
+    def write(self, s):
+        self.w.out.append(s)
+
+    def flush(self):
+        pass
+
+
+def api(w):
+    """The names a learner's program can use."""
+    return {
+        'move': w.move, 'turn_left': w.turn_left,
+        'pick_marker': w.pick_marker, 'put_marker': w.put_marker,
+        'front_is_clear': w.front_is_clear, 'front_is_blocked': lambda: not w.front_is_clear(),
+        'left_is_clear': w.left_is_clear, 'right_is_clear': w.right_is_clear,
+        'markers_present': w.markers_present, 'no_markers_present': lambda: not w.markers_present(),
+        'facing_east': lambda: w.d == 'east', 'facing_north': lambda: w.d == 'north',
+        'facing_west': lambda: w.d == 'west', 'facing_south': lambda: w.d == 'south',
+        'bag_has_markers': lambda: w.bag > 0,
+        'position': lambda: (w.x, w.y),
+        'displacement': lambda: (w.x - w.start[0], w.y - w.start[1]),
+        'distance_travelled': lambda: w.dist,
+        'math': math,
+    }
+
+
+def check(w, goal):
+    """Return a list of failed goal descriptions (empty = mission passed)."""
+    bad = []
+    if 'sivi_at' in goal and [w.x, w.y] != list(goal['sivi_at']):
+        bad.append(f"Sivi should end at ({goal['sivi_at'][0]}, {goal['sivi_at'][1]}), not ({w.x}, {w.y}).")
+    if 'facing' in goal and w.d != goal['facing']:
+        bad.append(f"Sivi should end facing {goal['facing']}, not {w.d}.")
+    if 'markers' in goal:
+        want = {tuple(int(v) for v in k.split(',')): n for k, n in goal['markers'].items()}
+        for (x, y), n in want.items():
+            have = w.markers.get((x, y), 0)
+            if have != n:
+                bad.append(f'Corner ({x}, {y}) should hold {n} marker(s), not {have}.')
+        if goal.get('exact_markers'):
+            for (x, y), n in w.markers.items():
+                if n and (x, y) not in want:
+                    bad.append(f'Corner ({x}, {y}) should be empty but holds {n} marker(s).')
+    if 'printed' in goal:
+        text = ''.join(w.out)
+        for p in goal['printed']:
+            if p not in text:
+                bad.append(f'Your output should include: {p}')
+    return bad
+
+
+def run(code, spec, goal=None):
+    """Run a learner's program in a fresh world. Returns a dict the page can animate."""
+    w = World(spec)
+    ns = api(w)
+    ns['__name__'] = '__main__'
+    err = None
+    lines = [0]
+    old_out, old_trace = sys.stdout, sys.gettrace()
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename == '<sivi>' and event == 'line':
+            lines[0] += 1
+            if lines[0] > MAX_LINES:
+                raise SiviError('Your program ran for too long. Is there a loop that never ends?')
+        return tracer
+
+    sys.stdout = _Out(w)
+    try:
+        sys.settrace(tracer)
+        exec(compile(code, '<sivi>', 'exec'), ns)
+    except SiviError as e:
+        err = str(e)
+    except SyntaxError as e:
+        err = f'Line {e.lineno}: Python could not read this line ({e.msg}). Check brackets, colons and spelling.'
+    except NameError as e:
+        name = str(e).split("'")[1] if "'" in str(e) else str(e)
+        ln = None
+        tb = e.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == '<sivi>':
+                ln = tb.tb_lineno
+            tb = tb.tb_next
+        err = f"Line {ln}: Sivi does not know the word '{name}'. Check the spelling, or define it first."
+    except Exception as e:
+        ln = None
+        tb = e.__traceback__
+        while tb is not None:
+            if tb.tb_frame.f_code.co_filename == '<sivi>':
+                ln = tb.tb_lineno
+            tb = tb.tb_next
+        err = f'Line {ln}: {type(e).__name__}: {e}'
+    finally:
+        sys.settrace(old_trace)
+        sys.stdout = old_out
+    w.frame('end', None, err)
+    fails = check(w, goal) if (goal and not err) else []
+    return {'frames': w.frames, 'out': w.out, 'error': err, 'fails': fails,
+            'passed': bool(goal) and not err and not fails,
+            'end': [w.x, w.y, w.d], 'dist': w.dist, 'disp': [w.x - w.start[0], w.y - w.start[1]]}
+
+
+def run_all(code, specs, goal):
+    """Run the same program in several worlds (a mission). Returns the first failing run, or the first run."""
+    results = [run(code, s, goal) for s in specs]
+    for i, r in enumerate(results):
+        r['world'] = i
+        if not r['passed']:
+            r['of'] = len(results)
+            return r
+    results[0]['of'] = len(results)
+    return results[0]

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 1 · Meet Sivi</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 1: meet Sivi, a grid robot inspired by Karel the Robot. Program it in Python in your browser; distance and displacement in code.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 1 · Meet Sivi</h1>
+   <p>What a robot is, where Sivi comes from, and your first Python program that drives a robot. By the end you deliver a parcel around a wall and let Python measure the trip.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 1</span>
+    <span class="chip">Builds on Physical Sciences T1 W1: vectors in 2D</span><span class="chip">About 45 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#robot">What is a robot?</a><a href="#karel">Where Sivi comes from</a><a href="#world">Sivi's world</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>say what makes a machine a robot: it <b>senses</b>, <b>thinks</b> (runs a program) and <b>acts</b>;</li>
+   <li>name Sivi's sensors, controller, actuators and power supply;</li>
+   <li>write and run a Python program of commands, and fix one that crashes;</li>
+   <li>tell distance travelled from displacement, and let code calculate the resultant.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Parcel Run</b>: a program that carries a parcel around a wall to a house and reports the trip. It earns <b>Badge 1 of 9</b>. Nine badges and the final mission earn the <b>Launchpad with Sivi</b> certificate from SVD STEM Institute.</p>
+  <p style="color:var(--mute);font-size:14px">How this page works: every task has code you can edit and a <b>Run</b> button. Python runs inside your browser, on a phone or a computer. The first Run downloads Python once (about 10 MB, about 10 seconds).</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="robot"><div class="wrap">
+ <h2>What is a robot?</h2>
+ <p class="lead">A <b>robot</b> is a machine that <b>senses</b> its surroundings, <b>decides</b> what to do by running a program, and <b>acts</b> on the world by itself. Engineers call this loop <b>sense → think → act</b>. A toaster acts but does not sense or decide; a robot vacuum senses the wall, decides to turn, and turns.</p>
+ <div class="sta">
+  <div><svg viewBox="0 0 320 280" width="360" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><g class="part" data-p="act"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/></g><g class="part" data-p="power"><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/></g><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><g class="part" data-p="think"><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/></g><g class="part" data-p="sense"><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></g><g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="currentColor"><text x="160" y="22" text-anchor="middle">controller</text><text x="300" y="98" text-anchor="end">gripper</text><text x="39" y="88" text-anchor="middle">battery</text><text x="160" y="274" text-anchor="middle">floor sensor</text></g></svg></div>
+  <div class="stalist">
+   <p style="margin-top:0">Tap a part of Sivi, or a button:</p>
+   <button data-p="sense"><b>Sense · sensors</b>: the front sensor in the visor checks for a wall; the floor sensor underneath feels for a parcel.</button>
+   <button data-p="think"><b>Think · controller</b>: a small computer runs <i>your</i> Python program, one line at a time.</button>
+   <button data-p="act"><b>Act · actuators</b>: two wheel motors drive and turn Sivi; a gripper picks up and puts down parcels.</button>
+   <button data-p="power"><b>Power · battery</b>: nothing works without energy; the battery feeds the motors and the computer.</button>
+  </div>
+ </div>
+ <p>You meet the same four parts in every robot, from a car-factory welding arm to a rover on Mars. Sivi is simple on purpose, so the ideas stand out.</p>
+</div></section>
+
+<section class="band" id="karel"><div class="wrap">
+ <h2>Where Sivi comes from</h2>
+ <div class="credit">
+  <p><b>Sivi is inspired by Karel the Robot.</b> In the 1970s Rich Pattis, a graduate student at Stanford University, built a tiny robot world so that beginners could learn how programming works without fighting a complicated language. He published <i>Karel the Robot: A Gentle Introduction to the Art of Programming</i> in 1981. Karel is named after the Czech writer Karel Čapek, whose play <i>R.U.R.</i> (Rossum's Universal Robots) gave us the word <i>robot</i>. Stanford still starts its first programming course with Karel.</p>
+  <p>Sivi follows the same idea: a few simple commands in a simple world, so that you learn to think like a programmer. Sivi's world, drawings and code are SVD STEM Institute's own; the idea is Pattis's, and we credit him.</p>
+ </div>
+ <p style="margin-top:14px"><b>Why the name Sivi?</b> Say the letters S-V-D quickly: <i>S-V</i> becomes <b>Sivi</b> (SEE-vee). Sivi is the SVD STEM Institute robot.</p>
+</div></section>
+
+<section class="band alt" id="world"><div class="wrap">
+ <h2>Sivi's world and commands</h2>
+ <div class="grid2">
+  <div>
+   <p>Sivi lives on a grid of streets. Corners are named <b>(x, y)</b>: x counts <b>east</b> along the bottom, y counts <b>north</b> up the side, and the bottom-left corner is (1, 1). One block is <b>1 m</b>. Thick black lines are walls. Gold boxes are parcels (markers).</p>
+   <p>This is the Cartesian plane from your maths class, so every move Sivi makes is a <b>displacement vector</b>: 1 m east, 1 m north, and so on.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command</th><th>What Sivi does</th></tr>
+   <tr><td><code>move()</code></td><td>drives one block forward (stops with a message if a wall is in the way)</td></tr>
+   <tr><td><code>turn_left()</code></td><td>turns a quarter turn anticlockwise, on the spot</td></tr>
+   <tr><td><code>pick_marker()</code></td><td>picks up a parcel from this corner</td></tr>
+   <tr><td><code>put_marker()</code></td><td>puts a parcel down on this corner</td></tr>
+   <tr><td><code>position()</code></td><td>reports the corner, for example (4, 1)</td></tr>
+   <tr><td><code>displacement()</code></td><td>reports (Δx, Δy) from the start, in metres</td></tr>
+   <tr><td><code>distance_travelled()</code></td><td>reports the metres driven along the streets</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. For each: read the goal, predict what Sivi will do, press <b>Run</b>, then use ◀ and ▶| to step through it one line at a time. The yellow line in the code is the line Sivi is doing now.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>Mission: Parcel Run</h2>
+ <p>Your first real job for Sivi. Plan the route on paper, write the program, run it. When the parcel is in the green square the badge is yours.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>Sivi's floor sensor reports "parcel here", the program decides to pick it up, and the gripper lifts it. Name the three steps of the robot loop in order.<details><summary>Answer</summary><p>Sense (the floor sensor), think (the program decides), act (the gripper lifts the parcel).</p></details></li><li>Sivi drives 3 m east and then 4 m north. Give the distance travelled and the displacement (size and direction, two decimals).<details><summary>Answer</summary><p>Distance 7 m. Displacement R = √(3² + 4²) = 5.00 m at tan⁻¹(4/3) = 53.13° north of east.</p></details></li><li>Why did Pattis give Karel only a handful of commands?<details><summary>Answer</summary><p>So that beginners learn the ideas of programming (order, planning, debugging) without a complicated language getting in the way.</p></details></li><li>A program crashes at line 7 of 12. Which lines did the robot carry out?<details><summary>Answer</summary><p>Lines 1 to 6 fully; line 7 failed, and lines 8 to 12 never ran. Programs stop at the first error.</p></details></li></ol>
+</div></section>
+
+<section class="band alt" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <p>You do not need any kit for this course: everything above runs in your browser. If you can get parts, you can build a real two-wheel Sivi as the course goes on. This week there is nothing to wire: start with a free simulator.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: Sivi's heartbeat (free, online)</h3>
+   <p>Open <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a> (a free Arduino simulator in the browser), start a new <b>Arduino Uno</b> project and paste this sketch. The board's built-in light blinks once a second: Sivi's heartbeat, proof the controller is alive.</p>
+<pre class="out">void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);   // the light on pin 13
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH); // light on
+  delay(500);                      // wait 0.5 s
+  digitalWrite(LED_BUILTIN, LOW);  // light off
+  delay(500);
+}</pre>
+   <p>Notice the same idea as Python: commands run in order, top to bottom. <code>loop()</code> repeats for ever: you will meet loops properly in Lesson 3.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Parts for a real Sivi (the whole course)</h3>
+   <table>
+    <tr><th>Part</th><th>What it does</th><th>Price*</th></tr>
+    <tr><td>UNO R3 (CH340) board + USB cable</td><td>controller (think)</td><td>R139.90</td></tr>
+    <tr><td>2WD robot car chassis (2 motors, wheels, 4×AA holder, switch)</td><td>body, actuators, power</td><td>R139.90</td></tr>
+    <tr><td>L298N motor driver</td><td>lets the board drive the motors</td><td>R44.90</td></tr>
+    <tr><td>HC-SR04P ultrasonic sensor</td><td>front sensor (sense)</td><td>R39.91</td></tr>
+    <tr><td>TCRT5000 line sensor × 2</td><td>floor sensors (sense)</td><td>R31.80</td></tr>
+    <tr><td colspan="2"><b>Core robot</b> (plus jumper wires and 4 AA batteries)</td><td><b>R396.41</b></td></tr>
+   </table>
+   <p style="font-size:13px;color:var(--mute)">*Prices in rand, including VAT, from one South African electronics retailer's website, checked 28-12-2026. Prices change; compare shops. No shop is endorsed. A school or a group of friends can share one kit.</p>
+   <p style="font-size:14px"><b>Safety:</b> use AA batteries only; switch off before you change any wire; keep the motor batteries separate from the USB cable; keep fingers clear of the wheels.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Tasks 1–3, Mission (grid, one block = 1 m)</td><td>Physical Sciences Gr 11 T1 · Vectors in two dimensions: vectors drawn on a Cartesian plane</td></tr>
+  <tr><td>Task 5, Mission report: R = √(Δx² + Δy²), θ = tan⁻¹(Δy/Δx)</td><td>Physical Sciences Gr 11 T1 · resultant of two perpendicular vectors by Pythagoras and trigonometry; distance and displacement (Gr 10, revised)</td></tr>
+  <tr><td>Robots, sense–think–act, Python commands, debugging, Arduino</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <p><b>Launchpad with Sivi</b> · Lesson 1 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js"></script>
+<script>
+const LESSON = {"id": "L1", "tasks": [{"n": 1, "title": "First steps", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Make Sivi drive three blocks east and report where it is.", "why": "<code>move()</code> drives Sivi one block forward. One block is 1 m. Python runs the lines from top to bottom, one at a time: watch the yellow line move as Sivi moves.", "code": "move()\nmove()\nmove()\nprint('Sivi is at', position())\nprint('Distance travelled:', distance_travelled(), 'm')\n", "q": "Why must <code>move()</code> have the brackets?", "a": "The brackets tell Python to <i>do</i> the command (call it). Without them, Python only names the command and Sivi does nothing.", "kind": "task", "try": "Add two more <code>move()</code> lines. Where does Sivi end? What happens with a third extra one?", "expected": "Sivi is at (4, 1)\nDistance travelled: 3 m"}, {"n": 2, "title": "Turn left", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Make Sivi reach the corner (4, 3).", "why": "<code>turn_left()</code> turns Sivi a quarter turn anticlockwise on the spot. Sivi has no turn-right command yet: that is on purpose, and you will build one in Lesson 2.", "code": "move()\nmove()\nmove()\nturn_left()\nmove()\nmove()\nprint('Sivi is at', position())\n", "q": "Without running it: Sivi faces east and does <code>turn_left()</code> three times. Which way does it face?", "a": "South. Three quarter turns anticlockwise (east → north → west → south) is the same as one quarter turn clockwise.", "kind": "task", "try": "Make Sivi finish at (4, 3) but <b>facing west</b>. How many extra <code>turn_left()</code> lines do you need?", "expected": "Sivi is at (4, 3)"}, {"n": 3, "title": "Pick up, put down", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"], "markers": {"3,1": 1}}, "disp": false, "goal": "Carry the parcel from (3, 1) to (5, 1).", "why": "<code>pick_marker()</code> picks up a parcel from the corner Sivi stands on and puts it in Sivi's bag. <code>put_marker()</code> puts one down.", "code": "move()\nmove()\npick_marker()\nmove()\nmove()\nput_marker()\nprint('Parcel delivered at', position())\n", "q": "Which commands are Sivi <b>acting</b> on the world, and which line only <b>reports</b>?", "a": "<code>move()</code>, <code>pick_marker()</code> and <code>put_marker()</code> act (motors and gripper). <code>print</code> only reports; it changes nothing in the world.", "kind": "task", "try": "Delete the <code>pick_marker()</code> line and run. Read Sivi's message: why does it refuse?", "expected": "Parcel delivered at (5, 1)"}, {"n": 4, "title": "Crash test: fix the bug", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"], "walls": [[3, 1, "east"]]}, "disp": false, "target": [5, 1], "goalCheck": {"sivi_at": [5, 1]}, "goal": "Sivi must reach the green square at (5, 1), but this program drives it into the wall. Run it, read the message, then fix it.", "why": "Real robots crash when the program is wrong, not when the robot is \"naughty\". Sivi stops and tells you the line. Plan the route around the wall: up one street, across, and down again. Remember: three left turns make one right turn.", "code": "move()\nmove()\nmove()\nmove()\n", "q": "Sivi stopped at line 3. Why does Python not do lines 3 and 4 anyway?", "a": "The program stops at the first error. A robot that keeps driving after a crash is dangerous, so Sivi stops at once and reports the line.", "kind": "task", "expected": null, "solved_out": ""}, {"n": 5, "title": "Distance or displacement?", "world": {"cols": 8, "rows": 5, "sivi": [1, 1, "east"]}, "disp": true, "goal": "Drive Sivi 4 m east and 3 m north, then let Python work out the resultant displacement.", "why": "This is Physical Sciences Week 1 in code. Each <code>move()</code> is a displacement of 1 m. <code>displacement()</code> gives the two components (Δx east, Δy north). The size is R = √(Δx² + Δy²) and the direction is tan⁻¹(Δy/Δx) north of east. The red arrow is R; the blue trail is the path.", "code": "move()\nmove()\nmove()\nmove()\nturn_left()\nmove()\nmove()\nmove()\n\ndx, dy = displacement()\nR = math.hypot(dx, dy)\ntheta = math.degrees(math.atan2(dy, dx))\nprint('Components: dx =', dx, 'm, dy =', dy, 'm')\nprint('Distance travelled:', distance_travelled(), 'm')\nprint(f'Displacement: R = {R:.2f} m at {theta:.2f} degrees north of east')\n", "q": "The path was 7 m long but the displacement is only 5.00 m. Which one does a GPS \"as the crow flies\" distance give?", "a": "The displacement (5.00 m): the straight line from start to finish. The 7 m is the distance travelled along the streets.", "kind": "task", "try": "Change the 4 to 3 and the 3 to 4. Predict R and the angle before you run it.", "expected": "Components: dx = 4 m, dy = 3 m\nDistance travelled: 7 m\nDisplacement: R = 5.00 m at 36.87 degrees north of east"}, {"n": 6, "kind": "mission", "title": "Parcel Run", "badgeId": "L1", "badge": "Lesson 1 · Parcel Run", "world": {"cols": 7, "rows": 4, "sivi": [1, 1, "east"], "markers": {"3,1": 1}, "walls": [[4, 1, "east"], [4, 2, "east"]]}, "target": [6, 1], "disp": true, "goalCheck": {"markers": {"6,1": 1}, "exact_markers": true}, "goal": "Pick up the parcel at (3, 1) and deliver it to the house at (6, 1), on the other side of the wall. Then print Sivi's distance travelled and displacement.", "why": "Use only what you learnt today: <code>move()</code>, <code>turn_left()</code>, <code>pick_marker()</code>, <code>put_marker()</code>. Sketch the route on paper first: engineers plan before they code.", "code": "# Parcel Run: plan the route on paper first.\n# Commands: move(), turn_left(), pick_marker(), put_marker()\n\n\n\n# When the parcel is delivered, report the trip:\ndx, dy = displacement()\nprint('Distance travelled:', distance_travelled(), 'm')\nprint(f'Displacement: {math.hypot(dx, dy):.2f} m east')\n", "q": "Your trip was longer than 5 m, yet the displacement is 5.00 m east. Explain in one sentence.", "a": "Displacement depends only on where Sivi started and finished (from (1, 1) to (6, 1), 5 m east); the detour around the wall adds distance but no displacement.", "expected": null, "solved_out": "Distance travelled: 9 m\nDisplacement: 5.00 m east"}]};
+SIVI.init(LESSON);
+// sense-think-act: tap a part or a button
+(function () {
+  const all = document.querySelectorAll('[data-p]');
+  function on(p) { all.forEach(e => e.classList.toggle('on', e.dataset.p === p)); }
+  all.forEach(e => e.addEventListener('click', () => on(e.dataset.p)));
+})();
+</script>
+</body>
+</html>
