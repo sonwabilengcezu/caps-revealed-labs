@@ -198,3 +198,28 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
 .task:not(.launch) .zb{min-width:34px;min-height:34px;font-size:16px}
 .state .stack{border-color:var(--svd);background:rgba(26,26,163,.08)}
 @media (pointer:coarse){.task:not(.launch) .zb{min-width:42px;min-height:42px}}
+/* ---------- Launch on small screens: code focus / world focus (28-12-2026, presenter's request) ---------- */
+.lfocus{display:none}
+.task.launch.compact .lfocus{display:inline-flex;align-items:center;flex:none;background:var(--svd);border-color:var(--svd);color:#fff;font-weight:700}
+.task.launch.compact .lab{transition:grid-template-columns .25s ease}
+/* code focus: the code leads; a narrow column keeps a small world and the run buttons */
+.task.launch.compact.f-code .lab{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:8px}
+.task.launch.compact.f-code .ed{flex:1 0 auto;height:auto;min-height:62%!important}
+.task.launch.compact.f-code .ed pre,.task.launch.compact.f-code .ed textarea{font-size:14px}
+.task.launch.compact.f-code .view{flex-direction:column;gap:6px}
+.task.launch.compact.f-code .cvw{flex:0 0 112px}
+.task.launch.compact.f-code .zbar{display:none}
+.task.launch.compact.f-code .view>.ctrl{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:4px;overflow:visible}
+.task.launch.compact.f-code .view>.ctrl .btn{width:100%;justify-content:center;min-height:38px;padding:4px 8px}
+.task.launch.compact.f-code .view>.ctrl .btn span{display:inline}
+.task.launch.compact.f-code .view>.ctrl label,.task.launch.compact.f-code .steplbl{display:none}
+/* world focus: the world leads; a thin, see-through code strip on the left shows the running line */
+.task.launch.compact.f-world .lab{display:grid;grid-template-columns:minmax(150px,27%) minmax(0,1fr);gap:6px}
+.task.launch.compact.f-world .lside{background:rgba(15,23,38,.88);border-radius:10px;padding:4px;gap:4px}
+.task.launch.compact.f-world .lside>p,.task.launch.compact.f-world .lside .state,.task.launch.compact.f-world .lside .ctrl,.task.launch.compact.f-world .lside .status{display:none}
+.task.launch.compact.f-world .ed{flex:1 1 auto;height:auto;min-height:0!important;background:transparent}
+.task.launch.compact.f-world .ed pre,.task.launch.compact.f-world .ed textarea{font-size:10.5px;line-height:1.5;padding:6px 4px 6px 30px}
+.task.launch.compact.f-world .ed .ln::before{left:-26px;width:20px}
+.task.launch.compact.f-world .ed .ln:not(.cur):not(.err){opacity:.55}
+.task.launch.compact.f-world .explain{font-size:11.5px;line-height:1.35;padding:5px 7px;min-height:0;max-height:34%;overflow:auto}
+.task.launch.compact.f-world .out{font-size:11px;padding:5px 7px;min-height:0;max-height:16%;overflow:auto}
