@@ -181,3 +181,18 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
   .task.launch .steplbl{display:none}
 }
 .task.launch .lside [data-a=launch]{display:none}
+/* 2D / 3D (28-12-2026) */
+.zb.z3{font-size:13px;letter-spacing:.02em;background:var(--navy);color:var(--gold)}
+.zb.z3[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.cvw.is3d .cv{visibility:hidden}
+.cv3{position:absolute;inset:0;display:block;border-radius:12px;border:1px solid var(--line);touch-action:pan-y;cursor:grab}
+.task.launch .cv3{touch-action:none}
+.cvw:not(.is3d) .cv3,.cvw:not(.is3d) .msg3{display:none}
+.msg3{position:absolute;left:10px;top:10px;max-width:70%;background:rgba(192,57,43,.92);color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:8px;display:none}
+.load3{display:none}
+.cvw.loading3 .load3{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(15,20,32,.6);color:#fff;font-weight:600;border-radius:12px}
+.cvw .zbar{z-index:2}
+/* the zoom bar sits above the board on the page (it covered the bottom row); in Launch it floats over the world */
+.task:not(.launch) .cvw{display:flex;flex-direction:column}
+.task:not(.launch) .zbar{position:static;order:-1;align-self:flex-end;margin-bottom:6px;padding:2px}
+.task:not(.launch) .zb{min-width:34px;min-height:34px;font-size:16px}
