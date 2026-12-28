@@ -250,3 +250,11 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
 .task.launch.kbd .tbody{padding:2px 6px}
 .ck.ty{position:sticky;right:0;box-shadow:-8px 0 10px var(--bg)}
 .wsel{display:inline-flex;gap:4px;flex-wrap:wrap}.wbtn.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+/* code words: debugger glossary and the per-task panel */
+.explain .gl{margin-top:8px;padding:8px 10px;border-left:3px solid #6aa8ff;background:rgba(106,168,255,.08);border-radius:6px;font-size:.92em;line-height:1.45}
+.explain .gl .glh{display:block;font-weight:700;font-size:.85em;letter-spacing:.02em;color:#6aa8ff;margin-bottom:3px}
+.explain .gl div+div{margin-top:3px}
+.cwp{margin:10px 0}.cwp summary{cursor:pointer;font-weight:700}
+.cwl{display:grid;gap:6px;margin-top:8px;font-size:.95em;line-height:1.45}
+.cwl>div{padding:6px 10px;border-radius:6px;background:rgba(127,127,127,.08)}
+.cwl code{font-weight:700;margin-right:4px}
