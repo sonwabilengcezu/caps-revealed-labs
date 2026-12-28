@@ -113,3 +113,71 @@ details pre{background:var(--code);color:var(--codeink);padding:10px;border-radi
 .flogo{display:block;height:auto;max-width:200px;margin-bottom:10px}
 :root[data-theme=dark] .flogo{content:url(svd_logo_dark.png)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flogo{content:url(svd_logo_dark.png)}}
+/* ---------- Launch: full screen practice (28-12-2026) ---------- */
+.launchb{margin-left:auto;background:var(--navy);border-color:var(--navy);color:var(--gold);font-weight:700}
+:root[data-theme=dark] .launchb{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .launchb{background:var(--gold);color:var(--navy);border-color:var(--gold)}}
+.lsound,.lclose,.rot{display:none}
+.cvw{position:relative}
+.zbar{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;align-items:center;background:light-dark(rgba(255,255,255,.88),rgba(15,20,32,.85));border:1px solid var(--line);border-radius:12px;padding:3px}
+.zb{font:700 18px Inter,system-ui,sans-serif;min-width:38px;min-height:38px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.zb:hover{border-color:var(--gold)}.zb.on{background:var(--gold);color:var(--navy)}
+.zl{font:600 12px Inter,sans-serif;color:var(--mute);min-width:40px;text-align:center}
+.cv.zoomed{cursor:grab}.cv.zoomed:active{cursor:grabbing}
+html.sivi-open,html.sivi-open body{overflow:hidden}
+.task.launch{position:fixed;inset:0;z-index:60;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;
+  width:100vw;height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.task.launch:fullscreen{width:100%;height:100%}
+.task.launch .thead{flex:none;padding:6px 10px;gap:8px;align-items:center;flex-wrap:nowrap}
+.task.launch .thead h3{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.launch .launchb{display:none}
+.task.launch .lsound,.task.launch .lclose{display:inline-flex;align-items:center;flex:none}
+.task.launch .lclose{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.task.launch .tbody{flex:1;min-height:0;padding:8px 10px;display:flex;flex-direction:column}
+.task.launch .tbody>p,.task.launch .tbody>details{display:none}
+.task.launch .lab{flex:1;min-height:0;margin:0;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:10px}
+.task.launch .lside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.task.launch .lside>p{margin:0;font-size:14px}
+.task.launch .ed{flex:none;height:max(46%,190px);min-height:190px!important}
+.task.launch .view{min-height:0}
+.task.launch .cvw{flex:1;min-height:0}
+.task.launch .cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.task.launch .view .ctrl{flex:none}
+/* phone landscape: short screen, so compact controls */
+@media (max-height:520px){
+  .task.launch .thead{padding:3px 8px}.task.launch .thead .btn{min-height:36px;padding:4px 10px;font-size:13px}
+  .task.launch .tnum{font-size:12px}.task.launch .thead h3{font-size:14px}
+  .task.launch .tbody{padding:4px 8px}
+  .task.launch .view .ctrl .btn span{display:none}
+  .task.launch .view .ctrl{gap:4px}.task.launch .view .ctrl .btn{padding:6px 10px;min-height:40px}
+  .task.launch .view .ctrl label{font-size:0;gap:0}.task.launch .view .ctrl input[type=range]{width:70px}
+  .task.launch .steplbl{font-size:12px!important}
+  .task.launch .explain{font-size:13.5px;padding:6px 10px}
+  .task.launch .ed{height:auto;min-height:170px!important;flex:1 0 170px}
+  .task.launch .ed pre,.task.launch .ed textarea{font-size:13px}
+  .task.launch .zb{min-width:40px;min-height:40px}
+}
+/* portrait phone: ask to rotate; or stack world over code */
+@media (orientation:portrait) and (pointer:coarse){
+  .task.launch:not(.portraitok) .rot{display:flex;position:absolute;inset:0;z-index:5;background:rgba(15,20,32,.94);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .task.launch .rot b{font-size:20px}.task.launch .rot p{color:#d6deeb;max-width:30ch;margin:.6em auto 1em}
+  .task.launch .rot .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .rphone{font-size:56px;animation:sivirot 1.6s ease-in-out infinite}
+  .task.launch .lab{display:flex;flex-direction:column-reverse;grid-template-columns:none}
+  .task.launch .view{flex:0 0 52%}.task.launch .lside{flex:1}
+}
+@keyframes sivirot{0%,20%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.rphone{animation:none}}
+@media (max-width:760px) and (orientation:landscape){.task.launch .lab{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+/* short screens (phone landscape): slim upright zoom bar, goal in two lines (tap to open), controls on one row */
+@media (max-height:520px){
+  .task.launch .zbar{flex-direction:column;right:6px;top:6px;bottom:auto;padding:2px;gap:2px}
+  .task.launch .zbar .zl{font-size:10px;min-width:0}
+  .task.launch .zb{min-width:36px;min-height:36px;font-size:16px}
+  .task.launch .lside>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;font-size:13px;line-height:1.35}
+  .task.launch .lside>p.open{display:block}
+  .task.launch .view>.ctrl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .task.launch .view>.ctrl>*{flex:none}
+  .task.launch .steplbl{display:none}
+}
+.task.launch .lside [data-a=launch]{display:none}
