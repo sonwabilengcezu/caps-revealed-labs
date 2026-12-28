@@ -1,3 +1,4 @@
+import json
 # Sivi's world: a grid robot for "Launchpad with Sivi" (SVD STEM Institute, CAPS Revealed).
 # Sivi is inspired by Karel the Robot, created by Richard E. Pattis at Stanford University (book, 1981).
 # This file is original code. It runs the learner's program and records every action as a frame
@@ -77,7 +78,7 @@ class World:
         self.frames.append({'v': self.user_vars(),'a': act, 'x': self.x, 'y': self.y, 'd': self.d, 'line': line,
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
-                            'out': len(self.out), 'msg': msg, 'dist': self.dist})
+                            'out': len(self.out), 'msg': msg, 'dist': self.dist, 'stack': list(getattr(self, 'stack', []))})
 
     def count(self):
         self.actions += 1
@@ -182,6 +183,22 @@ def check(w, goal):
             for (x, y), n in w.markers.items():
                 if n and (x, y) not in want:
                     bad.append(f'Corner ({x}, {y}) should be empty but holds {n} marker(s).')
+    if 'defines' in goal or 'min_functions' in goal:
+        import ast
+        try:
+            tree = ast.parse(getattr(w, 'code', '') or '')
+            defs = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+        except SyntaxError:
+            defs = {}
+        for name in goal.get('defines', []):
+            if name not in defs:
+                bad.append(f"Define your own function {name}() with def, and use it.")
+        if len(defs) < goal.get('min_functions', 0):
+            bad.append(f"Use at least {goal['min_functions']} functions that you define yourself (you have {len(defs)}).")
+        used = {n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)} if defs else set()
+        for name in defs:
+            if name not in used:
+                bad.append(f"You defined {name}() but never called it. A definition only teaches the word; a call uses it.")
     if 'printed' in goal:
         text = ''.join(w.out)
         for p in goal['printed']:
@@ -193,6 +210,7 @@ def check(w, goal):
 def run(code, spec, goal=None):
     """Run a learner's program in a fresh world. Returns a dict the page can animate."""
     w = World(spec)
+    w.code = code
     ns = api(w)
     w.api_names = set(ns)
     ns['__name__'] = '__main__'
@@ -204,12 +222,41 @@ def run(code, spec, goal=None):
     def flush_line():
         # the previous line ran without moving Sivi (an assignment, a print, a loop header...): give it its own step
         if last['line'] is not None and len(w.frames) == last['n']:
+            if w.frames and w.frames[-1]['a'] == 'ret' and last.get('rv') is not None:
+                # back from a function: show the calling line again only if it stored or printed something
+                if len(w.out) == last['ro'] and w.user_vars(w.last_frame) == last['rv']:
+                    last['rv'] = None
+                    return
+            last['rv'] = None
             w.frame('line', last['line'])
             if len(w.frames) > MAX_ACTIONS * 3:
                 raise SiviError('Your program ran for too long. Is there a loop that never ends?')
 
+    w.stack = []
+
     def tracer(frame, event, arg):
-        if frame.f_code.co_filename == '<sivi>' and event == 'line':
+        co = frame.f_code
+        if co.co_filename == '<sivi>' and event in ('call', 'return') and not co.co_name.startswith('<'):
+            # a function the learner defined: its call and its return are steps of their own
+            back = frame.f_back
+            caller = back.f_lineno if back is not None and back.f_code.co_filename == '<sivi>' else None
+            if not (event == 'call' and last['line'] == caller and len(w.frames) == last['n']):
+                flush_line()   # the calling line is shown by the call step itself
+            if event == 'call':
+                args = ', '.join(f'{k}={repr(frame.f_locals[k])}' for k in co.co_varnames[:co.co_argcount] if k in frame.f_locals)
+                w.stack.append(co.co_name)
+                w.frame('call', caller, json.dumps({'fn': co.co_name, 'args': args, 'def': co.co_firstlineno}))
+            else:
+                w.frame('ret', caller, json.dumps({'fn': co.co_name, 'value': repr(arg)[:40]}))
+                if w.stack:
+                    w.stack.pop()
+                # back in the calling line: if it stores the value, that gets its own step
+                last['line'] = caller; last['n'] = len(w.frames); w.last_frame = back
+                last['ro'] = len(w.out); last['rv'] = w.user_vars(back)
+                return tracer
+            last['line'] = None
+            return tracer
+        if co.co_filename == '<sivi>' and event == 'line':
             lines[0] += 1
             if lines[0] > MAX_LINES:
                 raise SiviError('Your program ran for too long. Is there a loop that never ends?')

@@ -196,3 +196,4 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
 .task:not(.launch) .cvw{display:flex;flex-direction:column}
 .task:not(.launch) .zbar{position:static;order:-1;align-self:flex-end;margin-bottom:6px;padding:2px}
 .task:not(.launch) .zb{min-width:34px;min-height:34px;font-size:16px}
+.state .stack{border-color:var(--svd);background:rgba(26,26,163,.08)}

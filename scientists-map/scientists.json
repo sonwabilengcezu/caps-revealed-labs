@@ -1,0 +1,809 @@
+{
+ "version": "1.0",
+ "updated": "28-12-2026",
+ "note": "One entry per person in a CAPS Revealed story. country = ISO 3166-1 alpha-3 of where the person came from (today's country for ancient places). No photographs: drawing = house-style illustration or empty.",
+ "people": [
+  {
+   "id": "goddard",
+   "name": "Robert H. Goddard",
+   "dates": "1882–1945",
+   "country": "USA",
+   "place": {
+    "label": "Worcester, Massachusetts, USA",
+    "name": "Worcester",
+    "lat": 42.26,
+    "lon": -71.8
+   },
+   "field": "Rocket engineering",
+   "role_short": "Rocket pioneer",
+   "contribution": "Built and flew the first liquid-fuelled rocket (1926) and argued that rockets work in space.",
+   "why": "A rocket pushes on its exhaust and the exhaust pushes back: Newton's third law needs no air.",
+   "story": "In 1920 a newspaper mocked his claim; in July 1969, during Apollo 11, it printed a correction.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W07_V1",
+     "title": "Forces come in pairs: Newton's third law",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w07/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W07_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "cavendish",
+   "name": "Henry Cavendish",
+   "dates": "1731–1810",
+   "country": "GBR",
+   "place": {
+    "label": "London, England",
+    "name": "London",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "field": "Physics and chemistry",
+   "role_short": "Experimental physicist",
+   "contribution": "Measured the tiny gravitational pull between lead balls (1798), which gives the value of G.",
+   "why": "Without his torsion balance we would not know G, or the mass of the Earth.",
+   "story": "He hung small lead balls from a thin wire and watched it twist through a telescope from outside the closed room.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W07_V2",
+     "title": "Universal gravitation: every mass attracts",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w07/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "EM-PHY-T1-W08",
+     "title": "Exam Mastery: Coulomb's law",
+     "series": "Exam Mastery",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w08/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W07_V2 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "scott",
+   "name": "David Scott",
+   "dates": "born 1932",
+   "country": "USA",
+   "place": {
+    "label": "Born in San Antonio, Texas, USA",
+    "name": "San Antonio",
+    "lat": 29.42,
+    "lon": -98.49
+   },
+   "field": "Spaceflight",
+   "role_short": "Apollo 15 astronaut",
+   "contribution": "Dropped a hammer and a feather together on the Moon (2 August 1971): they landed at the same time.",
+   "why": "With no air, every object falls with the same acceleration g.",
+   "story": "Filmed live at the end of the Apollo 15 moonwalk.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W07_V3",
+     "title": "g, weight and weightlessness",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w07/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W07_V3 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "coulomb",
+   "name": "Charles-Augustin de Coulomb",
+   "dates": "1736–1806",
+   "country": "FRA",
+   "place": {
+    "label": "Paris, France",
+    "name": "Paris",
+    "lat": 48.86,
+    "lon": 2.35
+   },
+   "field": "Physics and engineering",
+   "role_short": "Engineer and physicist",
+   "contribution": "Measured the force between charges with a torsion balance (1785): Coulomb's law.",
+   "why": "The force between charges follows an inverse-square law, just like gravity.",
+   "story": "He showed his electric balance to the Academy of Sciences in Paris in June 1785.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W08_V1",
+     "title": "The force between two charges: Coulomb's law",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w08/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W08_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "carlson",
+   "name": "Chester Carlson",
+   "dates": "1906–1968",
+   "country": "USA",
+   "place": {
+    "label": "Astoria, New York, USA",
+    "name": "Astoria",
+    "lat": 40.77,
+    "lon": -73.93
+   },
+   "field": "Invention",
+   "role_short": "Inventor of xerography",
+   "contribution": "Made the first photocopy with electrostatic charge (22 October 1938).",
+   "why": "Charged toner sticks where charge is left on the plate: electrostatic attraction at work.",
+   "story": "The first copy read \"10-22-38 Astoria\".",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W08_V3",
+     "title": "Charges in two dimensions",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w08/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W08_V3 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "faraday",
+   "name": "Michael Faraday",
+   "dates": "1791–1867",
+   "country": "GBR",
+   "place": {
+    "label": "London, England",
+    "name": "London",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "field": "Physics and chemistry",
+   "role_short": "Experimental scientist",
+   "contribution": "Pictured electric and magnetic forces as lines of force filling space: field lines.",
+   "why": "Field lines are how we draw and reason about electric fields today.",
+   "story": "A blacksmith's son and bookbinder's apprentice with little schooling.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W09_V1",
+     "title": "The electric field and field lines",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w09/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "EM-PHY-T1-W09-10",
+     "title": "Exam Mastery: the electric field",
+     "series": "Exam Mastery",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w10/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W09_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "millikan",
+   "name": "Robert A. Millikan",
+   "dates": "1868–1953",
+   "country": "USA",
+   "place": {
+    "label": "Chicago, USA",
+    "name": "Chicago",
+    "lat": 41.79,
+    "lon": -87.6
+   },
+   "field": "Physics",
+   "role_short": "Experimental physicist",
+   "contribution": "Measured the charge of one electron with charged oil drops balanced in an electric field (from 1909).",
+   "why": "When qE balances the weight of a drop, the charge can be found.",
+   "story": "Worked with his student Harvey Fletcher.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "PHY-T1-W10_V3",
+     "title": "Where the field is zero, and F = qE",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w10/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY-T1-W10_V3 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "gunter",
+   "name": "Edmund Gunter",
+   "dates": "1581–1626",
+   "country": "GBR",
+   "place": {
+    "label": "London, England",
+    "name": "London",
+    "lat": 51.51,
+    "lon": -0.13
+   },
+   "field": "Mathematics",
+   "role_short": "Mathematician",
+   "contribution": "Used the word \"co-sinus\" (1620), the sine of the complement: our cosine.",
+   "why": "cos θ = sin(90° − θ) is built into the name.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T1-W07_V1",
+     "title": "Co-functions: 90° ± θ",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t1-w07/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for MAT-T1-W07_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "ebbinghaus",
+   "name": "Hermann Ebbinghaus",
+   "dates": "1850–1909",
+   "country": "DEU",
+   "place": {
+    "label": "Berlin, Germany",
+    "name": "Berlin",
+    "lat": 52.52,
+    "lon": 13.4
+   },
+   "field": "Psychology",
+   "role_short": "Memory researcher",
+   "contribution": "Measured how fast we forget (1885): the forgetting curve.",
+   "why": "Testing yourself beats rereading: that is why the series asks you to practise.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T1-W09-10_V1",
+     "title": "Term 1 revision: find your gaps",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t1-w09-10/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for MAT-T1-W09-10_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "euclid",
+   "name": "Euclid",
+   "dates": "about 300 BCE",
+   "country": "EGY",
+   "place": {
+    "label": "Alexandria, Egypt",
+    "name": "Alexandria",
+    "lat": 31.2,
+    "lon": 29.92
+   },
+   "field": "Mathematics",
+   "role_short": "Mathematician, author of the Elements",
+   "contribution": "Wrote the Elements: the circle theorems (Book 3) and similar triangles (Book 6) we still prove today.",
+   "why": "The constructions in your memo are the ones he wrote about 2 300 years ago.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T2-W01_V1",
+     "title": "The language of circles and how geometry is marked",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t2-w01-04/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T2-W01_V2",
+     "title": "Proofs: the centre and the chord",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t2-w01-04/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T2-W01_V3",
+     "title": "Chord calculations and the perpendicular bisector",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t2-w01-04/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T2-W02_V1",
+     "title": "Proof: the angle at the centre",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t2-w01-04/",
+     "video_url": ""
+    },
+    {
+     "grade": 11,
+     "subject": "Mathematics",
+     "code": "MAT-T2-W02_V2",
+     "title": "Corollaries: semicircle, segment, equal chords",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/mat-t2-w01-04/",
+     "video_url": ""
+    },
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W01_V2",
+     "title": "Proof: the proportionality theorem",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    },
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W02_V1",
+     "title": "Proof: equiangular triangles are similar",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    },
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W02_V2",
+     "title": "Sides in proportion and Pythagoras by similarity",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    },
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W02_V3",
+     "title": "Similarity riders: combining proportions",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for MAT-T2-W01_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "newton",
+   "name": "Isaac Newton",
+   "dates": "1643–1727",
+   "country": "GBR",
+   "place": {
+    "label": "Woolsthorpe, England",
+    "name": "Woolsthorpe",
+    "lat": 52.81,
+    "lon": -0.63
+   },
+   "field": "Physics and mathematics",
+   "role_short": "Physicist and mathematician",
+   "contribution": "Defined the \"quantity of motion\" (momentum) in the Principia (1687).",
+   "why": "Momentum, p = mv, was defined before the laws of motion were written down.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T1-W01-03_V1",
+     "title": "Momentum is a vector",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t1-w01-03/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY12-T1-W01-03_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "bohlin",
+   "name": "Nils Bohlin",
+   "dates": "1920–2002",
+   "country": "SWE",
+   "place": {
+    "label": "Gothenburg, Sweden (Volvo)",
+    "name": "Gothenburg",
+    "lat": 57.71,
+    "lon": 11.97
+   },
+   "field": "Engineering",
+   "role_short": "Safety engineer",
+   "contribution": "Designed the three-point seatbelt (1959); Volvo left the patent open for every car maker.",
+   "why": "A seatbelt lengthens the stopping time, so the force on you is smaller for the same change in momentum.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T1-W01-03_V2",
+     "title": "Net force, impulse and safety",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t1-w01-03/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY12-T1-W01-03_V2 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "joule",
+   "name": "James Prescott Joule",
+   "dates": "1818–1889",
+   "country": "GBR",
+   "place": {
+    "label": "Salford, near Manchester, England",
+    "name": "Salford",
+    "lat": 53.49,
+    "lon": -2.29
+   },
+   "field": "Physics",
+   "role_short": "Brewer and physicist",
+   "contribution": "Showed that the work of falling weights turns into heat in water (1840s).",
+   "why": "Work and energy are the same currency; the unit is the joule.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T2-W01_V1",
+     "title": "Work done by a force",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t2-w01-03/",
+     "video_url": ""
+    },
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T2-W02_V2",
+     "title": "Conservative and non-conservative forces",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t2-w01-03/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY12-T2-W01_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "coriolis",
+   "name": "Gaspard-Gustave Coriolis",
+   "dates": "1792–1843",
+   "country": "FRA",
+   "place": {
+    "label": "Paris, France",
+    "name": "Paris",
+    "lat": 48.86,
+    "lon": 2.35
+   },
+   "field": "Engineering and mathematics",
+   "role_short": "Engineer and mathematician",
+   "contribution": "Gave \"work\" its modern meaning, force times displacement, and wrote kinetic energy with the half (1829).",
+   "why": "W = FΔx and Ek = ½mv² come from measuring what machines do.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T2-W01_V2",
+     "title": "Net work and the work-energy theorem",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t2-w01-03/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY12-T2-W01_V2 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "galileo",
+   "name": "Galileo Galilei",
+   "dates": "1564–1642",
+   "country": "ITA",
+   "place": {
+    "label": "Pisa, Italy",
+    "name": "Pisa",
+    "lat": 43.72,
+    "lon": 10.4
+   },
+   "field": "Physics and astronomy",
+   "role_short": "Physicist and astronomer",
+   "contribution": "Wrote in Two New Sciences (1638) that bodies sliding down smooth slopes from the same height reach the same speed.",
+   "why": "The weight does mgh of work whatever the slope: the work-energy theorem.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "PHY12-T2-W02_V1",
+     "title": "The theorem on slopes and in the air",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t2-w01-03/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for PHY12-T2-W02_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "thales",
+   "name": "Thales of Miletus",
+   "dates": "about 624 – about 546 BCE",
+   "country": "TUR",
+   "place": {
+    "label": "Miletus (in today's Turkey)",
+    "name": "Miletus",
+    "lat": 37.53,
+    "lon": 27.28
+   },
+   "field": "Mathematics and astronomy",
+   "role_short": "Early Greek thinker",
+   "contribution": "Said by ancient writers to have measured a pyramid's height from its shadow.",
+   "why": "Similar triangles: shadow and height in the same ratio.",
+   "story": "Reported by Hieronymus, quoted by Diogenes Laertius (a legend, as the ancient writers tell it).",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W01_V1",
+     "title": "Similar shapes and the proportion idea",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for MAT12-T2-W01_V1 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "eratosthenes",
+   "name": "Eratosthenes",
+   "dates": "about 276 – about 194 BCE",
+   "country": "LBY",
+   "place": {
+    "label": "Born in Cyrene (in today's Libya); worked in Alexandria",
+    "name": "Cyrene",
+    "lat": 32.82,
+    "lon": 21.86
+   },
+   "field": "Mathematics and geography",
+   "role_short": "Mathematician and librarian of Alexandria",
+   "contribution": "Measured the size of the Earth from a shadow angle of about 7.2° (about 240 BCE).",
+   "why": "7.2° is one fiftieth of a circle, so the Earth is 50 times the Syene–Alexandria distance around: a proportion.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Mathematics",
+     "code": "MAT12-T2-W01_V3",
+     "title": "Proportion riders",
+     "series": "Lesson",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/mat-t2-w01-02/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for MAT12-T2-W01_V3 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "leverrier",
+   "name": "Urbain Le Verrier",
+   "dates": "1811–1877",
+   "country": "FRA",
+   "place": {
+    "label": "Paris, France",
+    "name": "Paris",
+    "lat": 48.86,
+    "lon": 2.35
+   },
+   "field": "Astronomy and mathematics",
+   "role_short": "Astronomer",
+   "contribution": "Used Newton's law of gravitation to predict where an unseen planet must be: Neptune was found in 1846.",
+   "why": "The law of universal gravitation predicted a planet before anyone saw it.",
+   "story": "John Couch Adams in Cambridge did the same calculation.",
+   "lessons": [
+    {
+     "grade": 11,
+     "subject": "Physical Sciences",
+     "code": "EM-PHY-T1-W07",
+     "title": "Exam Mastery: gravitation and the third law",
+     "series": "Exam Mastery",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g11/phy-t1-w07/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for EM-PHY-T1-W07 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  },
+  {
+   "id": "wohler",
+   "name": "Friedrich Wöhler",
+   "dates": "1800–1882",
+   "country": "DEU",
+   "place": {
+    "label": "Berlin, Germany",
+    "name": "Berlin",
+    "lat": 52.52,
+    "lon": 13.4
+   },
+   "field": "Chemistry",
+   "role_short": "Chemist",
+   "contribution": "Made urea from ammonium cyanate (1828): organic compounds follow the same rules as all chemistry.",
+   "why": "The end of \"living chemistry\" and the start of organic chemistry as we teach it.",
+   "story": "",
+   "lessons": [
+    {
+     "grade": 12,
+     "subject": "Physical Sciences",
+     "code": "EM-PHY12-T1-W06-09",
+     "title": "Exam Mastery: organic molecules",
+     "series": "Exam Mastery",
+     "practice_url": "https://sonwabilengcezu.github.io/caps-revealed-labs/g12/phy-t1-w09/",
+     "video_url": ""
+    }
+   ],
+   "drawing": "",
+   "portrait_credit": "",
+   "sources": [
+    {
+     "label": "CAPS Revealed source dossier for EM-PHY12-T1-W06-09 (breather facts verified there)",
+     "url": ""
+    }
+   ],
+   "verified": "Story facts: verified in the lesson dossier. Dates and coordinates on this card: to be checked against the dossier before publishing."
+  }
+ ]
+}
