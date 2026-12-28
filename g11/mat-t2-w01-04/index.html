@@ -126,6 +126,8 @@ a{color:var(--blue)}
 <li><b>Week 1 · Video 2</b> · Proofs: the centre and the chord</li>
 <li><b>Week 1 · Video 3</b> · Chord calculations and the perpendicular bisector</li>
 <li><b>Week 2 · Video 1</b> · Proof: the angle at the centre</li>
+<li><b>Week 2 · Video 2</b> · Corollaries: semicircle, same segment, equal chords</li>
+<li><b>Week 2 · Video 3</b> · Riders I: angle chasing with reasons</li>
 </ul>
 <div class="warn"><b>House rules:</b> every statement gets a reason from the Acceptable Reasons list (Examination Guidelines). Never assume a fact from the diagram: a diameter, a tangent, parallel lines, a right angle or a midpoint must be given or proved. Never draw extra lines on a given diagram unless the question asks for a construction. Name angles fully: Ô<sub>1</sub>, not Ô, when there is more than one angle at O. In Pythagoras, square the whole term: (3√5)² = 45.</div>
 </section>
@@ -348,6 +350,26 @@ mount({ id: 'i10', w: 'w2', v: 'W2 V1', title: 'With x', gen() {
   return { fig: cenFigSvg({ lab: { AOB: `3x − ${k}°`, APB: `x + ${c}°` } }), q: `O is the centre, P on the same side of AB as O. AÔB = 3x − ${k}° and AP̂B = x + ${c}°. Calculate x, then AÔB.`,
     steps: [{ label: 'x', ans: x, hint: `AÔB = 2AP̂B: 3x − ${k} = 2(x + ${c}) = 2x + ${2 * c}.`, errs: [{ v: (k + 2 * c) / 3, m: 'The 2 goes on the circle angle: AÔB = 2AP̂B, not 2AÔB = AP̂B.' }], miss: 'Not this number. Write 3x − ' + k + ' = 2(x + ' + c + ') and solve.' },
       { label: 'AÔB (degrees)', ans: AOB, hint: `Substitute x = ${x} into 3x − ${k}.`, miss: 'Not this number. Substitute x into 3x − ' + k + '.' }] }; } });
+mount({ id: 'i11', w: 'w2', v: 'W2 V2', title: 'Which corollary? The reason the memo wants', gen() {
+  return { q: 'Choose the Acceptable Reason for each statement.', custom: mcqItem([
+    { q: 'AB is a diameter and C is on the circle. So AĈB = 90°.', a: ['∠s in semi-circle', '∠ at centre = 2 × ∠ at circumference', 'semicircle theorem', 'given'], c: 0, m: 'Correct.', w: '"Semicircle theorem" is a name, not an Acceptable Reason.' },
+    { q: 'AĈB = 90° (given). So AB is a diameter.', a: ['chord subtends 90° OR converse ∠s in semi-circle', '∠s in semi-circle', 'line from centre ⊥ to chord', 'radii'], c: 0, m: 'Correct: you were given the right angle, so this is the converse.', w: 'You are proving AB is a diameter, so the reason is the converse.' },
+    { q: 'C and D are on the circle on the same side of chord AB. So AĈB = AD̂B.', a: ['∠s in the same seg', 'equal chords; equal ∠s', '∠ at centre = 2 × ∠ at circumference', 'alt ∠s'], c: 0, m: 'Correct: same chord, same side.' },
+    { q: 'C and D are on OPPOSITE sides of chord AB. Is AĈB = AD̂B by "∠s in the same seg"?', a: ['No: they are not in the same segment', 'Yes: they stand on the same chord', 'Yes, if AB is a diameter'], c: 0, m: 'Correct: opposite sides stand on different arcs (NSC Diagnostic Report 2022, Q8).', w: 'Same chord is not enough: the angles must be on the same side.' },
+    { q: 'AB = CD (chords). So AP̂B = CQ̂D.', a: ['equal chords; equal ∠s', '∠s in the same seg', 'radii', 'similar Δs'], c: 0, m: 'Correct.' },
+    { q: 'O is the centre, P on the circle on the same side of AB as O. So AÔB = 2AP̂B.', a: ['∠ at centre = 2 × ∠ at circumference', '∠s in the same seg', 'ext ∠ of Δ', 'radii'], c: 0, m: 'Correct.' }], 4) }; } });
+mount({ id: 'i12', w: 'w2', v: 'W2 V2', title: 'Angle chain: diameter PR', gen() {
+  const g = ri(15, 40);
+  return { q: `PR is a diameter of the circle with centre O; Q is on the circle. OQ̂R = ${g}°. Find each angle in turn (one reason per line).`,
+    steps: [{ label: 'OR̂Q (degrees)', ans: g, hint: 'OQ = OR (radii): ∠s opp equal sides.', miss: 'Not this number. OQ = OR, so the base angles of ΔOQR are equal.' },
+      { label: 'PÔQ (degrees)', ans: 2 * g, hint: 'PÔQ is an exterior angle of ΔOQR.', errs: [{ v: 180 - 2 * g, m: 'That is QÔR. PÔQ is the exterior angle: the sum of the two interior opposite angles.' }], miss: 'Not this number. Exterior ∠ of Δ = sum of the interior opposite ∠s.' },
+      { label: 'QÔR (degrees)', ans: 180 - 2 * g, hint: '∠s on a straight line: PÔQ + QÔR = 180°.', miss: 'Not this number. ∠s on a str line add up to 180°.' },
+      { label: 'QP̂R (degrees)', ans: 90 - g, hint: '∠ at centre = 2 × ∠ at circumference: halve QÔR.', errs: [{ v: 2 * (180 - 2 * g), m: 'You doubled. The angle at the circle is half the angle at the centre.' }], miss: 'Not this number. Halve QÔR.' }] }; } });
+mount({ id: 'i13', w: 'w2', v: 'W2 V3', title: 'Rider with x: same segment, then the centre', gen() {
+  const x = ri(20, 70), k = ri(5, x - 5);
+  return { q: `A and D are on the same side of chord BC; O is the centre, on the same side as A. BÂC = x and BD̂C = 2x − ${k}°. Calculate x, then BÔC.`,
+    steps: [{ label: 'x (degrees)', ans: k, hint: '∠s in the same seg: 2x − ' + k + ' = x.', errs: [{ v: k / 3, m: 'The two angles are equal (same segment): 2x − ' + k + ' = x.' }], miss: 'Not this number. Set 2x − ' + k + ' = x.' },
+      { label: 'BÔC (degrees)', ans: 2 * k, hint: '∠ at centre = 2 × ∠ at circumference.', errs: [{ v: k / 2, m: 'You halved. The centre angle is double.' }], miss: 'Not this number. Double the angle at the circle.' }] }; } });
 // ---------- chord bench ----------
 const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { r: 13, a: 205, b: 335, a2: 70, b2: 140, cen: false, drag: null };
 function geo() { const W = cv.width, H = cv.height, O = [W / 2, H / 2], R = Math.min(W, H) * 0.4, P = t => [O[0] + R * Math.cos(t * RAD), O[1] - R * Math.sin(t * RAD)]; return { W, H, O, R, P }; }
