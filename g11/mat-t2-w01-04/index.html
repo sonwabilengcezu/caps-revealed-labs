@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 11 Term 2 Weeks 1–4 practice: circle geometry</title>
+<meta name="description" content="CAPS Revealed Grade 11 Mathematics Term 2 Weeks 1–4 practice page: Euclidean geometry of circles. Circle words, Acceptable Reasons, the chord proofs, chord calculations with Pythagoras and surds. Step-checked, with a chord bench.">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}@media (max-width:700px){.bench:not(.max) .stage{aspect-ratio:4/3}}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+
+/* stacked fraction (presenter rule 27-12-2026: never a division sign) */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:15px;margin-top:6px}
+.bars i{display:block;height:14px;border-radius:4px;min-width:2px}
+</style>
+
+<link rel="stylesheet" href="../../lib/bench-ux.css">
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Mathematics · Term 2 · Weeks 1–4</div>
+  <h1>Circle geometry</h1>
+  <p>Watched a video? Now do the work. Every line you write is checked, with the reason the memo wants. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#w1">Week 1</a><a href="#later">Weeks 2–4</a><a href="#explorer">Chord bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The Week 1 videos. Links are added here when the videos are released. Weeks 2–4 are added as they are made.</p>
+<ul>
+<li><b>Week 1 · Video 1</b> · The language of circles and how geometry is marked</li>
+<li><b>Week 1 · Video 2</b> · Proofs: the centre and the chord</li>
+<li><b>Week 1 · Video 3</b> · Chord calculations and the perpendicular bisector</li>
+</ul>
+<div class="warn"><b>House rules:</b> every statement gets a reason from the Acceptable Reasons list (Examination Guidelines). Never assume a fact from the diagram: a diameter, a tangent, parallel lines, a right angle or a midpoint must be given or proved. Never draw extra lines on a given diagram unless the question asks for a construction. Name angles fully: Ô<sub>1</sub>, not Ô, when there is more than one angle at O. In Pythagoras, square the whole term: (3√5)² = 45.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each answer (a decimal point; two decimal places unless the question says otherwise). <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="w1" style="font-size:22px">Week 1 · The language of circles, the chord theorems and chord calculations</h2>
+<div id="items-w1"></div>
+<h2 id="later" style="font-size:22px">Weeks 2–4 · Angles in circles, cyclic quadrilaterals, tangents</h2>
+<p class="sub">Items for the angle at the centre, the cyclic quadrilateral and the tangent theorems are added to this page with their videos.</p>
+</section>
+
+<section id="explorer">
+<h2>Chord bench</h2>
+<p class="sub">Predict first: if you slide a chord closer to the centre, does it get longer or shorter? Drag A or B around the circle. The bench drops the perpendicular from O to the chord and checks Pythagoras live. Switch on <b>Find the centre</b> to draw the perpendicular bisectors of two chords.</p>
+<div class="bench" id="bench">
+ <div class="bhead"><b>Chord bench <small>· Term 2 Week 1</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
+ <div class="tools" id="bTools">
+  <div class="grp"><span class="lbl">radius</span><input type="range" id="pR" min="5" max="15" step="1" value="13" aria-label="Radius"></div>
+  <div class="grp"><button class="sm" id="pDia">Diameter</button><button class="sm" id="pReset">↺ Reset</button></div>
+  <div class="grp"><button class="tg" id="pCen" aria-pressed="false">Find the centre</button></div>
+ </div>
+ <div class="stage" id="bStage" tabindex="0" aria-label="Chord bench">
+  <canvas id="bCv" role="img" aria-label="Circle with centre O, a chord AB and the perpendicular from O to AB"></canvas>
+  <div class="vbtn"><button id="bMax" class="open" aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="bOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Radius 13.</b> Make AB = 24. How far is the chord from O? Check with Pythagoras on paper: 13² = 12² + OM².</li>
+   <li><b>The diameter.</b> Press Diameter. Where is M now, and what is OM? A chord through the centre is the longest chord.</li>
+   <li><b>Find the centre.</b> Switch it on. The two perpendicular bisectors meet at one point. Which theorem says why?</li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> In one sentence: why is "line from centre ⊥ to chord" the reason for AM = MB, and not "line from centre to midpt of chord"? If you can't say it, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from this week, two from Term 1. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 28-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+
+const $ = (s, r = document) => r.querySelector(s);
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const f1 = x => { const r = Math.round(x * 100) / 100; return (Number.isInteger(r) ? String(r) : r.toFixed(2)).replace('-', '−'); };
+const c = x => String(x);
+const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const RAD = Math.PI / 180;
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.006 * Math.abs(a), 0.006);
+// ---------- step-checked item engine (lengths in the unit of the question) ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb'); const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim()), r = judge(st, x);
+    if (r.ok) { say('ok', 'Correct: ' + f1(st.ans)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++; say('bad', r.msg + (tries >= 2 ? `<br><b>Answer:</b> ${f1(st.ans)}. Now redo the line on paper, with its reason.` : ''));
+  };
+  return d;
+}
+function judge(st, x) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.' };
+  if (near(x, st.ans)) return { ok: true };
+  for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m };
+  return { ok: false, msg: 'Not this number. Draw the right-angled triangle (radius, half-chord, distance from the centre), write Pythagoras with brackets, then solve.' };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.w).appendChild(box); ITEMS.push({ def, box });
+}
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const box = document.createElement('div'); box.className = 'mcq'; const nm = Math.random().toString(36).slice(2);
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${nm}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Check the Acceptable Reasons list, word for word.'; } });
+    box.appendChild(d); });
+  return box; }
+// ---------- circle figure (SVG) ----------
+function circFig(o) { // o: {d: distance ratio OM/r (0..0.9), lab:{r, OM, AM, AB}, x: show tangent?, nameM}
+  const O = [170, 115], R = 95, d = (o.d == null ? 0.45 : o.d) * R, h = Math.sqrt(R * R - d * d), A = [O[0] - h, O[1] + d], B = [O[0] + h, O[1] + d], M = [O[0], O[1] + d];
+  const L = (p, q, col = 'currentColor', w = 2, da = '') => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const T = (p, s, dx = 0, dy = 0, col = 'currentColor') => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="15" font-weight="700" text-anchor="middle">${s}</text>`;
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let s = `<svg viewBox="0 0 340 230" width="340" role="img" aria-label="Circle with centre O and a chord AB">` + `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="currentColor" stroke-width="2"/>` +
+    L(A, B, '#1f6fb2', 3) + `<circle cx="${O[0]}" cy="${O[1]}" r="3.5" fill="currentColor"/>` + T(O, 'O', -12, -4) + T(A, 'A', -12, 6) + T(B, 'B', 12, 6);
+  if (d > 2) { s += L(O, M, '#c0392b', 2.5) + (o.noRA ? '' : `<path d="M${M[0]} ${M[1] - 10} h10 v10" fill="none" stroke="#c0392b" stroke-width="1.5"/>`) + T(M, o.nameM || 'M', 0, 18); }
+  if (o.radius) s += L(O, B, '#1d8a4e', 2.5);
+  const lb = o.lab || {};
+  if (lb.r) s += T(mid(O, B), lb.r, 10, -8, '#1d8a4e'); if (lb.OM) s += T(mid(O, M), lb.OM, -22, 4, '#c0392b');
+  if (lb.MB) s += T(mid(M, B), lb.MB, 0, 18, '#1f6fb2'); if (lb.AB) s += T(mid(A, M), lb.AB, 0, 18, '#1f6fb2');
+  return s + '</svg>'; }
+// ---------- proof builder ----------
+function proofItem(P) { // P: {cards:[{t, r, k}], decoy:{t, r, m}} k: 'c' construction, 'f' fact, 'g' congruence, 'z' conclusion
+  const box = document.createElement('div'); box.className = 'mcq'; const out = document.createElement('ol'); out.style.paddingLeft = '1.3em';
+  const fb = document.createElement('div'); fb.className = 'fb'; const pool = document.createElement('div'); pool.className = 'palette';
+  const all = [...P.cards.map(x => ({ ...x })), { ...P.decoy, k: 'x' }].sort(() => Math.random() - .5); let stage = 0, facts = 0;
+  const need = P.cards.filter(x => x.k === 'f').length, say = (cls, m) => { fb.className = 'fb ' + cls; fb.innerHTML = m; };
+  all.forEach(cd => { const b = document.createElement('button'); b.className = 'small'; b.innerHTML = cd.r ? `${cd.t} <span style="color:var(--mute)">· ${cd.r}</span>` : cd.t;
+    b.onclick = () => {
+      if (cd.k === 'x') { say('bad', cd.m); return; }
+      const ok = (cd.k === 'c' && stage === 0) || (cd.k === 'f' && stage === 1) || (cd.k === 'g' && stage === 1 && facts === need) || (cd.k === 'z' && stage === 2);
+      if (!ok) { say('bad', stage === 0 ? 'Breakdown: no construction. The memo marks the construction first: say it and draw it.' : cd.k === 'g' ? 'Not yet: the congruence needs all its pairs first, each with a reason.' : cd.k === 'z' ? 'The conclusion comes last, after the congruence.' : 'Not this line yet.'); return; }
+      if (cd.k === 'c') stage = 1; if (cd.k === 'f') facts++; if (cd.k === 'g') stage = 2; if (cd.k === 'z') stage = 3;
+      const li = document.createElement('li'); li.innerHTML = `${cd.t} &nbsp; <b style="color:var(--green)">${cd.r}</b>`; out.appendChild(li); b.disabled = true; b.style.opacity = .35;
+      if (stage === 3) { say('ok', 'Complete: construction, every statement with its reason, then the conclusion.'); box.dataset.ok = 1; const st = box.closest('.item'); box.classList.add('step'); box.dataset.ok = 1; checkDone(st); } else fb.className = 'fb'; };
+    pool.appendChild(b); });
+  box.append(pool, out, fb); box.classList.add('step'); return box; }
+// ---------- Week 1 items ----------
+mount({ id: 'i1', w: 'w1', v: 'W1 V1', title: 'Circle words', gen() {
+  return { q: 'Choose the correct word for each description.', custom: mcqItem([
+    { q: 'A chord that passes through the centre.', a: ['diameter', 'radius', 'secant', 'tangent'], c: 0, m: 'Correct: a diameter is the longest chord.' },
+    { q: 'A line that touches the circle at exactly one point.', a: ['tangent', 'secant', 'chord', 'arc'], c: 0, m: 'Correct.' },
+    { q: 'A line that cuts the circle at two points and carries on outside it.', a: ['secant', 'chord', 'tangent', 'diameter'], c: 0, m: 'Correct: a chord is only the part inside the circle.', w: 'A chord ends on the circle. This line carries on outside it.' },
+    { q: 'The region between a chord and the arc it cuts off.', a: ['segment', 'sector', 'semicircle', 'arc'], c: 0, m: 'Correct.', w: 'A sector is bounded by two radii and an arc, like a slice of pie.' },
+    { q: 'The region between two radii and the arc between them.', a: ['sector', 'segment', 'chord', 'tangent'], c: 0, m: 'Correct.', w: 'A segment is bounded by a chord, not by radii.' },
+    { q: 'Chord AB and point P on the circle: "AB subtends AP̂B" means…', a: ['AP̂B stands on AB: its arms go to A and to B', 'AP̂B is opposite AB in a triangle', 'AP̂B is half of AB'], c: 0, m: 'Correct: the angle is formed by lines from the ends of AB.' }], 4) }; } });
+mount({ id: 'i2', w: 'w1', v: 'W1 V1', title: 'The reason the memo wants', gen() {
+  return { q: 'Choose the Acceptable Reason for each statement. O is the centre in every question.', custom: mcqItem([
+    { q: 'OA = OB.', a: ['radii', 'isosceles triangle', '∠s opp equal sides', 'given'], c: 0, m: 'Correct: A and B are on the circle.' },
+    { q: 'In ΔOAB, OÂB = OB̂A, because OA = OB.', a: ['∠s opp equal sides', 'isosceles triangle', 'right-angled triangle', 'radii'], c: 0, m: 'Correct.', w: '"Isosceles triangle" and "right-angled triangle" are names, not reasons (NSC Diagnostic Reports 2022 and 2023).' },
+    { q: 'OM ⊥ AB is given. So AM = MB.', a: ['line from centre ⊥ to chord', 'line from centre to midpt of chord', 'radius ⊥ chord', 'perp bisector of chord'], c: 0, m: 'Correct: you were given the perpendicular, so the reason starts from it.', w: 'Start from what you were given: the perpendicular. "Line from centre to midpt of chord" starts from the midpoint (2023 Q8).' },
+    { q: 'M is the midpoint of chord AB (given). So OM ⊥ AB.', a: ['line from centre to midpt of chord', 'line from centre ⊥ to chord', 'perp bisector of chord', '∠s on a str line'], c: 0, m: 'Correct: you were given the midpoint.' },
+    { q: 'PT is a tangent at T. So OT̂P = 90°.', a: ['tan ⊥ radius', 'line from centre ⊥ to chord', '∠ in semi-circle', 'given'], c: 0, m: 'Correct: an axiom from earlier grades.' },
+    { q: 'Line l is the perpendicular bisector of chord AB. So l passes through O.', a: ['perp bisector of chord', 'line from centre ⊥ to chord', 'line from centre to midpt of chord', 'radii'], c: 0, m: 'Correct.' },
+    { q: 'In ΔOMB, OM̂B = 90°. So OB² = OM² + MB².', a: ['Pythagoras', 'radii', 'line from centre ⊥ to chord', 'tan ⊥ radius'], c: 0, m: 'Correct.' }], 4) }; } });
+mount({ id: 'i3', w: 'w1', v: 'W1 V2', title: 'Build the proof', gen() {
+  const P = pick([
+    { name: 'The line drawn from the centre of a circle perpendicular to a chord bisects the chord.', g: 'Given: circle with centre O, OM ⊥ AB. Required to prove: AM = MB.',
+      cards: [{ t: 'Construction: join OA and OB', r: '', k: 'c' }, { t: 'OA = OB', r: 'radii', k: 'f' }, { t: 'OM = OM', r: 'common', k: 'f' }, { t: 'OM̂A = OM̂B = 90°', r: 'given', k: 'f' }, { t: 'ΔOMA ≡ ΔOMB', r: 'RHS', k: 'g' }, { t: 'AM = MB', r: '≡ Δs', k: 'z' }],
+      decoy: { t: 'AM = MB', r: 'line from centre ⊥ to chord', m: 'That is the theorem you are proving: you may not use it as a reason here.' } },
+    { name: 'The line drawn from the centre of a circle to the midpoint of a chord is perpendicular to the chord.', g: 'Given: circle with centre O, AM = MB. Required to prove: OM ⊥ AB.',
+      cards: [{ t: 'Construction: join OA and OB', r: '', k: 'c' }, { t: 'OA = OB', r: 'radii', k: 'f' }, { t: 'AM = MB', r: 'given', k: 'f' }, { t: 'OM = OM', r: 'common', k: 'f' }, { t: 'ΔOMA ≡ ΔOMB', r: 'SSS', k: 'g' }, { t: 'M̂₁ = M̂₂, and M̂₁ + M̂₂ = 180° (∠s on a str line), so M̂₁ = M̂₂ = 90°: OM ⊥ AB', r: '≡ Δs', k: 'z' }],
+      decoy: { t: 'OM̂A = 90°', r: 'given', m: 'The right angle is what you must prove. Stating it as given breaks the proof (NSC Diagnostic Report 2022, Q9).' } }]);
+  return { fig: circFig({ d: 0.45, noRA: P.g.includes('AM = MB.') === false }), q: `<b>${P.name}</b><br>${P.g}<br>Click the lines in the order you would write them.`, custom: proofItem(P) }; } });
+mount({ id: 'i4', w: 'w1', v: 'W1 V3', title: 'How far is the chord from the centre?', gen() {
+  const [a, b, r] = pick([[5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15], [12, 16, 20], [20, 21, 29]]), k = pick([1, 1, 2]), sw = Math.random() < 0.5, half = (sw ? a : b) * k, d = (sw ? b : a) * k, R = r * k;
+  return { fig: circFig({ d: d / R, lab: { r: R, AB: `AB = ${2 * half}`, OM: '?' }, radius: true }), q: `A circle with centre O has radius ${R} cm. Chord AB is ${2 * half} cm long and OM ⊥ AB. Calculate OM.`,
+    steps: [{ label: 'MB (cm)', ans: half, hint: 'OM ⊥ AB, so M is the midpoint of AB (line from centre ⊥ to chord).', errs: [{ v: 2 * half, m: 'That is the whole chord. OM ⊥ AB cuts it in half.' }] },
+      { label: 'OM (cm)', ans: d, hint: `In ΔOMB, OM̂B = 90°: OB² = OM² + MB², so OM² = ${R}² − ${half}².`, errs: [{ v: Math.sqrt(R * R + half * half), m: 'You added. The radius OB is the hypotenuse: subtract.' }] }] }; } });
+mount({ id: 'i5', w: 'w1', v: 'W1 V3', title: 'The radius, with a surd', gen() {
+  const om = ri(2, 6), q = ri(2, 4), sq = pick([2, 3, 5, 7]), mb2 = q * q * sq, R = Math.sqrt(om * om + mb2);
+  if (Number.isInteger(R)) return this.gen();
+  return { fig: circFig({ d: 0.45, lab: { OM: om, MB: `${q}√${sq}`, r: 'r' }, radius: true }), q: `OM ⊥ AB, OM = ${om} and MB = ${q}√${sq}. Calculate MB², then OB², then the radius OB to two decimals.`,
+    steps: [{ label: `MB² = (${q}√${sq})²`, ans: mb2, hint: `Square the whole term: (${q}√${sq})² = ${q}² × ${sq}.`, errs: [{ v: q * sq, m: `No brackets: ${q}√${sq}² was read as ${q} × ${sq}. Square the whole term (NSC Diagnostic Report 2023, Q8).` }, { v: q * q * q * sq, m: 'Square the 3 once and the root once.' }] },
+      { label: 'OB² = OM² + MB²', ans: om * om + mb2, hint: 'Pythagoras in ΔOMB (OM̂B = 90°).', errs: [{ v: om * om + q * sq, m: 'MB² is wrong: square the whole term first.' }] },
+      { label: 'OB (two decimals)', ans: R, hint: `OB = √${om * om + mb2}.`, errs: [{ v: Math.sqrt(om * om + q * sq), m: 'This comes from the bracket mistake: square the whole term.' }] }] }; } });
+mount({ id: 'i6', w: 'w1', v: 'W1 V3', title: 'A chord problem with x', gen() {
+  const m = ri(2, 4), h = pick([6, 8, 10, 12, 15]), x = h / Math.sqrt(2 * m + 1);
+  return { fig: circFig({ d: 0.55, nameM: 'U' }), q: `Chord AB = ${2 * h} cm and OU ⊥ AB with U on AB. OU = ${m}x and the radius is ${m + 1}x. Calculate x (two decimals), then OU.`,
+    steps: [{ label: 'x (cm)', ans: x, hint: `UB = ${h} (line from centre ⊥ to chord). Pythagoras: (${m + 1}x)² = (${m}x)² + ${h}², so ${(m + 1) ** 2}x² − ${m * m}x² = ${h * h}.`, errs: [{ v: h / Math.sqrt((m + 1) ** 2 + m * m), m: 'You added the squares. The radius is the hypotenuse: subtract.' }, { v: 2 * h / Math.sqrt(2 * m + 1), m: 'Use half the chord, UB, not the whole chord.' }, { v: h / (2 * m + 1), m: 'Square-root at the end: x² = …, so x = √…' }] },
+      { label: 'OU (cm)', ans: m * x, hint: `OU = ${m}x.` }] }; } });
+mount({ id: 'i7', w: 'w1', v: 'W1 V3', title: 'Two chords in one circle', gen() {
+  const [a, b, R] = pick([[7, 24, 25], [15, 20, 25], [9, 12, 15], [12, 16, 20], [20, 21, 29], [8, 15, 17]]), on = pick([...Array(R - 3).keys()].map(i => i + 2).filter(v => v !== a && v !== b));
+  return { q: `In a circle with centre O, chord AB = ${2 * a} mm and OM ⊥ AB, with OM = ${b} mm. Chord CD has ON ⊥ CD, with ON = ${on} mm. Calculate the radius, then CD (two decimals). (Modelled on CAPS p. 34.)`,
+    steps: [{ label: 'radius OB (mm)', ans: R, hint: `MB = ${a} (line from centre ⊥ to chord), then OB² = ${b}² + ${a}².` },
+      { label: 'ND (mm, two decimals)', ans: Math.sqrt(R * R - on * on), hint: `In ΔOND: ND² = OD² − ON² = ${R}² − ${on}².` },
+      { label: 'CD (mm, two decimals)', ans: 2 * Math.sqrt(R * R - on * on), hint: 'CD = 2 × ND (line from centre ⊥ to chord).', errs: [{ v: Math.sqrt(R * R - on * on), m: 'That is ND, half the chord. Double it.' }] }] }; } });
+// ---------- chord bench ----------
+const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { r: 13, a: 205, b: 335, a2: 70, b2: 140, cen: false, drag: null };
+function geo() { const W = cv.width, H = cv.height, O = [W / 2, H / 2], R = Math.min(W, H) * 0.4, P = t => [O[0] + R * Math.cos(t * RAD), O[1] - R * Math.sin(t * RAD)]; return { W, H, O, R, P }; }
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const { W, O, R, P } = geo(), s = W / 700, ink = '#13203a'; X.lineCap = 'round'; X.clearRect(0, 0, cv.width, cv.height);
+  const ln = (p, q, col, w, da) => { X.setLineDash(da ? [8 * s, 6 * s] : []); X.strokeStyle = col; X.lineWidth = w * s; X.beginPath(); X.moveTo(...p); X.lineTo(...q); X.stroke(); X.setLineDash([]); };
+  const lab = (p, t, dx, dy, col) => { X.fillStyle = col || ink; X.font = `700 ${19 * s}px Inter,system-ui,sans-serif`; X.textAlign = 'center'; X.fillText(t, p[0] + dx * s, p[1] + dy * s); };
+  const dot = (p, col, rr = 8) => { X.fillStyle = col; X.beginPath(); X.arc(p[0], p[1], rr * s, 0, 7); X.fill(); };
+  X.strokeStyle = ink; X.lineWidth = 2.5 * s; X.beginPath(); X.arc(O[0], O[1], R, 0, 7); X.stroke();
+  const A = P(S.a), B = P(S.b), M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], u = R / S.r;
+  ln(A, B, '#1f6fb2', 4); ln(O, B, '#1d8a4e', 3);
+  const om = dist(O, M), mb = dist(M, B);
+  if (om > 3 * s) { ln(O, M, '#c0392b', 3); const e = [(B[0] - A[0]) / (2 * mb), (B[1] - A[1]) / (2 * mb)], n = [(O[0] - M[0]) / om, (O[1] - M[1]) / om], k = 14 * s;
+    X.strokeStyle = '#c0392b'; X.lineWidth = 2 * s; X.beginPath(); X.moveTo(M[0] + e[0] * k, M[1] + e[1] * k); X.lineTo(M[0] + e[0] * k + n[0] * k, M[1] + e[1] * k + n[1] * k); X.lineTo(M[0] + n[0] * k, M[1] + n[1] * k); X.stroke(); }
+  if (S.cen) { const C = P(S.a2), D = P(S.b2), N = [(C[0] + D[0]) / 2, (C[1] + D[1]) / 2]; ln(C, D, '#7a4cc4', 4);
+    [[A, B, M, '#1f6fb2'], [C, D, N, '#7a4cc4']].forEach(([p, q, m, col]) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, k = 1.3 * R; ln([m[0] - nx * k, m[1] - ny * k], [m[0] + nx * k, m[1] + ny * k], col, 1.8, true); });
+    dot(C, '#7a4cc4'); dot(D, '#7a4cc4'); lab(C, 'C', 0, -14); lab(D, 'D', 0, -14); lab(N, 'N', 14, 18, '#7a4cc4'); }
+  dot(O, ink, 4); lab(O, 'O', -14, -8); dot(A, '#c0392b'); dot(B, '#c0392b'); lab(A, 'A', A[0] < O[0] ? -16 : 16, 6); lab(B, 'B', B[0] < O[0] ? -16 : 16, 6); lab(M, 'M', 0, 24, '#c0392b');
+  const g = v => f1(v / u), r2 = S.r * S.r, o2 = (om / u) ** 2, m2 = (mb / u) ** 2;
+  $('#bOut').innerHTML = `radius OB = ${S.r} · AB = ${g(2 * mb)} · MB = ${g(mb)} · OM = ${g(om)}<br>OM ⊥ AB, so AM = MB (line from centre ⊥ to chord) · Pythagoras: OB² = ${r2}, OM² + MB² = ${f1(o2)} + ${f1(m2)} = <b>${f1(o2 + m2)}</b>` + (S.cen ? '<br>Both perpendicular bisectors pass through O (perp bisector of chord): two chords locate the centre.' : ''); }
+function hit(e) { const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr], { W, P } = geo();
+  const pts = [['a', P(S.a)], ['b', P(S.b)]].concat(S.cen ? [['a2', P(S.a2)], ['b2', P(S.b2)]] : []); for (const [k, q] of pts) if (dist(p, q) < 0.06 * W) return k; return null; }
+cv.addEventListener('pointerdown', e => { S.drag = hit(e); if (S.drag) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+cv.addEventListener('pointermove', e => { if (!S.drag) return; const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr], { O } = geo();
+  S[S.drag] = (Math.atan2(-(p[1] - O[1]), p[0] - O[0]) / RAD + 360) % 360; draw(); });
+cv.addEventListener('pointerup', () => S.drag = null); cv.style.touchAction = 'none';
+$('#pR').oninput = e => { S.r = +e.target.value; draw(); }; $('#pDia').onclick = () => { S.b = (S.a + 180) % 360; draw(); };
+$('#pReset').onclick = () => { Object.assign(S, { r: 13, a: 205, b: 335, a2: 70, b2: 140 }); $('#pR').value = 13; draw(); };
+$('#pCen').onclick = e => { S.cen = !S.cen; e.target.classList.toggle('on', S.cen); e.target.setAttribute('aria-pressed', String(S.cen)); draw(); };
+function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.documentElement.classList.add('benchopen'); try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(draw); }
+function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.documentElement.classList.remove('benchopen'); if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(draw); }
+$('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false); window.addEventListener('popstate', () => bShut(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
+new ResizeObserver(() => draw()).observe($('#bStage')); draw();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 2 Weeks 1-4: Euclidean geometry of circles (circle words, the chord theorems and their proofs, chord calculations, the angle at the centre, angles in the same segment, cyclic quadrilaterals, tangents, riders).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Every statement needs a reason from the Examination Guidelines list, for example: "radii", "angles opp equal sides", "line from centre perp to chord", "line from centre to midpt of chord", "perp bisector of chord", "tan perp radius", "Pythagoras". "Isosceles triangle" and "right-angled triangle" are not reasons. Never assume a fact from a diagram (a diameter, a tangent, a right angle, a midpoint, parallel lines). A bookwork proof starts with its construction, written and drawn. Name angles fully (O1, not O, when there is more than one angle at O). In Pythagoras square the whole term: (3 root 5) squared = 45.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Radius 13 cm, chord 24 cm: distance from the centre 5 cm.
+2. CAPS p. 34: AB = 50 mm, OM = 40 mm (OM perp AB), ON = 20 mm (ON perp CD): radius = root 2225 = 47.17 mm, CD = 2 root 1825 = 85.44 mm.
+3. Chord 24 cm, OU perp AB, OU = 3x, radius 4x: 7x squared = 144, x = 12/root 7 = 4.54 cm.
+4. Diameter 14, chord 12: distance from the centre root 13 = 3.61.
+5. OM = 4, MB = 3 root 5, OM perp AB: OB = root 61 = 7.81 (not root 31).
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const [a, b, r] = pick([[5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25]]); return { t: `T2 W1 · Radius ${r} cm, chord ${2 * b} cm. How far is the chord from the centre (cm)?`, ans: a }; },
+  () => { const om = ri(2, 6), q = ri(2, 4), sq = pick([2, 3, 5, 7]); return { t: `T2 W1 · OM ⊥ AB, OM = ${om}, MB = ${q}√${sq}. Calculate OB to two decimals.`, ans: Math.sqrt(om * om + q * q * sq) }; },
+  () => { const [a, b, r] = pick([[7, 24, 25], [9, 12, 15], [12, 16, 20]]); return { t: `T2 W1 · Chord AB = ${2 * a} and OM ⊥ AB with OM = ${b}. Calculate the radius.`, ans: r }; },
+  () => { const a = ri(1, 3), b = pick([-7, -5, -4, 3, 5, 6]), cc = ri(-6, 4); return { t: `T1 · Calculate the discriminant of ${a}x² ${b < 0 ? '− ' + (-b) : '+ ' + b}x ${cc < 0 ? '− ' + (-cc) : '+ ' + cc} = 0.`, ans: b * b - 4 * a * cc }; },
+  () => { const p = pick([0.6, 0.8, 0.5]); return { t: `T1 · sin 20° = ${p} in this question. Write sin 200° in terms of the given value (as a number).`, ans: -p }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g11-mat-t2-w01-04') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = `Answer: ${f1(Q.ans)}. Practise the matching item above.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 1 circle geometry mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g11-mat-t2-w01-04', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, S, draw };
+</script>
+<script src="../../lib/bench-ux.js" defer></script>
+</body>
+</html>
