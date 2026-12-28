@@ -109,3 +109,7 @@ details pre{background:var(--code);color:var(--codeink);padding:10px;border-radi
 .term p{margin:.2em 0 .35em;font-size:14.5px}
 .term span{font-size:13px;color:var(--mute)}
 .term b{font-size:16.5px}
+.logo img{display:block;height:auto;max-width:220px;margin-bottom:10px}
+.flogo{display:block;height:auto;max-width:200px;margin-bottom:10px}
+:root[data-theme=dark] .flogo{content:url(svd_logo_dark.png)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .flogo{content:url(svd_logo_dark.png)}}
