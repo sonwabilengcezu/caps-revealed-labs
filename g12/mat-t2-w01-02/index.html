@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 12 Term 2 Weeks 1–2 practice: similarity and proportion</title>
+<meta name="description" content="CAPS Revealed Grade 12 Mathematics Term 2 Weeks 1–2 practice page: similar polygons, the proportionality theorem, the midpoint theorem, similar triangles and Pythagoras by similar triangles. Step-checked, with the Acceptable Reasons. Proportion bench.">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}@media (max-width:700px){.bench:not(.max) .stage{aspect-ratio:4/3}}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+
+/* stacked fraction (presenter rule 27-12-2026: never a division sign) */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:15px;margin-top:6px}
+.bars i{display:block;height:14px;border-radius:4px;min-width:2px}
+</style>
+
+<link rel="stylesheet" href="../../lib/bench-ux.css">
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 12 Mathematics · Term 2 · Weeks 1–2</div>
+  <h1>Similarity and proportion</h1>
+  <p>Watched a video? Now do the work. Every line you write is checked, with the reason the memo wants. New numbers every time, so you can practise until it is automatic.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#explorer">Proportion bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The six videos for these weeks. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Week 1 · Video 1</b> · Similar shapes and the proportion idea</li>
+<li><b>Week 1 · Video 2</b> · Proof: a line parallel to one side divides the other two proportionally</li>
+<li><b>Week 1 · Video 3</b> · Proportion riders</li>
+<li><b>Week 2 · Video 1</b> · Proof: equiangular triangles are similar</li>
+<li><b>Week 2 · Video 2</b> · Sides in proportion; Pythagoras by similar triangles</li>
+<li><b>Week 2 · Video 3</b> · Similarity riders: combining proportions</li>
+</ul>
+<div class="warn"><b>House rules:</b> every statement gets a reason from the Examination Guidelines list. The proportionality reason names the parallel lines: <b>prop theorem; DE ∥ BC</b>. Never assume a fact from the diagram (a midpoint, parallel lines, a right angle): prove it or read it from the given. Pair part with part: <span class="fr"><span>AD</span><span>DB</span></span> = <span class="fr"><span>AE</span><span>EC</span></span>, or whole with part on the same side of both: <span class="fr"><span>AD</span><span>AB</span></span> = <span class="fr"><span>AE</span><span>AC</span></span>.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each answer (a decimal comma is fine). <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="w1" style="font-size:22px">Week 1 · Similar polygons and the proportionality theorem</h2>
+<div id="items-w1"></div>
+<h2 id="w2" style="font-size:22px">Week 2 · Similar triangles</h2>
+<div id="items-w2"></div>
+</section>
+
+<section id="explorer">
+<h2>Proportion bench</h2>
+<p class="sub">A line DE parallel to BC cuts the other two sides of triangle ABC. Predict first: if you move DE closer to A, what happens to <span class="fr"><span>AD</span><span>DB</span></span> and <span class="fr"><span>AE</span><span>EC</span></span>? Drag the line (or use the slider). Drag A to change the triangle. The two ratios stay equal for every position: that is the theorem.</p>
+<div class="bench" id="bench">
+ <div class="bhead"><b>Proportion bench <small>· Term 2 Weeks 1–2</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
+ <div class="tools" id="bTools">
+  <div class="grp"><span class="lbl">DE</span><input type="range" id="pT" min="0.08" max="0.92" step="0.01" value="0.4" aria-label="Position of DE"></div>
+  <div class="grp"><button class="sm" id="pMid">Midpoints</button><button class="sm" id="pReset">↺ Reset</button></div>
+  <div class="grp"><button class="tg" id="pSim" aria-pressed="false">Show ΔADE ∣∣∣ ΔABC</button></div>
+ </div>
+ <div class="stage" id="bStage" tabindex="0" aria-label="Proportion bench">
+  <canvas id="bCv" role="img" aria-label="Triangle ABC with a line DE parallel to BC and live ratios"></canvas>
+  <div class="vbtn"><button id="bMax" class="open" aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="bOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 3 challenges</summary>
+  <ol>
+   <li><b>Midpoints.</b> Press Midpoints. What is <span class="fr"><span>AD</span><span>DB</span></span>, and how long is DE compared with BC? That is the midpoint theorem: a special case of the proportionality theorem.</li>
+   <li><b>Part : whole.</b> With DE at any position, compare <span class="fr"><span>AD</span><span>AB</span></span> with <span class="fr"><span>DE</span><span>BC</span></span>. Why are these equal, but <span class="fr"><span>AD</span><span>DB</span></span> is not equal to <span class="fr"><span>DE</span><span>BC</span></span>?</li>
+   <li><b>The trap.</b> Drag A far to one side. Do the ratios stay equal? Does the theorem need the triangle to be isosceles?</li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> In one sentence: why must the reason for <span class="fr"><span>AD</span><span>DB</span></span> = <span class="fr"><span>AE</span><span>EC</span></span> name the parallel lines? If you can't say it, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from these weeks, two from Term 1 trigonometry. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 28-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const f1 = x => { const r = Math.round(x * 100) / 100; return (Number.isInteger(r) ? String(r) : r.toFixed(2)).replace('.', ',').replace('-', '−'); };
+const c = x => String(x).replace('.', ',');
+const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const RAD = Math.PI / 180;
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.006 * Math.abs(a), 0.006);
+// ---------- step-checked item engine (lengths have no unit on these pages) ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0; const fb = d.querySelector('.fb'); const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim()), r = judge(st, x);
+    if (r.ok) { say('ok', 'Correct: ' + f1(st.ans)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++; say('bad', r.msg + (tries >= 2 ? `<br><b>Answer:</b> ${f1(st.ans)}. Now redo the line on paper, with its reason.` : ''));
+  };
+  return d;
+}
+function judge(st, x) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.' };
+  if (near(x, st.ans)) return { ok: true };
+  for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m };
+  return { ok: false, msg: 'Not this number. Write the proportion first, check which segments you paired, then solve.' };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => { const P = def.gen();
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar); box.__P = P; };
+  build(); $('#items-' + def.w).appendChild(box); ITEMS.push({ def, box });
+}
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const box = document.createElement('div'); box.className = 'mcq'; const nm = Math.random().toString(36).slice(2);
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${nm}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Check the Acceptable Reasons list, word for word.'; } });
+    box.appendChild(d); });
+  return box; }
+// ---------- triangle figure (SVG) ----------
+function triFig(o) { // o: {t: DE position 0..1, lab:{AD,DB,AE,EC,DE,BC}, F: optional point F on BC with EF ∥ AB}
+  const A = [150, 20], B = [30, 190], C = [300, 190], t = o.t, D = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])], E = [A[0] + t * (C[0] - A[0]), A[1] + t * (C[1] - A[1])];
+  const L = (p, q, col = 'currentColor', w = 2) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}"/>`;
+  const T = (p, s, dx = 0, dy = 0, col = 'currentColor') => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="15" font-weight="700" text-anchor="middle">${s}</text>`;
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let s = `<svg viewBox="0 0 340 220" width="340" role="img" aria-label="Triangle ABC with DE parallel to BC">` + L(A, B) + L(B, C) + L(C, A) + L(D, E, '#1f6fb2', 3) + T(A, 'A', 0, -4) + T(B, 'B', -10, 14) + T(C, 'C', 10, 14) + T(D, 'D', -14, 4) + T(E, 'E', 14, 4);
+  const lb = o.lab || {};
+  if (lb.AD) s += T(mid(A, D), lb.AD, -26, 4, '#7a4cc4'); if (lb.DB) s += T(mid(D, B), lb.DB, -26, 4, '#7a4cc4');
+  if (lb.AE) s += T(mid(A, E), lb.AE, 28, 4, '#1d8a4e'); if (lb.EC) s += T(mid(E, C), lb.EC, 28, 4, '#1d8a4e');
+  if (lb.DE) s += T(mid(D, E), lb.DE, 0, -6, '#1f6fb2'); if (lb.BC) s += T(mid(B, C), lb.BC, 0, 20);
+  if (o.F != null) { const F = [B[0] + o.F * (C[0] - B[0]), B[1]]; s += L(E, F, '#c0392b', 3) + T(F, 'F', 0, 18); }
+  return s + '</svg>'; }
+// ---------- Week 1 items ----------
+mount({ id: 'i1', w: 'w1', v: 'W1 V1', title: 'Similar polygons: scale factor', gen() {
+  const k = pick([1.5, 2, 2.5, 3]), a = ri(3, 9), b = ri(a + 1, 14);
+  return { q: `Rectangle ABCD has AB = ${a} and BC = ${b}. Rectangle PQRS is similar to ABCD, with PQ = ${c(k * a)} corresponding to AB. Calculate the scale factor, then QR.`,
+    steps: [{ label: `Scale factor ${fr('PQ', 'AB')}`, ans: k, hint: `Divide a side of the new shape by the matching side of the old one: ${fr(c(k * a), a)}.`, errs: [{ v: 1 / k, m: 'Upside down: new side over old side.' }] },
+      { label: 'QR', ans: k * b, hint: 'Corresponding sides are in the same ratio: QR = scale factor × BC.', errs: [{ v: b + (k * a - a), m: 'Similar shapes multiply; they do not add the same amount to every side.' }] }] }; } });
+mount({ id: 'i2', w: 'w1', v: 'W1 V2', title: 'Proportionality theorem: a missing length', gen() {
+  const ad = ri(2, 9), db = ri(2, 9), s = pick([1.5, 2, 3]), ae = ad * s, ec = db * s;
+  return { fig: triFig({ t: ad / (ad + db), lab: { AD: ad, DB: db, AE: c(ae), EC: '?' } }), q: `In ΔABC, DE ∥ BC, AD = ${ad}, DB = ${db} and AE = ${c(ae)}. Calculate EC.`,
+    steps: [{ label: 'EC', ans: ec, hint: `${fr('AD', 'DB')} = ${fr('AE', 'EC')} (prop theorem; DE ∥ BC). Substitute and cross-multiply.`, errs: [{ v: ae * ad / db, m: `You paired the segments the other way round: ${fr('AD', 'DB')} = ${fr('AE', 'EC')}, top with top.` }, { v: ae * (ad + db) / ad, m: 'That is AC, the whole side. EC is only the lower part.' }] }] }; } });
+mount({ id: 'i3', w: 'w1', v: 'W1 V3', title: 'Proportion with x', gen() {
+  const x0 = ri(2, 6), p = pick([2, 3]), q = pick([1, 2, 3]), sc = ri(2, 4), A = (p * x0 + q) * sc, E = x0 * sc;
+  return { fig: triFig({ t: (p * x0 + q) / ((p + 1) * x0 + q), lab: { AD: `${p}x + ${q}`, DB: 'x', AE: A, EC: E } }), q: `DE ∥ BC, AD = ${p}x + ${q}, DB = x, AE = ${A} and EC = ${E}. Calculate x, then AD.`,
+    steps: [{ label: 'x', ans: x0, hint: `${fr(`${p}x + ${q}`, 'x')} = ${fr(A, E)}. Cross-multiply: ${E}(${p}x + ${q}) = ${A}x, then collect the x terms.` }, { label: 'AD', ans: p * x0 + q, hint: `Substitute x = your answer into AD = ${p}x + ${q}.` }] }; } });
+mount({ id: 'i4', w: 'w1', v: 'W1 V2', title: 'Midpoint theorem', gen() {
+  const bc = ri(6, 30);
+  return { fig: triFig({ t: 0.5, lab: { BC: bc, DE: '?' } }), q: `D and E are the midpoints of AB and AC. BC = ${bc}. Calculate DE.`,
+    steps: [{ label: 'DE', ans: bc / 2, hint: 'Midpt theorem: DE ∥ BC and DE = ½BC.', errs: [{ v: bc * 2, m: 'DE is half of BC, not double.' }] }] }; } });
+mount({ id: 'i5', w: 'w1', v: 'W1 V3', title: 'Two parallel lines in one triangle', gen() {
+  const a = ri(2, 5), b = ri(1, 4), n = ri(2, 5), bc = n * (a + b);
+  return { fig: triFig({ t: a / (a + b), lab: { BC: bc }, F: a / (a + b) }), q: `In ΔABC, AD : DB = ${a} : ${b}, DE ∥ BC and EF ∥ AB, with F on BC. BC = ${bc}. Calculate BF, then FC.`,
+    steps: [{ label: 'BF', ans: bc * a / (a + b), hint: `DE ∥ BC gives AE : EC = ${a} : ${b}. EF ∥ AB gives BF : FC = AE : EC (prop theorem; EF ∥ AB).`, errs: [{ v: bc * b / (a + b), m: 'Swapped: BF matches AE (the top part), FC matches EC.' }] },
+      { label: 'FC', ans: bc * b / (a + b), hint: 'FC = BC − BF.' }] }; } });
+mount({ id: 'i6', w: 'w1', v: 'W1 V1–V3', title: 'The reason the memo wants', gen() {
+  return { q: 'Choose the Acceptable Reason (Examination Guidelines 2021) for each statement.', custom: mcqItem([
+    { q: `DE ∥ BC, so ${fr('AD', 'DB')} = ${fr('AE', 'EC')}.`, a: ['prop theorem; DE ∥ BC', 'prop theorem', 'midpt theorem', '∣∣∣ Δs'], c: 0, m: 'Correct: the reason names the parallel lines.', w: 'The reports (2022, 2023, 2024) take the mark when the parallel lines are not named, or the wrong theorem is used.' },
+    { q: 'D and E are the midpoints of AB and AC, so DE ∥ BC and DE = ½BC.', a: ['midpt theorem', 'prop theorem; DE ∥ BC', 'line through midpt ∥ to 2nd side', 'equal bases; equal height'], c: 0, m: 'Correct: both midpoints are given.' },
+    { q: 'D is the midpoint of AB and DE ∥ BC, so E is the midpoint of AC.', a: ['line through midpt ∥ to 2nd side', 'midpt theorem', 'prop theorem; DE ∥ BC', 'Sides of Δ in prop'], c: 0, m: 'Correct: this is the converse of the midpoint theorem.' },
+    { q: `${fr('AD', 'DB')} = ${fr('AE', 'EC')}, so DE ∥ BC.`, a: ['line divides two sides of Δ in prop', 'prop theorem; DE ∥ BC', 'corresp ∠s =', 'midpt theorem'], c: 0, m: 'Correct: the converse of the proportionality theorem.', w: 'You are proving the lines parallel: use the converse.' }], 4) }; } });
+// ---------- Week 2 items ----------
+mount({ id: 'i7', w: 'w2', v: 'W2 V1', title: 'Equiangular triangles: a missing side', gen() {
+  const k = pick([1.25, 1.5, 2, 2.5]), ab = ri(4, 10), bc = ri(5, 12);
+  return { q: `ΔABC ∣∣∣ ΔDEF (in that order). AB = ${ab}, BC = ${bc} and DE = ${c(k * ab)}. Calculate EF.`,
+    steps: [{ label: 'EF', ans: k * bc, hint: `${fr('DE', 'AB')} = ${fr('EF', 'BC')} (∣∣∣ Δs). The letter order tells you which sides match.`, errs: [{ v: bc / k, m: 'Upside down: ΔDEF is the bigger triangle here.' }] }] }; } });
+mount({ id: 'i8', w: 'w2', v: 'W2 V2', title: 'Sides in proportion: similar or not?', gen() {
+  const a = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [7, 24, 25], [4, 6, 7]]), k = pick([1.5, 2, 2.5]), yes = Math.random() < 0.6, b = a.map(x => x * k); if (!yes) b[2] += 1;
+  return { q: `Triangle 1 has sides ${a.join(', ')}. Triangle 2 has sides ${b.map(c).join(', ')}.`, custom: mcqItem([{ q: 'Are the triangles similar?', a: ['Yes: all three ratios are equal (Sides of Δ in prop)', 'No: the three ratios are not all equal'], c: yes ? 0 : 1, m: yes ? `Correct: every ratio is ${c(k)}.` : `Correct: ${c(b[0])} : ${a[0]} = ${c(k)}, but ${c(b[2])} : ${a[2]} = ${f1(b[2] / a[2])}.`, w: 'Divide each side of triangle 2 by the matching side of triangle 1, smallest with smallest.' }], 1) }; } });
+mount({ id: 'i9', w: 'w2', v: 'W2 V2', title: 'Altitude to the hypotenuse', gen() {
+  const [bd, dc] = pick([[4, 9], [1, 4], [2, 8], [3, 12], [4, 16], [9, 16], [2, 18], [1, 9]]);
+  return { q: `In ΔABC, ∠BAC = 90° and AD ⊥ BC, with D on BC. BD = ${bd} and DC = ${dc}. Calculate AD, then AB (two decimals).`,
+    steps: [{ label: 'AD', ans: Math.sqrt(bd * dc), hint: 'ΔABD ∣∣∣ ΔCAD, so AD² = BD × DC.', errs: [{ v: (bd + dc) / 2, m: 'That is an average. Use AD² = BD × DC from the similar triangles.' }] },
+      { label: 'AB', ans: Math.sqrt(bd * (bd + dc)), hint: 'ΔABD ∣∣∣ ΔCBA, so AB² = BD × BC.' }] }; } });
+// ---------- proportion bench ----------
+const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { t: 0.4, A: [0.45, 0.1], sim: false, drag: null };
+function geo() { const W = cv.width, H = cv.height, A = [S.A[0] * W, S.A[1] * H], B = [0.1 * W, 0.86 * H], C = [0.9 * W, 0.86 * H], t = S.t, D = [A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])], E = [A[0] + t * (C[0] - A[0]), A[1] + t * (C[1] - A[1])]; return { W, H, A, B, C, D, E }; }
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const { W, A, B, C, D, E } = geo(), s = W / 700, ink = getComputedStyle(document.body).color; X.lineCap = 'round'; X.clearRect(0, 0, cv.width, cv.height);
+  const ln = (p, q, col, w) => { X.strokeStyle = col; X.lineWidth = w * s; X.beginPath(); X.moveTo(...p); X.lineTo(...q); X.stroke(); };
+  const lab = (p, t, dx, dy, col) => { X.fillStyle = col || ink; X.font = `700 ${20 * s}px Inter,system-ui,sans-serif`; X.textAlign = 'center'; X.fillText(t, p[0] + dx * s, p[1] + dy * s); };
+  if (S.sim) { X.fillStyle = 'rgba(122,76,196,.14)'; X.beginPath(); X.moveTo(...A); X.lineTo(...D); X.lineTo(...E); X.fill(); }
+  ln(A, B, ink, 2.5); ln(B, C, ink, 2.5); ln(C, A, ink, 2.5); ln(D, E, '#1f6fb2', 4.5);
+  ln(A, D, '#7a4cc4', 6); ln(A, E, '#1d8a4e', 6);
+  [[A, 'A', 0, -12], [B, 'B', -16, 22], [C, 'C', 16, 22], [D, 'D', -22, 6], [E, 'E', 22, 6]].forEach(([p, t, dx, dy]) => lab(p, t, dx, dy));
+  X.fillStyle = '#c0392b'; X.beginPath(); X.arc(A[0], A[1], 9 * s, 0, 7); X.fill(); X.fillStyle = '#1f6fb2'; X.beginPath(); X.arc((D[0] + E[0]) / 2, D[1], 9 * s, 0, 7); X.fill();
+  const ad = dist(A, D), db = dist(D, B), ae = dist(A, E), ec = dist(E, C), de = dist(D, E), bc = dist(B, C), u = bc / 20;
+  const g = v => f1(v / u);
+  $('#bOut').innerHTML = `AD = ${g(ad)} · DB = ${g(db)} · AE = ${g(ae)} · EC = ${g(ec)}<br>${fr('AD', 'DB')} = <b>${f1(ad / db)}</b> &nbsp; ${fr('AE', 'EC')} = <b>${f1(ae / ec)}</b> &nbsp; (prop theorem; DE ∥ BC)` + (S.sim ? `<br>ΔADE ∣∣∣ ΔABC: ${fr('AD', 'AB')} = ${fr('AE', 'AC')} = ${fr('DE', 'BC')} = <b>${f1(de / bc)}</b>` : `<br>${fr('DE', 'BC')} = ${f1(de / bc)} · compare it with ${fr('AD', 'AB')} = ${f1(ad / (ad + db))}`); }
+function hit(e) { const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr], { A, D, E, W } = geo(); if (dist(p, A) < 0.06 * W) return 'A'; if (Math.abs(p[1] - D[1]) < 0.05 * W && p[0] > D[0] - 20 && p[0] < E[0] + 20) return 'L'; return null; }
+cv.addEventListener('pointerdown', e => { S.drag = hit(e); if (S.drag) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+cv.addEventListener('pointermove', e => { if (!S.drag) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (S.drag === 'A') { S.A = [Math.min(0.95, Math.max(0.05, x)), Math.min(0.6, Math.max(0.04, y))]; }
+  else { const A = S.A[1], B = 0.86; S.t = Math.min(0.92, Math.max(0.08, (y - A) / (B - A))); $('#pT').value = S.t; } draw(); });
+cv.addEventListener('pointerup', () => S.drag = null); cv.style.touchAction = 'none';
+$('#pT').oninput = e => { S.t = +e.target.value; draw(); }; $('#pMid').onclick = () => { S.t = 0.5; $('#pT').value = 0.5; draw(); };
+$('#pReset').onclick = () => { S.t = 0.4; S.A = [0.45, 0.1]; $('#pT').value = 0.4; draw(); };
+$('#pSim').onclick = e => { S.sim = !S.sim; e.target.classList.toggle('on', S.sim); e.target.setAttribute('aria-pressed', String(S.sim)); draw(); };
+function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.documentElement.classList.add('benchopen'); try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(draw); }
+function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.documentElement.classList.remove('benchopen'); if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(draw); }
+$('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false); window.addEventListener('popstate', () => bShut(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
+new ResizeObserver(() => draw()).observe($('#bStage')); draw();
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 2 Weeks 1-2: Euclidean geometry, similarity and proportion (similar polygons, the proportionality theorem and its converse, the midpoint theorem, equiangular triangles, sides in proportion, Pythagoras by similar triangles, riders).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Every statement needs a reason from the Examination Guidelines 2021 list: "prop theorem; DE || BC" (always name the parallel lines), "line divides two sides of triangle in prop" (converse), "midpt theorem", "line through midpt || to 2nd side", "||| triangles" or "equiangular triangles", "Sides of triangle in prop". Never assume a fact from a diagram (a midpoint, parallel lines, a right angle). Pair part with part (AD/DB = AE/EC) or whole with part on the same side (AD/AB = AE/AC); DE/BC is only equal to AD/AB, never AD/DB. In a similarity proof, give three pairs of equal angles, each with a reason, then conclude.
+Theorem (Examination Guidelines 2021): A line drawn parallel to one side of a triangle divides the other two sides proportionally. The midpoint theorem is a special case of the proportionality theorem.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Learner 1.6 m tall casts a 2.4 m shadow; a mast casts an 18 m shadow at the same time: mast 12 m.
+2. DE || BC, AD = 2x + 1, DB = x, AE = 15, EC = 6: x = 2, AD = 5.
+3. AD : DB = 3 : 2, DE || BC, EF || AB (F on BC), BC = 20: BF = 12, FC = 8.
+4. Triangle ABC similar to triangle DEF, AB = 6, BC = 9, DE = 8: EF = 12.
+5. Right angle at A, AD perpendicular to BC, BD = 4, DC = 9: AD = 6, AB = 7.21, AC = 10.82.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
+// ---------- mastery check ----------
+const MQ = [
+  () => { const ad = ri(2, 8), db = ri(2, 8), s = pick([2, 3]); return { t: `T2 W1 · DE ∥ BC in ΔABC, AD = ${ad}, DB = ${db}, AE = ${ad * s}. Calculate EC.`, ans: db * s }; },
+  () => { const a = ri(2, 5), b = ri(1, 4), n = ri(2, 5); return { t: `T2 W1 · AD : DB = ${a} : ${b}, DE ∥ BC, EF ∥ AB with F on BC, BC = ${n * (a + b)}. Calculate BF.`, ans: n * a }; },
+  () => { const [bd, dc] = pick([[4, 9], [1, 4], [2, 8], [9, 16]]); return { t: `T2 W2 · ∠BAC = 90°, AD ⊥ BC, BD = ${bd}, DC = ${dc}. Calculate AD.`, ans: Math.sqrt(bd * dc) }; },
+  () => { const [s, cc] = pick([[0.6, 0.8], [0.8, 0.6], [0.28, 0.96]]); return { t: `T1 · sin x = ${c(s)} and x is acute. Calculate sin 2x (no calculator needed).`, ans: 2 * s * cc }; },
+  () => { const p = pick([0.6, 0.8, 0.5]); return { t: `T1 · cos 20° = ${c(p)} in this question. Write cos 200° in terms of the given value (as a number).`, ans: -p }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g12-mat-t2-w01-02') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), fb = d.querySelector('.fb');
+      if (!isNaN(x) && near(x, Q.ans)) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = `Answer: ${f1(Q.ans)}. Practise the matching item above.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Similarity and proportion mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g12-mat-t2-w01-02', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, S, draw };
+</script>
+<script src="../../lib/bench-ux.js" defer></script>
+</body>
+</html>
