@@ -229,3 +229,23 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
   .task.launch.compact.f-code .view>.ctrl{flex-direction:row;flex-wrap:wrap}.task.launch.compact.f-code .view>.ctrl .btn{width:auto}
   .task.launch.compact.f-code .cvw{flex:1 1 0}
 }
+/* ---------- code keys (phones in Launch) and keyboard-open layout (28-12-2026) ---------- */
+.ckeys{display:none}
+.task.launch.compact .ckeys{display:flex;flex:none;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0;-webkit-overflow-scrolling:touch}
+.task.launch.compact.f-world .ckeys{display:none}
+.ck{flex:none;font:600 13px "JetBrains Mono",ui-monospace,monospace;min-height:38px;padding:4px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.ck.k{color:#1f6fb2;border-color:rgba(31,111,178,.5)}.ck.own{background:rgba(26,26,163,.1);color:var(--svd);border-color:var(--svd)}
+:root[data-theme=dark] .ck.own,:root[data-theme=dark] .ck.k{color:#7cc4ff}
+.ck.kw{color:#a5760e;border-color:var(--gold)}.ck.ed{font-family:Inter,system-ui,sans-serif;font-size:16px;min-width:42px}
+.ck.ty{background:var(--navy);color:var(--gold);border-color:var(--navy);font-family:Inter,system-ui,sans-serif}
+/* the system keyboard is open: the code takes every pixel above it */
+.task.launch.kbd .thead,.task.launch.kbd .view,.task.launch.kbd .lside>p,.task.launch.kbd .explain,.task.launch.kbd .state,.task.launch.kbd .lside .ctrl,.task.launch.kbd .out,.task.launch.kbd .status{display:none!important}
+.task.launch.kbd .lab{display:flex!important;flex-direction:column}
+.task.launch.kbd .lside{flex:1;overflow:hidden}
+.task.launch.kbd .ed{flex:1 1 auto;min-height:0!important;height:auto}
+.task.launch.kbd .ckeys{display:flex}
+.task.launch.compact.kbd .ed,.task.launch.compact.f-code.kbd .ed,.task.launch.compact.f-world.kbd .ed{flex:1 1 auto;min-height:0!important;height:auto}
+.task.launch.compact.kbd .lab,.task.launch.compact.f-code.kbd .lab,.task.launch.compact.f-world.kbd .lab{display:flex!important;flex-direction:column}
+.task.launch.compact.f-world.kbd .ckeys{display:flex}
+.task.launch.kbd .tbody{padding:2px 6px}
+.ck.ty{position:sticky;right:0;box-shadow:-8px 0 10px var(--bg)}
