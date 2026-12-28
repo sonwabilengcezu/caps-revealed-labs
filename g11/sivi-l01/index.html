@@ -22,7 +22,7 @@
 </header>
 
 <nav class="bar"><div class="wrap">
- <a href="#robot">What is a robot?</a><a href="#karel">Where Sivi comes from</a><a href="#world">Sivi's world</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a>
+ <a href="#robot">What is a robot?</a><a href="#words">Words</a><a href="#karel">Where Sivi comes from</a><a href="#world">Sivi's world</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
  <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
 </div></nav>
 
@@ -59,7 +59,13 @@
  <p>You meet the same four parts in every robot, from a car-factory welding arm to a rover on Mars. Sivi is simple on purpose, so the ideas stand out.</p>
 </div></section>
 
-<section class="band" id="karel"><div class="wrap">
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>Every field has its own words. Learn these fifteen and you can talk like a robotics engineer. They come back in every lesson.</p>
+ <div class="terms"><div class="term"><div class="ti">🤖</div><div><b>Robot</b><p>A machine that senses, decides by running a program, and acts on the world by itself.</p><span>In Sivi: Sivi senses a wall, decides, turns.</span></div></div><div class="term"><div class="ti">👀</div><div><b>Sensor</b><p>A part that measures something about the world and reports it to the controller.</p><span>In Sivi: Sivi's front sensor and floor sensor.</span></div></div><div class="term"><div class="ti">🧠</div><div><b>Controller</b><p>The small computer that runs the program and decides what to do.</p><span>In Sivi: It runs your Python, line by line.</span></div></div><div class="term"><div class="ti">⚙️</div><div><b>Actuator</b><p>A part that makes something move or happen.</p><span>In Sivi: Wheel motors, the gripper.</span></div></div><div class="term"><div class="ti">📜</div><div><b>Program</b><p>A list of instructions a computer carries out, in order.</p><span>In Sivi: Your code in the box.</span></div></div><div class="term"><div class="ti">▶️</div><div><b>Command</b><p>One instruction. In Python a command is <i>called</i> with brackets.</p><span>In Sivi: <code>move()</code></span></div></div><div class="term"><div class="ti">🔢</div><div><b>Sequence</b><p>Commands run one after another, top to bottom. Change the order, change the result.</p><span>In Sivi: turn then move ≠ move then turn</span></div></div><div class="term"><div class="ti">🪜</div><div><b>Step</b><p>One line carried out. Step through a program to watch it one line at a time.</p><span>In Sivi: 🐞 Step through, Next ▶|</span></div></div><div class="term"><div class="ti">🐛</div><div><b>Bug</b><p>A mistake in a program that makes it do the wrong thing or stop.</p><span>In Sivi: driving into a wall</span></div></div><div class="term"><div class="ti">🔧</div><div><b>Debugging</b><p>Finding and fixing bugs: run, read the message, find the line, fix the plan.</p><span>In Sivi: Task 4</span></div></div><div class="term"><div class="ti">🔴</div><div><b>Breakpoint</b><p>A line where a free run pauses, so you can look closely.</p><span>In Sivi: tap a line number</span></div></div><div class="term"><div class="ti">📍</div><div><b>Coordinates</b><p>A pair (x, y) that names a corner: x east, y north.</p><span>In Sivi: (4, 1)</span></div></div><div class="term"><div class="ti">🛞</div><div><b>Distance</b><p>How far Sivi travelled along its path. A scalar: size only.</p><span>In Sivi: 7 m</span></div></div><div class="term"><div class="ti">↗️</div><div><b>Displacement</b><p>Change in position from start to finish. A vector: size and direction.</p><span>In Sivi: 5.00 m at 36.87° N of E</span></div></div><div class="term"><div class="ti">➕</div><div><b>Resultant</b><p>The single vector with the same effect as several vectors together.</p><span>In Sivi: R = √(Δx² + Δy²)</span></div></div></div>
+</div></section>
+
+<section class="band alt" id="karel"><div class="wrap">
  <h2>Where Sivi comes from</h2>
  <div class="credit">
   <p><b>Sivi is inspired by Karel the Robot.</b> In the 1970s Rich Pattis, a graduate student at Stanford University, built a tiny robot world so that beginners could learn how programming works without fighting a complicated language. He published <i>Karel the Robot: A Gentle Introduction to the Art of Programming</i> in 1981. Karel is named after the Czech writer Karel Čapek, whose play <i>R.U.R.</i> (Rossum's Universal Robots) gave us the word <i>robot</i>. Stanford still starts its first programming course with Karel.</p>
@@ -90,7 +96,9 @@
 
 <section class="band" id="tasks"><div class="wrap">
  <h2>Tasks</h2>
- <p>Do them in order. For each: read the goal, predict what Sivi will do, press <b>Run</b>, then use ◀ and ▶| to step through it one line at a time. The yellow line in the code is the line Sivi is doing now.</p>
+ <p>Do them in order. For each: read the goal, <b>predict</b> what Sivi will do, then choose how to run it:</p>
+ <ul><li><b>Run ▶</b> (free run): the whole program at the speed you choose. Tap a line number first to set a <b>breakpoint</b> (red dot): the run pauses there.</li>
+ <li><b>🐞 Step through</b>: one line at a time. Press <b>Next ▶|</b> for each step; the yellow line is the line Python runs now, the gold box explains what it did, and the chips show where Sivi is and the value of every variable. <b>◀ Back</b> goes back a step.</li></ul>
 </div><div class="wrap" id="taskbox"></div></section>
 
 <section class="band alt" id="mission"><div class="wrap">

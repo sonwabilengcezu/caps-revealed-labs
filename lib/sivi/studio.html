@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Sivi studio (video renderer)</title>
+<style>html,body{margin:0;background:#0b1020}canvas{display:block}</style>
+<body><canvas id="cv" width="1920" height="1080"></canvas>
+<script>
+/* Sivi studio: renders a Sivi run as a 1920x1080 video frame, for the Launchpad with Sivi videos (SVD STEM Institute).
+   Input: window.SHOT = {title, kind, code, frames, spec, target, house}. Call STUDIO.frame(i, t, extra) to draw step i at fraction t.
+   Sivi is inspired by Karel the Robot (Richard E. Pattis, Stanford, 1981). Original code. */
+const cv = document.getElementById('cv'), g = cv.getContext('2d');
+const C = { svd: '#1a1aa3', svd2: '#2f37c9', gold: '#f2b632', navy: '#13203a', red: '#e0533f', blue: '#4ea6ff', green: '#2fbf71', ink: '#e8ecf4', mute: '#8b96ad', paper: '#f4f1e8' };
+const ANG = { east: 0, north: -Math.PI / 2, west: Math.PI, south: Math.PI / 2 };
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function txt(s, x, y, size, col, weight = 600, align = 'left', font = 'Inter, Segoe UI, Arial') { g.font = `${weight} ${size}px ${font}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function bg() {
+  const gr = g.createLinearGradient(0, 0, 0, 1080); gr.addColorStop(0, '#0f1730'); gr.addColorStop(1, '#070b18'); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080);
+  g.strokeStyle = 'rgba(78,166,255,.06)'; g.lineWidth = 1;
+  for (let x = 0; x < 1920; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1080); g.stroke(); }
+  for (let y = 0; y < 1080; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(1920, y); g.stroke(); }
+}
+/* ---- code panel ---- */
+const KW = /\b(def|for|in|range|while|if|elif|else|return|import|print|True|False|not|and|or)\b/;
+function codePanel(S, line, err) {
+  const x = 56, y = 150, w = 700, h = 640;
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; rr(x, y, w, h, 22); g.fillStyle = '#0d1426'; g.fill(); g.restore();
+  rr(x, y, w, h, 22); g.strokeStyle = 'rgba(242,182,50,.35)'; g.lineWidth = 2; g.stroke();
+  // window dots + file name
+  ['#e0533f', '#f2b632', '#2fbf71'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 28 + i * 22, y + 26, 7, 0, 7); g.fill(); });
+  txt(S.file || 'sivi.py', x + 110, y + 27, 20, C.mute, 600, 'left', 'JetBrains Mono, Consolas, monospace');
+  const lines = S.code.replace(/\n+$/, '').split('\n'), lh = Math.min(34, (h - 80) / Math.max(lines.length, 12)); let fs = Math.min(24, lh * 0.72);
+  g.font = `500 ${fs}px JetBrains Mono, Consolas, monospace`; const longest = Math.max(...lines.map(l => g.measureText(l).width)); if (longest > w - 96) fs = Math.max(17, fs * (w - 96) / longest);
+  g.save(); rr(x, y, w, h, 22); g.clip();
+  lines.forEach((l, i) => {
+    const ly = y + 70 + i * lh + lh / 2, n = i + 1;
+    if (n === line) { rr(x + 12, ly - lh / 2, w - 24, lh, 6); g.fillStyle = err ? 'rgba(224,83,63,.35)' : 'rgba(242,182,50,.22)'; g.fill(); g.fillStyle = err ? C.red : C.gold; g.fillRect(x + 12, ly - lh / 2, 5, lh); }
+    txt(String(n), x + 54, ly, fs * 0.85, n === line ? C.gold : '#55627c', 500, 'right', 'JetBrains Mono, Consolas, monospace');
+    // simple colouring
+    let cx = x + 72; const ci = l.indexOf('#');
+    const code = ci >= 0 ? l.slice(0, ci) : l, com = ci >= 0 ? l.slice(ci) : '';
+    g.font = `500 ${fs}px JetBrains Mono, Consolas, monospace`;
+    for (const tok of code.split(/(\s+|[()\[\],:=+\-*/.'"])/).filter(Boolean)) {
+      let col = '#dbe4f3';
+      if (KW.test(tok) && tok.match(KW)[0] === tok) col = C.gold; else if (/^[a-z_]+$/.test(tok) && code.includes(tok + '(')) col = '#7cc4ff'; else if (/^\d/.test(tok)) col = '#ffb38a';
+      g.fillStyle = n === line ? '#ffffff' : col; g.textAlign = 'left'; g.fillText(tok, cx, ly); cx += g.measureText(tok).width;
+    }
+    if (com) { g.fillStyle = '#6f7d97'; g.font = `italic 500 ${fs}px JetBrains Mono, Consolas, monospace`; g.fillText(com, cx, ly); }
+  });
+  g.restore();
+}
+/* ---- the debugger's explanation of this step ---- */
+function explainBox(S, i) {
+  const fr = S.frames, f = fr[i], p = fr[Math.max(0, i - 1)], L = f.line, line = L ? (S.code.split('\n')[L - 1] || '').trim() : '';
+  let t = '';
+  if (f.a === 'start') t = `Ready: Sivi at (${f.x}, ${f.y}) facing ${f.d}.`;
+  if (f.a === 'move') t = `Sivi drives 1 m ${f.d}: (${p.x}, ${p.y}) → (${f.x}, ${f.y}).`;
+  if (f.a === 'turn') t = `Quarter turn anticlockwise: ${p.d} → ${f.d}.`;
+  if (f.a === 'pick') t = `Floor sensor finds the parcel; the gripper lifts it.`;
+  if (f.a === 'put') t = `The gripper puts the parcel down.`;
+  if (f.a === 'bump') t = `Wall ahead! The program stops at line ${L}.`;
+  if (f.a === 'line') { const ch = Object.keys(f.v || {}).filter(k => !p.v || p.v[k] !== f.v[k]); t = ch.length ? ch.map(k => `${k} = ${f.v[k]}`).join(',  ') : (f.out > p.out ? 'Python prints a line of output.' : 'Python runs this line.'); }
+  if (f.a === 'end') t = S.error ? 'The program stopped with an error.' : 'End of program: every line ran.';
+  const x = 56, y = 806, w = 700, h = 104;
+  rr(x, y, w, h, 16); g.fillStyle = 'rgba(242,182,50,.12)'; g.fill(); g.fillStyle = f.a === 'bump' || (f.a === 'end' && S.error) ? C.red : C.gold; g.fillRect(x, y, 6, h);
+  if (L) { rr(x + 22, y + 16, 104, 34, 8); g.fillStyle = C.navy; g.fill(); txt(`LINE ${L}`, x + 74, y + 33, 20, C.gold, 800, 'center'); txt(line.slice(0, 34), x + 142, y + 34, 22, '#fff', 500, 'left', 'JetBrains Mono, Consolas, monospace'); }
+  else txt('DEBUGGER', x + 22, y + 33, 20, C.gold, 800);
+  txt(t, x + 22, y + 76, 25, C.ink, 600);
+}
+/* ---- world ---- */
+function stage(S) {
+  const X0 = 820, Y0 = 150, W = 1044, H = 620, cols = S.spec.cols, rows = S.spec.rows;
+  const s = Math.min((W - 60) / cols, (H - 60) / rows), ox = X0 + (W - cols * s) / 2, oy = Y0 + (H - rows * s) / 2;
+  return { s, ox, oy, cols, rows, X: x => ox + (x - .5) * s, Y: y => oy + (rows - y + .5) * s, X0, Y0, W, H };
+}
+function world(S, G, st) {
+  // board shadow + floor
+  g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 40; g.shadowOffsetY = 14; rr(G.ox - 18, G.oy - 18, G.cols * G.s + 36, G.rows * G.s + 36, 20); g.fillStyle = '#1d2742'; g.fill(); g.restore();
+  for (let x = 1; x <= G.cols; x++) for (let y = 1; y <= G.rows; y++) { g.fillStyle = (x + y) % 2 ? '#f4f1e8' : '#ebe6d8'; g.fillRect(G.ox + (x - 1) * G.s, G.oy + (G.rows - y) * G.s, G.s, G.s); }
+  // street names
+  for (let x = 1; x <= G.cols; x++) txt(String(x), G.X(x), G.oy + G.rows * G.s + 34, 22, C.mute, 700, 'center');
+  for (let y = 1; y <= G.rows; y++) txt(String(y), G.ox - 36, G.Y(y), 22, C.mute, 700, 'center');
+  txt('x (east) →', G.ox + G.cols * G.s + 24, G.oy + G.rows * G.s + 64, 18, C.mute, 600, 'right'); txt('y (north) ↑', G.ox - 36, G.oy - 32, 18, C.mute, 600, 'center');
+  // house at the target
+  if (S.target) house(G.X(S.target[0]), G.Y(S.target[1]), G.s, st.win);
+  // walls as brick
+  const brick = (x1, y1, x2, y2) => {
+    const th = G.s * .16; g.save(); g.translate(x1, y1); const L = Math.hypot(x2 - x1, y2 - y1); g.rotate(Math.atan2(y2 - y1, x2 - x1));
+    rr(-th / 2, -th / 2, L + th, th, 4); g.fillStyle = '#b5532f'; g.fill();
+    g.strokeStyle = 'rgba(255,235,210,.55)'; g.lineWidth = 2; for (let u = 0; u < L; u += th * 1.4) { g.beginPath(); g.moveTo(u, -th / 2); g.lineTo(u, th / 2); g.stroke(); }
+    g.restore();
+  };
+  for (const [x, y, side] of S.spec.walls || []) {
+    const cx = G.X(x), cy = G.Y(y), h = G.s / 2;
+    if (side === 'east') brick(cx + h, cy + h, cx + h, cy - h); if (side === 'west') brick(cx - h, cy + h, cx - h, cy - h);
+    if (side === 'north') brick(cx - h, cy - h, cx + h, cy - h); if (side === 'south') brick(cx - h, cy + h, cx + h, cy + h);
+  }
+  g.strokeStyle = '#2a3658'; g.lineWidth = 10; g.strokeRect(G.ox - 5, G.oy - 5, G.cols * G.s + 10, G.rows * G.s + 10);
+}
+function house(cx, cy, s, lit) {
+  g.save(); g.translate(cx, cy);
+  rr(-s * .44, -s * .44, s * .88, s * .88, 10); g.setLineDash([10, 8]); g.strokeStyle = lit ? C.green : 'rgba(47,191,113,.8)'; g.lineWidth = 4; g.stroke(); g.setLineDash([]);
+  g.globalAlpha = .9; g.fillStyle = '#f7f3ea'; g.fillRect(-s * .22, -s * .02, s * .44, s * .3);
+  g.fillStyle = C.red; g.beginPath(); g.moveTo(-s * .3, 0); g.lineTo(0, -s * .26); g.lineTo(s * .3, 0); g.closePath(); g.fill();
+  g.fillStyle = C.navy; g.fillRect(-s * .05, s * .1, s * .1, s * .18); g.fillStyle = lit ? C.gold : '#9fb3d1'; g.fillRect(s * .09, s * .04, s * .08, s * .07);
+  g.restore();
+}
+function parcel(cx, cy, s, lift) {
+  const b = s * .36; g.save(); g.translate(cx, cy - lift);
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.ellipse(0, b * .55 + lift, b * .55, b * .16, 0, 0, 7); g.fill();
+  rr(-b / 2, -b / 2, b, b, 5); g.fillStyle = '#d9a35b'; g.fill(); g.strokeStyle = '#9b6a2c'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = C.gold; g.fillRect(-b / 2, -b * .08, b, b * .16); g.fillRect(-b * .08, -b / 2, b * .16, b);
+  g.restore();
+}
+function sivi(cx, cy, s, ang, glow, carrying) {
+  g.save(); g.translate(cx, cy);
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(4, s * .3, s * .34, s * .1, 0, 0, 7); g.fill();
+  if (glow) { const rg = g.createRadialGradient(0, 0, 0, 0, 0, s * .7); rg.addColorStop(0, `rgba(78,166,255,${.35 * glow})`); rg.addColorStop(1, 'rgba(78,166,255,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, s * .7, 0, 7); g.fill(); }
+  g.rotate(ang);
+  const w = s * .66, h = s * .58;
+  g.fillStyle = '#151a26'; rr(-w * .32, -h / 2 - s * .1, w * .64, s * .13, s * .04); g.fill(); rr(-w * .32, h / 2 - s * .03, w * .64, s * .13, s * .04); g.fill();
+  g.fillStyle = C.svd; g.strokeStyle = '#0a0f2a'; g.lineWidth = 3; rr(-w / 2, -h / 2, w, h, s * .13); g.fill(); g.stroke();
+  g.fillStyle = C.svd2; rr(-w * .38, -h * .32, w * .4, h * .64, s * .08); g.fill();
+  if (carrying) { const b = s * .2; g.fillStyle = '#d9a35b'; rr(-w * .3, -b / 2, b, b, 3); g.fill(); g.fillStyle = C.gold; g.fillRect(-w * .3, -b * .08, b, b * .16); }
+  g.fillStyle = C.gold; rr(w * .17, -h * .36, w * .26, h * .72, s * .06); g.fill();
+  g.fillStyle = C.navy; g.beginPath(); g.arc(w * .3, -h * .17, s * .04, 0, 7); g.arc(w * .3, h * .17, s * .04, 0, 7); g.fill();
+  g.fillStyle = '#7cc4ff'; g.beginPath(); g.arc(-w * .28, h * .32, s * .035, 0, 7); g.fill();
+  g.restore();
+}
+/* ---- HUD ---- */
+function hud(S, st) {
+  const y = 820, x = 820;
+  const card = (cx, w, label, val, col) => { rr(cx, y, w, 96, 16); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1.5; g.stroke(); txt(label, cx + 20, y + 28, 18, C.mute, 600); txt(val, cx + 20, y + 64, 32, col, 800); };
+  card(x, 250, 'STEP', `${st.step} / ${st.steps}`, C.ink);
+  card(x + 266, 250, 'DISTANCE TRAVELLED', `${st.dist} m`, C.blue);
+  if (S.disp) card(x + 532, 512, 'DISPLACEMENT  R', st.R === null ? '0 m' : `${st.R.toFixed(2)} m  (Δx ${st.dx} m, Δy ${st.dy} m)`, C.red);
+  else card(x + 532, 512, 'POSITION', `(${st.x}, ${st.y}) facing ${st.d}`, C.gold);
+}
+function header(S) {
+  rr(56, 52, 240, 58, 14); g.fillStyle = S.kind === 'mission' ? C.gold : C.svd2; g.fill();
+  txt(S.kind === 'mission' ? 'MISSION' : S.tag || 'TASK', 176, 82, 26, S.kind === 'mission' ? C.navy : '#fff', 800, 'center');
+  txt(S.title, 320, 82, 44, '#fff', 800);
+  txt('Launchpad with Sivi · ' + (S.lesson || 'Lesson 1'), 1864, 82, 22, C.mute, 600, 'right');
+}
+/* ---- frame ---- */
+const fx = { confetti: [] };
+window.STUDIO = {
+  frame(i, t, extra = {}) {
+    const S = window.SHOT, fr = S.frames, cur = fr[i], prev = fr[Math.max(0, i - 1)];
+    const G = stage(S);
+    let shake = 0; if (cur.a === 'bump' && t < 1) shake = Math.sin(t * 60) * 10 * (1 - t);
+    g.setTransform(1, 0, 0, 1, 0, 0); bg(); header(S);
+    const errEnd = cur.a === 'end' && S.error, hl = errEnd ? prev.line : cur.line;
+    codePanel(S, hl, cur.a === 'bump' || errEnd);
+    explainBox(S, errEnd ? i - 1 : i);
+    g.save(); g.translate(shake, 0);
+    world(S, G, { win: extra.win });
+    // trail
+    const k = i, e = ease(Math.min(1, t));
+    let px = cur.x, py = cur.y, pa = ANG[cur.d];
+    if (t < 1 && cur.a === 'move') { px = prev.x + (cur.x - prev.x) * e; py = prev.y + (cur.y - prev.y) * e; }
+    if (t < 1 && cur.a === 'turn') { const a0 = ANG[prev.d]; let da = ANG[cur.d] - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; pa = a0 + da * e; }
+    g.strokeStyle = 'rgba(78,166,255,.75)'; g.lineWidth = G.s * .09; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(G.X(fr[0].x), G.Y(fr[0].y)); for (let j = 1; j < k; j++) g.lineTo(G.X(fr[j].x), G.Y(fr[j].y)); g.lineTo(G.X(px), G.Y(py)); g.stroke();
+    // parcels (the one being picked rises into Sivi)
+    const mk = (t < 1 && cur.a === 'pick') ? prev.m : cur.m;
+    for (const key in mk) { const [x, y] = key.split(',').map(Number); let lift = 0; if (cur.a === 'pick' && t < 1 && x === cur.x && y === cur.y) lift = e * G.s * .35; if (!(cur.a === 'pick' && t > .85 && x === cur.x && y === cur.y)) parcel(G.X(x), G.Y(y), G.s, lift); }
+    if (cur.a === 'put' && t < 1) parcel(G.X(cur.x), G.Y(cur.y), G.s, (1 - e) * G.s * .35);
+    // displacement arrow
+    const dx = px - fr[0].x, dy = py - fr[0].y, R = Math.hypot(dx, dy);
+    if (S.disp && R > .05) {
+      const x0 = G.X(fr[0].x), y0 = G.Y(fr[0].y), x1 = G.X(px), y1 = G.Y(py), a = Math.atan2(y1 - y0, x1 - x0), L = G.s * .3;
+      g.strokeStyle = C.red; g.fillStyle = C.red; g.lineWidth = G.s * .07; g.setLineDash([]);
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - Math.cos(a) * L * .7, y1 - Math.sin(a) * L * .7); g.stroke();
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - L * Math.cos(a - .42), y1 - L * Math.sin(a - .42)); g.lineTo(x1 - L * Math.cos(a + .42), y1 - L * Math.sin(a + .42)); g.closePath(); g.fill();
+    }
+    const carrying = (cur.bag || 0) > 0 && !(cur.a === 'pick' && t < .85) || (cur.a === 'put' && t < .15);
+    sivi(G.X(px), G.Y(py), G.s, pa, cur.a === 'move' && t < 1 ? 1 - Math.abs(2 * t - 1) * .5 : 0, carrying);
+    // BUMP!
+    if (cur.a === 'bump') {
+      const sc = .6 + .4 * Math.min(1, t * 3); g.save(); g.translate(G.X(cur.x) + G.s * .55, G.Y(cur.y) - G.s * .7); g.rotate(-.12); g.scale(sc, sc);
+      g.fillStyle = C.red; g.beginPath(); for (let j = 0; j < 16; j++) { const r = j % 2 ? 46 : 78, an = j * Math.PI / 8; g.lineTo(Math.cos(an) * r * 1.4, Math.sin(an) * r); } g.closePath(); g.fill();
+      txt('BUMP!', 0, 2, 40, '#fff', 900, 'center'); g.restore();
+      g.fillStyle = `rgba(224,83,63,${.25 * (1 - t)})`; g.fillRect(-20, 0, 1960, 1080);
+    }
+    g.restore();
+    hud(S, { step: Math.min(i, fr.length - 2), steps: fr.length - 2, dist: (cur.dist !== undefined ? cur.dist : 0), R: R > .05 ? R : null, dx: Math.round(dx), dy: Math.round(dy), x: cur.x, y: cur.y, d: cur.d });
+    // output strip
+    const out = (S.out || []).slice(0, cur.out).join('').trim();
+    rr(56, 940, 1808, 88, 16); g.fillStyle = '#050810'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.1)'; g.stroke();
+    txt('OUTPUT', 84, 984, 18, C.mute, 700);
+    const msg = cur.msg || (cur.a === 'end' && S.error) || '';
+    if (msg) txt(msg, 200, 984, 26, C.red, 600, 'left', 'JetBrains Mono, Consolas, monospace');
+    else txt(out.replace(/\n/g, '   ·   ') || '…', 200, 984, 26, '#cfe0ff', 500, 'left', 'JetBrains Mono, Consolas, monospace');
+    // win: stamp + confetti + badge
+    if (extra.win !== undefined) {
+      const w = extra.win, sc = w < .25 ? 2.2 - 4.8 * w : 1;
+      if (!fx.confetti.length) for (let j = 0; j < 140; j++) fx.confetti.push({ x: 820 + Math.random() * 1040, y: 120, vx: (Math.random() - .5) * 600, vy: -200 - Math.random() * 500, c: [C.gold, C.blue, C.green, C.red, '#fff'][j % 5], r: Math.random() * 6 });
+      const T = w * 2.2; for (const p of fx.confetti) { g.save(); g.translate(p.x + p.vx * T, p.y + p.vy * T + 600 * T * T); g.rotate(p.r + T * 6); g.fillStyle = p.c; g.fillRect(-7, -4, 14, 8); g.restore(); }
+      g.save(); g.globalAlpha = Math.min(1, w * 4); g.translate(G.X0 + G.W / 2, G.Y0 + G.H / 2 - 10); g.rotate(-.06); g.scale(sc, sc);
+      rr(-330, -70, 660, 140, 24); g.fillStyle = 'rgba(19,32,58,.92)'; g.fill(); g.strokeStyle = C.gold; g.lineWidth = 8; g.stroke();
+      txt('MISSION COMPLETE', 0, -14, 58, C.gold, 900, 'center'); txt(S.badge || 'Badge earned', 0, 40, 28, '#fff', 700, 'center'); g.restore();
+    }
+  }
+};
+</script>
+</body></html>

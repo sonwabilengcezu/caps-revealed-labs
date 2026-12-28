@@ -32,6 +32,7 @@ class World:
         for x, y, side in spec.get('walls', []):
             self.add_wall(int(x), int(y), side)
         self.frames = []
+        self.api_names = set()
         self.out = []
         self.actions = 0
         self.dist = 0
@@ -57,11 +58,26 @@ class World:
             f = f.f_back
         return None
 
+    def user_vars(self, f=None):
+        f = f or getattr(self, 'last_frame', None) if f is None and getattr(self, 'use_last', False) else (f or sys._getframe(1))
+        while f is not None and f.f_code.co_filename != '<sivi>':
+            f = f.f_back
+        if f is None:
+            return {}
+        out = {}
+        for k, v in list(f.f_locals.items()):
+            if k.startswith('_') or k in self.api_names or callable(v) or k == 'math':
+                continue
+            if isinstance(v, (bool, int, float, str, tuple, list)):
+                r = repr(round(v, 4) if isinstance(v, float) else v)
+                out[k] = r if len(r) <= 40 else r[:37] + '...'
+        return out
+
     def frame(self, act, line, msg=None):
-        self.frames.append({'a': act, 'x': self.x, 'y': self.y, 'd': self.d, 'line': line,
+        self.frames.append({'v': self.user_vars(),'a': act, 'x': self.x, 'y': self.y, 'd': self.d, 'line': line,
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
-                            'out': len(self.out), 'msg': msg})
+                            'out': len(self.out), 'msg': msg, 'dist': self.dist})
 
     def count(self):
         self.actions += 1
@@ -178,22 +194,38 @@ def run(code, spec, goal=None):
     """Run a learner's program in a fresh world. Returns a dict the page can animate."""
     w = World(spec)
     ns = api(w)
+    w.api_names = set(ns)
     ns['__name__'] = '__main__'
     err = None
     lines = [0]
+    last = {'line': None, 'n': 0}
     old_out, old_trace = sys.stdout, sys.gettrace()
+
+    def flush_line():
+        # the previous line ran without moving Sivi (an assignment, a print, a loop header...): give it its own step
+        if last['line'] is not None and len(w.frames) == last['n']:
+            w.frame('line', last['line'])
+            if len(w.frames) > MAX_ACTIONS * 3:
+                raise SiviError('Your program ran for too long. Is there a loop that never ends?')
 
     def tracer(frame, event, arg):
         if frame.f_code.co_filename == '<sivi>' and event == 'line':
             lines[0] += 1
             if lines[0] > MAX_LINES:
                 raise SiviError('Your program ran for too long. Is there a loop that never ends?')
+            flush_line()
+            last['line'] = frame.f_lineno
+            w.last_frame = frame
+            last['n'] = len(w.frames)
         return tracer
 
     sys.stdout = _Out(w)
     try:
         sys.settrace(tracer)
         exec(compile(code, '<sivi>', 'exec'), ns)
+        sys.settrace(None)
+        w.use_last = True
+        flush_line()
     except SiviError as e:
         err = str(e)
     except SyntaxError as e:
