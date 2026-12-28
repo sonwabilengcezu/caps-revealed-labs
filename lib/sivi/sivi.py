@@ -369,12 +369,12 @@ def run(code, spec, goal=None):
 
 
 def run_all(code, specs, goal):
-    """Run the same program in several worlds (a mission). Returns the first failing run, or the first run."""
+    """Run the same program in several worlds (a mission). Every world's result is summarised; the page shows the
+    world where a rule of the world (a wall, a ramp too steep, no parcel) stopped the program first, else the first
+    world that failed a check, else the first world."""
     results = [run(code, s, goal) for s in specs]
-    for i, r in enumerate(results):
-        r['world'] = i
-        if not r['passed']:
-            r['of'] = len(results)
-            return r
-    results[0]['of'] = len(results)
-    return results[0]
+    summary = [{'world': i, 'passed': r['passed'], 'error': r['error'], 'fails': r['fails']} for i, r in enumerate(results)]
+    idx = next((i for i, r in enumerate(results) if r['error']), None)
+    if idx is None: idx = next((i for i, r in enumerate(results) if not r['passed']), 0)
+    r = results[idx]; r['world'] = idx; r['of'] = len(results); r['summary'] = summary
+    return r
