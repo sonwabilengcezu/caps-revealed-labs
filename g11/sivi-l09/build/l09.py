@@ -91,6 +91,7 @@ PLAN = """# Sivi Mission Day: Delivery Day. The plan:
 """
 START = PLAN + TR_ + """w = train(training_examples(), 5)
 parcels = 0
+final = False
 while True:
     while markers_present():
         pick_marker()
@@ -100,11 +101,13 @@ while True:
             turn_left()
         else:
             turn_right()
-    if distance_ahead() == 2:        # TODO: a fixed brake point. Fine when Sivi is light...
+    if distance_ahead() >= 5:
+        final = True
+    if final and distance_ahead() == 2:   # TODO: a fixed brake point. Fine when Sivi is light...
         brake()
         break
     move()
-print(f'Delivered {parcels} parcels')   # TODO: put the parcels down first
+print(f'Parcels delivered: {parcels}')         # TODO: put the parcels down first
 """
 SOL = PLAN + TR_ + """w = train(training_examples(), 5)
 parcels = 0
@@ -129,7 +132,7 @@ while True:
     move()
 while bag_has_markers():
     put_marker()
-print(f'Delivered {parcels} parcels, stopping distance {stop:.2f} m')
+print(f'Parcels delivered: {parcels}, stopping distance {stop:.2f} m')
 """
 L = {'east': 'north', 'north': 'west', 'west': 'south', 'south': 'east'}; RR = {v: k for k, v in L.items()}
 ST = {'east': (1, 0), 'west': (-1, 0), 'north': (0, 1), 'south': (0, -1)}
