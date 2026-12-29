@@ -363,3 +363,11 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
   .task.launch.L-c .view>.ctrl .btn{padding:6px 8px}
 }
 .task.launch .lsound,.task.launch .lclose,.task.launch .lfocus{gap:5px}
+/* the side column scrolls; its boxes never shrink below their text (the explanation was squeezed and the chips drew over it) */
+.task.launch .lside>:not(.ed):not(.lbot),.task.launch .lbot>*{flex-shrink:0}
+/* portrait Code + World (code focus): the world keeps a readable height; the code below scrolls */
+@media (orientation:portrait) and (pointer:coarse){
+  .task.launch.compact.f-code .view{flex:0 0 auto}
+  .task.launch.compact.f-code .cvw{flex:0 0 auto;height:max(38vh,220px)}
+  .task.launch.compact.f-code .lside{flex:1 1 0;min-height:0}
+}
