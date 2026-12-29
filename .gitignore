@@ -1,1 +1,7 @@
 scientists-map/
+
+# Sivi Playground reference solutions stay private (presenter, 29-12-2026)
+g11/sivi-playground/build/play.py
+g11/sivi-playground/build/play1b.py
+__pycache__/
+*.pyc
