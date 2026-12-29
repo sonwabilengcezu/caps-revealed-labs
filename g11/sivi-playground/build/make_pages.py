@@ -105,12 +105,29 @@ TEXT.update(TEXT1B)
 ORDER = ['rain', 'arch', 'sort', 'bridge', 'signal', 'fire', 'drone', 'mirror']
 MEDALS = {k: 'shc' + ('q' if 'actions' in P[k]['par'] else '') + ('r' if 'res' in P[k]['par'] else '') for k in ORDER}
 
+# Presenter key (29-12-2026): each world page carries its reference solution only encrypted with AES-256-GCM; the key comes
+# from the presenter's passphrase by PBKDF2-SHA256. Solutions and passphrase live outside this repo (/home/claude/sivi_build).
+import base64, secrets
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+from cryptography.hazmat.primitives import hashes
+PK_ITER = 600000
+def encrypt_solution(k):
+    code = open(f'/home/claude/sivi_build/solutions/{k}.py').read()
+    pw = open('/home/claude/sivi_build/presenter_key.txt').read().strip().encode()
+    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=PK_ITER).derive(pw)
+    ct = AESGCM(key).encrypt(iv, code.encode(), None)
+    b = lambda x: base64.b64encode(x).decode()
+    return {'salt': b(salt), 'iv': b(iv), 'ct': b(ct), 'iter': PK_ITER}
+
 tpl = open(os.path.join(here, 'world_template.html')).read()
 for k in ORDER:
     W, T = P[k], TEXT[k]; n = W['after'][1:]
     task = {'n': 1, 'kind': 'mission', 'bonus': True, 'playId': k, 'title': W['title'], 'worlds': W['worlds'], 'hidden': W['hidden'],
             'worldLabel': 'World', 'disp': False, 'goalCheck': {}, 'par': W['par'], 'resLabel': T['res'][0], 'resKey': P[k].get('resKey', 'lifts'), 'hiddenHint': T['hidden_hint'],
             'goal': T['goal'], 'why': T['why'], 'code': W['code'], 'q': T['q'], 'a': T['a'], 'expected': None}
+    task['solx'] = encrypt_solution(k)          # presenter key: the reference solution, encrypted (no passphrase on the site)
     L = {'id': 'P-' + k, 'tasks': [task]}
     par = W['par']
     h = (tpl.replace('DESCRIPTION', T['desc']).replace('TITLE', W['title']).replace('HOOK', T['hook']).replace('CHIPS', T['chips'])
