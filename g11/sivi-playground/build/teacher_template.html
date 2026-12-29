@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · class results (for teachers)</title>
+<meta name="description" content="Sivi Playground teacher page: paste learners' share links and re-run every program on this device to rank the class. Nothing is uploaded.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229c">
+<body>
+<header class="band">
+ <div class="wrap">
+  <a class="logo" href="./" aria-label="Sivi Playground"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+  <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+  <h1>Class results (for teachers)</h1>
+  <p>Learners press <b>🔗 Share link</b> under a bonus world and send you the link (WhatsApp works). Paste the links here. This page runs every program again, on this device, in every visible world and the hidden one, and ranks them. The program is the entry, not a claimed score.</p>
+ </div>
+</header>
+<section class="band"><div class="wrap">
+ <h2>Paste the links</h2>
+ <p>One link per line. To label a line, put a <b>team name</b> and a comma before the link, for example <code>Team Kudu, https://…</code>. Use team names or nicknames, never learners' full names.</p>
+ <textarea id="links" rows="8" style="width:100%;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)" aria-label="Share links, one per line"></textarea>
+ <p><button class="btn go" id="go">Check every program ▶</button> <span id="note" style="color:var(--mute);font-size:14px"></span></p>
+ <div id="out"></div>
+ <p style="font-size:13px;color:var(--mute)">Privacy: nothing you paste leaves this device. Links keep the program after a <code>#</code>, the part of an address that browsers never send to a server. Ranking: hidden world passed first, then the world's resource (fewer is better), then Actions, then Lines.</p>
+</div></section>
+<footer class="band alt"><div class="wrap foot">
+ <p><b>Sivi Playground</b> · teacher page · SVD STEM Institute, Teaching and Training Division · page v01, 29-12-2026.</p>
+</div></footer>
+<script src="../../lib/sivi/sivi-engine.js?v=20261229c"></script>
+<script>
+const WORLDS = WORLDS_JSON;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('go').addEventListener('click', async () => {
+  const note = t => document.getElementById('note').textContent = t, out = document.getElementById('out');
+  const lines = document.getElementById('links').value.split('\n').map(l => l.trim()).filter(Boolean);
+  if (!lines.length) { note('Paste at least one link.'); return; }
+  let py; try { py = await SIVI.getPy(note); } catch (e) { note('Python could not start: check the internet connection.'); return; }
+  note('Running…'); const rows = [];
+  for (const [n, l] of lines.entries()) {
+    const m = l.match(/^(.*?),\s*(\S*#.*)$/), team = m ? m[1].trim() : `Entry ${n + 1}`, link = m ? m[2] : l, sh = SIVI.readShare(link.includes('#') ? link : '#' + link);
+    const W = sh && WORLDS[sh.w];
+    if (!W || !sh.c) { rows.push({ team, world: '?', bad: 'not a Sivi Playground share link' }); continue; }
+    py.globals.set('_c', sh.c); py.globals.set('_v', JSON.stringify(W.worlds)); py.globals.set('_h', JSON.stringify(W.hidden));
+    const v = JSON.parse(py.runPython('json.dumps(sivi.run_all(_c, json.loads(_v), {}))')), h = v.passed ? JSON.parse(py.runPython('json.dumps(sivi.run_all(_c, json.loads(_h), {}))')) : { passed: false };
+    const sum = v.summary || [v], key = W.resKey || 'lifts';
+    rows.push({ team, world: sh.w, title: W.title, resLabel: W.resLabel, passed: v.passed, hidden: h.passed, res: sum.reduce((a, w) => a + (w[key] || 0), 0), actions: sum.reduce((a, w) => a + (w.actions || 0), 0), lines: SIVI.codeLines(sh.c), why: v.passed ? '' : (v.error || (v.fails || []).join(' ')) });
+  }
+  const groups = {}; rows.forEach(r => (groups[r.world] = groups[r.world] || []).push(r));
+  out.innerHTML = Object.keys(groups).map(w => {
+    const g = groups[w].sort((a, b) => (b.passed - a.passed) || (b.hidden - a.hidden) || (a.res - b.res) || (a.actions - b.actions) || (a.lines - b.lines));
+    const head = w === '?' ? 'Links that could not be read' : esc(g[0].title);
+    return `<h3>${head}</h3><table><tr><th>Rank</th><th>Team</th><th>Visible worlds</th><th>Hidden world</th><th>${esc((g[0].resLabel) || 'Resource')}</th><th>Actions</th><th>Lines</th></tr>` +
+      g.map((r, i) => r.bad ? `<tr><td></td><td>${esc(r.team)}</td><td colspan="5">${esc(r.bad)}</td></tr>` : `<tr><td>${r.passed ? i + 1 : ''}</td><td>${esc(r.team)}</td><td>${r.passed ? '✓' : '✗ ' + esc(r.why.slice(0, 90))}</td><td>${r.passed ? (r.hidden ? '★' : '✗') : ''}</td><td>${r.passed ? r.res : ''}</td><td>${r.passed ? r.actions : ''}</td><td>${r.lines}</td></tr>`).join('') + '</table>';
+  }).join('');
+  note(`Checked ${rows.length} link(s).`);
+});
+</script>
+</body>
+</html>

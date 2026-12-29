@@ -26,6 +26,17 @@ PARCEL_MASS = 0.5
 # (a/2) t^2 - u t + d = 0: discriminant u^2 - 2 a d. < 0: stops in time; = 0: just touches; > 0: hits the wall at sqrt(disc) m/s.
 SPEED = 2.0
 BRAKE_FORCE = 3.0
+# Sivi Playground gadgets (bonus worlds only; a world switches each one on with its own spec key). MODEL VALUES unless
+# marked CAPS. Water cannon: nozzle exit speed PUMP_SPEED m/s at NOZZLE_H m above the ground, angle 0-80 degrees, 1 L a
+# shot; a shot puts a fire out if it lands within 0.5 m of the centre of the burning block. Field sensor: E = kQ/r^2 with
+# K_COULOMB from the CAPS data sheet. Mirrors: 45-degree floor mirrors, law of reflection (angle in = angle out).
+PUMP_SPEED = 7.0
+NOZZLE_H = 0.5
+NOZZLE_MAX = 80.0
+K_COULOMB = 9.0e9
+HIT_TOL = 0.5
+BOUNCE = {('/', 'east'): 'north', ('/', 'north'): 'east', ('/', 'west'): 'south', ('/', 'south'): 'west',
+          ('\\', 'east'): 'south', ('\\', 'south'): 'east', ('\\', 'west'): 'north', ('\\', 'north'): 'west'}
 
 
 class SiviError(Exception):
@@ -63,7 +74,173 @@ class World:
         self.out = []
         self.actions = 0
         self.dist = 0
+        self.gadgets(spec)
         self.frame('start', None)
+
+    # ---------------- Sivi Playground gadgets: each is off unless the world's spec switches it on ----------------
+    def gadgets(self, spec):
+        cell = lambda k: tuple(int(v) for v in k.split(','))
+        self.res = None          # the world's resource count for the score strip (None: this world has none)
+        self.ev = None           # a one-frame event for the page to draw (a spray, a reading, a beam, a drop)
+        self._fxlast = None
+        # parcels with masses (Rickety Bridge): "x,y": [kg, ...], the last one on top; a bridge rated bridge_N newtons
+        self.pm = None
+        if 'masses' in spec:
+            self.pm = {cell(k): [float(m) for m in v] for k, v in spec['masses'].items()}
+            self.bagm = []
+        self.bridge_N = float(spec['bridge_N']) if 'bridge_N' in spec else None
+        if self.bridge_N is not None: self.res = 0
+        # water cannon (Fire Line)
+        self.fires = None
+        if 'fires' in spec:
+            self.fires = {cell(k) for k in spec['fires']}
+            self.water = int(spec.get('water', 6)); self.pump = float(spec.get('pump', PUMP_SPEED)); self.res = 0
+        # hidden charged sphere (Signal Hunt): [x, y, depth in m, charge in nC]
+        self.sphere = None
+        if 'sphere' in spec:
+            x, y, dep, q = spec['sphere']; self.sphere = (int(x), int(y), float(dep), float(q)); self.res = 0
+        # drone (Drone Drop): {h: height m, u: speed m/s, x0: start x}; clinic pads on row 1
+        self.drone = None
+        if 'drone' in spec:
+            d = spec['drone']; self.drone = {'h': float(d['h']), 'u': float(d['u']), 'x': float(d.get('x0', 1)), 't': 0.0}
+            self.pads = [int(k.split(',')[0]) for k in spec.get('pads', [])]; self.served = []
+            self.boxes = int(spec.get('boxes', len(self.pads))); self.res = 0
+        # mirrors and laser (Mirror Relay)
+        self.mirrors = None
+        if 'mirrors' in spec:
+            self.mirrors = {cell(k): m for k, m in spec['mirrors'].items()}
+            L = spec['laser']; self.las = ((int(L[0]), int(L[1])), L[2]); self.rec = tuple(int(v) for v in spec['receiver']); self.res = 0
+
+    def fx_state(self):
+        f = {}
+        if self.pm is not None: f['pm'] = {f'{x},{y}': v[-1] for (x, y), v in self.pm.items() if v}; f['bagm'] = round(sum(self.bagm), 4)
+        if self.fires is not None: f['fires'] = sorted(f'{x},{y}' for x, y in self.fires); f['water'] = self.water
+        if self.drone is not None: f['drone'] = [round(self.drone['x'], 4), self.drone['h'], round(self.drone['t'], 4)]; f['served'] = list(self.served)
+        if self.mirrors is not None: f['mir'] = {f'{x},{y}': m for (x, y), m in self.mirrors.items()}
+        return f
+
+    def beam(self):
+        """Trace the laser through the mirrors: the cells it crosses and whether it reaches the receiver."""
+        (x, y), d = self.las; path = [(x, y)]; lit = False
+        for _ in range(4 * self.cols * self.rows + 4):
+            dx, dy = STEP[d]; x += dx; y += dy
+            if not (1 <= x <= self.cols and 1 <= y <= self.rows):
+                path.append((x, y)); break
+            path.append((x, y))
+            if (x, y) == self.rec:
+                lit = True; break
+            if (x, y) in self.mirrors: d = BOUNCE[(self.mirrors[(x, y)], d)]
+        return path, lit
+
+    def bridge_check(self, ln, nxt):
+        # Rickety Bridge: Sivi reads the sign and refuses to drive onto the bridge if it and its load weigh too much
+        if self.bridge_N is None or self.floors.get(nxt) != 'bridge': return
+        wt = self.total_mass() * G
+        if wt > self.bridge_N + 1e-9:
+            self.frame('bump', ln, f'The sign says {self.bridge_N:g} N. Sivi and its load weigh {wt:.2f} N: Sivi stays off the bridge.')
+            raise SiviError(f'Line {ln}: Sivi and its load weigh {wt:.2f} N (mg with m = {self.total_mass():.2f} kg), but the bridge is rated for {self.bridge_N:g} N. Sivi will not drive onto it.')
+        if self.floors.get((self.x, self.y)) != 'bridge': self.res += 1     # a new crossing starts
+
+    def fire_check(self, ln, nxt):
+        if self.fires is not None and nxt in self.fires:
+            self.frame('bump', ln, 'Too hot: Sivi will not drive into a burning block.')
+            raise SiviError(f'Line {ln}: the block ahead, ({nxt[0]}, {nxt[1]}), is burning. Put it out first; Sivi will not drive into a fire.')
+
+    def need(self, what, ok):
+        if not ok: raise SiviError(f'Line {self.line()}: {what} is not part of this world.')
+
+    # --- water cannon ---
+    def landing(self, angle):
+        t = math.radians(angle); vx, vy = self.pump * math.cos(t), self.pump * math.sin(t)
+        tf = (vy + math.sqrt(vy * vy + 2 * G * NOZZLE_H)) / G     # y = h + vy t - g t^2 / 2 = 0, the positive root
+        return vx * tf, tf
+
+    def spray(self, angle):
+        self.need('spray()', self.fires is not None); self.count(); ln = self.line()
+        try: angle = float(angle)
+        except (TypeError, ValueError): raise SiviError(f'Line {ln}: spray() needs an angle in degrees, a number, not {angle!r}.')
+        if not 0 <= angle <= NOZZLE_MAX:
+            self.frame('bump', ln, f'The nozzle turns from 0 to {NOZZLE_MAX:g} degrees, not {angle:.2f}.')
+            raise SiviError(f'Line {ln}: the nozzle turns from 0 to {NOZZLE_MAX:g} degrees, not {angle:.2f}. (Is that a root you should reject?)')
+        if self.water <= 0:
+            self.frame('bump', ln, 'The water tank is empty.')
+            raise SiviError(f'Line {ln}: the water tank is empty: every litre is used.')
+        self.water -= 1; self.res += 1
+        R, tf = self.landing(angle); dx, dy = STEP[self.d]; k = round(R)
+        c = (self.x + dx * k, self.y + dy * k); hit = k >= 1 and abs(R - k) <= HIT_TOL and c in self.fires
+        if hit: self.fires.discard(c)
+        self.ev = {'spray': [round(angle, 3), round(R, 4), round(tf, 4), hit, self.pump, NOZZLE_H]}
+        self.frame('spray', ln, f'{angle:.1f}°: the water lands {R:.2f} m ahead after {tf:.2f} s' + (' and puts the fire out.' if hit else ': no fire there.'))
+        return round(R, 4)
+
+    def fire_ahead(self):
+        self.need('fire_ahead()', self.fires is not None)
+        dx, dy = STEP[self.d]; x, y = self.x, self.y; k = 0
+        while not self.blocked(x, y, self.d):
+            x += dx; y += dy; k += 1
+            if (x, y) in self.fires: return float(k)
+        return 0.0
+
+    # --- field sensor ---
+    def field_strength(self):
+        self.need('field_strength()', self.sphere is not None); self.count(); ln = self.line()
+        sx, sy, dep, q = self.sphere
+        r2 = (self.x - sx) ** 2 + (self.y - sy) ** 2 + dep ** 2
+        E = K_COULOMB * q * 1e-9 / r2; self.res += 1
+        self.ev = {'read': round(E, 6)}
+        self.frame('read', ln, f'E = {E:.3f} N/C')
+        return E
+
+    # --- drone ---
+    def fall_time(self):
+        return math.sqrt(2 * self.drone['h'] / G)
+
+    def wait(self, dt):
+        self.need('wait()', self.drone is not None); self.count(); ln = self.line()
+        try: dt = float(dt)
+        except (TypeError, ValueError): raise SiviError(f'Line {ln}: wait() needs a time in seconds, a number.')
+        if dt <= 0: raise SiviError(f'Line {ln}: wait({dt:g}): time only runs forward. Give a positive number of seconds.')
+        d = self.drone; d['x'] += d['u'] * dt; d['t'] += dt; self.res += 1
+        if d['x'] > self.cols + 0.5:
+            self.frame('fly', ln, 'The drone has flown off the map.')
+            raise SiviError(f'Line {ln}: the drone has flown past the end of the map (x = {d["x"]:.2f} m) without releasing every box.')
+        self.frame('fly', ln)
+
+    def release(self):
+        self.need('release()', self.drone is not None); self.count(); ln = self.line(); d = self.drone
+        if self.boxes <= 0: raise SiviError(f'Line {ln}: the drone has no boxes left.')
+        self.boxes -= 1; tf = self.fall_time(); xl = d['x'] + d['u'] * tf
+        near = min(self.pads, key=lambda p: abs(p - xl)) if self.pads else None
+        hit = near is not None and abs(near - xl) <= HIT_TOL and near not in self.served
+        self.ev = {'drop': [round(d['x'], 4), round(xl, 4), round(tf, 4), d['h'], d['u'], hit]}
+        if hit:
+            self.served.append(near)
+            self.frame('drop', ln, f'Released at x = {d["x"]:.2f} m: the box falls for {tf:.2f} s and lands at {xl:.2f} m, on the clinic pad.')
+            return round(xl, 4)
+        off = xl - near if near is not None else 0
+        self.frame('drop', ln, f'The box lands at {xl:.2f} m: {abs(off):.2f} m {"past" if off > 0 else "short of"} the pad.')
+        raise SiviError(f'Line {ln}: released at x = {d["x"]:.2f} m, the box fell for {tf:.2f} s and landed at x = {xl:.2f} m, '
+                        f'{abs(off):.2f} m {"past" if off > 0 else "short of"} the clinic pad at {near} m. It must land within {HIT_TOL} m.')
+
+    def next_pad(self):
+        self.need('next_pad()', self.drone is not None)
+        ahead = [p for p in self.pads if p not in self.served]
+        return float(min(ahead)) if ahead else None
+
+    # --- mirrors ---
+    def turn_mirror(self):
+        self.need('turn_mirror()', self.mirrors is not None); self.count(); ln = self.line(); c = (self.x, self.y)
+        if c not in self.mirrors:
+            self.frame('bump', ln, f'There is no mirror at ({self.x}, {self.y}).')
+            raise SiviError(f'Line {ln}: there is no mirror at ({self.x}, {self.y}) to turn.')
+        self.mirrors[c] = '\\' if self.mirrors[c] == '/' else '/'; self.res += 1
+        self.frame('mirror', ln, f'Mirror at ({self.x}, {self.y}) turned to {self.mirrors[c]}')
+
+    def fire_laser(self):
+        self.need('fire_laser()', self.mirrors is not None); self.count(); ln = self.line()
+        path, lit = self.beam(); self.ev = {'laser': [[x, y] for x, y in path], 'lit': lit}
+        self.frame('laser', ln, 'The receiver is lit!' if lit else 'The beam misses the receiver.')
+        return lit
 
     def add_wall(self, x, y, side):
         dx, dy = STEP[side]
@@ -106,6 +283,11 @@ class World:
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
                             'out': len(self.out), 'msg': msg, 'dist': self.dist, 'stack': list(getattr(self, 'stack', []))})
+        if getattr(self, 'res', None) is not None or getattr(self, 'pm', None) is not None:
+            # gadget state: written only when it changes (the page looks back for the last one); events on their own frame
+            f = self.fx_state(); k = json.dumps(f, sort_keys=True)
+            if k != self._fxlast: self.frames[-1]['fx'] = f; self._fxlast = k
+            if self.ev is not None: self.frames[-1]['ev'] = self.ev; self.ev = None
 
     def count(self):
         self.actions += 1
@@ -150,6 +332,8 @@ class World:
             self.frame('bump', ln, f'Sivi bumped into a wall at ({self.x}, {self.y}) facing {self.d}.')
             raise SiviError(f'Line {ln}: Sivi cannot move: a wall is in front at ({self.x}, {self.y}) facing {self.d}.')
         dx, dy = STEP[self.d]
+        if self.res is not None or self.pm is not None:
+            self.fire_check(ln, (self.x + dx, self.y + dy)); self.bridge_check(ln, (self.x + dx, self.y + dy))
         r = self.ramps.get((self.x + dx, self.y + dy))
         if r and r[1] == self.d:
             need = self.force_up(r[0], (self.x + dx, self.y + dy))
@@ -162,6 +346,8 @@ class World:
         self.frame('move', ln)
 
     def total_mass(self):
+        if getattr(self, 'pm', None) is not None:      # parcels with their own masses (Rickety Bridge)
+            return self.mass + sum(self.bagm) + PARCEL_MASS * max(0, self.bag - len(self.bagm))
         return self.mass + PARCEL_MASS * (0 if self.bag == math.inf else self.bag)
 
     def force_up(self, angle, cell):
@@ -187,6 +373,8 @@ class World:
             raise SiviError(f'Line {ln}: Sivi found no marker to pick up at ({self.x}, {self.y}).')
         self.markers[(self.x, self.y)] -= 1
         self.bag += 1
+        if self.pm is not None:
+            st = self.pm.get((self.x, self.y)); self.bagm.append(st.pop() if st else PARCEL_MASS)
         self.frame('pick', ln)
 
     def put_marker(self):
@@ -197,6 +385,8 @@ class World:
             raise SiviError(f'Line {ln}: Sivi has no markers in the bag to put down.')
         self.markers[(self.x, self.y)] = self.markers.get((self.x, self.y), 0) + 1
         self.bag -= 1
+        if self.pm is not None:
+            self.pm.setdefault((self.x, self.y), []).append(self.bagm.pop() if self.bagm else PARCEL_MASS)
         self.frame('put', ln)
 
     # ---- sensors (questions Sivi can ask) ----
@@ -247,7 +437,28 @@ def api(w):
         'bag_count': lambda: (0 if w.bag == math.inf else w.bag),
         'distance_ahead': w.distance_ahead, 'brake': w.brake, 'speed': lambda: SPEED, 'brake_force': lambda: BRAKE_FORCE,
         'math': math,
-    }
+    } | gadget_api(w)
+
+
+def gadget_api(w):
+    """Extra names, only in the bonus worlds that have the gadget."""
+    ns = {}
+    if w.pm is not None or w.bridge_N is not None:
+        ns.update({'parcel_mass': lambda: (w.pm.get((w.x, w.y)) or [0.0])[-1] if w.pm is not None else 0.0,
+                   'bridge_limit': lambda: w.bridge_N, 'world_size': lambda: (w.cols, w.rows)})
+    if w.fires is not None:
+        ns.update({'spray': w.spray, 'fire_ahead': w.fire_ahead, 'pump_speed': lambda: w.pump,
+                   'nozzle_height': lambda: NOZZLE_H, 'water_left': lambda: w.water})
+    if w.sphere is not None:
+        ns.update({'field_strength': w.field_strength, 'sphere_charge': lambda: w.sphere[3],
+                   'sphere_depth': lambda: w.sphere[2], 'world_size': lambda: (w.cols, w.rows)})
+    if w.drone is not None:
+        ns.update({'wait': w.wait, 'release': w.release, 'next_pad': w.next_pad, 'drone_x': lambda: round(w.drone['x'], 9),
+                   'drone_height': lambda: w.drone['h'], 'drone_speed': lambda: w.drone['u'], 'clock': lambda: round(w.drone['t'], 9)})
+    if w.mirrors is not None:
+        ns.update({'turn_mirror': w.turn_mirror, 'fire_laser': w.fire_laser, 'mirror_map': lambda: dict(w.mirrors),
+                   'laser': lambda: w.las, 'receiver': lambda: w.rec, 'world_size': lambda: (w.cols, w.rows)})
+    return ns
 
 
 def check(w, goal):
@@ -306,12 +517,40 @@ def check(w, goal):
             ni = 0
         if ni < goal['ifs']:
             bad.append('Use an if (with else): the ramp is different in each world, so Sivi has to decide which way to go.')
+    if goal.get('fires_out') and w.fires:
+        bad.append(f"{len(w.fires)} fire(s) still burning: " + ', '.join(f'({x}, {y})' for x, y in sorted(w.fires)) + '.')
+    if goal.get('delivered') and w.drone is not None and len(w.served) < len(w.pads):
+        bad.append(f'{len(w.pads) - len(w.served)} clinic pad(s) still waiting for a box.')
+    if goal.get('lit') and w.mirrors is not None and not w.beam()[1]:
+        bad.append('The receiver is still dark: with the mirrors as they are now, the beam misses it.')
     if 'printed' in goal:
         text = ''.join(w.out)
         for p in goal['printed']:
             if p not in text:
                 bad.append(f'Your output should include: {p}')
     return bad
+
+
+class _WrapComps(__import__('ast').NodeTransformer):
+    # Python 3.12 (Pyodide 0.26) inlines comprehensions into the frame that holds them, and a line-by-line tracer
+    # (the debugger) can then overwrite the comprehension's hidden variables with None. Running each comprehension
+    # inside (lambda: ...)(), which the tracer does not step through, keeps them safe. The result is the same.
+    def wrap(self, node):
+        import ast
+        self.generic_visit(node)
+        lam = ast.Lambda(args=ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]), body=node)
+        return ast.copy_location(ast.Call(func=ast.copy_location(lam, node), args=[], keywords=[]), node)
+    visit_ListComp = visit_SetComp = visit_DictComp = wrap
+
+
+def compile_learner(code):
+    import ast
+    try:
+        tree = ast.parse(code, '<sivi>')
+    except SyntaxError:
+        return compile(code, '<sivi>', 'exec')      # the usual message for a syntax error
+    tree = ast.fix_missing_locations(_WrapComps().visit(tree))
+    return compile(tree, '<sivi>', 'exec')
 
 
 def run(code, spec, goal=None):
@@ -350,6 +589,8 @@ def run(code, spec, goal=None):
 
     def tracer(frame, event, arg):
         co = frame.f_code
+        if event == 'call' and co.co_name == '<lambda>' and co.co_filename == '<sivi>':
+            return None   # a lambda (and every comprehension, wrapped in one) runs as one step, without line tracing
         if co.co_filename == '<sivi>' and event in ('call', 'return') and not co.co_name.startswith('<'):
             # a function the learner defined: its call and its return are steps of their own
             back = frame.f_back
@@ -385,7 +626,7 @@ def run(code, spec, goal=None):
     sys.stdout = _Out(w)
     try:
         sys.settrace(tracer)
-        exec(compile(code, '<sivi>', 'exec'), ns)
+        exec(compile_learner(code), ns)
         sys.settrace(None)
         w.use_last = True
         flush_line()
@@ -416,11 +657,11 @@ def run(code, spec, goal=None):
     w.frame('end', None, err)
     fails = check(w, goal) if (goal and not err) else []
     # the score strip (bonus worlds): Sivi's actions that happened, and the parcel or brick lifts among them
-    acts = {k: sum(f['a'] == k for f in w.frames) for k in ('move', 'turn', 'pick', 'put', 'brake')}
+    acts = {k: sum(f['a'] == k for f in w.frames) for k in ('move', 'turn', 'pick', 'put', 'brake', 'spray', 'read', 'fly', 'drop', 'mirror', 'laser')}
     return {'frames': w.frames, 'out': w.out, 'error': err, 'fails': fails,
             'passed': bool(goal) and not err and not fails,
             'end': [w.x, w.y, w.d], 'dist': w.dist, 'disp': [w.x - w.start[0], w.y - w.start[1]],
-            'actions': sum(acts.values()), 'lifts': acts['pick'] + acts['put']}
+            'actions': sum(acts.values()), 'lifts': acts['pick'] + acts['put'], 'res': w.res}
 
 
 def run_all(code, specs, goal):
@@ -428,7 +669,7 @@ def run_all(code, specs, goal):
     world where a rule of the world (a wall, a ramp too steep, no parcel) stopped the program first, else the first
     world that failed a check, else the first world."""
     results = [run(code, s, goal) for s in specs]
-    summary = [{'world': i, 'passed': r['passed'], 'error': r['error'], 'fails': r['fails'], 'actions': r['actions'], 'lifts': r['lifts']}
+    summary = [{'world': i, 'passed': r['passed'], 'error': r['error'], 'fails': r['fails'], 'actions': r['actions'], 'lifts': r['lifts'], 'res': r['res']}
                for i, r in enumerate(results)]
     idx = next((i for i, r in enumerate(results) if r['error']), None)
     if idx is None: idx = next((i for i, r in enumerate(results) if not r['passed']), 0)

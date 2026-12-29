@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Fire Line</title>
+<meta name="description" content="Sivi Playground bonus world: Sivi puts out veld fires with a water cannon, aiming with the discriminant of a quadratic.">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Fire Line</h1>
+   <p>A veld fire across a ditch. Sivi's water cannon has one litre a shot. The discriminant decides where to aim.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 5</span><span class="chip">Builds on Mathematics Gr 11: nature of roots</span><span class="chip">Extension: beyond CAPS (2-D projectiles)</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>It is dry season and a veld fire is creeping towards the firebreak. Sivi helps the fire crew with a small water cannon. Sivi will not drive into a burning block, so it must put the fires out <b>from a distance</b>, aiming each shot.</p><p>Water is precious: each shot uses one litre. A good crew member <b>works out the angle first</b>, then sprays once.</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 5</b> (variables, sensors and the discriminant (and everything before)). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: aiming with the quadratic formula. Everything else is from Lesson 5: variables, <code>math.sqrt</code>, and the <b>discriminant</b> deciding what is possible.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>Nozzle</td><td>Exit speed v = <code>pump_speed()</code> = 7.0 m/s in the visible worlds, at h = <code>nozzle_height()</code> = 0.5 m above the ground. Angle 0° to 80° above the horizontal. Model values.</td></tr><tr><td>Water</td><td>1 L a shot; the tank holds 6 L in the visible worlds (<code>water_left()</code>).</td></tr><tr><td>A hit</td><td>The water must land within 0.5 m of the centre of the burning block.</td></tr><tr><td>Fires</td><td><code>fire_ahead()</code> gives the metres to the nearest burning block straight ahead (0 if none). Blocks are 1 m.</td></tr><tr><td>Physics</td><td>g = 9.8 m·s⁻² (CAPS data sheet). Air resistance is ignored. With T = tan A, the jet reaches the ground d metres ahead when a T² − d T + (a − h) = 0, where a = g d² ÷ (2v²).</td></tr><tr><td>Reach</td><td>From the formula: at 0° the water lands 2.24 m ahead, at 80° 1.79 m; the farthest is 5.48 m, at about 42.4°.</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world, and so does <b>● Thrifty</b> (the resource at or under par) where a world has one. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put, and every gadget action (a spray, a reading, a wait…)</td><td>16</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>22</td></tr>
+  <tr><td><b>Litres</b></td><td>water used: one litre a shot</td><td>7</td></tr>
+ </table>
+ <p>One litre per fire is par for <b>● Thrifty</b> (7 L over the three visible worlds). Trial and error wastes water and runs the tank dry.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Fire Line</h2>
+ <p>Three stretches of veld: one fire, then three, then three with one very close. Then a hidden stretch with another pump and no spare water.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>Write <code>aim(d)</code>: a = g d² / (2 v²), the discriminant Δ = d² − 4a(a − h). If Δ &lt; 0, return None (out of reach).</p></details></li><li><details><summary>Hint 2</summary><p>The two roots for T = tan A: (d ± √Δ) / (2a). Turn each into degrees with <code>math.degrees(math.atan(T))</code>.</p></details></li><li><details><summary>Hint 3</summary><p>Keep only angles from 0° to 80°. At 2 m the smaller root is -2.83°: correct maths, impossible for the nozzle. Only the lob, 78.8°, works.</p></details></li><li><details><summary>Hint 4</summary><p>Main loop: while <code>fire_ahead() &gt; 0</code>, aim; if there is no usable angle, <code>move()</code> one block closer; else <code>spray(angle)</code>.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>Two angles hit the same spot</b>: at 3 m, 7.9° and 72.6°.</li><li><b>The discriminant decides "can I reach it?"</b>: the same tool as Lesson 5's braking.</li><li><b>Some roots are not physical</b>: at 2 m the low root is -2.83°, which the nozzle cannot make, the same idea as rejecting a negative time.</li><li><b>Compute, then act</b>: trial and error ran the tank dry; one calculated shot per fire used 7 L in the visible worlds.</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>Discriminant: in reach or not; rejecting roots outside 0° to 80°</td><td>Mathematics Gr 11 · Equations: quadratic equations, nature of roots</td></tr><tr><td>1 + tan²A = 1/cos²A, to write the path as a quadratic in tan A</td><td>Mathematics Gr 11 · Trigonometry: identities (from sin²A + cos²A = 1)</td></tr><tr><td>Velocity components v cos A and v sin A</td><td>Physical Sciences Gr 11 · Vectors in two dimensions: resolving a vector into components</td></tr><tr><td>Up-and-down motion of the water: y = h + v sin A · t − ½gt²</td><td>Physical Sciences Gr 12 · Vertical projectile motion</td></tr><tr><td>The 2-D path of the jet (forward and up together)</td><td><b>Extension: beyond CAPS</b> (CAPS Gr 12 covers vertical projectile motion only).</td></tr><tr><td>Functions, if and else, loops</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Water cannon only: Sivi aims at fires, never at people, animals or robots. Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229c"></script>
+<script>
+const LESSON = {"id": "P-fire", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "fire", "title": "Fire Line", "worlds": [{"cols": 8, "rows": 1, "sivi": [1, 1, "east"], "fires": ["4,1"], "water": 6, "pump": 7.0, "goal": {"fires_out": true}}, {"cols": 10, "rows": 1, "sivi": [1, 1, "east"], "fires": ["6,1", "7,1", "9,1"], "water": 6, "pump": 7.0, "goal": {"fires_out": true}}, {"cols": 12, "rows": 1, "sivi": [1, 1, "east"], "fires": ["3,1", "9,1", "12,1"], "water": 6, "pump": 7.0, "goal": {"fires_out": true}}], "hidden": [{"cols": 10, "rows": 1, "sivi": [1, 1, "east"], "fires": ["3,1", "6,1", "9,1"], "water": 3, "pump": 6.0, "goal": {"fires_out": true}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 22, "actions": 16, "res": 7}, "resLabel": "Litres", "resKey": "res", "hiddenHint": "Did you type 7.0 into your program, or rely on spare water? The hidden pump is different, and the tank holds exactly one litre per fire.", "goal": "Put out every fire with the water cannon. Sivi will not drive into a burning block. The checker runs your program in all three worlds, then in a hidden one.", "why": "For each fire, work out the angle before you spray. The discriminant tells you whether the fire is in reach. If it is not, drive closer. Some roots are not angles the nozzle can make.", "code": "# Fire Line: put out every fire with the water cannon. spray(angle) fires 1 L at that angle (0 to 80 degrees).\n# fire_ahead() gives the metres to the nearest fire straight ahead (0 if none). Sivi will not drive into a fire.\n# The nozzle: pump_speed() m/s at nozzle_height() m above the ground. g = 9.8 m/s^2. Air resistance is ignored.\nv = pump_speed()\nh = nozzle_height()\n\nd = fire_ahead()\nprint('Fire', d, 'm ahead')\nspray(45)\n", "q": "At 3 m, the two roots give 7.9° and 72.6°. Both hit. Which is better, and why?", "a": "7.9°: the water is in the air for 0.43 s instead of 1.43 s, so it reaches the fire sooner. In the model both land at 3 m.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L5')) el.innerHTML = 'You have the <b>Lesson 5 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

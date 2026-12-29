@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Drone Drop</title>
+<meta name="description" content="Sivi Playground bonus world: a drone drops medicine boxes onto rural clinic pads; when must it release them?">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Drone Drop</h1>
+   <p>Medicine for a rural clinic, by drone. The box keeps moving forward as it falls. When do you let go?</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 5</span><span class="chip">Builds on Physical Sciences Gr 12: free fall</span><span class="chip">Extension: beyond CAPS (horizontal launch)</span><span class="chip">About 45 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>The road to a rural clinic washes away after every big storm. A delivery drone flies the medicine in. It flies along the valley at a steady speed and height, and drops each box onto the clinic's landing pad.</p><p>Sivi controls the drone from the base. The question is simple and the physics is not: <b>when</b> should the drone let go?</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 5</b> (variables, sensors and the discriminant (and everything before)). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: time as a variable. <code>wait(t)</code> lets t seconds pass. Everything else is from Lesson 5: variables, <code>math.sqrt</code> and a <code>while</code> loop with a stop condition.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>Drone</td><td>Flies east at a steady <code>drone_speed()</code> m/s, <code>drone_height()</code> m above the ground. It starts above x = 1 m. Model values: 3.0 m/s at 5.0 m, and 4.0 m/s at 4.0 m, in the visible worlds.</td></tr><tr><td>Time</td><td><code>wait(t)</code>: t seconds pass and the drone flies u × t metres. <code>drone_x()</code> is where it is now. Each call of <code>wait()</code> counts as one wait.</td></tr><tr><td>Boxes</td><td><code>release()</code> drops one box: it starts with no vertical velocity and the drone's forward velocity. One box per clinic pad.</td></tr><tr><td>Pads</td><td><code>next_pad()</code>: the x of the next clinic pad (m), or None when every pad has its box. A box must land within 0.5 m of the pad's centre.</td></tr><tr><td>Physics</td><td>g = 9.8 m·s⁻² (CAPS data sheet). Air resistance and wind are ignored.</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world, and so does <b>● Thrifty</b> (the resource at or under par) where a world has one. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put, and every gadget action (a spray, a reading, a wait…)</td><td>6</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>8</td></tr>
+  <tr><td><b>Waits</b></td><td>each call of wait()</td><td>3</td></tr>
+ </table>
+ <p>One <code>wait()</code> per pad is par for <b>● Thrifty</b> (3 in the visible worlds). Small time steps also work: steps of 0.1 s took 44 waits.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Drone Drop</h2>
+ <p>One clinic, then two. Then a hidden valley with a higher, slower drone.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>The fall: the box starts with no vertical velocity, so h = ½gt². Solve for t: <code>t_fall = math.sqrt(2 * drone_height() / g)</code>.</p></details></li><li><details><summary>Hint 2</summary><p>The drift: the box keeps the drone's forward speed, so it travels <code>drift = drone_speed() * t_fall</code> forward while it falls.</p></details></li><li><details><summary>Hint 3</summary><p>Release when the drone is <code>drift</code> metres before the pad. How long until then? (pad − drift − drone_x()) ÷ speed.</p></details></li><li><details><summary>Hint 4</summary><p>Loop: <code>while next_pad() is not None:</code> wait the right time, then <code>release()</code>.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>Forward and down are independent</b>: the box falls exactly as if dropped from rest, and moves forward at the drone's speed the whole time.</li><li><b>Released over the pad, it misses</b>: by 3.03 m in the first valley.</li><li><b>Exact time beats small steps</b>: one calculated wait per pad, against 44 small steps.</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>Fall time from h = ½gt² (starting from rest vertically)</td><td>Physical Sciences Gr 12 · Vertical projectile motion (free fall)</td></tr><tr><td>Distance = speed × time at constant velocity</td><td>Physical Sciences Gr 10 · Motion in one dimension</td></tr><tr><td>Both at once: the horizontally launched box</td><td><b>Extension: beyond CAPS</b> (CAPS Gr 12 covers vertical projectile motion only).</td></tr><tr><td>Loops with a stop condition, time steps</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981).  Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229c"></script>
+<script>
+const LESSON = {"id": "P-drone", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "drone", "title": "Drone Drop", "worlds": [{"cols": 12, "rows": 1, "sivi": [1, 1, "east"], "drone": {"h": 5.0, "u": 3.0, "x0": 1}, "pads": ["10,1"], "goal": {"delivered": true}}, {"cols": 15, "rows": 1, "sivi": [1, 1, "east"], "drone": {"h": 4.0, "u": 4.0, "x0": 1}, "pads": ["8,1", "14,1"], "goal": {"delivered": true}}], "hidden": [{"cols": 14, "rows": 1, "sivi": [1, 1, "east"], "drone": {"h": 8.0, "u": 2.5, "x0": 1}, "pads": ["9,1", "13,1"], "goal": {"delivered": true}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 8, "actions": 6, "res": 3}, "resLabel": "Waits", "resKey": "res", "hiddenHint": "Did you type a fall time or a distance into your program? Work them out from drone_height() and drone_speed(): the hidden drone flies higher and slower.", "goal": "Drop one box on every clinic pad. The checker runs your program in both valleys, then in a hidden one.", "why": "Released right above the pad, the box misses: it keeps moving forward while it falls. Work out how long it falls, and how far forward it travels in that time.", "code": "# Drone Drop: the drone flies east at a steady drone_speed() m/s, drone_height() m up. release() drops one box.\n# wait(t) lets t seconds pass. drone_x() is where the drone is now (m); next_pad() is the next clinic pad (m), or None.\n# The box must land within 0.5 m of the pad's centre. g = 9.8 m/s^2; air resistance is ignored.\nu = drone_speed()\n\nwhile next_pad() is not None:\n    wait((next_pad() - drone_x()) / u)\n    release()\n", "q": "The drone flies at 3.0 m/s, 5.0 m up. How far forward does a box travel while it falls?", "a": "Fall time: h = ½gt² ⇒ t = √(2h/g) = √(2 × 5.0 ÷ 9.8) = 1.01 s. Forward: 3.0 × 1.01 = 3.03 m. So release 3.03 m before the pad.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L5')) el.innerHTML = 'You have the <b>Lesson 5 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

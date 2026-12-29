@@ -6,7 +6,9 @@ sys.path.insert(0, os.path.join(here, '..', '..', 'sivi-l01', 'build'))
 import sivi_front
 P = json.load(open('/home/claude/sivi_build/play.json'))
 SVG = sivi_front.svg(False, 300)
-LESSON_NEED = {'L3': 'functions that return, while loops and counters', 'L4': 'if and else, while loops, functions that return'}
+LESSON_NEED = {'L3': 'functions that return, while loops and counters', 'L4': 'if and else, while loops, functions that return',
+               'L5': 'variables, sensors and the discriminant (and everything before)'}
+from texts1b import TEXT1B
 
 def rows(pairs):
     return ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in pairs)
@@ -99,14 +101,15 @@ TEXT = {
         ('Lists, sorting, sorting algorithms', '<b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.')],
   credit=''),
 }
-ORDER = ['rain', 'arch', 'sort']
-MEDALS = {'rain': 'shcq', 'arch': 'shc', 'sort': 'shcq'}
+TEXT.update(TEXT1B)
+ORDER = ['rain', 'arch', 'sort', 'bridge', 'signal', 'fire', 'drone', 'mirror']
+MEDALS = {k: 'shc' + ('q' if 'actions' in P[k]['par'] else '') + ('r' if 'res' in P[k]['par'] else '') for k in ORDER}
 
 tpl = open(os.path.join(here, 'world_template.html')).read()
 for k in ORDER:
     W, T = P[k], TEXT[k]; n = W['after'][1:]
     task = {'n': 1, 'kind': 'mission', 'bonus': True, 'playId': k, 'title': W['title'], 'worlds': W['worlds'], 'hidden': W['hidden'],
-            'worldLabel': 'World', 'disp': False, 'goalCheck': {}, 'par': W['par'], 'resLabel': T['res'][0], 'hiddenHint': T['hidden_hint'],
+            'worldLabel': 'World', 'disp': False, 'goalCheck': {}, 'par': W['par'], 'resLabel': T['res'][0], 'resKey': P[k].get('resKey', 'lifts'), 'hiddenHint': T['hidden_hint'],
             'goal': T['goal'], 'why': T['why'], 'code': W['code'], 'q': T['q'], 'a': T['a'], 'expected': None}
     L = {'id': 'P-' + k, 'tasks': [task]}
     par = W['par']
@@ -114,7 +117,7 @@ for k in ORDER:
          .replace('SIVI_SVG', SVG).replace('STORY', T['story']).replace('NEW', T['new']).replace('LNEED', LESSON_NEED[W['after']])
          .replace('DATASHEET', '<table><tr><th>Item</th><th>Model values and rules</th></tr>' + rows(T['data']) + '</table><p style="font-size:13px;color:var(--mute)">Model values for Sivi\'s world: chosen for the puzzle, not measured.</p>')
          .replace('PARACT', str(par['actions']) + (' (from our fastest tested solution)' if k == 'rain' else '') if 'actions' in par else 'no par in this world')
-         .replace('PARLINES', str(par['lines'])).replace('RESLABEL', T['res'][0]).replace('RESWHAT', T['res'][1]).replace('SCORENOTE', T['scorenote'])
+         .replace('PARLINES', str(par['lines'])).replace('PARRES', str(par['res']) if 'res' in par else 'no par: compare with friends').replace('RESLABEL', T['res'][0]).replace('RESWHAT', T['res'][1]).replace('SCORENOTE', T['scorenote'])
          .replace('WORLDINTRO', T['intro']).replace('HINTS', ''.join(f'<li><details><summary>Hint {i}</summary><p>{x}</p></details></li>' for i, x in enumerate(T['hints'], 1)))
          .replace('TEACHES', T['teaches']).replace('CAPSROWS', rows(T['caps'])).replace('CREDIT', T['credit'])
          .replace('LBADGE', W['after']).replace('LNUM', n).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False)))
@@ -130,3 +133,8 @@ for k in ORDER:
               f'<p class="mine" style="font-size:14px"></p><a class="go2 soft" href="{W["slug"]}/">Play anyway ▶</a></article>')
 hub = open(os.path.join(here, 'hub_template.html')).read().replace('SIVI_SVG', SVG).replace('CARDS', cards)
 open(os.path.join(here, '..', 'index.html'), 'w').write(hub); print('built hub', len(hub))
+
+# teacher results page: re-runs pasted share links on the teacher's device
+WJ = {k: {'title': P[k]['title'], 'worlds': P[k]['worlds'], 'hidden': P[k]['hidden'], 'resKey': P[k].get('resKey', 'lifts'), 'resLabel': TEXT[k]['res'][0]} for k in ORDER}
+tt = open(os.path.join(here, 'teacher_template.html')).read().replace('WORLDS_JSON', json.dumps(WJ, ensure_ascii=False))
+open(os.path.join(here, '..', 'teacher.html'), 'w').write(tt); print('built teacher', len(tt))

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Mirror Relay</title>
+<meta name="description" content="Sivi Playground bonus world: Sivi turns floor mirrors so a laser lights a solar-tower receiver, turning as few mirrors as possible.">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Mirror Relay</h1>
+   <p>A small heliostat field: turn the floor mirrors so the beam lights the receiver. Turn as few as you can.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 5</span><span class="chip">Builds on Physical Sciences Gr 11: the law of reflection</span><span class="chip">About 90 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>Solar towers use a field of mirrors, called heliostats, to bounce sunlight onto a receiver at the top of a tower. South Africa has one near Upington: Khi Solar One. Here a laser stands in for the sun, and the mirrors lie on the floor at 45°.</p><p>Sivi can drive onto a mirror and turn it. Each turn takes time, so: light the receiver, <b>turning as few mirrors as you can</b>. Work it out in code before Sivi moves.</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 5</b> (variables, sensors and the discriminant (and everything before)). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: a <b>dictionary</b> (<code>{(x, y): '/'}</code>), a function that calls itself (<b>recursion</b>), and searching through possibilities. This is the hardest world so far.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>Mirrors</td><td>Each floor mirror is <code>/</code> or <code>\</code>, at 45°. <code>turn_mirror()</code> flips the mirror under Sivi from one to the other.</td></tr><tr><td>Law of reflection</td><td>Angle of incidence = angle of reflection, so a 45° mirror turns the beam through 90°. <code>/</code>: east → north, north → east, west → south, south → west. <code>\</code>: east → south, south → east, west → north, north → west.</td></tr><tr><td>Laser</td><td><code>laser()</code> gives ((x, y), direction): the block just off the board where the beam starts, and the way it travels.</td></tr><tr><td>Receiver</td><td><code>receiver()</code>: the block of the tower. The beam stops there.</td></tr><tr><td>Tools</td><td><code>mirror_map()</code> gives a copy of the mirrors as a dictionary; <code>world_size()</code> gives (columns, rows); <code>fire_laser()</code> shows the beam and answers True if the receiver is lit.</td></tr><tr><td>Goal</td><td>At the end the beam, with the mirrors as they are, lights the receiver.</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world, and so does <b>● Thrifty</b> (the resource at or under par) where a world has one. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put, and every gadget action (a spray, a reading, a wait…)</td><td>51</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>46</td></tr>
+  <tr><td><b>Mirror turns</b></td><td>each call of turn_mirror()</td><td>6</td></tr>
+ </table>
+ <p>Fewest turns wins <b>● Thrifty</b>: par is 6 over the three visible worlds.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Mirror Relay</h2>
+ <p>Three mirror fields, from two mirrors to six. Then a hidden field with eight.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>Write <code>trace(mirrors)</code>: start at <code>laser()</code>, step one block at a time in the beam's direction, bounce with a dictionary of the turns, and return True if you reach <code>receiver()</code>, False if you leave the board.</p></details></li><li><details><summary>Hint 2</summary><p>Brute force: try every layout with <code>itertools.product('/\\', repeat=n)</code> and keep the one with fewest changes. It works for a few mirrors.</p></details></li><li><details><summary>Hint 3</summary><p>Smarter: follow the beam. When it meets a mirror for the first time, try both ways (a function that calls itself). Mirrors the beam never meets do not matter.</p></details></li><li><details><summary>Hint 4</summary><p>When you know which mirrors to turn, drive to each (<code>go_to(x, y)</code> is in the starter code), <code>turn_mirror()</code>, and finally <code>fire_laser()</code> to check.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>Simulate before you act</b>: Sivi drives only after the code has found the answer, the way engineers model a design before they build it.</li><li><b>Brute force grows as 2ⁿ</b>: 4, 16 and 64 layouts in the visible fields, 256 in the hidden one, where trying them all took Python past its 6 000-step limit. 20 mirrors would be 1 048 576.</li><li><b>Only what the beam meets matters</b>: searching along the beam finds the same answer with far less work.</li><li>A 45° mirror turns the beam through 90°: the law of reflection.</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>Law of reflection: angle of incidence = angle of reflection</td><td>Physical Sciences Gr 11 · Geometrical optics: reflection and the law of reflection (revised from earlier grades)</td></tr><tr><td>2ⁿ layouts</td><td>Mathematics Gr 10 · Exponents (the growth of 2ⁿ)</td></tr><tr><td>Dictionaries, recursion, searching</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Khi Solar One (near Upington, Northern Cape) is a real solar tower; this world is a model and uses no data from it. Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229c"></script>
+<script>
+const LESSON = {"id": "P-mirror", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "mirror", "title": "Mirror Relay", "worlds": [{"cols": 6, "rows": 5, "sivi": [1, 1, "east"], "laser": [0, 3, "east"], "receiver": [4, 5], "mirrors": {"2,3": "/", "2,5": "\\"}, "goal": {"lit": true}}, {"cols": 7, "rows": 6, "sivi": [1, 1, "east"], "laser": [0, 2, "east"], "receiver": [7, 2], "mirrors": {"3,2": "\\", "3,5": "/", "6,5": "/", "6,2": "/"}, "goal": {"lit": true}}, {"cols": 8, "rows": 6, "sivi": [1, 1, "east"], "laser": [0, 1, "east"], "receiver": [1, 6], "mirrors": {"5,1": "\\", "5,4": "\\", "2,4": "\\", "2,6": "/", "7,1": "/", "7,6": "\\"}, "goal": {"lit": true}}], "hidden": [{"cols": 8, "rows": 6, "sivi": [1, 1, "east"], "laser": [0, 1, "east"], "receiver": [1, 6], "mirrors": {"5,1": "\\", "5,4": "\\", "2,4": "\\", "2,6": "/", "7,1": "/", "7,6": "\\", "4,6": "/", "8,3": "\\"}, "goal": {"lit": true}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 46, "actions": 51, "res": 6}, "resLabel": "Mirror turns", "resKey": "res", "hiddenHint": "Trying every layout means 2ⁿ layouts: 64 for 6 mirrors, 256 for 8. Python gives up before that. Follow the beam instead, and only try both ways at a mirror the beam actually meets.", "goal": "Turn mirrors so the laser lights the receiver, turning as few as you can. The checker runs your program in all three fields, then in a hidden one.", "why": "Do not drive and guess. Follow the beam in code first, with a dictionary of the mirrors, and find which mirrors to turn. Then drive and turn only those.", "code": "VEC = {'east': (1, 0), 'north': (0, 1), 'west': (-1, 0), 'south': (0, -1)}\nBOUNCE = {('/', 'east'): 'north', ('/', 'north'): 'east', ('/', 'west'): 'south', ('/', 'south'): 'west',\n          ('\\\\', 'east'): 'south', ('\\\\', 'south'): 'east', ('\\\\', 'west'): 'north', ('\\\\', 'north'): 'west'}\ndef face(direction):\n    while not (direction == 'east' and facing_east() or direction == 'north' and facing_north()\n               or direction == 'west' and facing_west() or direction == 'south' and facing_south()):\n        turn_left()\n\ndef go_to(tx, ty):\n    x, y = position()\n    if tx != x:\n        face('east' if tx > x else 'west')\n        for i in range(abs(tx - x)):\n            move()\n    if ty != y:\n        face('north' if ty > y else 'south')\n        for i in range(abs(ty - y)):\n            move()\n\n# Mirror Relay: turn floor mirrors so the laser lights the receiver, turning as few mirrors as you can.\n# mirror_map() gives {(x, y): '/' or '\\\\'}; laser() gives ((x, y), direction) where the beam starts, just off the board;\n# receiver() gives (x, y). Drive onto a mirror and turn_mirror() flips it. fire_laser() shows the beam (True if lit).\nstart = mirror_map()\nprint('Mirrors:', start)\nprint('Receiver lit:', fire_laser())\n", "q": "The beam travels east and meets a / mirror. Which way does it leave?", "a": "North. Angle of incidence = angle of reflection, so the 45° mirror turns the beam through 90°.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L5')) el.innerHTML = 'You have the <b>Lesson 5 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Signal Hunt</title>
+<meta name="description" content="Sivi Playground bonus world: Sivi finds a buried charged sphere with as few electric-field readings as possible, using E = kQ/r².">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229c">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Signal Hunt</h1>
+   <p>A charged sphere is buried under one block. The field sensor gives E = kQ/r². Find it with as few readings as you can.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 5</span><span class="chip">Builds on Physical Sciences Gr 11: electric field, E = kQ/r²</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>A science centre hides a small charged sphere under the floor of its hall for visitors to find. Sivi has a field sensor: it measures the strength of the <b>electric field</b> where Sivi stands.</p><p>Each reading takes time, so the challenge is to find the sphere with <b>as few readings as you can</b>, drive onto the block above it, and put down your flag.</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 5</b> (variables, sensors and the discriminant (and everything before)). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: lists of candidate blocks, built and filtered with a list comprehension: <code>[c for c in cands if …]</code>. And a physics formula turned around: from E back to r.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>Field of a point charge</td><td>E = kQ/r², with k = 9.0 × 10⁹ N·m²·C⁻² (CAPS data sheet). E in N/C, r in m.</td></tr><tr><td>The sphere</td><td>A small charged sphere under the centre of one block: charge <code>sphere_charge()</code> in nC (2.0 nC in the visible worlds), depth <code>sphere_depth()</code> in m below the floor (1.0 m in the visible worlds). Model values.</td></tr><tr><td>Distance</td><td>Blocks are 1 m apart. From Sivi's block to the sphere: r² = d² + h², where d is the flat distance between the block centres and h is the depth.</td></tr><tr><td>Example</td><td>Straight above the sphere (d = 0), with Q = 2.0 nC and h = 1.0 m: E = 9.0 × 10⁹ × 2.0 × 10⁻⁹ ÷ 1.0² = 18 N/C.</td></tr><tr><td>The sensor</td><td><code>field_strength()</code>: one reading, E in N/C where Sivi stands. Each call counts as one reading.</td></tr><tr><td>Goal</td><td>Sivi ends on the block above the sphere and puts its flag down there (<code>put_marker()</code>; Sivi carries one flag).</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world, and so does <b>● Thrifty</b> (the resource at or under par) where a world has one. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put, and every gadget action (a spray, a reading, a wait…)</td><td>20</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>36</td></tr>
+  <tr><td><b>Readings</b></td><td>each call of field_strength()</td><td>4</td></tr>
+ </table>
+ <p>Fewest readings wins <b>● Thrifty</b>. Par is 4 readings over the two visible worlds; climbing towards the strongest field also works, but our hill climb used 61.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Signal Hunt</h2>
+ <p>Two halls. Then a hidden hall with a different sphere.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>Write a function that reads E and returns d² = kQ/E − h². Use <code>sphere_charge() * 1e-9</code> for Q in coulombs.</p></details></li><li><details><summary>Hint 2</summary><p>Make a list of every block in the hall (<code>world_size()</code> gives the columns and rows). Keep only the blocks whose distance squared from Sivi matches d² (allow a tiny tolerance: <code>abs(… - d2) &lt; 0.01</code>).</p></details></li><li><details><summary>Hint 3</summary><p>If more than one block is left, move one block and read again, and filter again. If still more than one, move in another direction (not in a straight line) and read once more.</p></details></li><li><details><summary>Hint 4</summary><p>Once one block is left, drive there and <code>put_marker()</code>. A <code>go_to(x, y)</code> function is already in the starter code.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>An inverse-square law can be turned around</b>: r² = kQ/E gives distance from a reading.</li><li><b>One reading gives a circle of possible blocks; readings from three places that are not in a line pin down one point.</b> This is trilateration, the idea behind GPS.</li><li><b>Data beats wandering</b>: our candidate filter used 4 readings in the visible halls; the hill climb used 61 readings and 415 actions.</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>E = kQ/r² for a point charge; reading E and finding r</td><td>Physical Sciences Gr 11 · Electrostatics: electric field of a point charge</td></tr><tr><td>r² = d² + h²; the distance between two blocks</td><td>Mathematics Gr 10 · Analytical geometry: distance between two points (Theorem of Pythagoras)</td></tr><tr><td>Trilateration; filtering candidate lists</td><td><b>Extension: beyond CAPS</b> (the maths is CAPS; locating from three distances is not a CAPS topic). Coding: not CAPS content.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981).  Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229c"></script>
+<script>
+const LESSON = {"id": "P-signal", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "signal", "title": "Signal Hunt", "worlds": [{"cols": 7, "rows": 5, "sivi": [1, 1, "east"], "bag": 1, "sphere": [5, 4, 1.0, 2.0], "goal": {"sivi_at": [5, 4], "markers": {"5,4": 1}, "exact_markers": true}}, {"cols": 9, "rows": 6, "sivi": [1, 1, "east"], "bag": 1, "sphere": [2, 5, 1.0, 2.0], "goal": {"sivi_at": [2, 5], "markers": {"2,5": 1}, "exact_markers": true}}], "hidden": [{"cols": 6, "rows": 8, "sivi": [1, 1, "east"], "bag": 1, "sphere": [6, 7, 1.5, 3.0], "goal": {"sivi_at": [6, 7], "markers": {"6,7": 1}, "exact_markers": true}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 36, "actions": 20, "res": 4}, "resLabel": "Readings", "resKey": "res", "hiddenHint": "Did you type 2.0 nC or 1.0 m into your program? Read them with sphere_charge() and sphere_depth(): the hidden sphere is different.", "goal": "Find the block above the buried sphere, drive onto it and put your flag down. Use as few readings as you can. The checker runs your program in both halls, then in a hidden one.", "why": "One reading gives E. Turn E = kQ/r² around: r² = kQ/E. Take away the depth and you know how far away the sphere is, but not in which direction. How many readings pin it down?", "code": "def face(direction):\n    while not (direction == 'east' and facing_east() or direction == 'north' and facing_north()\n               or direction == 'west' and facing_west() or direction == 'south' and facing_south()):\n        turn_left()\n\ndef go_to(tx, ty):\n    x, y = position()\n    if tx != x:\n        face('east' if tx > x else 'west')\n        for i in range(abs(tx - x)):\n            move()\n    if ty != y:\n        face('north' if ty > y else 'south')\n        for i in range(abs(ty - y)):\n            move()\n\n# Signal Hunt: a charged sphere is buried under one block. Find it with as few readings as you can, drive onto the\n# block above it and put your flag down (put_marker()). field_strength() gives E in N/C where Sivi stands.\nk = 9.0e9                       # N m^2 C^-2 (CAPS data sheet)\nQ = sphere_charge() * 1e-9      # nC to C\nh = sphere_depth()              # m below the floor\n\nE = field_strength()\nprint('E here:', round(E, 3), 'N/C')\n", "q": "Sivi reads E = 9.0 N/C. Q = 2.0 nC and the depth is 1.0 m. How far away, across the floor, is the block above the sphere?", "a": "r² = kQ/E = 9.0 × 10⁹ × 2.0 × 10⁻⁹ ÷ 9.0 = 2.0 m², so r = 1.41 m. d² = r² − h² = 2.0 − 1.0 = 1.0, so d = 1 m: one of the four blocks next to Sivi.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L5')) el.innerHTML = 'You have the <b>Lesson 5 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

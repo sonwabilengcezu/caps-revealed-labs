@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sivi Playground · TITLE</title>
 <meta name="description" content="DESCRIPTION">
-<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229b">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229c">
 <body>
 <header class="band">
  <div class="wrap hero">
@@ -45,12 +45,12 @@
 
 <section class="band" id="score"><div class="wrap">
  <h2>How you score</h2>
- <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world. After a pass you see three numbers, totals over the visible worlds:</p>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world, and so does <b>● Thrifty</b> (the resource at or under par) where a world has one. After a pass you see three numbers, totals over the visible worlds:</p>
  <table>
   <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
-  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put</td><td>PARACT</td></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put, and every gadget action (a spray, a reading, a wait…)</td><td>PARACT</td></tr>
   <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>PARLINES</td></tr>
-  <tr><td><b>RESLABEL</b></td><td>RESWHAT</td><td>no par: compare with friends</td></tr>
+  <tr><td><b>RESLABEL</b></td><td>RESWHAT</td><td>PARRES</td></tr>
  </table>
  <p>SCORENOTE</p>
  <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
@@ -82,7 +82,7 @@
  <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
 </div></footer>
 
-<script src="../../../lib/sivi/sivi-engine.js?v=20261229b"></script>
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229c"></script>
 <script>
 const LESSON = LESSON_JSON;
 SIVI.init(LESSON);
