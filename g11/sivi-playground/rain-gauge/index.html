@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Rain Gauge</title>
+<meta name="description" content="Sivi Playground bonus world: Sivi counts a farm's daily rainfall, stored as brick stacks, and works out the mean and the standard deviation.">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229b">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Rain Gauge</h1>
+   <p>A farm's rain gauge is read every morning. Sivi turns the readings into the two numbers a farmer plans with: the mean and the standard deviation.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 3</span><span class="chip">Builds on Mathematics Gr 11: standard deviation</span><span class="chip">About 45 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>On a maize farm in the Free State, the rain gauge is read every morning. Each day's rain is kept as a stack of bricks in a row: <b>1 brick for every millimetre</b>. A day without rain is an empty block.</p><p>The farmer wants two numbers: the <b>mean</b> daily rainfall, and the <b>standard deviation</b>, which says how far the days typically are from the mean. Sivi can read the stacks, but the records are not Sivi's to change: <b>every brick must be back in place</b> at the end.</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 3</b> (functions that return, while loops and counters). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: <code>x ** 2</code> means x² and <code>math.sqrt(x)</code> is √x. Everything else comes from Lessons 1 to 3.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>Scale</td><td>1 brick = 1 mm of rain (model scale). The rainfall numbers are made up for this puzzle; they are not real farm records.</td></tr><tr><td>The row</td><td>One block per day, day 1 at the west end. Sivi starts on day 1 facing east. The row is exactly as long as the number of days.</td></tr><tr><td>Counting</td><td>Sivi has no number sensor. <code>markers_present()</code> only says whether at least one brick is there. To count a stack, pick the bricks up one by one, then put them all back.</td></tr><tr><td>Mean</td><td>x̄ = Σx ÷ n</td></tr><tr><td>Standard deviation</td><td>σ = √( Σ(x − x̄)² ÷ n ). Divide by n, the number of days, as CAPS does.</td></tr><tr><td>Output</td><td><code>print(f'Mean: {mean:.1f} mm')</code> and <code>print(f'SD: {sd:.1f} mm')</code>: one decimal place, as in the starter code.</td></tr><tr><td>Worlds</td><td>Two visible worlds (7 days and 10 days) and a hidden world.</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put</td><td>163 (from our fastest tested solution)</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>24</td></tr>
+  <tr><td><b>Brick lifts</b></td><td>every pick and every put: how many times Sivi handles a brick</td><td>no par: compare with friends</td></tr>
+ </table>
+ <p>This world has all four medals. For ⚡ Quick you need a smarter plan than the plain one: par for Actions comes from our <b>fastest</b> tested solution, par for Lines from the plain one.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Rain Gauge</h2>
+ <p>Two rows of days. One program must give the right mean and standard deviation for both, leave every brick where it was, and then work in the hidden world too.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>Write <code>count_day()</code>: a <code>while markers_present():</code> loop that picks a brick and adds 1 to a counter, then a <code>for</code> loop that puts the same number back, then <code>return</code> the count.</p></details></li><li><details><summary>Hint 2</summary><p>Visit every day: count day 1, then <code>while front_is_clear():</code> move and count. That is n − 1 moves for n days (a <b>fencepost</b>: 7 posts need 6 gaps).</p></details></li><li><details><summary>Hint 3</summary><p>The standard deviation needs the mean first. One way: drive back west (<code>turn_left()</code> twice) and add up (x − x̄)² on the way.</p></details></li><li><details><summary>Hint 4</summary><p>⚡ Quick: expand the brackets. Σ(x − x̄)² = Σx² − 2x̄Σx + n x̄² = Σx² − n x̄², so σ² = Σx² ÷ n − x̄². Keep a running total of x² on the first trip, and Sivi never needs a second trip.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>Counting means picking up and putting back</b>: Sivi has no number sensor.</li><li><b>The fencepost</b>: n days, n − 1 moves. Count before the loop, then move-and-count.</li><li><b>Algebra saves the robot work.</b> The two-trip plan uses 330 actions in the visible worlds; the one-trip plan with σ² = Σx²/n − x̄² uses 163. Same answer, half the work.</li><li><b>General beats hard-coded</b>: a <code>while</code> loop works for any number of days; <code>range(6)</code> works for one row only.</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>Mean x̄ = Σx ÷ n</td><td>Mathematics Gr 10 · Statistics: measures of central tendency (mean) of ungrouped data</td></tr><tr><td>Standard deviation σ = √(Σ(x − x̄)² ÷ n)</td><td>Mathematics Gr 11 · Statistics: variance and standard deviation of ungrouped data</td></tr><tr><td>σ² = Σx² ÷ n − x̄²</td><td><b>Extension: beyond CAPS.</b> It follows from expanding (x − x̄)² (algebra from Gr 10).</td></tr><tr><td>Loops, counters, functions that return</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981).  Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229b"></script>
+<script>
+const LESSON = {"id": "P-rain", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "rain", "title": "Rain Gauge", "worlds": [{"cols": 7, "rows": 1, "sivi": [1, 1, "east"], "markers": {"1,1": 3, "3,1": 8, "4,1": 12, "5,1": 5, "7,1": 7}, "goal": {"markers": {"1,1": 3, "3,1": 8, "4,1": 12, "5,1": 5, "7,1": 7}, "exact_markers": true, "printed": ["Mean: 5.0 mm", "SD: 4.1 mm"]}}, {"cols": 10, "rows": 1, "sivi": [1, 1, "east"], "markers": {"1,1": 9, "2,1": 2, "4,1": 5, "5,1": 7, "6,1": 3, "7,1": 1, "8,1": 8, "9,1": 4}, "goal": {"markers": {"1,1": 9, "2,1": 2, "4,1": 5, "5,1": 7, "6,1": 3, "7,1": 1, "8,1": 8, "9,1": 4}, "exact_markers": true, "printed": ["Mean: 3.9 mm", "SD: 3.1 mm"]}}], "hidden": [{"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "markers": {"2,1": 11, "3,1": 4, "5,1": 6}, "goal": {"markers": {"2,1": 11, "3,1": 4, "5,1": 6}, "exact_markers": true, "printed": ["Mean: 4.2 mm", "SD: 4.1 mm"]}}, {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "markers": {"1,1": 6}, "goal": {"markers": {"1,1": 6}, "exact_markers": true, "printed": ["Mean: 6.0 mm", "SD: 0.0 mm"]}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 24, "actions": 163}, "resLabel": "Brick lifts", "hiddenHint": "Does your program work for a row of any length? Try it in your head for a very short row.", "goal": "Read every day's rain, then print the <b>mean</b> and the <b>standard deviation</b> to one decimal place. Leave every brick where it was. The checker runs your program in both worlds, then in a hidden one.", "why": "Write <code>count_day()</code> first: it counts the stack under Sivi and puts the bricks back. Then visit every day. Careful: a row of n days needs only n − 1 moves.", "code": "# Rain Gauge: Sivi reads one brick stack per day (1 brick = 1 mm of rain) and works out the mean and the\n# standard deviation. Every brick must be back where it was at the end: the records are not Sivi's to change.\n# The mean:  x̄ = (sum of x) / n        The standard deviation:  σ = √( sum of (x − x̄)² / n )\n\ndef count_day():\n    n = 0\n\n    return n\n\ndays = 1\ntotal = count_day()\n\nmean = 0\nsd = 0\nprint(f'Mean: {mean:.1f} mm')\nprint(f'SD: {sd:.1f} mm')\n", "q": "Why does a row of 7 days need only 6 moves?", "a": "Sivi starts on day 1. Each move reaches one new day, so days 2 to 7 need 6 moves. Count day 1 before the loop, then move-and-count inside it.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L3')) el.innerHTML = 'You have the <b>Lesson 3 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

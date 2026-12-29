@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · TITLE</title>
+<meta name="description" content="DESCRIPTION">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229b">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · TITLE</h1>
+   <p>HOOK</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson LNUM</span>CHIPS<span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  STORY
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson LNUM</b> (LNEED). Nothing is locked: play anyway if you want the challenge.</p>
+  NEW
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ DATASHEET
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put</td><td>PARACT</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>PARLINES</td></tr>
+  <tr><td><b>RESLABEL</b></td><td>RESWHAT</td><td>no par: compare with friends</td></tr>
+ </table>
+ <p>SCORENOTE</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: TITLE</h2>
+ <p>WORLDINTRO</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks">HINTS</ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary>TEACHES</details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  CAPSROWS
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). CREDIT Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229b"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('LBADGE')) el.innerHTML = 'You have the <b>Lesson LNUM badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>

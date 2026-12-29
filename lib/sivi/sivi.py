@@ -21,6 +21,11 @@ G = 9.8
 # in the bag adds PARCEL_MASS kilograms. Driving up a ramp at constant speed needs F = m g sin(theta) + mu_k m g cos(theta).
 MOTOR_MAX = 15.0
 PARCEL_MASS = 0.5
+# Braking (Lesson 5 on): MODEL VALUES. Sivi cruises at SPEED m/s; brake() applies a constant braking force BRAKE_FORCE N,
+# so a = F / m (m includes the parcels). With d metres to the wall, x = u t - a t^2 / 2 reaches d when
+# (a/2) t^2 - u t + d = 0: discriminant u^2 - 2 a d. < 0: stops in time; = 0: just touches; > 0: hits the wall at sqrt(disc) m/s.
+SPEED = 2.0
+BRAKE_FORCE = 3.0
 
 
 class SiviError(Exception):
@@ -96,7 +101,8 @@ class World:
         return out
 
     def frame(self, act, line, msg=None):
-        self.frames.append({'v': self.user_vars(),'a': act, 'x': self.x, 'y': self.y, 'd': self.d, 'line': line,
+        o = getattr(self, 'off', 0.0); ox, oy = STEP[self.d]
+        self.frames.append({'v': self.user_vars(),'a': act, 'x': round(self.x + o * ox, 4) if o else self.x, 'y': round(self.y + o * oy, 4) if o else self.y, 'd': self.d, 'line': line,
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
                             'out': len(self.out), 'msg': msg, 'dist': self.dist, 'stack': list(getattr(self, 'stack', []))})
@@ -104,12 +110,42 @@ class World:
     def count(self):
         self.actions += 1
         if self.actions > MAX_ACTIONS:
-            raise SiviError('Sivi stopped after 2 000 actions. Is there a loop that never ends?')
+            raise SiviError('Sivi stopped after 2 000 actions, the most one run allows. Either a loop never ends, '
+                            'or the plan makes Sivi do too much. If the same lines repeat for ever, fix the loop; '
+                            'if not, find a plan with fewer actions.')
 
     # ---- actions ----
+    def stopped(self, ln):
+        if getattr(self, 'braked', False):
+            raise SiviError(f'Line {ln}: Sivi has braked to a stop. In this world brake() is the last driving command.')
+
+    def distance_ahead(self):
+        """Distance sensor: metres of free floor in front of Sivi, up to the next wall."""
+        if getattr(self, 'braked', False): return round(self.gap, 4)
+        n, x, y = 0, self.x, self.y
+        while not self.blocked(x, y, self.d):
+            dx, dy = STEP[self.d]; x += dx; y += dy; n += 1
+        return float(n)
+
+    def brake(self):
+        self.count(); ln = self.line(); self.stopped(ln)
+        d = self.distance_ahead(); a = BRAKE_FORCE / self.total_mass(); disc = SPEED ** 2 - 2 * a * d
+        if disc > 1e-9:
+            self.off = d; self.frame('brake', ln)
+            v = math.sqrt(disc)
+            self.frame('bump', ln, f'Too late: Sivi hits the wall at {v:.2f} m/s.')
+            raise SiviError(f'Line {ln}: Sivi braked with {d:g} m to go and hit the wall at {v:.2f} m/s (discriminant u² − 2ad = {disc:.2f} > 0).')
+        if disc > -1e-9:
+            self.off = d; self.frame('brake', ln)
+            self.frame('bump', ln, 'Sivi just touches the wall: no safety margin.')
+            raise SiviError(f'Line {ln}: Sivi braked with {d:g} m to go and just touches the wall (discriminant = 0): no safety margin.')
+        st = SPEED ** 2 / (2 * a)
+        self.off = st; self.braked = True; self.gap = d - st; self.dist += st
+        self.frame('brake', ln, f'Stopped {self.gap:.2f} m from the wall.')
+
     def move(self):
         self.count()
-        ln = self.line()
+        ln = self.line(); self.stopped(ln)
         if self.blocked(self.x, self.y, self.d):
             self.frame('bump', ln, f'Sivi bumped into a wall at ({self.x}, {self.y}) facing {self.d}.')
             raise SiviError(f'Line {ln}: Sivi cannot move: a wall is in front at ({self.x}, {self.y}) facing {self.d}.')
@@ -139,7 +175,7 @@ class World:
         return int(a) if float(a).is_integer() else a
 
     def turn_left(self):
-        self.count()
+        self.count(); self.stopped(self.line())
         self.d = DIRS[(DIRS.index(self.d) + 1) % 4]
         self.frame('turn', self.line())
 
@@ -209,6 +245,7 @@ def api(w):
         'ramp_angle': w.ramp_angle, 'ramp_ahead': lambda: w.ramp_angle() > 0,
         'motor_max': lambda: MOTOR_MAX, 'total_mass': w.total_mass,
         'bag_count': lambda: (0 if w.bag == math.inf else w.bag),
+        'distance_ahead': w.distance_ahead, 'brake': w.brake, 'speed': lambda: SPEED, 'brake_force': lambda: BRAKE_FORCE,
         'math': math,
     }
 
@@ -255,6 +292,12 @@ def check(w, goal):
             nl = 0
         if nl < goal['loops']:
             bad.append(f"Use a loop (for or while): the corridor's length is unknown, so a list of move() lines cannot work in every world.")
+    if 'safe_stop' in goal:
+        g = goal['safe_stop']
+        if not getattr(w, 'braked', False):
+            bad.append('Sivi must brake to a safe stop before the wall: use brake().')
+        elif w.gap > g + 1e-9:
+            bad.append(f'Sivi stopped safely, but {w.gap:.2f} m from the wall: the loading dock is the last {g:g} m. Drive closer before braking.')
     if goal.get('ifs'):
         import ast
         try:
@@ -273,6 +316,9 @@ def check(w, goal):
 
 def run(code, spec, goal=None):
     """Run a learner's program in a fresh world. Returns a dict the page can animate."""
+    if isinstance(spec.get('goal'), dict):
+        # a world may carry its own goal (bonus worlds: each world has its own target piers); it adds to the task's goal
+        goal = dict(goal or {}, **spec['goal'])
     w = World(spec)
     w.code = code
     ns = api(w)
@@ -294,7 +340,11 @@ def run(code, spec, goal=None):
             last['rv'] = None
             w.frame('line', last['line'])
             if len(w.frames) > MAX_ACTIONS * 3:
-                raise SiviError('Your program ran for too long. Is there a loop that never ends?')
+                # the step recorder is full. Thinking (lines that do not move Sivi) counts as steps too, so a long
+                # calculation can end here as well as a loop that never ends: name both, with the numbers
+                raise SiviError(f'Python stopped after {MAX_ACTIONS * 3:,} steps'.replace(',', ' ') +
+                                f' (Sivi did {w.actions} actions; the other steps were lines of thinking). Either a loop never ends, '
+                                'or the program does a lot of work. If the same lines repeat for ever, fix the loop; if not, find a way to do less work.')
 
     w.stack = []
 
@@ -323,7 +373,9 @@ def run(code, spec, goal=None):
         if co.co_filename == '<sivi>' and event == 'line':
             lines[0] += 1
             if lines[0] > MAX_LINES:
-                raise SiviError('Your program ran for too long. Is there a loop that never ends?')
+                raise SiviError(f'Python stopped after running {MAX_LINES:,} lines.'.replace(',', ' ') +
+                                ' Either a loop never ends, or the program does far too much work. '
+                                'If the same lines repeat for ever, fix the loop; if not, find a way to do less work.')
             flush_line()
             last['line'] = frame.f_lineno
             w.last_frame = frame
@@ -363,9 +415,12 @@ def run(code, spec, goal=None):
         sys.stdout = old_out
     w.frame('end', None, err)
     fails = check(w, goal) if (goal and not err) else []
+    # the score strip (bonus worlds): Sivi's actions that happened, and the parcel or brick lifts among them
+    acts = {k: sum(f['a'] == k for f in w.frames) for k in ('move', 'turn', 'pick', 'put', 'brake')}
     return {'frames': w.frames, 'out': w.out, 'error': err, 'fails': fails,
             'passed': bool(goal) and not err and not fails,
-            'end': [w.x, w.y, w.d], 'dist': w.dist, 'disp': [w.x - w.start[0], w.y - w.start[1]]}
+            'end': [w.x, w.y, w.d], 'dist': w.dist, 'disp': [w.x - w.start[0], w.y - w.start[1]],
+            'actions': sum(acts.values()), 'lifts': acts['pick'] + acts['put']}
 
 
 def run_all(code, specs, goal):
@@ -373,7 +428,8 @@ def run_all(code, specs, goal):
     world where a rule of the world (a wall, a ramp too steep, no parcel) stopped the program first, else the first
     world that failed a check, else the first world."""
     results = [run(code, s, goal) for s in specs]
-    summary = [{'world': i, 'passed': r['passed'], 'error': r['error'], 'fails': r['fails']} for i, r in enumerate(results)]
+    summary = [{'world': i, 'passed': r['passed'], 'error': r['error'], 'fails': r['fails'], 'actions': r['actions'], 'lifts': r['lifts']}
+               for i, r in enumerate(results)]
     idx = next((i for i, r in enumerate(results) if r['error']), None)
     if idx is None: idx = next((i for i, r in enumerate(results) if not r['passed']), 0)
     r = results[idx]; r['world'] = idx; r['of'] = len(results); r['summary'] = summary

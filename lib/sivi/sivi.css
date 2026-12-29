@@ -258,3 +258,27 @@ html.sivi-open,html.sivi-open body{overflow:hidden}
 .cwl{display:grid;gap:6px;margin-top:8px;font-size:.95em;line-height:1.45}
 .cwl>div{padding:6px 10px;border-radius:6px;background:rgba(127,127,127,.08)}
 .cwl code{font-weight:700;margin-right:4px}
+/* Sivi Playground: score strip, bonus medals, hub cards */
+.status .hid{margin:.4em 0 0;font-weight:400}
+.scores{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0 .2em}
+.scores .sc{display:inline-flex;flex-direction:column;align-items:flex-start;min-width:96px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:400}
+.scores .sc span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.scores .sc b{font-size:22px;line-height:1.2}
+.scores .sc i{font-size:12px;color:var(--mute);font-style:normal}
+.medals{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
+.md{border:1px dashed var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mute);font-weight:600}
+.md.on{background:var(--gold);border:1px solid var(--gold);color:var(--navy)}
+.md.had{border-style:solid;border-color:var(--gold);color:var(--ink)}
+.status .mnote{font-size:13px;font-weight:400;color:var(--mute);margin:.3em 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:14px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.pcard h3{margin:0;font-size:20px}
+.pcard .need{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.pcard .need.ready{color:var(--green)}
+.pcard .need.soft{color:light-dark(#8a5a00,#f2b632)}
+.pcard p{margin:0}
+.pcard .go2{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;min-height:44px;background:var(--green);color:#fff}
+.pcard .go2.soft{background:var(--bg);color:var(--ink);border:1px solid var(--gold)}
+.bonuscard{border:2px dashed var(--gold);border-radius:16px;padding:14px 18px;margin:18px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--bg)}
+.bonuscard p{margin:0;flex:1 1 300px}
+.bonuscard a.btn{text-decoration:none;display:inline-flex;align-items:center;font-weight:700}

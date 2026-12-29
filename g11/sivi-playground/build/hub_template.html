@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · bonus worlds for Launchpad with Sivi</title>
+<meta name="description" content="Optional bonus worlds for Launchpad with Sivi, the Grade 11 Robotics & Coding course of SVD STEM Institute: coding puzzles where the maths is the solution.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229b">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Sivi Playground</h1>
+   <p>Bonus worlds for Launchpad with Sivi. Each one is a puzzle where the maths or the physics <b>is</b> the solution. One program must work in every world, and then in a hidden one. All optional, all free.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Grade 11 (Grade 10 and 12 welcome)</span><span class="chip">No sign-in</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#worlds">Worlds</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="../sivi-l01/">Course: Lesson 1</a>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band" id="worlds"><div class="wrap">
+ <h2>Bonus worlds</h2>
+ <p>Each card says which lesson it builds on. If you do not have that lesson's badge yet, the card says <b>Recommended after</b> that lesson. Nothing is locked: <b>Play anyway</b> opens the world.</p>
+ <div class="cards" id="cards">CARDS</div>
+ <p style="color:var(--mute);font-size:14px">More worlds will follow later in the course.</p>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">How a world works</h3>
+  <ul>
+   <li>Read the <b>story</b> and the <b>datasheet</b>: the numbers Sivi works with, all marked as model values.</li>
+   <li>Write one program. The checker runs it in every visible world.</li>
+   <li>Pass them all for <b>✓ Solved</b>. Then the page tries a <b>hidden world</b>: pass it for <b>★ Hidden world</b>.</li>
+   <li>After a pass you see three numbers: <b>Actions</b> (Sivi's time), <b>Lines</b> (program size) and a <b>resource</b>, such as brick lifts. Match or beat par for <b>◆ Compact</b> or <b>⚡ Quick</b>; these count only for a program that also passes the hidden world. Not every world has every medal.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Medals and the certificate</h3>
+  <p>Playground medals are <b>extras</b>. The Launchpad certificate counts only the 9 lesson badges, so it keeps one clear meaning. Your medals show here and on each world page.</p>
+  <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). The worlds, stories and code are original work of SVD STEM Institute.</p>
+ </div>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap">
+ <h2>Privacy</h2>
+ <p>No accounts, no sign-in, no forms and no analytics. Your code, badges and medals are kept only in this browser (its local storage), on this device. Nobody else can see them, and clearing the browser's data removes them. To run Python, a world page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network; like every web server, jsDelivr and GitHub Pages see your device's internet address when they send the files.</p>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus worlds for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+</div></footer>
+
+<script>
+(function () {
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const badges = get('sivi.badges', []), play = get('sivi.play', {});
+  document.querySelectorAll('.badge[data-b]').forEach(el => el.classList.toggle('on', badges.includes(el.dataset.b)));
+  const NAMES = { s: '✓ Solved', h: '★ Hidden world', c: '◆ Compact', q: '⚡ Quick' };
+  document.querySelectorAll('.pcard').forEach(card => {
+    const need = card.dataset.need, ok = badges.includes(need), n = need.slice(1);
+    const tag = card.querySelector('.need'), go = card.querySelector('.go2');
+    tag.textContent = ok ? `Ready: you have the Lesson ${n} badge` : `Recommended after Lesson ${n}`;
+    tag.classList.toggle('ready', ok); tag.classList.toggle('soft', !ok);
+    go.textContent = ok ? 'Play ▶' : 'Play anyway ▶'; go.classList.toggle('soft', !ok);
+    const m = play[card.dataset.id] || {}, have = card.dataset.medals.split('').filter(k => m[k]);
+    card.querySelector('.mine').innerHTML = have.length ? 'Your medals: ' + have.map(k => `<span class="md on">${NAMES[k]}</span>`).join(' ') : 'No medals yet.';
+  });
+})();
+</script>
+</body>
+</html>

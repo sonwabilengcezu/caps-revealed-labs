@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivi Playground · Arch Builder</title>
+<meta name="description" content="Sivi Playground bonus world: Sivi rebuilds the broken piers of a village footbridge from a linear or quadratic number pattern.">
+<link rel="stylesheet" href="../../../lib/sivi/sivi.css?v=20261229b">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="../" aria-label="Sivi Playground"><img src="../../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Sivi Playground</div>
+   <h1>Bonus world · Arch Builder</h1>
+   <p>A flood broke the piers of the village footbridge. Sivi carries the bricks; the number pattern is the plan.</p>
+   <div class="meta">
+    <span class="chip">Optional bonus</span><span class="chip">Recommended after Lesson 4</span><span class="chip">Builds on Mathematics Gr 11: quadratic number patterns</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="../">← Playground</a><a href="#story">Story</a><a href="#data">Datasheet</a><a href="#score">Scores</a><a href="#mission">World</a><a href="#hints">Hints</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+</div></nav>
+
+<section class="band" id="story"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">The story</h3>
+  <p>After a flood, the piers of a village footbridge are broken. The three piers nearest the bank survived. The engineer's note says only: <i>"The piers follow a pattern."</i></p><p>Sivi drives along the bank from west to east, carrying exactly the bricks the rebuild needs. It must rebuild every broken pier to the pattern, and park at the east end.</p>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">Before you start</h3>
+  <p id="lock" class="soft">This world is <b>recommended after Lesson 4</b> (if and else, while loops, functions that return). Nothing is locked: play anyway if you want the challenge.</p>
+  <p>New here: a <b>list</b>, Python's numbered row of values. <code>heights = []</code> makes an empty list; <code>heights.append(5)</code> adds 5 at the end; <code>heights[-1]</code> is the last value and <code>heights[-2]</code> the one before it; <code>len(heights)</code> says how many there are. And <code>while True:</code> with <code>break</code>: repeat until the road ends.</p>
+  <p style="color:var(--mute);font-size:14px">On a phone, use <b>🚀 Launch</b>. <b>Predict</b> before you run: what should Sivi do in each world?</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="data"><div class="wrap">
+ <h2>Datasheet</h2>
+ <table><tr><th>Item</th><th>Model values and rules</th></tr><tr><td>A pier</td><td>A stack of bricks on a grey foundation pad. <code>floor()</code> gives <code>'pad'</code> on a pad and <code>'tiles'</code> elsewhere. Bricks are drawn as Sivi's gold blocks, with the number in the stack.</td></tr><tr><td>Spacing</td><td>Pads are 2 m apart in two worlds and 3 m apart in the third. Sivi starts at the west end, facing east.</td></tr><tr><td>The piers</td><td>The first three piers are correct. Every pier after them is broken: too short, gone, or too tall.</td></tr><tr><td>The pattern</td><td>The heights follow a <b>linear</b> pattern (constant first difference) or a <b>quadratic</b> pattern (constant second difference).</td></tr><tr><td>The bag</td><td>Sivi carries exactly the bricks the rebuild needs, not one more.</td></tr><tr><td>Counting</td><td>Sivi has no number sensor. To count a pier, pick its bricks up one by one, then put them back.</td></tr><tr><td>Goal</td><td>Every pad holds the right number of bricks, there are no bricks anywhere else, and Sivi ends at the east end.</td></tr></table><p style="font-size:13px;color:var(--mute)">Model values for Sivi's world: chosen for the puzzle, not measured.</p>
+</div></section>
+
+<section class="band" id="score"><div class="wrap">
+ <h2>How you score</h2>
+ <p>Pass every visible world and you get <b>✓ Solved</b>. Then the page tries your program in a <b>hidden world</b> you cannot see: pass it for <b>★ Hidden world</b>. A general program works there; a program that hard-codes the visible worlds does not. <b>◆ Compact</b> (Lines at or under par) and <b>⚡ Quick</b> (Actions at or under par) count only for a program that also passes the hidden world. After a pass you see three numbers, totals over the visible worlds:</p>
+ <table>
+  <tr><th>Number</th><th>What it counts</th><th>Par (from our reference solution)</th></tr>
+  <tr><td><b>Actions</b></td><td>Sivi's time: every move, turn, pick and put</td><td>no par in this world</td></tr>
+  <tr><td><b>Lines</b></td><td>the size of your program: lines that are not blank and not only a comment</td><td>26</td></tr>
+  <tr><td><b>Brick lifts</b></td><td>every pick and every put</td><td>no par: compare with friends</td></tr>
+ </table>
+ <p>This world has no ⚡ Quick medal. Every correct plan must handle the same bricks, so Actions do not separate good programs here. Not every world has every medal.</p>
+ <p style="font-size:13px;color:var(--mute)">Medals are bonus extras. They do not count toward the 9-badge Launchpad certificate. They are kept only in this browser; clearing the browser's data removes them.</p>
+</div></section>
+
+<section class="band alt" id="mission"><div class="wrap">
+ <h2>The world: Arch Builder</h2>
+ <p>Three bridges: a straight ramp, an arch, and a falling ramp with wider spacing. Then a hidden bridge.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band" id="hints"><div class="wrap">
+ <h2>Hints (open one at a time)</h2>
+ <ol class="checks"><li><details><summary>Hint 1</summary><p>Write <code>count_bricks()</code>: pick bricks while <code>markers_present()</code>, counting; put the same number back; <code>return</code> the count.</p></details></li><li><details><summary>Hint 2</summary><p>On each pad: while the list has fewer than 3 heights (<code>len(heights) &lt; 3</code>), count the pier and <code>append</code> its height.</p></details></li><li><details><summary>Hint 3</summary><p>From the fourth pad on: d1 = last − the one before; second difference s = d1 − (the one before − the one before that); the pier should be last + d1 + s. Check: 2, 3, 4 gives 5; 1, 4, 6 gives 7.</p></details></li><li><details><summary>Hint 4</summary><p>★ Hidden world: rebuild, do not patch. Lift the whole broken pier into the bag, then put down exactly the right number. That also fixes a pier that is too tall.</p></details></li></ol>
+ <details><summary><b>After you solve it:</b> what this world teaches (spoilers)</summary><ul><li><b>Counting means picking up and putting back</b>: the oldest trick in Karel-style worlds, used here for a new job.</li><li><b>One rule builds both bridges.</b> next = last + last difference + second difference. A linear pattern is a quadratic one with second difference 0.</li><li><b>Rebuilding is simpler and safer than patching.</b> Topping up passes the visible bridges but fails when a pier is too tall. Engineers learn the same thing.</li><li><code>while True:</code> with <code>break</code> is the honest way to say "until the road ends".</li></ul></details>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this world</th><th>CAPS link</th></tr>
+  <tr><td>Linear patterns: constant first difference</td><td>Mathematics Gr 10 · Number patterns: linear number patterns</td></tr><tr><td>Quadratic patterns: constant second difference</td><td>Mathematics Gr 11 · Number patterns: quadratic number patterns (constant second difference)</td></tr><tr><td>Lists, <code>while True</code> and <code>break</code>, functions that return</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Sivi Playground</b> · bonus world for <b>Launchpad with Sivi</b> · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). This world is inspired by the StoneMason problem in Stanford's Karel assignments (repairing columns); its story, pattern rule and code are original. Sivi's worlds, stories, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+ <p>Privacy: no sign-in, no forms, no analytics. Your code, medals and badges stay in this browser. To run Python, the page downloads Pyodide (and, for 3D, three.js) from the jsDelivr network, which sees your device's internet address, as every web server does.</p>
+</div></footer>
+
+<script src="../../../lib/sivi/sivi-engine.js?v=20261229b"></script>
+<script>
+const LESSON = {"id": "P-arch", "tasks": [{"n": 1, "kind": "mission", "bonus": true, "playId": "arch", "title": "Arch Builder", "worlds": [{"cols": 11, "rows": 1, "sivi": [1, 1, "east"], "bag": 10, "markers": {"2,1": 2, "4,1": 3, "6,1": 4, "8,1": 1}, "floors": {"2,1": "pad", "4,1": "pad", "6,1": "pad", "8,1": "pad", "10,1": "pad"}, "goal": {"markers": {"2,1": 2, "4,1": 3, "6,1": 4, "8,1": 5, "10,1": 6}, "exact_markers": true, "sivi_at": [11, 1]}}, {"cols": 15, "rows": 1, "sivi": [1, 1, "east"], "bag": 18, "markers": {"2,1": 1, "4,1": 4, "6,1": 6, "8,1": 3, "12,1": 2, "14,1": 1}, "floors": {"2,1": "pad", "4,1": "pad", "6,1": "pad", "8,1": "pad", "10,1": "pad", "12,1": "pad", "14,1": "pad"}, "goal": {"markers": {"2,1": 1, "4,1": 4, "6,1": 6, "8,1": 7, "10,1": 7, "12,1": 6, "14,1": 4}, "exact_markers": true, "sivi_at": [15, 1]}}, {"cols": 18, "rows": 1, "sivi": [1, 1, "east"], "bag": 6, "markers": {"2,1": 8, "5,1": 7, "8,1": 6, "11,1": 2, "14,1": 4}, "floors": {"2,1": "pad", "5,1": "pad", "8,1": "pad", "11,1": "pad", "14,1": "pad", "17,1": "pad"}, "goal": {"markers": {"2,1": 8, "5,1": 7, "8,1": 6, "11,1": 5, "14,1": 4, "17,1": 3}, "exact_markers": true, "sivi_at": [18, 1]}}], "hidden": [{"cols": 11, "rows": 1, "sivi": [1, 1, "east"], "bag": 0, "markers": {"2,1": 3, "4,1": 5, "6,1": 7, "8,1": 12, "10,1": 9}, "floors": {"2,1": "pad", "4,1": "pad", "6,1": "pad", "8,1": "pad", "10,1": "pad"}, "goal": {"markers": {"2,1": 3, "4,1": 5, "6,1": 7, "8,1": 9, "10,1": 11}, "exact_markers": true, "sivi_at": [11, 1]}}], "worldLabel": "World", "disp": false, "goalCheck": {}, "par": {"lines": 26}, "resLabel": "Brick lifts", "hiddenHint": "Topping up a short pier works. What does your program do with a pier that is too tall? <code>range()</code> of a negative number is empty.", "goal": "Rebuild every broken pier so that all the piers follow the pattern of the first three. Park Sivi at the east end. The checker runs your program on all <b>three bridges</b>, then on a hidden one.", "why": "Count each of the first three piers and keep the heights in a list. From the fourth pier on, the list tells you what the pier should be. Make it so.", "code": "# Arch Builder: rebuild the broken piers so that every pier follows the pattern of the three by the bank.\n# Sivi has no number sensor. To count a pier, pick its bricks up one by one, then put them all back.\n# A list keeps the heights:  heights = []   heights.append(h)   heights[-1] is the last one   len(heights)\n\ndef count_bricks():\n    n = 0\n\n    return n\n\nheights = []\nwhile True:\n    if floor() == 'pad':\n        print('A pier at', position())\n\n    if front_is_blocked():\n        break\n    move()\nprint('Pier heights:', heights)\n", "q": "The first piers are 1, 4 and 6 bricks. What is the fourth?", "a": "First differences: 3, then 2. The second difference is −1, so the next first difference is 2 − 1 = 1, and the fourth pier is 6 + 1 = 7.", "expected": null}]};
+SIVI.init(LESSON);
+(function () { try { const b = JSON.parse(localStorage.getItem('sivi.badges') || '[]'), el = document.getElementById('lock');
+  if (b.includes('L4')) el.innerHTML = 'You have the <b>Lesson 4 badge</b>: you have everything this world needs.'; } catch (e) {} })();
+</script>
+</body>
+</html>
