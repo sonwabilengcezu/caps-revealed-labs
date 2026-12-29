@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 7 · Sivi finds a way</title>
+<meta name="description" content="Grade 11 Robotics &amp; Coding, Term 1 Week 7: path planning with Sivi. The right-hand rule in a maze and when it fails; a potential field where the goal pulls and pillars push with k/r² (the inverse square of gravitation and Coulomb's law); atan2 and quadrants; the local-minimum trap and an escape rule.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229k">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 7 · Sivi finds a way</h1>
+   <p>How does a robot get from here to there when things are in the way? Today Sivi tries two plans. In a maze it follows a <b>rule</b>: keep your right hand on the wall. In an open field it follows a <b>field</b>: the goal pulls, every pillar pushes, with the same inverse square as gravitation and Coulomb's law. Both plans work, until they don't. Finding out why is the real lesson.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 7</span>
+    <span class="chip">Builds on Physical Sciences T1: vectors, gravitation (Week 7), Coulomb's law (Week 8) · Maths: CAST quadrants</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Rules and fields</a><a href="#words">Words</a><a href="#story">Theseus</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>program the <b>right-hand rule</b> to escape a maze, and explain when it <b>fails</b>;</li>
+   <li>find the direction to a point with <b>atan2</b> and say why it beats tan⁻¹(Δy/Δx) (quadrants);</li>
+   <li>model a <b>potential field</b>: a pull towards the goal plus a push of <b>k / r²</b> from each pillar, added as vectors;</li>
+   <li>explain the <b>local-minimum trap</b> (the forces cancel) and add an escape rule;</li>
+   <li>say why any plan can fail, and how engineers test plans in many worlds.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Field Navigator</b>: one program that drives Sivi across a field to its goal past one pillar, a wall of three pillars and two pillars in a line, without touching any. It earns <b>Badge 7 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b> and pick a layout. Under every task, <b>📘 Code words</b> explains each part of the code when you tap it.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Two ways to plan a path</h2>
+ <p class="lead"><b>Path planning</b> is choosing how a robot gets from where it is to where it must be, without hitting anything. Today: a <b>rule</b> (do the same simple thing every step) and a <b>field</b> (every point in space gets a direction to go).</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">The right-hand rule</h3>
+   <p>Each step: if there is an opening on the right, turn right and go. Otherwise, if the way ahead is open, go. Otherwise, turn left. In a maze whose walls all join the outside wall, this always finds the exit.</p>
+   <p><b>It fails</b> when the goal sits in the middle, touching no wall: Sivi circles for ever.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">The potential field</h3>
+   <p style="text-align:center;font-size:19px"><b>F = pull to the goal + Σ k / r² away from each pillar</b></p>
+   <p>The pull is 1 unit towards the goal; each pillar pushes with k / r², huge when close, tiny far away: the inverse square of Newton's gravitation (Week 7) and Coulomb's law (Week 8). Add the forces as <b>vectors</b> (x and y components) and drive along the resultant, at angle θ = atan2(F<sub>y</sub>, F<sub>x</sub>).</p>
+   <p><b>It fails</b> where the forces cancel: a <b>local minimum</b>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms"><div class="term"><div class="ti">🗺️</div><div><b>Path planning</b><p>Choosing how a robot gets from where it is to its goal without hitting anything.</p><span>In Sivi: a maze rule, a field</span></div></div><div class="term"><div class="ti">✋</div><div><b>Right-hand rule</b><p>Keep your right hand on the wall: turn right if you can, else go ahead, else turn left.</p><span>In Sivi: escapes a maze whose walls join the outside</span></div></div><div class="term"><div class="ti">🧲</div><div><b>Potential field</b><p>Every point gets a direction: the goal pulls, obstacles push; the robot follows the resultant.</p><span>In Sivi: pull + Σ k / r²</span></div></div><div class="term"><div class="ti">📉</div><div><b>Inverse square</b><p>A force that falls off as 1 / r²: half the distance, four times the force.</p><span>In Sivi: k / r²: gravitation, Coulomb</span></div></div><div class="term"><div class="ti">➕</div><div><b>Resultant</b><p>The single vector equal to all the vectors added together, by components.</p><span>In Sivi: F<sub>x</sub> = Σ x-parts, F<sub>y</sub> = Σ y-parts</span></div></div><div class="term"><div class="ti">🧭</div><div><b>atan2</b><p>The angle of a vector from its two components, in the correct quadrant.</p><span>In Sivi: <code>math.atan2(-1, -1)</code> → −135°</span></div></div><div class="term"><div class="ti">🕳️</div><div><b>Local minimum</b><p>A place where the forces cancel before the goal: the robot stops there.</p><span>In Sivi: 1 m before a pillar in line</span></div></div><div class="term"><div class="ti">🚪</div><div><b>Escape rule</b><p>An extra rule for when the plan gets stuck.</p><span>In Sivi: step sideways (+90°) when |F| < 0.3</span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>Theseus: a mouse that found its way (1950)</h2>
+ <div class="credit">
+  <p>In 1950 Claude Shannon, the mathematician who founded information theory, built a mechanical mouse at Bell Telephone Laboratories and named it <b>Theseus</b>, after the Greek hero who escaped the labyrinth. Its maze had 25 squares, 5 by 5, with metal walls that could be moved into new patterns.</p>
+  <p>Theseus' brain was not inside the mouse but under the floor: a bank of telephone relays. On its first run it explored by trial and error, bumping into walls, and the relays remembered what it found. On its second run it went straight to the goal without a mistake. It is one of the first machines that learned, and the bridge to the next lesson: Sivi learns to see.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: MIT Technology Review, "Mighty mouse" (19-12-2018) and "Of mice, men, and computers" (21-08-2019); TIME, "Science: Mouse with a Memory" (1952); MIT Museum, object GCP-00023020.</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Two kinds of world: commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p><b>Maze worlds</b> are Sivi's usual grid: <code>move()</code>, <code>turn_left()</code>, <code>front_is_clear()</code>, <code>right_is_clear()</code>, and <code>markers_present()</code> to spot the parcel that marks the exit.</p>
+   <p><b>Field worlds</b> are open ground in metres, 10 m by 6 m, seen from above. Sivi can face any direction. Pillars have a radius of 0.5 m and Sivi 0.2 m, so Sivi must stay more than 0.7 m from a pillar's centre (the dashed ring).</p>
+   <p><b>Python this week:</b> <code>x, y = position()</code> takes a pair apart; <code>for px, py in pillars():</code> visits every pillar; <code>math.atan2</code>, <code>math.degrees</code> and <code>math.hypot</code> do the trigonometry.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Field command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>drive(angle)</code></td><td>drive 0.1 m at that heading (degrees, anticlockwise from east)</td></tr>
+   <tr><td><code>position()</code></td><td>Sivi's (x, y) in metres</td></tr>
+   <tr><td><code>goal()</code></td><td>the goal's (x, y)</td></tr>
+   <tr><td><code>pillars()</code></td><td>a list of every pillar's (x, y)</td></tr>
+   <tr><td><code>at_goal()</code></td><td>True within 0.15 m of the goal</td></tr>
+   <tr><td><code>distance_travelled()</code></td><td>metres driven so far</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Watch the path: where Sivi goes tells you what the plan is doing.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Field Navigator</h2>
+ <p>Three fields, three traps. One program must reach the goal in all of them without touching a pillar. Start from the Task 4 field and give Sivi a way out when the forces cancel.</p>
+</div><div class="wrap" id="missionbox"></div><div class="wrap"><div class="bonuscard"><p>🎁 <b>Bonus worlds</b> (Sivi Playground, optional): <b>Mirror Relay</b> is a path puzzle with a beam; <b>Signal Hunt</b> uses the inverse square of a charged sphere. Medals there are extras: they do not count toward your badges.</p><a class="btn" href="../sivi-playground/mirror-relay/">Play Mirror Relay ▶</a><a class="btn" href="../sivi-playground/">All bonus worlds</a></div></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>A goal is at (Δx, Δy) = (−3, 3) from Sivi. What does math.atan2 give (in degrees), and what does tan⁻¹(Δy/Δx) give?<details><summary>Answer</summary><p>atan2 gives 135° (second quadrant: up and to the left). tan⁻¹(3/−3) = tan⁻¹(−1) = −45°, pointing down and to the right: the wrong quadrant.</p></details></li><li>A pillar pushes with k / r² and k = 1.0. How strong is the push at 0.5 m, 1.0 m and 2.0 m?<details><summary>Answer</summary><p>4.00, 1.00 and 0.25 units: halve the distance, four times the push.</p></details></li><li>Sivi is at (2, 3), the goal at (9, 3), one pillar at (4, 3). Find the resultant force (pull 1 unit, k = 1.0).<details><summary>Answer</summary><p>Pull: (+1, 0). Push: k / r² with r = 2 m, away from the pillar: (−0.25, 0). Resultant: (+0.75, 0), heading 0°.</p></details></li><li>Why does the right-hand rule never find a parcel in the middle of an empty room?<details><summary>Answer</summary><p>The rule only visits squares next to a wall, so Sivi goes round the outside for ever. The parcel touches no wall.</p></details></li><li>Where does Sivi stop when one pillar is exactly in line with the goal, and why there?<details><summary>Answer</summary><p>About 1 m before the pillar: there the push k / r² = 1.0 / 1² = 1 unit equals the pull of 1 unit, in the opposite direction. The resultant is zero.</p></details></li><li>Shannon's Theseus found its way through the maze on the second try without a mistake. What did it do differently from our right-hand rule?<details><summary>Answer</summary><p>It remembered: relays stored which way led on from each square during the first, trial-and-error run. The right-hand rule remembers nothing and does the same thing every time.</p></details></li></ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: an obstacle avoider (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project with two <b>HC-SR04</b> sensors, one angled left (TRIG 9, ECHO 10) and one angled right (TRIG 11, ECHO 12), and two LEDs on pins 5 and 6 standing in for the left and right motors. Each side is pushed away from the nearer obstacle, like a pillar's push in the field.</p>
+<pre class="out">float readCm(int trig, int echo) {
+  digitalWrite(trig, LOW);  delayMicroseconds(2);
+  digitalWrite(trig, HIGH); delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  return pulseIn(echo, HIGH) * 0.0343 / 2;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT); pinMode(10, INPUT); pinMode(11, OUTPUT); pinMode(12, INPUT);
+  pinMode(5, OUTPUT); pinMode(6, OUTPUT);
+}
+
+void loop() {
+  float dl = readCm(9, 10), dr = readCm(11, 12);
+  // an obstacle on one side speeds up the wheel on that side, so the robot turns away
+  int left = constrain(150 + 4000 / (dl * dl / 10 + 1), 0, 255);
+  int right = constrain(150 + 4000 / (dr * dr / 10 + 1), 0, 255);
+  analogWrite(5, left); analogWrite(6, right);
+  Serial.print(dl); Serial.print(" "); Serial.print(dr);
+  Serial.print("  L "); Serial.print(left); Serial.print(" R "); Serial.println(right);
+  delay(100);
+}</pre>
+   <p>Slide one sensor's distance down: its LED brightens (that wheel speeds up) and the robot would turn away from that side. The push grows like 1 / d², just like the pillars.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>, with a second HC-SR04. Send <code>left</code> and <code>right</code> to the L298N speed pins. Real sensors see only a narrow cone and miss thin legs of chairs, so real robots combine several sensors, and still meet the same traps as Sivi in corners.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Resultant of a pull and several pushes, by x and y components; direction of the resultant</td><td>Physical Sciences Gr 11 T1 · Vectors in two dimensions: resultant by components</td></tr>
+  <tr><td>A push that falls off as k / r²: half the distance, four times the push</td><td>Physical Sciences Gr 11 T1 · Newton's law of universal gravitation (Week 7) and Coulomb's law (Week 8): inverse-square laws</td></tr>
+  <tr><td>atan2 and the quadrant of an angle; −135° for a vector pointing south-west</td><td>Mathematics Gr 11 T1 · Trigonometry: angles in all four quadrants (CAST), reduction formulae</td></tr>
+  <tr><td>Distance between two points, √(Δx² + Δy²)</td><td>Mathematics Gr 11 · Analytical geometry (distance formula)</td></tr>
+  <tr><td>Maze rules, potential fields, the local-minimum trap; the Arduino obstacle avoider</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 7 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229k"></script>
+<script>
+const LESSON = {"id": "L7", "tasks": [{"n": 1, "title": "Maze Runner: the right-hand rule", "world": {"cols": 6, "rows": 4, "sivi": [1, 1, "east"], "walls": [[1, 1, "east"], [1, 2, "north"], [1, 3, "east"], [2, 1, "north"], [2, 2, "east"], [2, 3, "east"], [3, 2, "east"], [3, 3, "north"], [4, 1, "north"], [4, 2, "east"], [4, 3, "east"], [4, 3, "north"], [5, 1, "north"], [5, 3, "east"], [5, 4, "east"]], "markers": {"6,4": 1}}, "goal": "The exit of this maze is marked with a parcel. Use the <b>right-hand rule</b>: keep your right hand on the wall and you will find the exit. <b>Predict</b> how far Sivi drives.", "why": "Each step, Sivi asks three questions in order: is there an opening on my right? Take it. If not, is the way ahead open? Go on. If not, turn left. In a maze where every wall is joined to the outside wall, following one wall must lead to the exit.", "code": "def turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\nwhile not markers_present():\n    if right_is_clear():\n        turn_right()\n        move()\n    elif front_is_clear():\n        move()\n    else:\n        turn_left()\nprint(f'Exit found after {distance_travelled()} m')\n", "goalCheck": {"sivi_at": [6, 4]}, "q": "Why does the order of the questions matter? What would happen if Sivi asked \"is the way ahead open?\" first?", "a": "Then Sivi would drive straight past openings on its right and stop following the wall: it could go round in circles. The rule works only if the right turn always wins.", "kind": "task", "try": "Change the rule to a left-hand rule (swap right_is_clear for left_is_clear and turn_right for turn_left). Does Sivi still get out? Is the path longer or shorter?", "expected": "Exit found after 30 m"}, {"n": 2, "title": "When the rule fails", "world": {"cols": 5, "rows": 5, "sivi": [1, 1, "east"], "markers": {"3,3": 1}}, "goal": "The same rule in a new room: the parcel is in the <b>middle</b>, not against a wall. This time a counter stops Sivi after 40 steps of the rule. <b>Predict</b>: will the right-hand rule find it?", "why": "The right-hand rule only visits squares next to a wall. A goal that touches no wall is never reached, and Sivi circles the room for ever. Without the counter, the loop would never end. A plan can be correct for one kind of world and fail in another.", "code": "def turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\nmoves = 0\nwhile not markers_present() and moves < 40:\n    if right_is_clear():\n        turn_right()\n        move()\n    elif front_is_clear():\n        move()\n    else:\n        turn_left()\n    moves = moves + 1\nif markers_present():\n    print('Parcel found')\nelse:\n    print(f'No parcel after {moves} steps of the rule')\n", "q": "Sketch the path Sivi takes. Which squares are never visited?", "a": "Sivi follows the outer wall round and round: (1,1) → (5,1) → (5,5) → (1,5) → back to (1,1). The inner squares, including the parcel at (3,3), are never visited.", "kind": "task", "try": "Delete <code>and moves &lt; 40</code> and run it. What happens, and what does Python say? Then put it back.", "expected": "No parcel after 40 steps of the rule"}, {"n": 3, "title": "Head for the goal: atan2", "world": {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 1], "goal": [9, 5], "pillars": []}}, "goal": "A new kind of world: an open field in metres. Every step, work out the <b>angle</b> from Sivi to the goal and drive 0.1 m that way.", "why": "The direction from (x, y) to (gx, gy) has tan θ = Δy / Δx. <code>math.atan2(Δy, Δx)</code> gives θ in the right <b>quadrant</b> (CAST): it looks at the signs of Δy and Δx separately, which <code>math.atan(Δy / Δx)</code> cannot. <code>math.degrees</code> turns radians into degrees.", "code": "gx, gy = goal()\nfor step in range(200):\n    if at_goal():\n        break\n    x, y = position()\n    angle = math.degrees(math.atan2(gy - y, gx - x))\n    drive(angle)\nprint(f'At the goal after {distance_travelled():.1f} m')\n", "q": "Sivi is at (1, 1) and the goal at (9, 5). What angle does Sivi drive at first?", "a": "Δx = 8, Δy = 4: θ = tan⁻¹(4/8) = 26.57°, first quadrant (both positive).", "kind": "task", "try": "Test the quadrants: add <code>print(math.degrees(math.atan2(-1, -1)), math.degrees(math.atan(-1 / -1)))</code> as the first line. A goal down and to the left (south-west): which answer points the right way?", "expected": "At the goal after 8.8 m"}, {"n": 4, "title": "Pillars push: the inverse square", "world": {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 3], "goal": [9, 3], "pillars": [[5, 3.6]]}}, "goal": "Now there is a pillar. The goal <b>pulls</b> Sivi with 1 unit of force; the pillar <b>pushes</b> with k / r². Add the forces as vectors and drive along the resultant.", "why": "Close to the pillar the push is huge; far away it fades with 1/r², the same shape as Newton's gravitation and Coulomb's law. <code>(x - px) / r</code> is the unit vector away from the pillar, so <code>k * (x - px) / r ** 3</code> is its x-component of k / r². Adding components gives the resultant, and atan2 gives its direction.", "code": "k = 1.0\ngx, gy = goal()\nfor step in range(300):\n    if at_goal():\n        break\n    x, y = position()\n    d = math.hypot(gx - x, gy - y)\n    fx = (gx - x) / d                 # pull: 1 unit towards the goal\n    fy = (gy - y) / d\n    for px, py in pillars():\n        r = math.hypot(x - px, y - py)\n        fx = fx + k * (x - px) / r ** 3   # push: k / r², away from the pillar\n        fy = fy + k * (y - py) / r ** 3\n    drive(math.degrees(math.atan2(fy, fx)))\nx, y = position()\nprint(f'Sivi ends at ({x:.2f}, {y:.2f}) after {distance_travelled():.1f} m')\n", "q": "Sivi is 2.0 m from the pillar and k = 1.0. How big is the push? And at 1.0 m?", "a": "k / r² = 1.0 / 2.0² = 0.25 units at 2 m; 1.0 / 1.0² = 1.00 unit at 1 m: half the distance, four times the push.", "kind": "task", "try": "Change k to 0.2. Does Sivi still miss the pillar? And k = 3?", "expected": "Sivi ends at (8.95, 2.97) after 8.3 m"}, {"n": 5, "title": "The trap: when forces cancel", "world": {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 3], "goal": [9, 3], "pillars": [[5, 3]]}}, "goal": "Same program, but the pillar is <b>exactly</b> between Sivi and the goal. <b>Predict</b> what happens.", "why": "On the line through the pillar, the push points straight back at Sivi. At r = 1 m the push, k / r² = 1, cancels the pull of 1 unit: the resultant is zero. Sivi stops there, rocking back and forth: a <b>local minimum</b>. Real robots meet this too, and planners add an escape rule.", "code": "k = 1.0\ngx, gy = goal()\nfor step in range(300):\n    if at_goal():\n        break\n    x, y = position()\n    d = math.hypot(gx - x, gy - y)\n    fx = (gx - x) / d                 # pull: 1 unit towards the goal\n    fy = (gy - y) / d\n    for px, py in pillars():\n        r = math.hypot(x - px, y - py)\n        fx = fx + k * (x - px) / r ** 3   # push: k / r², away from the pillar\n        fy = fy + k * (y - py) / r ** 3\n    drive(math.degrees(math.atan2(fy, fx)))\nx, y = position()\nprint(f'Sivi ends at ({x:.2f}, {y:.2f}) after {distance_travelled():.1f} m')\n", "q": "Where exactly does Sivi get stuck, and why there?", "a": "About 1 m before the pillar, near (4.0, 3.0): there the push k / r² = 1.0 / 1² = 1 equals the pull of 1 unit and points the opposite way, so the resultant is zero.", "kind": "task", "try": "Add the escape rule: if the resultant is smaller than 0.3, add 90° to the angle (step sideways). Does Sivi now reach the goal?", "expected": "Sivi ends at (4.00, 3.00) after 30.0 m"}, {"n": 6, "kind": "mission", "title": "Field Navigator", "badgeId": "L7", "badge": "Lesson 7 · Field Navigator", "worlds": [{"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 3], "goal": [9, 3], "pillars": [[5, 3]]}}, {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 3], "goal": [9, 3], "pillars": [[5, 2], [5, 3], [5, 4]]}}, {"cols": 1, "rows": 1, "sivi": [1, 1, "east"], "nav": {"size": [10, 6], "start": [1, 3], "goal": [9, 3], "pillars": [[4.5, 3], [7, 3]]}}], "worldLabel": "Field", "goalCheck": {"reach_goal": true}, "goal": "Drive Sivi from (1, 3) to the goal at (9, 3) without touching a pillar. The checker runs your program in <b>three fields</b>: one pillar in the way, a wall of three pillars, and two pillars in a line. Every one is a trap for a plain field.", "why": "Start from the Task 4 field and add an escape rule for when the forces cancel. Keep the loop limit (300 steps): Sivi must arrive well before that.", "code": "gx, gy = goal()\nfor step in range(200):\n    if at_goal():\n        break\n    x, y = position()\n    angle = math.degrees(math.atan2(gy - y, gx - x))\n    drive(angle)\nprint(f'Sivi is at {position()}')\n", "q": "Why does the escape rule turn by +90° and not +180°?", "a": "+180° would drive straight back the way Sivi came, into the same trap again. +90° steps sideways, off the line through the pillar, so the push gets a sideways part and carries Sivi round.", "expected": null}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
