@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Launchpad with Sivi · Certificate</title>
+<title>Launchpad with Sivi · Self-issued certificate</title>
 <meta name="description" content="Print your Launchpad with Sivi completion certificate. It reads the nine lesson badges stored in this browser; your name stays on this device.">
 <link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
 <style>
@@ -13,8 +13,9 @@
 .cert .nm{font-size:38px;border-bottom:2px solid #1d3557;display:inline-block;min-width:60%;padding:0 12px 4px;margin:8px auto;font-style:italic}
 .cert .bd{display:flex;gap:8px;justify-content:center;margin:8px 0}
 .cert .bd span{width:34px;height:34px;border-radius:50%;background:#e9c46a;color:#14213d;font:bold 15px Arial;display:flex;align-items:center;justify-content:center}
-.cert .ft{display:flex;justify-content:space-between;font-size:13px;color:#5c677d;text-align:left}
+.cert .ft{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;font-size:13px;color:#5c677d;text-align:left}
 .cert .ft b{color:#14213d}
+.cert .ft>div{flex:1}
 .ctl{max-width:1000px;margin:20px auto;padding:0 16px}
 .ctl input{font-size:18px;padding:8px 10px;width:min(420px,90%)}
 .miss{background:#fff3cd;color:#664d03;padding:12px 16px;border-radius:8px}
@@ -23,7 +24,7 @@
 <body>
 <div class="ctl">
  <h2>Your Launchpad certificate</h2>
- <p>This page reads the nine lesson badges saved in <b>this browser</b>. Type your name, then print it or save it as a PDF (Print → Save as PDF). Nothing is sent anywhere: your name and badges stay on this device.</p>
+ <p>This page reads the nine lesson badges saved in <b>this browser</b>. It makes a <b>self-issued</b> record: a teacher may sign it after seeing your Mission Day program run on all three roads. Type your name, then print it or save it as a PDF (Print → Save as PDF). Nothing is sent anywhere: your name and badges stay on this device.</p>
  <p id="status"></p>
  <p><label>Name on the certificate: <input id="nm" maxlength="60" autocomplete="name" placeholder="Your full name"></label></p>
  <p><button class="btn" id="pr" disabled>Print or save as PDF</button> <a href="../sivi-l09/">Back to Lesson 9</a></p>
@@ -31,7 +32,7 @@
 <div class="cert" id="cert" hidden>
  <img src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute">
  <div>
-  <div class="k">Certificate of completion</div>
+  <div class="k">Self-issued record of completion</div>
   <h1>Launchpad with Sivi</h1>
   <div>Grade 11 Robotics &amp; Coding · Term 1</div>
   <p style="margin:18px 0 0">This certifies that</p>
@@ -40,8 +41,9 @@
   <div class="bd" id="bd"></div>
  </div>
  <div class="ft">
-  <div>Issued by <b>SVD STEM Institute</b>, Teaching and Training Division · CAPS Revealed<br>Dr Sonwabile Ngcezu, course author</div>
-  <div style="text-align:right">Date: <b id="dt"></b><br>Completion only: not an accredited qualification.</div>
+  <div>Course by <b>SVD STEM Institute</b> · CAPS Revealed<br>Printed by the learner from their badges</div>
+  <div style="text-align:center">______________________________<br>Teacher (optional): name, signature, date</div>
+  <div style="text-align:right">Date: <b id="dt"></b><br>Self-issued, not verified<br>Not an accredited qualification</div>
  </div>
 </div>
 <script>
