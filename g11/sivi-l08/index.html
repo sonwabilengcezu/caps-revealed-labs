@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 8 · Sivi learns to see</title>
+<meta name="description" content="Grade 11 Robotics &amp; Coding, Term 1 Week 8: machine learning with Sivi. A picture as a list of pixels; a weighted sum; the perceptron learning rule (Rosenblatt, 1958); testing on new examples; bias in the data; mission Sign Reader; bonus: Teachable Machine.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 8 · Sivi learns to see</h1>
+   <p>Until now you told Sivi exactly what to do. Today Sivi <b>learns from examples</b>. Its camera turns a road sign into 36 numbers; you write a rule by hand, then let Sivi find a better rule itself from 40 labelled signs, the way the first neural network did in 1958. Then you test it honestly, and catch it being biased.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 8</span>
+    <span class="chip">Machine learning: an extension beyond CAPS · Maths: weighted sums, percentages</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed · webcam optional (bonus)</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Learning from examples</a><a href="#words">Words</a><a href="#story">Perceptron</a><a href="#world">Camera</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>explain how a computer stores a picture as a <b>list of pixels</b>, and find a pixel's row and column;</li>
+   <li>classify a picture with a <b>weighted sum</b> (a score) and a threshold;</li>
+   <li>program the <b>perceptron learning rule</b>: start at zero, nudge the weights after every mistake;</li>
+   <li>measure <b>accuracy</b> on a <b>test set</b> the model has never seen, and say why the training score flatters it;</li>
+   <li>show how <b>bias in the data</b> makes a model fail, and how better examples fix it.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Sign Reader</b>: a trained model that reads left and right arrow signs, so Sivi drives three winding roads without a wrong turn. It earns <b>Badge 8 of 9</b>.</p>
+  <p><b>Bonus, Gesture Pilot</b>: train Google's free Teachable Machine on your own hand signs (webcam optional).</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b> and pick a layout. Under every task, <b>📘 Code words</b> explains each part of the code.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Learning from examples</h2>
+ <p class="lead">In every lesson so far, <b>you</b> wrote the rule. In <b>machine learning</b> the computer finds the rule from <b>examples</b> that are already labelled with the right answer.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">A score from weights</h3>
+   <p style="text-align:center;font-size:19px"><b>score = w<sub>0</sub>p<sub>0</sub> + w<sub>1</sub>p<sub>1</sub> + … + w<sub>35</sub>p<sub>35</sub></b></p>
+   <p>Each pixel p is 1 (lit) or 0 (dark); each weight w says how much that pixel votes for "left" (positive) or "right" (negative). Score above 0: Sivi says left. This is a <b>weighted sum</b>, the same arithmetic as a weighted average of marks.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Learning the weights</h3>
+   <p>Start with every weight 0. Show a labelled example. If the guess is <b>right</b>, change nothing. If it is <b>wrong</b>, add the example's pixels to the weights (a missed left sign) or subtract them (a missed right sign). Repeat over all the examples a few times. This is the <b>perceptron learning rule</b>.</p>
+   <p>Then test on examples the model has <b>never seen</b>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms"><div class="term"><div class="ti">🖼️</div><div><b>Pixel</b><p>One dot of a picture. Here: 1 = lit, 0 = dark; 36 pixels make a 6 × 6 sign.</p><span>In Sivi: pixel row * 6 + col</span></div></div><div class="term"><div class="ti">⚖️</div><div><b>Weight</b><p>How much one input counts, and in which direction: positive votes left, negative votes right.</p><span>In Sivi: one weight per pixel</span></div></div><div class="term"><div class="ti">➕</div><div><b>Weighted sum (score)</b><p>Each input times its weight, all added up.</p><span>In Sivi: score > 0 → left</span></div></div><div class="term"><div class="ti">🏷️</div><div><b>Label</b><p>The right answer stored with an example.</p><span>In Sivi: 'left' or 'right'</span></div></div><div class="term"><div class="ti">🎓</div><div><b>Training</b><p>Adjusting the weights from labelled examples until the guesses are right.</p><span>In Sivi: perceptron rule, 5 passes</span></div></div><div class="term"><div class="ti">🧪</div><div><b>Test set</b><p>Examples kept back and never used for training, to check the model honestly.</p><span>In Sivi: test_examples()</span></div></div><div class="term"><div class="ti">🎯</div><div><b>Accuracy</b><p>The fraction of examples the model gets right, often as a percentage.</p><span>In Sivi: 38 of 40 = 95%</span></div></div><div class="term"><div class="ti">⚠️</div><div><b>Bias in data</b><p>When the examples leave something out, the model fails on it.</p><span>In Sivi: trained on top arrows only</span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The perceptron: a machine that learned left from right (1958)</h2>
+ <div class="credit">
+  <p>In July 1958 the U.S. Office of Naval Research showed reporters something new. Frank Rosenblatt, a research psychologist at the Cornell Aeronautical Laboratory in Buffalo, New York, fed punch cards into an IBM 704, a five-ton computer the size of a room. Some cards were marked on the left, some on the right. After 50 trials the computer had taught itself to tell them apart. Rosenblatt called his idea the <b>perceptron</b>: the first neural network, and the same learning rule you program in Task 3.</p>
+  <p>The newspapers got carried away. The New York Times reported that the Navy expected the machine to "walk, talk, see, write, reproduce itself and be conscious of its existence". It did none of those things. Rosenblatt's machine learned to sort patterns from examples, which is still how much of today's AI works. The lesson from 1958: judge a machine by testing it, not by the headlines.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: Cornell Chronicle, "Professor's perceptron paved the way for AI – 60 years too soon" (2019); The New York Times, "New Navy Device Learns by Doing" (8 July 1958); Guinness World Records, "First artificial neural network".</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Sivi's camera and the examples</h2>
+ <div class="grid2">
+  <div>
+   <p>Road signs stand on some squares of Sivi's world: an arrow pointing <b>left</b> or <b>right</b>, 6 by 6 pixels. Real signs are never perfect: each arrow may sit one pixel off, and two pixels of noise are flipped.</p>
+   <p>The picture is a <b>list of 36 numbers</b>, row by row from the top: pixel number <code>row * 6 + col</code>. The panel above the board shows the camera picture and anything you <code>show()</code>: weights in <b style="color:#2f7de1">blue</b> are positive (vote left), <b style="color:#e0533f">red</b> negative (vote right).</p>
+   <p><b>Python this week:</b> lists and indexes, <code>len</code>, <code>sum</code>, <code>zip</code>, list comprehensions <code>[… for … in …]</code>, and functions that return a model.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>camera()</code></td><td>the 36 pixels of the sign on Sivi's square (all 0 if none)</td></tr>
+   <tr><td><code>sees_sign()</code></td><td>True if a sign is on Sivi's square</td></tr>
+   <tr><td><code>show(list)</code></td><td>draws 36 numbers as a 6 × 6 picture</td></tr>
+   <tr><td><code>training_examples()</code></td><td>40 labelled signs to learn from: pairs <code>(pixels, 'left')</code> or <code>(pixels, 'right')</code></td></tr>
+   <tr><td><code>test_examples()</code></td><td>40 different signs, kept back for testing</td></tr>
+   <tr><td><code>top_examples()</code>, <code>low_examples()</code></td><td>40 arrows near the top / near the bottom of the picture</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Watch the weight picture above the board: it shows what Sivi has learned.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Sign Reader</h2>
+ <p>Three winding roads, four signs on each. The hand rule makes one wrong turn on every road. Train a model and let it read the signs.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>Pixel number 20 of a 6 × 6 picture: which row and column is it in (counting from 0)?<details><summary>Answer</summary><p>row = 20 // 6 = 3, column = 20 % 6 = 2: the fourth row, third column.</p></details></li><li>The weights are +1 for the left three columns and −1 for the right three. A picture has 7 lit pixels on the left side and 4 on the right. Score? What does Sivi say?<details><summary>Answer</summary><p>score = 7 × (+1) + 4 × (−1) = 3 > 0, so Sivi says left.</p></details></li><li>A model gets 40 of 40 training signs right but 30 of 40 test signs. What are the two accuracies, and which one tells you how good the model is?<details><summary>Answer</summary><p>Training 100%, test 75%. The test score: the model never saw those signs, so it is an honest measure. The training score flatters it.</p></details></li><li>In the perceptron rule, what happens to the weights when the guess is right?<details><summary>Answer</summary><p>Nothing. Only mistakes change the weights: add the pixels for a missed left sign, subtract them for a missed right sign.</p></details></li><li>A face-analysis program was judged on photos that were more than 77% male and 83% white. Why could its high score be misleading?<details><summary>Answer</summary><p>The test photos left out many people. A model can look accurate on the people it was tested on and still fail badly on others: Gender Shades (2018) found error rates up to 34.7% for dark-skinned women against at most 0.8% for light-skinned men.</p></details></li><li>In 1958 a newspaper said the perceptron would "walk, talk, see, write, reproduce itself and be conscious of its existence". What did it actually do?<details><summary>Answer</summary><p>It learned from examples to sort patterns into two groups, such as cards marked on the left or the right. Judge a machine by testing it, not by the headlines.</p></details></li></ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional): Gesture Pilot</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Teach a computer your hand signs (free, online)</h3>
+   <ol>
+    <li>Open <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a> and choose <b>Image Project → Standard image model</b>. No account is needed.</li>
+    <li>Rename the classes <b>left</b> and <b>right</b>. Add a third class, <b>nothing</b>, for an empty view.</li>
+    <li>With the webcam, record about 30 pictures per class: a hand pointing left, a hand pointing right. <b>No webcam?</b> Draw arrows on paper, photograph them with a phone, and use <b>Upload</b>.</li>
+    <li>Press <b>Train Model</b>, then test it in the preview with new hand positions. Where does it go wrong?</li>
+    <li>Now test the bias you met in Task 5: train with your hand only near the top of the picture, then point low. What happens?</li>
+   </ol>
+   <p style="font-size:14px;color:var(--mute)"><b>Privacy:</b> Google says webcam examples stay on your device unless you choose to save the project to Google Drive. Ask a parent or teacher before you use a camera, and do not record other people without their permission.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">What is inside it</h3>
+   <p>Teachable Machine starts from a large network that has already learned general shapes from millions of pictures, and trains only a small final layer on your examples. That last layer does what your perceptron does: a weighted sum and a choice. You can export the model and use it in a website or on a robot.</p>
+   <p>Same ideas, bigger scale: <b>examples</b>, <b>labels</b>, <b>training</b>, a <b>test</b> on new pictures, and <b>bias</b> when the examples leave something out.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Accuracy as a fraction and a percentage (38 of 40 = 95%); comparing two rules</td><td>Mathematics: percentages and ratios (earlier grades), applied</td></tr>
+  <tr><td>A weighted sum and a threshold (score &gt; 0)</td><td>Mathematics: algebraic expressions and substitution; like a weighted average of marks</td></tr>
+  <tr><td>Pictures as pixels, the perceptron rule, test sets, bias in data; Teachable Machine</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 8 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229l"></script>
+<script>
+const LESSON = {"id": "L8", "tasks": [{"n": 1, "title": "What Sivi sees", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"], "signs": {"1,1": ["left", [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]]}}, "goal": "Sivi stands on a road sign. Its camera turns the sign into a <b>list of 36 numbers</b>, one per pixel: 1 = lit, 0 = dark. <b>Predict</b> how many pixels are lit.", "why": "To a computer a picture is only numbers. The 6 × 6 pixels are stored row by row from the top, so pixel number <code>row * 6 + col</code> sits in that row and column, the same idea as coordinates. A slice <code>pixels[a:b]</code> takes one row of 6 at a time.", "code": "pixels = camera()\nprint(len(pixels), 'pixels,', sum(pixels), 'lit')\nfor row in range(6):\n    print(pixels[row * 6:row * 6 + 6])\nshow(pixels)\n", "q": "The arrow itself has 9 lit pixels. Why does the camera report 10?", "a": "One pixel is noise: a speck of dirt or glare lit a pixel that is not part of the arrow (bottom right). Real cameras always add some noise, so a good rule must not depend on every single pixel.", "kind": "task", "try": "Change <code>row * 6 + 6</code> to <code>row * 6 + 3</code>. What does each printed row show now?", "expected": "36 pixels, 10 lit\n[0, 0, 0, 1, 0, 0]\n[0, 0, 1, 0, 0, 0]\n[0, 1, 1, 1, 1, 1]\n[0, 0, 1, 0, 0, 0]\n[0, 0, 0, 1, 0, 0]\n[0, 0, 0, 0, 0, 1]"}, {"n": 2, "title": "A rule by hand", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"], "signs": {}}, "goal": "Write a rule yourself: give each pixel a <b>weight</b>, +1 on the left half and −1 on the right half. The <b>score</b> of a picture is the sum of weight × pixel. Score above 0: say left. Test it on 40 signs. <b>Predict</b> how many it gets right.", "why": "<code>score</code> multiplies each pixel by its weight and adds them all up (a weighted sum). A left arrow has its arrow head on the left, so more lit pixels land on the +1 side. But the arrows are shifted and noisy, so a simple half-and-half rule makes mistakes.", "code": "def score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\nhand = []\nfor i in range(36):\n    if i % 6 < 3:\n        hand.append(1)      # left half of the picture: +1\n    else:\n        hand.append(-1)     # right half: -1\nshow(hand)\n\nright = 0\nfor p, label in test_examples():\n    if score(hand, p) > 0:\n        guess = 'left'\n    else:\n        guess = 'right'\n    if guess == label:\n        right = right + 1\nprint(f'Hand rule: {right} of 40 test signs right')\n", "q": "A picture has 6 lit pixels on the left half and 4 on the right half. What is its score with the hand rule, and what does Sivi say?", "a": "score = 6 × (+1) + 4 × (−1) = 2. It is above 0, so Sivi says left.", "kind": "task", "try": "Try weights of +1 only for the first two columns (<code>i % 6 &lt; 2</code>) and 0 for the middle two. Better or worse?", "expected": "Hand rule: 27 of 40 test signs right"}, {"n": 3, "title": "Sivi learns from examples", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"], "signs": {}}, "goal": "Now let Sivi find the weights itself. Start with all weights 0. For each of 40 labelled training signs: guess; if the guess is wrong, nudge the weights towards the right answer. Go through the signs 5 times. <b>Predict</b>: do the mistakes go down?", "why": "This is the <b>perceptron learning rule</b> (Rosenblatt, 1958). A mistake on a left sign adds its pixels to the weights; a mistake on a right sign subtracts them. Pixels that are lit in left arrows slowly become positive, pixels of right arrows negative. When a whole pass has no mistakes, the rule stops changing.", "code": "def score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\nw = [0] * 36\nfor rnd in range(5):\n    mistakes = 0\n    for p, label in training_examples():\n        if label == 'left':\n            target = 1\n        else:\n            target = -1\n        if score(w, p) > 0:\n            guess = 1\n        else:\n            guess = -1\n        if guess != target:\n            mistakes = mistakes + 1\n            w = [wi + target * pi for wi, pi in zip(w, p)]\n    print(f'Pass {rnd + 1}: {mistakes} mistakes')\nshow(w)\n", "q": "Look at the weight picture. Which pixels are blue (positive) and which red? Why?", "a": "Blue on the left part of the picture, where left-arrow heads are; red on the right, where right-arrow heads are. The learned weights have drawn the difference between the two arrows.", "kind": "task", "try": "Change <code>range(5)</code> to <code>range(2)</code>. How many mistakes are left, and what does the weight picture look like now?", "expected": "Pass 1: 15 mistakes\nPass 2: 5 mistakes\nPass 3: 7 mistakes\nPass 4: 3 mistakes\nPass 5: 0 mistakes"}, {"n": 4, "title": "Test it on new signs", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"], "signs": {}}, "goal": "A model must work on signs it has <b>never seen</b>. Package the learning as a function <code>train()</code> and the guess as <code>predict()</code>, then score the model on 40 new test signs. <b>Predict</b>: better than the hand rule's 27?", "why": "Scoring a model on its own training signs flatters it: it has seen them. Machine-learning engineers always keep a <b>test set</b> back. The trained weights are a component you can reuse: <code>train</code> builds them, <code>predict</code> uses them.", "code": "def score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\ndef train(examples, passes):\n    w = [0] * 36\n    for rnd in range(passes):\n        for p, label in examples:\n            if label == 'left':\n                target = 1\n            else:\n                target = -1\n            if score(w, p) > 0:\n                guess = 1\n            else:\n                guess = -1\n            if guess != target:\n                w = [wi + target * pi for wi, pi in zip(w, p)]\n    return w\n\ndef predict(w, p):\n    if score(w, p) > 0:\n        return 'left'\n    return 'right'\n\ndef accuracy(w, examples):\n    right = 0\n    for p, label in examples:\n        if predict(w, p) == label:\n            right = right + 1\n    return right\n\nw = train(training_examples(), 5)\nshow(w)\nprint(f'Learned: {accuracy(w, test_examples())} of 40 new test signs right')\nprint(f'On its own training signs: {accuracy(w, training_examples())} of 40')\n", "q": "The model gets 38 of 40 test signs right. What is that as a percentage, and how much better is it than the hand rule's 27?", "a": "38 / 40 = 95%. The hand rule: 27 / 40 = 67.5%. That is 11 more signs right, 27.5 percentage points better.", "kind": "task", "try": "Train for 1 pass instead of 5. What happens to the test score?", "expected": "Learned: 38 of 40 new test signs right\nOn its own training signs: 40 of 40"}, {"n": 5, "title": "Bias in the examples", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"], "signs": {}}, "goal": "Train the same way, but only on arrows that sit <b>near the top</b> of the picture. Then test on arrows near the top and arrows near the bottom. <b>Predict</b> both scores.", "why": "A model learns only what its examples show it. Trained on top arrows alone, it never saw a low arrow, so on those it does little better than guessing. This is <b>bias in the data</b>. In 2018 Joy Buolamwini and Timnit Gebru (MIT, Stanford) tested three commercial face-analysis programs: they got gender wrong for at most 0.8% of light-skinned men but up to 34.7% of dark-skinned women, and a data set used to judge one of them was more than 77% male and 83% white.", "code": "def score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\ndef train(examples, passes):\n    w = [0] * 36\n    for rnd in range(passes):\n        for p, label in examples:\n            if label == 'left':\n                target = 1\n            else:\n                target = -1\n            if score(w, p) > 0:\n                guess = 1\n            else:\n                guess = -1\n            if guess != target:\n                w = [wi + target * pi for wi, pi in zip(w, p)]\n    return w\n\ndef predict(w, p):\n    if score(w, p) > 0:\n        return 'left'\n    return 'right'\n\ndef accuracy(w, examples):\n    right = 0\n    for p, label in examples:\n        if predict(w, p) == label:\n            right = right + 1\n    return right\n\nw = train(top_examples(), 5)\nshow(w)\nprint(f'Arrows near the top: {accuracy(w, top_examples())} of 40 right')\nprint(f'Arrows near the bottom: {accuracy(w, low_examples())} of 40 right')\n", "q": "Trained on top arrows only, the model gets 21 of 40 low arrows right. Why is that \"little better than guessing\"?", "a": "With two answers, a coin toss gets about 20 of 40 right. 21 of 40 (52.5%) is barely above that: the model has not learned low arrows at all. Trained on the mixed set, it gets 39 of 40.", "kind": "task", "try": "Change <code>top_examples()</code> to <code>training_examples()</code> (high and low arrows mixed) in the train line. Now how many low arrows are right?", "expected": "Arrows near the top: 40 of 40 right\nArrows near the bottom: 21 of 40 right"}, {"n": 6, "kind": "mission", "title": "Sign Reader", "badgeId": "L8", "badge": "Lesson 8 · Sign Reader", "worlds": [{"cols": 9, "rows": 7, "sivi": [1, 1, "east"], "walls": [[1, 1, "north"], [2, 1, "north"], [3, 1, "east"], [3, 2, "east"], [3, 2, "west"], [3, 3, "north"], [3, 3, "west"], [4, 3, "north"], [4, 3, "south"], [5, 3, "east"], [5, 3, "north"], [5, 2, "east"], [5, 2, "west"], [5, 1, "west"], [6, 1, "north"], [7, 1, "east"], [7, 1, "north"]], "markers": {"7,1": 1}, "signs": {"3,1": ["left", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0]], "3,3": ["right", [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]], "5,3": ["right", [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]], "5,1": ["left", [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]]}, "goal": {"sivi_at": [7, 1]}}, {"cols": 9, "rows": 7, "sivi": [1, 7, "east"], "walls": [[1, 7, "south"], [2, 7, "south"], [3, 7, "east"], [3, 6, "east"], [3, 6, "west"], [3, 5, "west"], [3, 5, "south"], [4, 5, "north"], [4, 5, "south"], [5, 5, "east"], [5, 5, "south"], [5, 6, "east"], [5, 6, "west"], [5, 7, "west"], [6, 7, "south"], [7, 7, "east"], [7, 7, "south"]], "markers": {"7,7": 1}, "signs": {"3,7": ["right", [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0]], "3,5": ["left", [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]], "5,5": ["left", [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1]], "5,7": ["right", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]]}, "goal": {"sivi_at": [7, 7]}}, {"cols": 9, "rows": 7, "sivi": [9, 1, "west"], "walls": [[9, 1, "north"], [8, 1, "north"], [7, 1, "west"], [7, 2, "east"], [7, 2, "west"], [7, 3, "east"], [7, 3, "north"], [6, 3, "north"], [6, 3, "south"], [5, 3, "west"], [5, 3, "south"], [5, 4, "east"], [5, 4, "west"], [5, 5, "north"], [5, 5, "west"], [6, 5, "north"], [6, 5, "south"], [7, 5, "east"], [7, 5, "north"], [7, 5, "south"]], "markers": {"7,5": 1}, "signs": {"7,1": ["right", [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]], "7,3": ["left", [0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]], "5,3": ["right", [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]], "5,5": ["right", [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]]}, "goal": {"sivi_at": [7, 5]}}], "worldLabel": "Road", "goal": "Sivi drives along a winding road. At every junction a sign says <b>left</b> or <b>right</b>; a wrong turn hits a wall. The checker runs your program on <b>three roads</b> with noisy, shifted signs. Get Sivi to the parcel on all three.", "why": "The starter reads the signs with the hand rule from Task 2, and it crashes on every road. Train a model on the training examples (Tasks 3 and 4) and use it to read the signs instead.", "code": "def turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\ndef score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\ndef predict(w, p):\n    if score(w, p) > 0:\n        return 'left'\n    return 'right'\n\nw = []                      # the hand rule from Task 2\nfor i in range(36):\n    if i % 6 < 3:\n        w.append(1)\n    else:\n        w.append(-1)\n\nwhile not markers_present():\n    if sees_sign():\n        if predict(w, camera()) == 'left':\n            turn_left()\n        else:\n            turn_right()\n    move()\nprint(f'Parcel reached after {distance_travelled()} m')\n", "goalCheck": {}, "q": "Why train on training_examples() and not on the signs of the road itself?", "a": "The road signs are the real test: Sivi meets them for the first time when it drives. Training on them would be like seeing the exam paper before the exam: the score would not show whether the model can read new signs.", "expected": null}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

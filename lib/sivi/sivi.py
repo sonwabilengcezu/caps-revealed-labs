@@ -54,6 +54,35 @@ class SiviError(Exception):
     """Sivi refuses an action (a wall, no marker...) or the program runs too long."""
 
 
+# ---- Lesson 8: signs Sivi's camera can see (6 x 6 pixels, 1 = lit) and fixed example sets ----
+SIGN_N = 6
+SIGN_SHAPES = {'left': ["..#..", ".#...", "#####", ".#...", "..#.."], 'right': ["..#..", "...#.", "#####", "...#.", "..#.."]}
+
+
+def sign_image(label, ox, oy, flips):
+    """A 5 x 5 arrow placed at (ox, oy) in a 6 x 6 picture, row by row from the top; the pixels in flips are noise."""
+    p = [0] * (SIGN_N * SIGN_N)
+    for r, row in enumerate(SIGN_SHAPES[label]):
+        for c, ch in enumerate(row):
+            if ch == '#': p[(r + oy) * SIGN_N + c + ox] = 1
+    for i in flips: p[i] = 1 - p[i]
+    return p
+
+
+def sign_set(n, seed, oys=(0, 1), noise=2):
+    """n signs, left and right in turn, each shifted by up to one pixel and with noise pixels flipped (same every run)."""
+    import random
+    rng = random.Random(seed); out = []
+    for k in range(n):
+        lab = ('left', 'right')[k % 2]; ox = rng.choice((0, 1)); oy = rng.choice(oys)
+        fl = [rng.randrange(SIGN_N * SIGN_N) for _ in range(noise)]
+        out.append((sign_image(lab, ox, oy, fl), lab))
+    return out
+
+
+EXAMPLE_SETS = {'training': (40, 1, (0, 1)), 'test': (40, 2, (0, 1)), 'top': (40, 3, (0,)), 'low': (40, 4, (1,))}
+
+
 class World:
     def __init__(self, spec):
         self.cols = int(spec.get('cols', 6))
@@ -119,6 +148,10 @@ class World:
         # mirrors and laser (Mirror Relay)
         # hover drone (Lesson 6): {g, place, alt0, roof, gusts: [[t, dv], ...]}; a gust changes the climb rate by dv at time t
         # field navigation (Lesson 7): {size: [W, H], start: [x, y], goal: [x, y], pillars: [[x, y], ...]}
+        # road signs (Lesson 8): {"x,y": [label, [36 pixels]]}; the camera sees the sign on Sivi's square
+        self.signs = None
+        if 'signs' in spec:
+            self.signs = {cell(k): (v[0], [int(b) for b in v[1]]) for k, v in spec['signs'].items()}
         self.nav = None
         if 'nav' in spec:
             n = spec['nav']
@@ -264,6 +297,21 @@ class World:
             raise SiviError(f'Line {ln}: Sivi drove off the edge of the field at ({d["x"]:.2f}, {d["y"]:.2f}).')
         self.frame('drive', ln)
 
+    def camera(self):
+        """Sivi's camera: the 36 pixels of the sign on its square (all 0 if there is none), row by row from the top."""
+        self.need('camera()', self.signs is not None); ln = self.line()
+        lab_img = self.signs.get((self.x, self.y)); p = list(lab_img[1]) if lab_img else [0] * (SIGN_N * SIGN_N)
+        self.ev = {'cam': p}; self.frame('look', ln)
+        return p
+
+    def show(self, values):
+        """Draw 36 numbers as a 6 x 6 picture above the board (a camera image, or a set of weights)."""
+        self.need('show()', self.signs is not None); ln = self.line()
+        try: vals = [float(v) for v in values]
+        except (TypeError, ValueError): raise SiviError(f'Line {ln}: show() needs a list of 36 numbers.')
+        if len(vals) != SIGN_N * SIGN_N: raise SiviError(f'Line {ln}: show() needs a list of 36 numbers; this one has {len(vals)}.')
+        self.ev = {'show': [round(v, 3) for v in vals]}; self.frame('show', ln)
+
     def fly(self, T):
         """One time step of the hover drone with rotor thrust T newtons (0 to HOVER_MAX; rotors cannot pull down)."""
         self.need('fly()', self.hv is not None); self.count(); ln = self.line(); d = self.hv
@@ -353,7 +401,7 @@ class World:
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
                             'out': len(self.out), 'msg': msg, 'dist': self.dist, 'stack': list(getattr(self, 'stack', []))})
-        if getattr(self, 'res', None) is not None or getattr(self, 'pm', None) is not None or getattr(self, 'hv', None) is not None or getattr(self, 'nav', None) is not None:
+        if getattr(self, 'res', None) is not None or getattr(self, 'pm', None) is not None or getattr(self, 'hv', None) is not None or getattr(self, 'nav', None) is not None or getattr(self, 'signs', None) is not None:
             # gadget state: written only when it changes (the page looks back for the last one); events on their own frame
             f = self.fx_state(); k = json.dumps(f, sort_keys=True)
             if k != self._fxlast: self.frames[-1]['fx'] = f; self._fxlast = k
@@ -531,6 +579,13 @@ def gadget_api(w):
                    'pillars': lambda: [tuple(p) for p in n['pillars']], 'heading': lambda: round(n['a'], 3),
                    'at_goal': lambda: math.hypot(n['x'] - n['goal'][0], n['y'] - n['goal'][1]) < NAV_REACH,
                    'distance_travelled': lambda: round(n['dist'], 3)})
+    if w.signs is not None:
+        def examples(kind):
+            n, seed, oys = EXAMPLE_SETS[kind]
+            return lambda: [(list(p), lab) for p, lab in sign_set(n, seed, oys)]
+        ns.update({'camera': w.camera, 'show': w.show, 'sees_sign': lambda: (w.x, w.y) in w.signs,
+                   'training_examples': examples('training'), 'test_examples': examples('test'),
+                   'top_examples': examples('top'), 'low_examples': examples('low')})
     if w.hv is not None:
         ns.update({'fly': w.fly, 'altitude': lambda: round(w.hv['h'], 6), 'climb_rate': lambda: round(w.hv['v'], 6),
                    'gravity': lambda: w.hv['g'], 'max_thrust': lambda: HOVER_MAX, 'clock': lambda: round(w.hv['t'], 9),

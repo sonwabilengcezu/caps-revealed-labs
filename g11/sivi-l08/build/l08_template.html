@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 8 · Sivi learns to see</title>
+<meta name="description" content="Grade 11 Robotics &amp; Coding, Term 1 Week 8: machine learning with Sivi. A picture as a list of pixels; a weighted sum; the perceptron learning rule (Rosenblatt, 1958); testing on new examples; bias in the data; mission Sign Reader; bonus: Teachable Machine.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 8 · Sivi learns to see</h1>
+   <p>Until now you told Sivi exactly what to do. Today Sivi <b>learns from examples</b>. Its camera turns a road sign into 36 numbers; you write a rule by hand, then let Sivi find a better rule itself from 40 labelled signs, the way the first neural network did in 1958. Then you test it honestly, and catch it being biased.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 8</span>
+    <span class="chip">Machine learning: an extension beyond CAPS · Maths: weighted sums, percentages</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed · webcam optional (bonus)</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Learning from examples</a><a href="#words">Words</a><a href="#story">Perceptron</a><a href="#world">Camera</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>explain how a computer stores a picture as a <b>list of pixels</b>, and find a pixel's row and column;</li>
+   <li>classify a picture with a <b>weighted sum</b> (a score) and a threshold;</li>
+   <li>program the <b>perceptron learning rule</b>: start at zero, nudge the weights after every mistake;</li>
+   <li>measure <b>accuracy</b> on a <b>test set</b> the model has never seen, and say why the training score flatters it;</li>
+   <li>show how <b>bias in the data</b> makes a model fail, and how better examples fix it.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Sign Reader</b>: a trained model that reads left and right arrow signs, so Sivi drives three winding roads without a wrong turn. It earns <b>Badge 8 of 9</b>.</p>
+  <p><b>Bonus, Gesture Pilot</b>: train Google's free Teachable Machine on your own hand signs (webcam optional).</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b> and pick a layout. Under every task, <b>📘 Code words</b> explains each part of the code.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Learning from examples</h2>
+ <p class="lead">In every lesson so far, <b>you</b> wrote the rule. In <b>machine learning</b> the computer finds the rule from <b>examples</b> that are already labelled with the right answer.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">A score from weights</h3>
+   <p style="text-align:center;font-size:19px"><b>score = w<sub>0</sub>p<sub>0</sub> + w<sub>1</sub>p<sub>1</sub> + … + w<sub>35</sub>p<sub>35</sub></b></p>
+   <p>Each pixel p is 1 (lit) or 0 (dark); each weight w says how much that pixel votes for "left" (positive) or "right" (negative). Score above 0: Sivi says left. This is a <b>weighted sum</b>, the same arithmetic as a weighted average of marks.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Learning the weights</h3>
+   <p>Start with every weight 0. Show a labelled example. If the guess is <b>right</b>, change nothing. If it is <b>wrong</b>, add the example's pixels to the weights (a missed left sign) or subtract them (a missed right sign). Repeat over all the examples a few times. This is the <b>perceptron learning rule</b>.</p>
+   <p>Then test on examples the model has <b>never seen</b>.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The perceptron: a machine that learned left from right (1958)</h2>
+ <div class="credit">
+  <p>In July 1958 the U.S. Office of Naval Research showed reporters something new. Frank Rosenblatt, a research psychologist at the Cornell Aeronautical Laboratory in Buffalo, New York, fed punch cards into an IBM 704, a five-ton computer the size of a room. Some cards were marked on the left, some on the right. After 50 trials the computer had taught itself to tell them apart. Rosenblatt called his idea the <b>perceptron</b>: the first neural network, and the same learning rule you program in Task 3.</p>
+  <p>The newspapers got carried away. The New York Times reported that the Navy expected the machine to "walk, talk, see, write, reproduce itself and be conscious of its existence". It did none of those things. Rosenblatt's machine learned to sort patterns from examples, which is still how much of today's AI works. The lesson from 1958: judge a machine by testing it, not by the headlines.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: Cornell Chronicle, "Professor's perceptron paved the way for AI – 60 years too soon" (2019); The New York Times, "New Navy Device Learns by Doing" (8 July 1958); Guinness World Records, "First artificial neural network".</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Sivi's camera and the examples</h2>
+ <div class="grid2">
+  <div>
+   <p>Road signs stand on some squares of Sivi's world: an arrow pointing <b>left</b> or <b>right</b>, 6 by 6 pixels. Real signs are never perfect: each arrow may sit one pixel off, and two pixels of noise are flipped.</p>
+   <p>The picture is a <b>list of 36 numbers</b>, row by row from the top: pixel number <code>row * 6 + col</code>. The panel above the board shows the camera picture and anything you <code>show()</code>: weights in <b style="color:#2f7de1">blue</b> are positive (vote left), <b style="color:#e0533f">red</b> negative (vote right).</p>
+   <p><b>Python this week:</b> lists and indexes, <code>len</code>, <code>sum</code>, <code>zip</code>, list comprehensions <code>[… for … in …]</code>, and functions that return a model.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>camera()</code></td><td>the 36 pixels of the sign on Sivi's square (all 0 if none)</td></tr>
+   <tr><td><code>sees_sign()</code></td><td>True if a sign is on Sivi's square</td></tr>
+   <tr><td><code>show(list)</code></td><td>draws 36 numbers as a 6 × 6 picture</td></tr>
+   <tr><td><code>training_examples()</code></td><td>40 labelled signs to learn from: pairs <code>(pixels, 'left')</code> or <code>(pixels, 'right')</code></td></tr>
+   <tr><td><code>test_examples()</code></td><td>40 different signs, kept back for testing</td></tr>
+   <tr><td><code>top_examples()</code>, <code>low_examples()</code></td><td>40 arrows near the top / near the bottom of the picture</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Watch the weight picture above the board: it shows what Sivi has learned.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Sign Reader</h2>
+ <p>Three winding roads, four signs on each. The hand rule makes one wrong turn on every road. Train a model and let it read the signs.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional): Gesture Pilot</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Teach a computer your hand signs (free, online)</h3>
+   <ol>
+    <li>Open <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a> and choose <b>Image Project → Standard image model</b>. No account is needed.</li>
+    <li>Rename the classes <b>left</b> and <b>right</b>. Add a third class, <b>nothing</b>, for an empty view.</li>
+    <li>With the webcam, record about 30 pictures per class: a hand pointing left, a hand pointing right. <b>No webcam?</b> Draw arrows on paper, photograph them with a phone, and use <b>Upload</b>.</li>
+    <li>Press <b>Train Model</b>, then test it in the preview with new hand positions. Where does it go wrong?</li>
+    <li>Now test the bias you met in Task 5: train with your hand only near the top of the picture, then point low. What happens?</li>
+   </ol>
+   <p style="font-size:14px;color:var(--mute)"><b>Privacy:</b> Google says webcam examples stay on your device unless you choose to save the project to Google Drive. Ask a parent or teacher before you use a camera, and do not record other people without their permission.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">What is inside it</h3>
+   <p>Teachable Machine starts from a large network that has already learned general shapes from millions of pictures, and trains only a small final layer on your examples. That last layer does what your perceptron does: a weighted sum and a choice. You can export the model and use it in a website or on a robot.</p>
+   <p>Same ideas, bigger scale: <b>examples</b>, <b>labels</b>, <b>training</b>, a <b>test</b> on new pictures, and <b>bias</b> when the examples leave something out.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Accuracy as a fraction and a percentage (38 of 40 = 95%); comparing two rules</td><td>Mathematics: percentages and ratios (earlier grades), applied</td></tr>
+  <tr><td>A weighted sum and a threshold (score &gt; 0)</td><td>Mathematics: algebraic expressions and substitution; like a weighted average of marks</td></tr>
+  <tr><td>Pictures as pixels, the perceptron rule, test sets, bias in data; Teachable Machine</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 8 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229l"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
