@@ -1,5 +1,6 @@
 # Build g11/sivi-l02/index.html from the template, the task file (l02.json from l02.py), the word cards and the call tree.
-import json, os, html
+import json, os, html, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sivi-l01', 'build')); import sivi_front
 here = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(here, 'l02_template.html')).read()
 L = json.load(open('/home/claude/sivi_build/l02.json'))
@@ -55,5 +56,5 @@ for x, y, l in legs: svg.append(box(x, y, 112, l, '#1a1aa3'))
 for x, y, l in mid: svg.append(box(x, y, 130, l, '#1f6fb2'))
 for x, y, l in base: svg.append(box(x, y, 124, l, '#f2b632', '#13203a'))
 svg.append('<text x="8" y="296" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#8a96ad">gold = words Sivi already knows · blue = words you teach it · dashed = each leg also uses these</text></svg>')
-t = t.replace('TERMS', cards).replace('CHECKS', ck).replace('CALLTREE_SVG', ''.join(svg)).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
+t = t.replace('SIVI_SVG', sivi_front.svg(False, 300)).replace('STA_SVG', sivi_front.svg(True, 360)).replace('TERMS', cards).replace('CHECKS', ck).replace('CALLTREE_SVG', ''.join(svg)).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
 open(os.path.join(here, '..', 'index.html'), 'w').write(t); print('built', len(t))

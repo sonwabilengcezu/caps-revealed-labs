@@ -1,5 +1,6 @@
 # Build g11/sivi-l03/index.html from the template, the task file (l03.json from l03.py), the word cards and the checks.
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sivi-l01', 'build')); import sivi_front
 here = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(here, 'l03_template.html')).read()
 L = json.load(open('/home/claude/sivi_build/l03.json'))
@@ -30,5 +31,5 @@ checks = [
  ('A loop never stops. Name the usual cause.', 'Its condition never becomes False: nothing in the body changes what the condition tests (for example <code>while front_is_clear(): print(\'going\')</code>: Sivi never moves, so the front stays clear).'),
 ]
 ck = ''.join(f'<li>{q}<details><summary>Answer</summary><p>{a}</p></details></li>' for q, a in checks)
-t = t.replace('TERMS', cards).replace('CHECKS', ck).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
+t = t.replace('SIVI_SVG', sivi_front.svg(False, 300)).replace('STA_SVG', sivi_front.svg(True, 360)).replace('TERMS', cards).replace('CHECKS', ck).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
 open(os.path.join(here, '..', 'index.html'), 'w').write(t); print('built', len(t))

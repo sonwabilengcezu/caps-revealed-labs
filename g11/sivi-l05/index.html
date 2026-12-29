@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 5 · Sivi measures</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 5: distance sensors, variables and counting with Sivi; braking with Newton's second law (a = F/m) and the discriminant deciding whether Sivi stops in time.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229b">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 5 · Sivi measures</h1>
+   <p>Robots measure. A distance sensor turns the world into numbers, and variables keep them. This week Sivi has to brake before a wall while carrying parcels: Newton's second law says how hard it can slow down, and the <b>discriminant</b> of a quadratic decides whether it stops in time.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 5</span>
+    <span class="chip">Builds on Physical Sciences T1: Newton's second law · Mathematics T1: nature of roots</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Sensors and braking</a><a href="#words">Words</a><a href="#story">The two-second rule</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>explain how an ultrasonic sensor measures distance (<b>d = vt / 2</b>) and read Sivi's distance sensor in code;</li>
+   <li>store readings in <b>variables</b>, update them, and <b>count</b> with a counter;</li>
+   <li>use Newton's second law, <b>a = F / m</b>, to show why parcels make braking harder, and find the stopping distance <b>s = u² / (2a)</b>;</li>
+   <li>set up the quadratic ½at² − ut + d = 0 and use its <b>discriminant</b> Δ = u² − 2ad to decide: stops in time, just touches, or hits the wall;</li>
+   <li>use <code>**</code> for powers, <code>elif</code>, and <code>math.sqrt</code>.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Safe Stop</b>: one program that drives Sivi towards a wall at 2 m/s and brakes at the right moment to stop in the <b>loading dock</b> (the last metre) without touching the wall, carrying 0, 1 or 2 parcels. It earns <b>Badge 5 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b>. Under every task, <b>📘 Code words</b> explains each part of the code when you tap it.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Distance sensors and braking</h2>
+ <p class="lead">An <b>ultrasonic sensor</b> (like the HC-SR04P on the real robot) sends a short click of sound, too high for us to hear, and times the echo. Sound travels about <b>343 m/s</b> in air at 20 °C. The sound goes to the wall and back, so <b>d = v t / 2</b>. A wall 1.00 m away returns its echo after 2 × 1.00 / 343 = <b>5.83 ms</b>. Sivi's <code>distance_ahead()</code> gives the metres of free floor in front of it.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Braking: Newton's second law</h3>
+   <p>Sivi cruises at <b>u = 2 m/s</b>. <code>brake()</code> applies a steady braking force of <b>3 N</b> (model values). By <b>a = F / m</b>, a heavier Sivi slows down less quickly. With v = 0 in v² = u² + 2aΔx, the stopping distance is <b>s = u² / (2a)</b>.</p>
+   <table><tr><th>Parcels</th><th>m</th><th>a = 3 N / m</th><th>s = u² / (2a)</th></tr>
+   <tr><td>0</td><td>2.0 kg</td><td>1.50 m·s⁻²</td><td>1.33 m</td></tr><tr><td>1</td><td>2.5 kg</td><td>1.20 m·s⁻²</td><td>1.67 m</td></tr><tr><td>2</td><td>3.0 kg</td><td>1.00 m·s⁻²</td><td>2.00 m</td></tr></table>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Will it stop in time? The discriminant decides</h3>
+   <p>Sivi brakes with d metres to go. After t seconds it has gone x = ut − ½at². It reaches the wall when <b>½at² − ut + d = 0</b>, a quadratic in t with discriminant</p>
+   <p style="text-align:center;font-size:22px"><b>Δ = u² − 2ad</b></p>
+   <table><tr><th>Δ</th><th>Roots</th><th>Sivi</th></tr><tr><td>Δ &lt; 0</td><td>no real root</td><td>never reaches the wall: stops in time</td></tr><tr><td>Δ = 0</td><td>one root</td><td>just touches the wall</td></tr><tr><td>Δ &gt; 0</td><td>two real roots</td><td>hits the wall at √Δ m/s</td></tr></table>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms"><div class="term"><div class="ti">📏</div><div><b>Distance sensor</b><p>Measures how far away a wall or object is. An ultrasonic one times an echo: d = vt/2.</p><span>In Sivi: <code>distance_ahead()</code> → 7.0</span></div></div><div class="term"><div class="ti">📦</div><div><b>Variable</b><p>A named box that holds a value. Storing a new value replaces the old one.</p><span>In Sivi: <code>d = distance_ahead()</code></span></div></div><div class="term"><div class="ti">🔢</div><div><b>Counter</b><p>A variable that starts at 0 and goes up by one each time something happens.</p><span>In Sivi: <code>blocks = blocks + 1</code></span></div></div><div class="term"><div class="ti">🧮</div><div><b>Measurement</b><p>A number from a sensor, with a unit. Check it against another way of measuring.</p><span>In Sivi: sensor 5.0 m, count 5 blocks</span></div></div><div class="term"><div class="ti">⚖️</div><div><b>Newton's second law</b><p>The net force on an object equals its mass times its acceleration: F<sub>net</sub> = ma, so a = F/m.</p><span>In Sivi: 3 N / 3.0 kg = 1.0 m·s⁻²</span></div></div><div class="term"><div class="ti">🛑</div><div><b>Deceleration</b><p>Acceleration that slows an object down (against its velocity).</p><span>In Sivi: a = 1.5 m·s⁻²</span></div></div><div class="term"><div class="ti">📐</div><div><b>Stopping distance</b><p>How far an object moves while braking to rest: s = u²/(2a).</p><span>In Sivi: 2.00 m with 2 parcels</span></div></div><div class="term"><div class="ti">🔍</div><div><b>Discriminant</b><p>For ax² + bx + c = 0, Δ = b² − 4ac tells how many real roots there are: 2, 1 or none.</p><span>In Sivi: here Δ = u² − 2ad</span></div></div><div class="term"><div class="ti">✳️</div><div><b>** (power)</b><p>Python for "to the power of". <code>^</code> means something else.</p><span>In Sivi: <code>u**2</code> = u²</span></div></div><div class="term"><div class="ti">🔀</div><div><b>elif</b><p>else if: a second question, asked only when the if before it was False.</p><span>In Sivi: <code>elif disc == 0:</code></span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The two-second rule</h2>
+ <div class="credit">
+  <p>Every South African learner driver meets this lesson's question. The K53 practical driving test (National Road Traffic Act, 1996) tells drivers to keep <b>at least a 2-second following distance</b> to the car in front, and to make it longer in rain, on slippery roads or in poor visibility.</p>
+  <p>Why seconds, not metres? Because the distance you need grows with speed. At 120 km/h (33.3 m/s) a car covers <b>66.7 m</b> in two seconds. A heavier, loaded vehicle with the same braking force slows down less quickly, just as Sivi does with parcels. Count "one-thousand-and-one, one-thousand-and-two" after the car in front passes a pole: if you reach the pole first, you are too close.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Source: K53 Practical Driving Test for Motor Vehicle Drivers, Volume 1, Light Motor Vehicles (Code B), Module 27: Following other vehicles, under the National Road Traffic Act, 1996 (Act 93 of 1996); also Arrive Alive, "Following distances and road crashes". 66.7 m = (120 ÷ 3.6) × 2 is our calculation.</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Recap: Sivi's world, commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p>Corners are <b>(x, y)</b>, one block = <b>1 m</b>. New this week: the <b>loading dock</b> (gold, the last 1 m before the wall), Sivi's <b>cruising speed</b> (2 m/s) and its <b>brake</b>. After <code>brake()</code> Sivi has stopped: it is the last driving command.</p>
+   <p><b>Python this week:</b> a <b>variable</b> keeps a value until you store a new one in it; <code>x = x + 1</code> counts; <code>**</code> is "to the power of" (not <code>^</code>); <code>elif</code> asks a second question only if the first was False.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>distance_ahead()</code></td><td>distance sensor: metres of free floor in front of Sivi</td></tr>
+   <tr><td><code>speed()</code>, <code>brake_force()</code></td><td>cruising speed 2 m/s; braking force 3 N</td></tr>
+   <tr><td><code>brake()</code></td><td>brake to a stop: safe only if Δ = u² − 2ad &lt; 0</td></tr>
+   <tr><td><code>mass()</code>, <code>total_mass()</code></td><td>2.0 kg; 2.0 kg + 0.5 kg per parcel carried</td></tr>
+   <tr><td><code>move()</code>, <code>front_is_clear()</code>, <code>math.sqrt()</code></td><td>as before; square root</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Step through at least once and watch the <b>variables</b> change.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Safe Stop</h2>
+ <p>Three worlds: Sivi carries 0, 1 or 2 parcels. One program must stop it in the dock every time. Plan first: before each move, ask whether Sivi could still stop in time from one block further on.</p>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>A wall is 2.00 m away. How long does the ultrasonic echo take (sound at 343 m/s)?<details><summary>Answer</summary><p>t = 2d / v = 2 × 2.00 / 343 = 0.01166 s, about 11.66 ms.</p></details></li><li>Sivi carries 1 parcel (m = 2.5 kg). Find its deceleration and its stopping distance from 2 m/s.<details><summary>Answer</summary><p>a = F/m = 3 / 2.5 = 1.20 m·s⁻² (against the motion). s = u²/(2a) = 2² / (2 × 1.20) = 1.67 m.</p></details></li><li>With 1 parcel, Sivi brakes 2 m from the wall. Use the discriminant to decide whether it stops in time.<details><summary>Answer</summary><p>Δ = u² − 2ad = 4 − 2 × 1.20 × 2 = −0.80 &lt; 0: no real root, so Sivi stops in time, 2 − 1.67 = 0.33 m from the wall.</p></details></li><li>With no parcels, Sivi brakes 1 m from the wall. What happens?<details><summary>Answer</summary><p>a = 1.5 m·s⁻²: Δ = 4 − 2 × 1.5 × 1 = 1 &gt; 0, so it hits the wall, at √1 = 1.00 m/s.</p></details></li><li>What does <code>blocks = blocks + 1</code> do, and why can't it be true in maths?<details><summary>Answer</summary><p>Python works out the right side first (the old value plus 1) and stores it back in blocks. It is an instruction, not an equation: = means "store", not "equals".</p></details></li><li>Why does the K53 rule use seconds, not metres?<details><summary>Answer</summary><p>The distance needed to stop grows with speed; a time gap gives more metres at higher speed automatically (at 120 km/h, 2 s is 66.7 m).</p></details></li></ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: measure distance with an HC-SR04 (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project and add an <b>HC-SR04</b> ultrasonic sensor: VCC to 5V, GND to GND, TRIG to pin 9, ECHO to pin 10. Start the simulation, click the sensor and slide the distance.</p>
+<pre class="out">void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT);
+  pinMode(10, INPUT);
+}
+
+void loop() {
+  digitalWrite(9, LOW);  delayMicroseconds(2);
+  digitalWrite(9, HIGH); delayMicroseconds(10);
+  digitalWrite(9, LOW);
+  long t = pulseIn(10, HIGH);          // echo time in microseconds
+  float d = t * 0.0343 / 2;            // d = v t / 2, in cm
+  Serial.println(d);
+  delay(500);
+}</pre>
+   <p><code>0.0343</code> is 343 m/s written in centimetres per microsecond. The <code>/ 2</code> is there because the sound goes to the wall <b>and back</b>.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. Mount the HC-SR04P at the front and stop the motors when <code>d</code> drops below a safe distance. A real robot also needs a margin for the sensor's own error and for the time it takes to react.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Braking: a = F/m with the braking force constant; more mass, smaller deceleration</td><td>Physical Sciences Gr 11 T1 · Newton's laws: Newton's second law, F<sub>net</sub> = ma</td></tr>
+  <tr><td>Stopping distance s = u²/(2a) from v² = u² + 2aΔx; x = ut − ½at²</td><td>Physical Sciences Gr 10 · equations of motion (revision)</td></tr>
+  <tr><td>Will Sivi stop in time? Δ = u² − 2ad of ½at² − ut + d = 0</td><td>Mathematics Gr 11 T1 · nature of roots: the discriminant</td></tr>
+  <tr><td>Echo timing d = vt/2, speed of sound in air</td><td>Physical Sciences Gr 10 · sound, speed of sound (revision); Gr 12 Doppler effect uses the same speed</td></tr>
+  <tr><td>Variables, counters, ** and elif, the HC-SR04 on an Arduino</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 5 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 28-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229b"></script>
+<script>
+const LESSON = {"id": "L5", "tasks": [{"n": 1, "title": "Read the distance sensor", "world": {"cols": 8, "rows": 1, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Read Sivi's distance sensor, drive two blocks, and read it again. <b>Predict</b> both readings first.", "why": "<code>d = distance_ahead()</code> stores the sensor's reading in a <b>variable</b> called d. The second time, the same name gets a new value: the old one is replaced. A variable is a labelled box, not a fixed number.", "code": "d = distance_ahead()\nprint('Free floor ahead:', d, 'm')\nmove()\nmove()\nd = distance_ahead()\nprint('After two blocks:', d, 'm')\n", "q": "Why does the second print show a different number, even though the line says <code>d</code> again?", "a": "Line 5 stores a new reading in d, replacing the old 7.0. The variable holds whatever was stored in it last: 5.0.", "kind": "task", "try": "Add a third reading after one more <code>move()</code>. What will it say?", "expected": "Free floor ahead: 7.0 m\nAfter two blocks: 5.0 m"}, {"n": 2, "title": "Count the blocks: does the sensor agree?", "world": {"cols": 6, "rows": 1, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Count the blocks to the wall with a <b>counter</b>, and compare your count with the sensor's first reading.", "why": "A counter starts at 0 and goes up by one each time something happens: <code>blocks = blocks + 1</code>. Counting is one way to measure; the sensor is another. Engineers check one against the other.", "code": "start = distance_ahead()\nblocks = 0\nwhile front_is_clear():\n    move()\n    blocks = blocks + 1\nprint('Counted', blocks, 'blocks; the sensor said', start, 'm')\n", "q": "The sensor gives 5.0 and the counter gives 5. Why is one a decimal and the other a whole number?", "a": "The sensor measures a distance, a real number of metres (5.0). The counter counts blocks, a whole number (5). Same length, two kinds of number.", "kind": "task", "try": "Use <code>blocks += 1</code> instead of <code>blocks = blocks + 1</code>. Same result?", "expected": "Counted 5 blocks; the sensor said 5.0 m"}, {"n": 3, "title": "F = ma: parcels make braking harder", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"]}, "disp": false, "goal": "Sivi brakes with the same force, whatever it carries. Work out its deceleration and stopping distance with <b>0, 1 and 2 parcels</b>.", "why": "Newton's second law: <b>a = F / m</b>. The braking force stays 3 N, but each parcel adds 0.5 kg, so a gets smaller. From v² = u² + 2aΔx with v = 0, the stopping distance is <b>s = u² / (2a)</b>. <code>**</code> means \"to the power of\".", "code": "u = speed()\nfor n in range(3):\n    m = mass() + 0.5 * n\n    a = brake_force() / m\n    s = u**2 / (2 * a)\n    print('Parcels:', n, ' a =', round(a, 2), 'm/s²  stops in', round(s, 2), 'm')\n", "q": "The mass goes from 2.0 kg to 3.0 kg. By what factor does the stopping distance grow?", "a": "a = F/m drops from 1.5 to 1.0 m/s², a factor 1.5, so s = u²/(2a) grows by the same factor: 1.33 m to 2.00 m.", "kind": "task", "try": "Add a fourth row for 3 parcels. Will 2.5 m of floor be enough?", "expected": "Parcels: 0  a = 1.5 m/s²  stops in 1.33 m\nParcels: 1  a = 1.2 m/s²  stops in 1.67 m\nParcels: 2  a = 1.0 m/s²  stops in 2.0 m"}, {"n": 4, "title": "The discriminant decides", "world": {"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "bag": 2}, "disp": false, "goal": "Sivi carries 2 parcels. For each braking point d = 1, 2, 3, 4 m from the wall, let the <b>discriminant</b> decide: stops in time, just touches, or hits the wall?", "why": "Braking from u with deceleration a, Sivi has gone x = ut − ½at². It reaches the wall when ½at² − ut + d = 0. The discriminant of this quadratic is <b>Δ = u² − 2ad</b>. Δ &lt; 0: no real root, Sivi never reaches the wall. Δ = 0: one root, it just touches. Δ &gt; 0: it hits, at √Δ m/s.", "code": "import math\nu = speed()\na = brake_force() / total_mass()\nfor d in range(1, 5):\n    disc = u**2 - 2 * a * d\n    if disc < 0:\n        print(d, 'm: stops in time')\n    elif disc == 0:\n        print(d, 'm: just touches the wall')\n    else:\n        print(d, 'm: hits the wall at', round(math.sqrt(disc), 2), 'm/s')\n", "q": "Why is √Δ the speed at which Sivi hits the wall?", "a": "The root of ½at² − ut + d = 0 is t = (u − √Δ)/a. At that moment v = u − at = u − (u − √Δ) = √Δ.", "kind": "task", "try": "Change the loop to <code>range(1, 4)</code> and empty the bag in your head: with 0 parcels, a = 1.5 m/s². Which d values are safe now?", "expected": "1 m: hits the wall at 1.41 m/s\n2 m: just touches the wall\n3 m: stops in time\n4 m: stops in time"}, {"n": 5, "title": "Bug hunt: ^ is not \"to the power of\"", "world": {"cols": 3, "rows": 1, "sivi": [1, 1, "east"]}, "disp": false, "goal": "This program should print Sivi's stopping distance with no parcels: 1.33 m. Python stops with an error. Find the bug.", "why": "In maths books u² is often typed <code>u^2</code>. In Python <code>^</code> means something else (it works on the bits of whole numbers), so with a decimal like 2.0 Python refuses. Powers use <code>**</code>.", "code": "u = speed()\na = brake_force() / total_mass()\ns = u^2 / (2 * a)\nprint('Stopping distance:', round(s, 2), 'm')\n", "q": "What does <code>2 ** 3</code> give, and what is it in maths?", "a": "8: two to the power three, 2³.", "kind": "task", "expected": null}, {"n": 6, "kind": "mission", "title": "Safe Stop", "badgeId": "L5", "badge": "Lesson 5 · Safe Stop", "worlds": [{"cols": 8, "rows": 1, "sivi": [1, 1, "east"], "bag": 0, "dock": 1.0}, {"cols": 8, "rows": 1, "sivi": [1, 1, "east"], "bag": 1, "dock": 1.0}, {"cols": 8, "rows": 1, "sivi": [1, 1, "east"], "bag": 2, "dock": 1.0}], "worldLabel": "Parcels", "disp": false, "goalCheck": {"safe_stop": 1.0}, "goal": "Deliver Sivi to the <b>loading dock</b>: the last 1 m before the wall. Drive towards the wall at cruising speed, then <code>brake()</code> so that Sivi stops in the dock <b>without touching the wall</b>. Sivi carries 0, 1 or 2 parcels in the three worlds, and the checker runs your program in all of them.", "why": "Brake too early and Sivi stops short of the dock; too late and it hits the wall. The right moment depends on the mass, so the program must <b>measure</b> (<code>distance_ahead()</code>, <code>total_mass()</code>) and <b>calculate</b>. Before each move ask: if I drive one more block, can I still stop in time?", "code": "# Safe Stop: stop in the loading dock (the last 1 m before the wall) without touching the wall.\n# You can use: speed(), brake_force(), total_mass(), distance_ahead(), move(), brake()\nu = speed()\na = brake_force() / total_mass()\n\nbrake()\n", "q": "With 2 parcels, why does Sivi brake at 3 m and not at 2 m?", "a": "a = 3 N / 3.0 kg = 1.0 m/s². At 2 m, Δ = 2² − 2 × 1.0 × 2 = 0: Sivi would just touch the wall. At 3 m, Δ = −2 < 0: it stops 1.00 m from the wall, inside the dock.", "expected": null}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

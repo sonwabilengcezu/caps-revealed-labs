@@ -1,5 +1,6 @@
 # Build g11/sivi-l04/index.html from the template, the task file (l04.json from l04.py), the word cards and the checks.
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'sivi-l01', 'build')); import sivi_front
 here = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(here, 'l04_template.html')).read()
 L = json.load(open('/home/claude/sivi_build/l04.json'))
@@ -28,5 +29,5 @@ checks = [
  ('In Task 4, why is a loop with <code>break</code> a good way to find the steepest ramp?', 'The loop tests the angles in order; the first one that needs more than 15 N is too steep, so there is no reason to test any more: break stops the loop there, and the angle before it is the answer.'),
 ]
 ck = ''.join(f'<li>{q}<details><summary>Answer</summary><p>{a}</p></details></li>' for q, a in checks)
-t = t.replace('TERMS', cards).replace('CHECKS', ck).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
+t = t.replace('SIVI_SVG', sivi_front.svg(False, 300)).replace('STA_SVG', sivi_front.svg(True, 360)).replace('TERMS', cards).replace('CHECKS', ck).replace('LESSON_JSON', json.dumps(L, ensure_ascii=False))
 open(os.path.join(here, '..', 'index.html'), 'w').write(t); print('built', len(t))
