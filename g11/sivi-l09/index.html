@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 9 · Code with an AI partner + Mission Day</title>
+<meta name="description" content="Grade 11 Robotics &amp; Coding, Term 1 Weeks 9–10: coding with an AI partner. Write a precise spec, test real AI answers in many worlds, find the gap in a spec, fix planted bugs and an invented command; responsible AI use and age rules. Capstone: Sivi Mission Day, Delivery Day (signs, parcels, braking in the dock). Completion certificate.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 9 · Code with an AI partner + Mission Day</h1>
+   <p>AI can write code. It can also write code that is wrong, confidently. Today you do the parts an AI cannot do for you: say <b>exactly</b> what you want, <b>test</b> the answer in many worlds, <b>fix</b> what breaks, and take <b>responsibility</b> for the program you hand in. Then the capstone: <b>Sivi Mission Day</b>, one program that uses everything from Lessons 1 to 8.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Weeks 9–10</span>
+    <span class="chip">Capstone: Lessons 1–8 · Physical Sciences T1: F = ma, stopping distance</span><span class="chip">About 2 × 60 minutes</span><span class="chip">No kit needed · no AI account needed</span>
+   </div>
+  </div>
+  <div class="heroart"><svg viewBox="0 0 320 280" width="300" role="img" aria-label="Sivi, the SVD STEM Institute robot" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><rect x="246" y="170" width="34" height="80" rx="14" fill="#1b1f2a"/><path d="M250 120 l40 -10 l6 18 l-12 2 M290 110 l14 -6" stroke="#13203a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="34" height="56" rx="6" fill="#1d8a4e" stroke="#13203a" stroke-width="4"/><rect x="31" y="96" width="16" height="8" rx="2" fill="#13203a"/><path d="M39 114 l-8 18 h10 l-6 18" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><line x1="56" y1="132" x2="70" y2="132" stroke="#13203a" stroke-width="4"/><rect x="70" y="92" width="180" height="150" rx="34" fill="#1a1aa3" stroke="#13203a" stroke-width="6"/><rect x="96" y="200" width="128" height="22" rx="11" fill="#2f37c9"/><text x="160" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="16" fill="#f2b632">SVD</text><line x1="160" y1="92" x2="160" y2="52" stroke="#8b96ad" stroke-width="6"/><circle cx="160" cy="44" r="14" fill="#7cc4ff" stroke="#13203a" stroke-width="5"/><rect x="92" y="114" width="136" height="64" rx="26" fill="#f2b632" stroke="#13203a" stroke-width="5"/><circle cx="132" cy="146" r="12" fill="#13203a"/><circle cx="188" cy="146" r="12" fill="#13203a"/><circle cx="136" cy="142" r="4" fill="#fff"/><circle cx="192" cy="142" r="4" fill="#fff"/><rect x="140" y="244" width="40" height="10" rx="4" fill="#7cc4ff" stroke="#13203a" stroke-width="3"/></svg></div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Your AI partner</a><a href="#words">Words</a><a href="#story">First bug</a><a href="#rules">Using AI well</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#cert">Certificate</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>write a <b>specification</b> precise enough that a program can be checked against it;</li>
+   <li><b>test</b> a program in many worlds, especially the edge cases;</li>
+   <li>tell a mistake in the <b>code</b> from a gap in the <b>spec</b>;</li>
+   <li>find and fix bugs an AI typically makes, including a command that does not exist;</li>
+   <li>use AI tools <b>responsibly</b>: age rules, privacy, honesty about help;</li>
+   <li>plan and build a capstone program by <b>decomposition</b>.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Delivery Day</b>: one program that reads junction signs, collects every parcel, works out its stopping distance from its load, stops in the 1 m dock and delivers. It earns <b>Badge 9 of 9</b>, and with all nine badges, your <a href="../sivi-certificate/">Launchpad certificate</a>.</p>
+  <p style="color:var(--mute);font-size:14px">No AI account is needed for this page: the AI answers are already here, word for word. New here? Start with <a href="../sivi-l01/">Lesson 1</a>.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Your AI partner: what it does, what you do</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">You</h3>
+   <ol><li><b>Specify</b>: what goes in, what must come out, and the awkward cases.</li><li><b>Decompose</b>: split the job into parts you can check.</li><li><b>Test</b>: run it in many worlds, not one.</li><li><b>Fix and own it</b>: you hand it in, so you must understand every line.</li></ol>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">The AI</h3>
+   <p>Writes a first draft fast. It can be right (both AI answers on this page passed their tests), but it can also miss an edge case, follow a vague spec too literally, or <b>invent a command</b> that does not exist. It does not run your robot, and it cannot know what you meant but did not say.</p>
+   <p style="font-size:14px;color:var(--mute)">The two AI answers on this page are the first answers of a fresh AI session (Claude, by Anthropic) given only Sivi's command list and the spec, on 29-12-2026, copied word for word. The bugs in Tasks 4 and 5 were <b>planted by us</b> and are labelled.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <div class="terms"><div class="term"><div class="ti">📝</div><div><b>Specification (spec)</b><p>An exact description of what a program must do: inputs, outputs and awkward cases.</p><span>In Sivi: "a square may hold more than one parcel"</span></div></div><div class="term"><div class="ti">🧩</div><div><b>Decomposition</b><p>Splitting a big job into small parts you can write and check one at a time.</p><span>In Sivi: the five steps of Mission Day</span></div></div><div class="term"><div class="ti">🧪</div><div><b>Test case</b><p>One world plus the result you expect in it.</p><span>In Sivi: a 1 × 4 room, parcel at the top</span></div></div><div class="term"><div class="ti">📐</div><div><b>Edge case</b><p>An awkward, extreme case where programs often break.</p><span>In Sivi: parcel on the start square</span></div></div><div class="term"><div class="ti">🐞</div><div><b>Bug</b><p>A mistake that makes a program do the wrong thing.</p><span>In Sivi: the last square never searched</span></div></div><div class="term"><div class="ti">🪄</div><div><b>Hallucination</b><p>When an AI states something false with confidence, such as a command that does not exist.</p><span>In Sivi: pick_all()</span></div></div><div class="term"><div class="ti">🛑</div><div><b>Stopping distance</b><p>How far Sivi travels after it starts braking: u² / (2a), with a = F / m.</p><span>In Sivi: 3.67 m with 7 parcels</span></div></div><div class="term"><div class="ti">✅</div><div><b>Responsibility</b><p>You own the program you hand in: you tested it and can explain every line.</p><span>In Sivi: say when you had help</span></div></div></div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The first computer bug (1947)</h2>
+ <div class="credit">
+  <p>On 9 September 1947, the team testing the Harvard Mark II computer traced a fault to a relay. Stuck inside it was a moth. They taped it into the logbook with the note "First actual case of bug being found." The joke was the word <i>actual</i>: engineers had called small faults "bugs" for decades (Thomas Edison did, in the 1870s). This time the bug was a real insect.</p>
+  <p>Grace Hopper (you met her in Lesson 2) was on the Mark II team and loved telling the story, which helped make it famous, though the Smithsonian says the logbook was probably not hers. The page, moth still on it, is kept at the Smithsonian's National Museum of American History. Bugs are still found the same way today, in code written by people or by AI: by testing.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: Smithsonian National Museum of American History, "Log Book With Computer Bug" (object 1994.0191.01); Computer History Museum, "This Day in History: 9 September 1947". Age rules: OpenAI Terms of Use; Google, Gemini Apps Help ("Requirements to use Gemini Apps"); Anthropic Consumer Terms of Service.</p>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+ <h2>Using AI well</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Age rules (check before you sign up)</h3>
+   <table class="parts">
+    <tr><th>Service</th><th>Its own rule</th></tr>
+    <tr><td>ChatGPT (OpenAI)</td><td>at least 13 (or your country's minimum); under 18 needs a parent's or guardian's permission</td></tr>
+    <tr><td>Gemini (Google)</td><td>13 or over outside the EU and UK; under-18s get the English version only</td></tr>
+    <tr><td>Claude (Anthropic)</td><td>18 or over</td></tr>
+   </table>
+   <p style="font-size:13px;color:var(--mute)">From each company's terms, checked 29-12-2026. Rules change: read the current terms, and ask a parent or teacher.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Four habits</h3>
+   <ol>
+    <li><b>Never paste personal information</b>: your name, ID number, address, photos, passwords, or anyone else's.</li>
+    <li><b>Test everything</b> the AI gives you, in more than one world.</li>
+    <li><b>Understand every line</b> before you hand it in. If you can't explain it, it isn't yours yet.</li>
+    <li><b>Say when you had help</b>, and follow your school's rules on AI.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run, and keep asking: is it the code, or is it the spec?</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Sivi Mission Day: Delivery Day</h2>
+ <p>The capstone: three roads, different junctions, 1, 4 and 7 parcels. The plan is written in the starter as comments, one step per lesson. Steps 1 to 3 are done; finish steps 4 and 5.</p>
+ <table class="parts" style="max-width:720px"><tr><th>New sensors here</th><th>What they give</th></tr>
+  <tr><td><code>distance_ahead()</code></td><td>metres of free floor in front of Sivi</td></tr>
+  <tr><td><code>speed()</code>, <code>brake_force()</code>, <code>total_mass()</code></td><td>2.0 m/s, 3.0 N, and Sivi's mass with the parcels in its bag (2.0 kg + 0.5 kg per parcel)</td></tr>
+  <tr><td><code>brake()</code></td><td>brake to a stop; after it, Sivi cannot drive on</td></tr></table>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks"><li>A program passes the one world you tried. Is it correct?<details><summary>Answer</summary><p>You do not know yet. One passing test proves only that world. Test the edge cases: empty, one square, the start square, the last square.</p></details></li><li>The courier delivered 3 parcels but printed 1. Was it a bug in the code or a gap in the spec?<details><summary>Answer</summary><p>Both, in a way: the spec never said Sivi might start with parcels, or what "how many delivered" means then. Fix the spec, then make the code count the parcels it puts down.</p></details></li><li>An AI answer calls sivi.scan_room(). The command list has no such command. What do you do?<details><summary>Answer</summary><p>Treat it as invented: Python will stop with an error. Write the job from commands that exist (or define the function yourself with def), then test it.</p></details></li><li>Sivi has 4 parcels (mass 4.0 kg). Find its stopping distance at 2.0 m/s with a braking force of 3.0 N.<details><summary>Answer</summary><p>a = 3.0 / 4.0 = 0.75 m/s²; s = 2.0² / (2 × 0.75) = 2.67 m. It must brake with 3 m to go (gap 0.33 m).</p></details></li><li>A 15-year-old wants to use Claude to help with this lesson. What does Anthropic's rule say?<details><summary>Answer</summary><p>Claude is for people 18 and over. Use the AI answers on this page instead, or a service whose rules allow your age, with a parent's or teacher's permission where needed.</p></details></li><li>Why did the moth in 1947 get taped into the logbook?<details><summary>Answer</summary><p>It was the cause of a fault in the Harvard Mark II: a real insect in a relay. The team recorded it as the "first actual case of bug being found".</p></details></li></ol>
+</div></section>
+
+<section class="band" id="cert"><div class="wrap">
+ <h2>Your certificate</h2>
+ <div class="bonuscard"><p>🎓 With all nine badges in this browser, open the <b>certificate page</b>, type your name and print it or save it as a PDF. Nothing is sent anywhere: the badges and your name stay on this device. It certifies that you completed Launchpad with Sivi; it is not an accredited qualification.</p><a class="btn" href="../sivi-certificate/">Open the certificate page ▶</a></div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Braking: a = F / m with the load, stopping distance s = u² / (2a)</td><td>Physical Sciences Gr 11 T1 · Newton's second law; equations of motion (Gr 10)</td></tr>
+  <tr><td>Deciding when the stopping distance fits the dock: d − s ≤ 1 and d &gt; s</td><td>Mathematics Gr 11 · Inequalities</td></tr>
+  <tr><td>Specifications, testing, debugging, using AI responsibly; the capstone program</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 9 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229l"></script>
+<script>
+const LESSON = {"id": "L9", "tasks": [{"n": 1, "title": "The AI's first try", "world": {"cols": 6, "rows": 1, "sivi": [1, 1, "east"], "bag": 0, "markers": {"2,1": 1, "4,1": 2}}, "goal": "A learner wrote a spec in plain English and gave it to an AI. This is the AI's first answer, <b>word for word</b>. <b>Predict</b>: does it do what the spec asks?", "why": "Read the code before you trust it. The outer loop works square by square: pick up everything here, then move on until a wall stops Sivi. The second loop empties the bag. It looks right. Looking right is not the same as being tested.", "code": "# Spec: Sivi starts at the west end of a straight corridor, facing east. Some squares hold parcels\n# (a square may hold more than one; some corridors have none). Pick up every parcel, drive to the\n# east end, put all the parcels down there, and print how many parcels Sivi delivered.\n# The AI's first answer, word for word:\ndelivered = 0\n\nwhile True:\n    while markers_present():\n        pick_marker()\n        delivered += 1\n    if front_is_clear():\n        move()\n    else:\n        break\n\nwhile bag_has_markers():\n    put_marker()\n\nprint(delivered)\n", "q": "Name two things in the spec that the AI had to get right.", "a": "Any two of: a square can hold more than one parcel (an inner while loop, not an if); the corridor length is unknown (loop until a wall, not a fixed count); there may be no parcels at all; put every parcel down at the end; print the count.", "kind": "task", "try": "Before you run it, write down what it should print in this world (two squares hold parcels: 1 and 2).", "expected": "3"}, {"n": 2, "title": "Test it like an engineer", "worlds": [{"cols": 5, "rows": 4, "sivi": [1, 1, "east"], "markers": {"3,3": 1}, "goal": {"sivi_at": [3, 3]}}, {"cols": 1, "rows": 4, "sivi": [1, 1, "east"], "markers": {"1,4": 1}, "goal": {"sivi_at": [1, 4]}}, {"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "markers": {"5,1": 1}, "goal": {"sivi_at": [5, 1]}}, {"cols": 4, "rows": 3, "sivi": [1, 1, "east"], "markers": {"1,1": 1}, "goal": {"sivi_at": [1, 1]}}, {"cols": 6, "rows": 2, "sivi": [1, 1, "east"], "markers": {"1,2": 1}, "goal": {"sivi_at": [1, 2]}}], "worldLabel": "Room", "goal": "A second spec, a second AI answer (word for word). One test proves little: run it in <b>five rooms</b>, including the awkward ones. <b>Predict</b> which room could break it.", "why": "Good tests hunt for the edges: a room one square wide, one square long, the parcel on the start square, the parcel in the last corner. Run the program in every room with the Room buttons below the board. A program you have not tested is a guess.", "code": "# Spec: a rectangular room, no inside walls; Sivi starts in the south-west corner facing east.\n# Exactly one parcel is somewhere in the room (maybe on the start square). Find it, stop on it,\n# print 'Found it'. The room can be one square wide or one square long.\n# The AI's first answer, word for word:\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\ndef search():\n    # Check the starting square first\n    if markers_present():\n        return True\n    going_east = True\n    while True:\n        # Sweep the current row until a wall is in front\n        while front_is_clear():\n            move()\n            if markers_present():\n                return True\n        # At the end of the row, turn north\n        if going_east:\n            turn_left()\n        else:\n            turn_right()\n        if not front_is_clear():\n            return False  # north wall reached: every row has been swept\n        move()\n        if markers_present():\n            return True\n        # Turn to face the next row's direction and reverse the sweep\n        if going_east:\n            turn_left()    # north -> west\n        else:\n            turn_right()   # north -> east\n        going_east = not going_east\n\nif search():\n    print(\"Found it\")\n", "goalCheck": {}, "q": "Why does the AI check markers_present() before the first move()?", "a": "The spec says the parcel may be on the start square. Without that check, Sivi would drive away from it.", "kind": "task", "try": "Add a sixth test of your own in your head: a 1 × 1 room with the parcel on Sivi. What should happen? Read the first lines of search() to check.", "expected": "Found it"}, {"n": 3, "title": "A gap in the spec", "world": {"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "bag": 2, "markers": {"3,1": 1}}, "goal": "The same courier program, but this time Sivi <b>starts with 2 parcels already in its bag</b>. The spec never said this could happen. <b>Predict</b> what it prints.", "why": "The program delivers 3 parcels but prints 1, because <code>delivered</code> counts the parcels it picked up, not the ones it put down. Nothing in the spec said what to do here: the mistake is in the spec as much as in the code. Fix it by counting while putting down. Then fix the spec too.", "code": "# Spec: Sivi starts at the west end of a straight corridor, facing east. Some squares hold parcels\n# (a square may hold more than one; some corridors have none). Pick up every parcel, drive to the\n# east end, put all the parcels down there, and print how many parcels Sivi delivered.\n# The AI's first answer, word for word:\ndelivered = 0\n\nwhile True:\n    while markers_present():\n        pick_marker()\n        delivered += 1\n    if front_is_clear():\n        move()\n    else:\n        break\n\nwhile bag_has_markers():\n    put_marker()\n\nprint(delivered)\n", "q": "Rewrite one sentence of the spec so the program and the spec cannot disagree.", "a": "For example: \"Sivi may start with parcels in its bag. Print the number of parcels put down at the east end.\"", "kind": "task", "try": "Fix it: set <code>delivered = 0</code> just before the last loop and add 1 inside it, each time a parcel is put down. Now what does it print?", "expected": "1"}, {"n": 4, "title": "PLANTED BUG: the last square", "world": {"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "bag": 0, "markers": {"3,1": 1, "5,1": 2}}, "goal": "<b>We planted this bug</b>: a small change to the AI's program. In this corridor the last square holds 2 parcels. <b>Predict</b> what it prints, then find the bug.", "why": "<code>while front_is_clear():</code> stops the loop as soon as Sivi reaches the last square, before it looks for parcels there. The AI's original loop picks up first and only then checks the wall. An off-by-one at the end is one of the commonest bugs, from people and from AIs.", "code": "# PLANTED BUG: we changed the AI's program on purpose. Find the mistake.\ndelivered = 0\n\nwhile front_is_clear():\n    while markers_present():\n        pick_marker()\n        delivered += 1\n    move()\n\nwhile bag_has_markers():\n    put_marker()\n\nprint(delivered)\n", "q": "Which test world from Task 2's idea would have caught this bug?", "a": "A corridor with parcels on the last square (the edge). A test with parcels only in the middle passes and hides the bug.", "kind": "task", "try": "Fix it by picking up what is on the last square after the loop ends (copy the inner while loop below it). Run it again: 3 parcels.", "expected": "1"}, {"n": 5, "title": "PLANTED BUG: an invented command", "world": {"cols": 5, "rows": 1, "sivi": [1, 1, "east"], "bag": 0, "markers": {"2,1": 2, "4,1": 1}}, "goal": "<b>We planted this bug</b> too: the program calls <code>pick_all()</code>, a command Sivi does not have. AIs sometimes invent a function that sounds right. <b>Predict</b> what Python says.", "why": "Python stops with an error the moment it meets a name it does not know. The fix is yours to write: define <code>pick_all()</code> from commands that do exist, and make it <b>return</b> how many it picked up. That is composition again (Lesson 2): a new word built from old ones.", "code": "# PLANTED BUG: a command that does not exist. AIs sometimes invent one.\ndelivered = 0\n\nwhile True:\n    delivered += pick_all()      # pick up every parcel here, and say how many\n    if front_is_clear():\n        move()\n    else:\n        break\n\nwhile bag_has_markers():\n    put_marker()\n\nprint(delivered)\n", "q": "How can you tell an invented command from a real one, before you run the code?", "a": "Check it against the list of commands and sensors that exist (the lab page lists them). If it is not there and the program does not define it with def, it does not exist.", "kind": "task", "try": "Define it above the main program: <code>def pick_all():</code> with a counter, a <code>while markers_present():</code> loop, and <code>return n</code>. Run it: 3 parcels.", "expected": null}, {"n": 6, "kind": "mission", "title": "Sivi Mission Day: Delivery Day", "badgeId": "L9", "badge": "Lesson 9 · Mission Day", "worlds": [{"cols": 10, "rows": 5, "sivi": [1, 4, "east"], "bag": 0, "walls": [[1, 4, "north"], [1, 4, "south"], [2, 4, "north"], [2, 4, "south"], [3, 4, "east"], [3, 4, "north"], [3, 3, "east"], [3, 3, "west"], [3, 2, "east"], [3, 2, "west"], [3, 1, "west"], [4, 1, "north"], [5, 1, "north"], [6, 1, "north"], [7, 1, "north"], [8, 1, "north"], [9, 1, "north"], [10, 1, "north"]], "markers": {"3,3": 1}, "signs": {"3,4": ["right", [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]], "3,1": ["left", [0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]]}, "dock": 1.0}, {"cols": 10, "rows": 5, "sivi": [1, 1, "north"], "bag": 0, "walls": [[1, 1, "east"], [1, 2, "east"], [1, 3, "north"], [2, 3, "north"], [2, 3, "south"], [3, 3, "east"], [3, 3, "north"], [3, 2, "east"], [3, 2, "west"], [3, 1, "west"], [4, 1, "north"], [5, 1, "north"], [6, 1, "north"], [7, 1, "north"], [8, 1, "north"], [9, 1, "north"], [10, 1, "north"]], "markers": {"3,2": 2, "6,1": 2}, "signs": {"1,3": ["right", [0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "3,3": ["right", [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0]], "3,1": ["left", [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]]}, "dock": 1.0}, {"cols": 10, "rows": 5, "sivi": [1, 5, "south"], "bag": 0, "walls": [[1, 5, "east"], [1, 4, "east"], [1, 3, "south"], [2, 3, "north"], [2, 3, "south"], [3, 3, "east"], [3, 3, "north"], [3, 2, "east"], [3, 2, "west"], [3, 1, "west"], [4, 1, "north"], [5, 1, "north"], [6, 1, "north"], [7, 1, "north"], [8, 1, "north"], [9, 1, "north"], [10, 1, "north"]], "markers": {"4,1": 4, "1,4": 3}, "signs": {"1,3": ["left", [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]], "3,3": ["right", [0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]], "3,1": ["left", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]]}, "dock": 1.0}], "worldLabel": "Road", "goalCheck": {"safe_stop": 1.0, "all_delivered": true}, "goal": "The capstone. Sivi drives a road with junction signs, collects every parcel, and must stop in the <b>1 m loading dock</b> at the far wall without touching it, then put every parcel down and print how many. Three roads: different junctions, and <b>1, 4 and 7 parcels</b>.", "why": "Junction legs are at most 3 m and the final straight at least 6 m, so <code>distance_ahead() &gt;= 5</code> tells Sivi it is on the final straight. Every parcel adds 0.5 kg, so the stopping distance u²/(2a), with a = F/m, grows with the load: a fixed brake point cannot work on all three roads.", "code": "# Sivi Mission Day: Delivery Day. The plan:\n# 1. train the sign model                                  (Lesson 8)\n# 2. on every square: pick up all its parcels, counting   (Lessons 3, 5)\n# 3. at a sign: turn the way it points                     (Lessons 2, 4, 8)\n# 4. on the final straight (distance_ahead() >= 5 or less after it): brake so Sivi\n#    stops in the 1 m dock; the stopping distance grows with the load (Lessons 5, 6)\n# 5. put every parcel down and print how many              (Lessons 1, 7)\ndef turn_right():\n    turn_left()\n    turn_left()\n    turn_left()\n\ndef score(w, p):\n    return sum([wi * pi for wi, pi in zip(w, p)])\n\ndef train(examples, passes):\n    w = [0] * 36\n    for rnd in range(passes):\n        for p, label in examples:\n            if label == 'left':\n                target = 1\n            else:\n                target = -1\n            if score(w, p) > 0:\n                guess = 1\n            else:\n                guess = -1\n            if guess != target:\n                w = [wi + target * pi for wi, pi in zip(w, p)]\n    return w\n\ndef predict(w, p):\n    if score(w, p) > 0:\n        return 'left'\n    return 'right'\n\nw = train(training_examples(), 5)\nparcels = 0\nwhile True:\n    while markers_present():\n        pick_marker()\n        parcels += 1\n    if sees_sign():\n        if predict(w, camera()) == 'left':\n            turn_left()\n        else:\n            turn_right()\n    if distance_ahead() == 2:        # TODO: a fixed brake point. Fine when Sivi is light...\n        brake()\n        break\n    move()\nprint(f'Delivered {parcels} parcels')   # TODO: put the parcels down first\n", "q": "With 7 parcels, Sivi's mass is 5.5 kg. Work out its stopping distance (u = 2.0 m/s, braking force 3.0 N).", "a": "a = F / m = 3.0 / 5.5 = 0.545 m/s²; s = u² / (2a) = 4.0 / 1.09 = 3.67 m. Sivi must brake with 4 m to go (gap 0.33 m, inside the dock).", "expected": null}]};
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

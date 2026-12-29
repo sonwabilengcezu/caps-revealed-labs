@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 9 · Code with an AI partner + Mission Day</title>
+<meta name="description" content="Grade 11 Robotics &amp; Coding, Term 1 Weeks 9–10: coding with an AI partner. Write a precise spec, test real AI answers in many worlds, find the gap in a spec, fix planted bugs and an invented command; responsible AI use and age rules. Capstone: Sivi Mission Day, Delivery Day (signs, parcels, braking in the dock). Completion certificate.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 9 · Code with an AI partner + Mission Day</h1>
+   <p>AI can write code. It can also write code that is wrong, confidently. Today you do the parts an AI cannot do for you: say <b>exactly</b> what you want, <b>test</b> the answer in many worlds, <b>fix</b> what breaks, and take <b>responsibility</b> for the program you hand in. Then the capstone: <b>Sivi Mission Day</b>, one program that uses everything from Lessons 1 to 8.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Weeks 9–10</span>
+    <span class="chip">Capstone: Lessons 1–8 · Physical Sciences T1: F = ma, stopping distance</span><span class="chip">About 2 × 60 minutes</span><span class="chip">No kit needed · no AI account needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Your AI partner</a><a href="#words">Words</a><a href="#story">First bug</a><a href="#rules">Using AI well</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#cert">Certificate</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>write a <b>specification</b> precise enough that a program can be checked against it;</li>
+   <li><b>test</b> a program in many worlds, especially the edge cases;</li>
+   <li>tell a mistake in the <b>code</b> from a gap in the <b>spec</b>;</li>
+   <li>find and fix bugs an AI typically makes, including a command that does not exist;</li>
+   <li>use AI tools <b>responsibly</b>: age rules, privacy, honesty about help;</li>
+   <li>plan and build a capstone program by <b>decomposition</b>.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Delivery Day</b>: one program that reads junction signs, collects every parcel, works out its stopping distance from its load, stops in the 1 m dock and delivers. It earns <b>Badge 9 of 9</b>, and with all nine badges, your <a href="../sivi-certificate/">Launchpad certificate</a>.</p>
+  <p style="color:var(--mute);font-size:14px">No AI account is needed for this page: the AI answers are already here, word for word. New here? Start with <a href="../sivi-l01/">Lesson 1</a>.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Your AI partner: what it does, what you do</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">You</h3>
+   <ol><li><b>Specify</b>: what goes in, what must come out, and the awkward cases.</li><li><b>Decompose</b>: split the job into parts you can check.</li><li><b>Test</b>: run it in many worlds, not one.</li><li><b>Fix and own it</b>: you hand it in, so you must understand every line.</li></ol>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">The AI</h3>
+   <p>Writes a first draft fast. It can be right (both AI answers on this page passed their tests), but it can also miss an edge case, follow a vague spec too literally, or <b>invent a command</b> that does not exist. It does not run your robot, and it cannot know what you meant but did not say.</p>
+   <p style="font-size:14px;color:var(--mute)">The two AI answers on this page are the first answers of a fresh AI session (Claude, by Anthropic) given only Sivi's command list and the spec, on 29-12-2026, copied word for word. The bugs in Tasks 4 and 5 were <b>planted by us</b> and are labelled.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>The first computer bug (1947)</h2>
+ <div class="credit">
+  <p>On 9 September 1947, the team testing the Harvard Mark II computer traced a fault to a relay. Stuck inside it was a moth. They taped it into the logbook with the note "First actual case of bug being found." The joke was the word <i>actual</i>: engineers had called small faults "bugs" for decades (Thomas Edison did, in the 1870s). This time the bug was a real insect.</p>
+  <p>Grace Hopper (you met her in Lesson 2) was on the Mark II team and loved telling the story, which helped make it famous, though the Smithsonian says the logbook was probably not hers. The page, moth still on it, is kept at the Smithsonian's National Museum of American History. Bugs are still found the same way today, in code written by people or by AI: by testing.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: Smithsonian National Museum of American History, "Log Book With Computer Bug" (object 1994.0191.01); Computer History Museum, "This Day in History: 9 September 1947". Age rules: OpenAI Terms of Use; Google, Gemini Apps Help ("Requirements to use Gemini Apps"); Anthropic Consumer Terms of Service.</p>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+ <h2>Using AI well</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Age rules (check before you sign up)</h3>
+   <table class="parts">
+    <tr><th>Service</th><th>Its own rule</th></tr>
+    <tr><td>ChatGPT (OpenAI)</td><td>at least 13 (or your country's minimum); under 18 needs a parent's or guardian's permission</td></tr>
+    <tr><td>Gemini (Google)</td><td>13 or over outside the EU and UK; under-18s get the English version only</td></tr>
+    <tr><td>Claude (Anthropic)</td><td>18 or over</td></tr>
+   </table>
+   <p style="font-size:13px;color:var(--mute)">From each company's terms, checked 29-12-2026. Rules change: read the current terms, and ask a parent or teacher.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Four habits</h3>
+   <ol>
+    <li><b>Never paste personal information</b>: your name, ID number, address, photos, passwords, or anyone else's.</li>
+    <li><b>Test everything</b> the AI gives you, in more than one world.</li>
+    <li><b>Understand every line</b> before you hand it in. If you can't explain it, it isn't yours yet.</li>
+    <li><b>Say when you had help</b>, and follow your school's rules on AI.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run, and keep asking: is it the code, or is it the spec?</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Sivi Mission Day: Delivery Day</h2>
+ <p>The capstone: three roads, different junctions, 1, 4 and 7 parcels. The plan is written in the starter as comments, one step per lesson. Steps 1 to 3 are done; finish steps 4 and 5.</p>
+ <table class="parts" style="max-width:720px"><tr><th>New sensors here</th><th>What they give</th></tr>
+  <tr><td><code>distance_ahead()</code></td><td>metres of free floor in front of Sivi</td></tr>
+  <tr><td><code>speed()</code>, <code>brake_force()</code>, <code>total_mass()</code></td><td>2.0 m/s, 3.0 N, and Sivi's mass with the parcels in its bag (2.0 kg + 0.5 kg per parcel)</td></tr>
+  <tr><td><code>brake()</code></td><td>brake to a stop; after it, Sivi cannot drive on</td></tr></table>
+</div><div class="wrap" id="missionbox"></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="cert"><div class="wrap">
+ <h2>Your certificate</h2>
+ <div class="bonuscard"><p>🎓 With all nine badges in this browser, open the <b>certificate page</b>, type your name and print it or save it as a PDF. Nothing is sent anywhere: the badges and your name stay on this device. It certifies that you completed Launchpad with Sivi; it is not an accredited qualification.</p><a class="btn" href="../sivi-certificate/">Open the certificate page ▶</a></div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>Braking: a = F / m with the load, stopping distance s = u² / (2a)</td><td>Physical Sciences Gr 11 T1 · Newton's second law; equations of motion (Gr 10)</td></tr>
+  <tr><td>Deciding when the stopping distance fits the dock: d − s ≤ 1 and d &gt; s</td><td>Mathematics Gr 11 · Inequalities</td></tr>
+  <tr><td>Specifications, testing, debugging, using AI responsibly; the capstone program</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 9 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229l"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>

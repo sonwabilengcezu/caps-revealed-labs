@@ -644,6 +644,10 @@ def check(w, goal):
             bad.append('Sivi must brake to a safe stop before the wall: use brake().')
         elif w.gap > g + 1e-9:
             bad.append(f'Sivi stopped safely, but {w.gap:.2f} m from the wall: the loading dock is the last {g:g} m. Drive closer before braking.')
+    if goal.get('all_delivered'):
+        left = {k: n for k, n in w.markers.items() if n and k != (w.x, w.y)}
+        if left: bad.append(f"{sum(left.values())} parcel(s) not delivered: still at " + ', '.join(f'({x}, {y})' for x, y in sorted(left)) + '.')
+        if w.bag and w.bag != math.inf: bad.append(f'{w.bag} parcel(s) still in the bag: put every parcel down at the dock.')
     if goal.get('ifs'):
         import ast
         try:

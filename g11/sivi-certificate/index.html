@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Certificate</title>
+<meta name="description" content="Print your Launchpad with Sivi completion certificate. It reads the nine lesson badges stored in this browser; your name stays on this device.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229l">
+<style>
+.cert{max-width:1000px;margin:24px auto;background:#fff;color:#14213d;border:10px double #1d3557;padding:48px 56px;text-align:center;font-family:Georgia,'Times New Roman',serif;aspect-ratio:1.414/1;display:flex;flex-direction:column;justify-content:space-between}
+.cert img{width:210px;align-self:center}
+.cert .k{letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:#5c677d}
+.cert h1{font-size:40px;margin:6px 0;color:#1d3557}
+.cert .nm{font-size:38px;border-bottom:2px solid #1d3557;display:inline-block;min-width:60%;padding:0 12px 4px;margin:8px auto;font-style:italic}
+.cert .bd{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.cert .bd span{width:34px;height:34px;border-radius:50%;background:#e9c46a;color:#14213d;font:bold 15px Arial;display:flex;align-items:center;justify-content:center}
+.cert .ft{display:flex;justify-content:space-between;font-size:13px;color:#5c677d;text-align:left}
+.cert .ft b{color:#14213d}
+.ctl{max-width:1000px;margin:20px auto;padding:0 16px}
+.ctl input{font-size:18px;padding:8px 10px;width:min(420px,90%)}
+.miss{background:#fff3cd;color:#664d03;padding:12px 16px;border-radius:8px}
+@media print{body{background:#fff}.ctl,header,footer{display:none!important}.cert{margin:0 auto;border-width:8px;box-shadow:none}@page{size:A4 landscape;margin:10mm}}
+</style>
+<body>
+<div class="ctl">
+ <h2>Your Launchpad certificate</h2>
+ <p>This page reads the nine lesson badges saved in <b>this browser</b>. Type your name, then print it or save it as a PDF (Print → Save as PDF). Nothing is sent anywhere: your name and badges stay on this device.</p>
+ <p id="status"></p>
+ <p><label>Name on the certificate: <input id="nm" maxlength="60" autocomplete="name" placeholder="Your full name"></label></p>
+ <p><button class="btn" id="pr" disabled>Print or save as PDF</button> <a href="../sivi-l09/">Back to Lesson 9</a></p>
+</div>
+<div class="cert" id="cert" hidden>
+ <img src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute">
+ <div>
+  <div class="k">Certificate of completion</div>
+  <h1>Launchpad with Sivi</h1>
+  <div>Grade 11 Robotics &amp; Coding · Term 1</div>
+  <p style="margin:18px 0 0">This certifies that</p>
+  <div class="nm" id="nmo">&nbsp;</div>
+  <p style="margin:6px 0">completed all nine lessons and the Sivi Mission Day capstone:<br>commands, functions, loops, decisions, sensors, control, navigation, machine learning, and coding with an AI partner.</p>
+  <div class="bd" id="bd"></div>
+ </div>
+ <div class="ft">
+  <div>Issued by <b>SVD STEM Institute</b>, Teaching and Training Division · CAPS Revealed<br>Dr Sonwabile Ngcezu, course author</div>
+  <div style="text-align:right">Date: <b id="dt"></b><br>Completion only: not an accredited qualification.</div>
+ </div>
+</div>
+<script>
+(function(){
+  var b=[]; try{ b=JSON.parse(localStorage.getItem('sivi.badges')||'[]')||[]; }catch(e){ b=[]; }
+  var need=['L1','L2','L3','L4','L5','L6','L7','L8','L9'], miss=need.filter(function(x){return b.indexOf(x)<0;});
+  var st=document.getElementById('status'), cert=document.getElementById('cert'), pr=document.getElementById('pr'), nm=document.getElementById('nm');
+  if(miss.length){
+    st.className='miss';
+    st.innerHTML='Badges still to earn in this browser: '+miss.map(function(x){return '<a href="../sivi-l0'+x.slice(1)+'/">Lesson '+x.slice(1)+'</a>';}).join(', ')+'. Each badge is earned by passing that lesson\'s mission. (Badges are saved per browser: use the same browser you did the lessons in.)';
+    return;
+  }
+  st.textContent='All nine badges found. Well done.';
+  cert.hidden=false;
+  document.getElementById('bd').innerHTML=need.map(function(x){return '<span>'+x.slice(1)+'</span>';}).join('');
+  var d=new Date(); document.getElementById('dt').textContent=('0'+d.getDate()).slice(-2)+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+d.getFullYear();
+  function up(){ var v=nm.value.trim(); document.getElementById('nmo').textContent=v||'\u00a0'; pr.disabled=!v; }
+  nm.addEventListener('input',up); up();
+  pr.addEventListener('click',function(){ window.print(); });
+})();
+</script>
