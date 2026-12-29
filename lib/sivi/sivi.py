@@ -33,6 +33,11 @@ BRAKE_FORCE = 3.0
 PUMP_SPEED = 7.0
 NOZZLE_H = 0.5
 NOZZLE_MAX = 80.0
+# Hover drone (Lesson 6): Sivi's drone has the same 2.0 kg mass; its rotors give an upward thrust from 0 to HOVER_MAX newtons
+# (rotors push, they cannot pull down). Each fly(T) is one time step of HOVER_DT seconds: a = T/m - g, then v += a dt, h += v dt
+# (semi-implicit Euler). The hall roof is the world's 'roof' (4.0 m); the floor stops a fall. Model values, not a real drone.
+HOVER_MAX = 30.0
+HOVER_DT = 0.1
 K_COULOMB = 9.0e9
 HIT_TOL = 0.5
 BOUNCE = {('/', 'east'): 'north', ('/', 'north'): 'east', ('/', 'west'): 'south', ('/', 'south'): 'west',
@@ -106,6 +111,12 @@ class World:
             self.pads = [int(k.split(',')[0]) for k in spec.get('pads', [])]; self.served = []
             self.boxes = int(spec.get('boxes', len(self.pads))); self.res = 0
         # mirrors and laser (Mirror Relay)
+        # hover drone (Lesson 6): {g, place, alt0, roof, gusts: [[t, dv], ...]}; a gust changes the climb rate by dv at time t
+        self.hv = None
+        if 'hover' in spec:
+            h = spec['hover']
+            self.hv = {'g': float(h['g']), 'place': h.get('place', 'Earth'), 'h': float(h.get('alt0', 0.0)), 'v': 0.0, 't': 0.0, 'T': 0.0,
+                       'roof': float(h.get('roof', 4.0)), 'gusts': [[float(t), float(dv)] for t, dv in h.get('gusts', [])], 'hist': []}
         self.mirrors = None
         if 'mirrors' in spec:
             self.mirrors = {cell(k): m for k, m in spec['mirrors'].items()}
@@ -116,6 +127,7 @@ class World:
         if self.pm is not None: f['pm'] = {f'{x},{y}': v[-1] for (x, y), v in self.pm.items() if v}; f['bagm'] = round(sum(self.bagm), 4)
         if self.fires is not None: f['fires'] = sorted(f'{x},{y}' for x, y in self.fires); f['water'] = self.water
         if self.drone is not None: f['drone'] = [round(self.drone['x'], 4), self.drone['h'], round(self.drone['t'], 4)]; f['served'] = list(self.served)
+        if self.hv is not None: f['hv'] = [round(self.hv['t'], 4), round(self.hv['h'], 4), round(self.hv['v'], 4), round(self.hv['T'], 4)]
         if self.mirrors is not None: f['mir'] = {f'{x},{y}': m for (x, y), m in self.mirrors.items()}
         return f
 
@@ -222,6 +234,34 @@ class World:
         raise SiviError(f'Line {ln}: released at x = {d["x"]:.2f} m, the box fell for {tf:.2f} s and landed at x = {xl:.2f} m, '
                         f'{abs(off):.2f} m {"past" if off > 0 else "short of"} the clinic pad at {near} m. It must land within {HIT_TOL} m.')
 
+    def fly(self, T):
+        """One time step of the hover drone with rotor thrust T newtons (0 to HOVER_MAX; rotors cannot pull down)."""
+        self.need('fly()', self.hv is not None); self.count(); ln = self.line(); d = self.hv
+        try: T = float(T)
+        except (TypeError, ValueError): raise SiviError(f'Line {ln}: fly() needs a thrust in newtons, a number.')
+        if T != T: raise SiviError(f'Line {ln}: fly() got "not a number". Check the calculation of the thrust.')
+        note = None
+        if T > HOVER_MAX: note = f'Asked for {T:.2f} N; the rotors give at most {HOVER_MAX:g} N.'; T = HOVER_MAX
+        elif T < 0: note = f'Asked for {T:.2f} N; rotors cannot pull down, so the thrust is 0 N.'; T = 0.0
+        t0 = d['t']
+        for tg, dv in d['gusts']:
+            if t0 - 1e-9 <= tg < t0 + HOVER_DT - 1e-9:
+                d['v'] += dv; note = (note + ' ' if note else '') + f'A gust changes the climb rate by {dv:+.2f} m/s.'
+        a = T / self.mass - d['g']
+        if d['h'] <= 0 and a <= 0 and d['v'] <= 0: a = 0.0        # resting on the floor: the floor pushes back
+        d['v'] += a * HOVER_DT; d['h'] += d['v'] * HOVER_DT; d['t'] = round(t0 + HOVER_DT, 9); d['T'] = T
+        if d['h'] <= 0:
+            if d['v'] < -1.0: note = (note + ' ' if note else '') + f'The drone hits the floor at {-d["v"]:.2f} m/s.'
+            d['h'] = 0.0; d['v'] = 0.0
+        d['hist'].append([d['t'], round(d['h'], 4)])
+        if d['h'] >= d['roof']:
+            d['h'] = d['roof']; self.frame('bump', ln, f'The drone hits the roof at {d["roof"]:g} m.')
+            w8 = self.mass * d['g']
+            why = (f' The thrust was {T:.2f} N, more than the weight here ({w8:.2f} N), so the drone kept speeding up.' if T > w8 + 1e-9
+                   else f' It was still climbing at {d["v"]:.2f} m/s: nothing slowed it down in time.')
+            raise SiviError(f'Line {ln}: the drone hit the roof ({d["roof"]:g} m) at t = {d["t"]:.1f} s.' + why)
+        self.frame('hover', ln, note)
+
     def next_pad(self):
         self.need('next_pad()', self.drone is not None)
         ahead = [p for p in self.pads if p not in self.served]
@@ -283,7 +323,7 @@ class World:
                             'm': {f'{x},{y}': n for (x, y), n in self.markers.items() if n},
                             'bag': None if self.bag == math.inf else self.bag,
                             'out': len(self.out), 'msg': msg, 'dist': self.dist, 'stack': list(getattr(self, 'stack', []))})
-        if getattr(self, 'res', None) is not None or getattr(self, 'pm', None) is not None:
+        if getattr(self, 'res', None) is not None or getattr(self, 'pm', None) is not None or getattr(self, 'hv', None) is not None:
             # gadget state: written only when it changes (the page looks back for the last one); events on their own frame
             f = self.fx_state(); k = json.dumps(f, sort_keys=True)
             if k != self._fxlast: self.frames[-1]['fx'] = f; self._fxlast = k
@@ -455,6 +495,10 @@ def gadget_api(w):
     if w.drone is not None:
         ns.update({'wait': w.wait, 'release': w.release, 'next_pad': w.next_pad, 'drone_x': lambda: round(w.drone['x'], 9),
                    'drone_height': lambda: w.drone['h'], 'drone_speed': lambda: w.drone['u'], 'clock': lambda: round(w.drone['t'], 9)})
+    if w.hv is not None:
+        ns.update({'fly': w.fly, 'altitude': lambda: round(w.hv['h'], 6), 'climb_rate': lambda: round(w.hv['v'], 6),
+                   'gravity': lambda: w.hv['g'], 'max_thrust': lambda: HOVER_MAX, 'clock': lambda: round(w.hv['t'], 9),
+                   'place': lambda: w.hv['place']})
     if w.mirrors is not None:
         ns.update({'turn_mirror': w.turn_mirror, 'fire_laser': w.fire_laser, 'mirror_map': lambda: dict(w.mirrors),
                    'laser': lambda: w.las, 'receiver': lambda: w.rec, 'world_size': lambda: (w.cols, w.rows)})
@@ -521,6 +565,15 @@ def check(w, goal):
         bad.append(f"{len(w.fires)} fire(s) still burning: " + ', '.join(f'({x}, {y})' for x, y in sorted(w.fires)) + '.')
     if goal.get('delivered') and w.drone is not None and len(w.served) < len(w.pads):
         bad.append(f'{len(w.pads) - len(w.served)} clinic pad(s) still waiting for a box.')
+    if 'hover_hold' in goal and w.hv is not None:
+        g = goal['hover_hold']; hist = w.hv['hist']; t0, t1, alt, tol = g['t0'], g['t1'], g['alt'], g['tol']
+        if not hist or hist[-1][0] < t1 - 1e-6:
+            bad.append(f"Keep flying until at least t = {t1:g} s (the drone flew {hist[-1][0] if hist else 0:.1f} s).")
+        else:
+            out = [(t, h) for t, h in hist if t0 - 1e-6 <= t <= t1 + 1e-6 and abs(h - alt) > tol]
+            if out:
+                t, h = out[0]
+                bad.append(f"On {w.hv['place']}, from t = {t0:g} s to {t1:g} s the drone must stay at {alt:.2f} ± {tol:.2f} m; at t = {t:.1f} s it was at {h:.2f} m.")
     if goal.get('lit') and w.mirrors is not None and not w.beam()[1]:
         bad.append('The receiver is still dark: with the mirrors as they are now, the beam misses it.')
     if 'printed' in goal:
@@ -657,7 +710,7 @@ def run(code, spec, goal=None):
     w.frame('end', None, err)
     fails = check(w, goal) if (goal and not err) else []
     # the score strip (bonus worlds): Sivi's actions that happened, and the parcel or brick lifts among them
-    acts = {k: sum(f['a'] == k for f in w.frames) for k in ('move', 'turn', 'pick', 'put', 'brake', 'spray', 'read', 'fly', 'drop', 'mirror', 'laser')}
+    acts = {k: sum(f['a'] == k for f in w.frames) for k in ('move', 'turn', 'pick', 'put', 'brake', 'spray', 'read', 'fly', 'drop', 'mirror', 'laser', 'hover')}
     return {'frames': w.frames, 'out': w.out, 'error': err, 'fails': fails,
             'passed': bool(goal) and not err and not fails,
             'end': [w.x, w.y, w.d], 'dist': w.dist, 'disp': [w.x - w.start[0], w.y - w.start[1]],

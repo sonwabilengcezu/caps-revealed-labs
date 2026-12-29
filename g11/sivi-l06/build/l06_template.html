@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad with Sivi · Lesson 6 · Sivi steadies itself</title>
+<meta name="description" content="Grade 11 Robotics & Coding, Term 1 Week 6: feedback control with Sivi's hover drone. Open and closed loops, the P-controller and damping; hover thrust = mg with g = GM/R² on Earth, the Moon and Mars.">
+<link rel="stylesheet" href="../../lib/sivi/sivi.css?v=20261229h">
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <a class="logo" href="#" aria-label="SVD STEM Institute"><img src="../../lib/sivi/svd_logo_dark.png" alt="SVD STEM Institute" width="220"></a>
+   <div class="brand">SVD STEM Institute · CAPS Revealed · Launchpad with Sivi</div>
+   <h1>Lesson 6 · Sivi steadies itself</h1>
+   <p>A robot that only follows orders falls over the first time the world pushes back. This week Sivi flies a hover drone. Newton's law of gravitation tells it how much thrust holds it up on Earth, the Moon and Mars, and <b>feedback</b> (measure, compare, correct, ten times a second) keeps it at 2 m when a gust hits.</p>
+   <div class="meta">
+    <span class="chip">Grade 11 Robotics &amp; Coding</span><span class="chip">Term 1 · Week 6</span>
+    <span class="chip">Builds on Physical Sciences T1: Newton's first and second laws · previews Week 7: universal gravitation</span><span class="chip">About 60 minutes</span><span class="chip">No kit needed</span>
+   </div>
+  </div>
+  <div class="heroart">SIVI_SVG</div>
+ </div>
+</header>
+
+<nav class="bar"><div class="wrap">
+ <a href="#build">Feedback control</a><a href="#words">Words</a><a href="#story">Ingenuity</a><a href="#world">Recap</a><a href="#tasks">Tasks</a><a href="#mission">Mission</a><a href="#check">Check</a><a href="#real">Build it for real</a><a href="#caps">CAPS</a><button class="btn" data-sound aria-pressed="true" style="border-radius:999px">🔊 Sound on</button>
+ <span class="badges" title="Launchpad badges: one per lesson">Badges <span class="badge" data-b="L1">1</span><span class="badge" data-b="L2">2</span><span class="badge" data-b="L3">3</span><span class="badge" data-b="L4">4</span><span class="badge" data-b="L5">5</span><span class="badge" data-b="L6">6</span><span class="badge" data-b="L7">7</span><span class="badge" data-b="L8">8</span><span class="badge" data-b="L9">9</span></span>
+</div></nav>
+
+<section class="band"><div class="wrap grid2">
+ <div class="box">
+  <h3 style="margin-top:0">After this lesson you can</h3>
+  <ul>
+   <li>explain the difference between an <b>open-loop</b> and a <b>closed-loop</b> (feedback) controller;</li>
+   <li>use Newton's first law to explain hovering: thrust = weight, net force zero;</li>
+   <li>work out g on another world from Newton's law of universal gravitation, <b>g = GM/R²</b>, and the hover thrust <b>mg</b>;</li>
+   <li>write a <b>proportional controller</b> (thrust = mg + kp × error) and explain why it bounces;</li>
+   <li>add <b>damping</b> (− kd × climb rate) and tune the gains kp and kd.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3 style="margin-top:0">What you will build</h3>
+  <p><b>Hover Pilot</b>: one program that lifts Sivi's drone off the pad, climbs to 2.00 m and holds it within 5 cm, on Earth, the Moon and Mars, with a gust in each world. It earns <b>Badge 6 of 9</b>.</p>
+  <p style="color:var(--mute);font-size:14px">New here? Start with <a href="../sivi-l01/">Lesson 1</a>. On a phone, use <b>🚀 Launch</b>. Under every task, <b>📘 Code words</b> explains each part of the code when you tap it.</p>
+ </div>
+</div></section>
+<section class="band alt" id="build"><div class="wrap">
+ <h2>Feedback control</h2>
+ <p class="lead">A <b>controller</b> is the part of a robot that decides what the motors do. An <b>open-loop</b> controller sets the motors and never checks the result, like a toaster on a timer. A <b>closed-loop</b> controller measures the result and corrects, again and again: <b>sense → think → act</b>, in a loop. That loop is called <b>feedback</b>.</p>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">Hovering: thrust = weight</h3>
+   <p>Two forces act on the drone: <b>thrust</b> up from the rotors, and its <b>weight</b> w = mg down. When thrust = weight the net force is zero, so the drone keeps its velocity (Newton's first law). To hover, thrust must equal mg, and g depends on the world:</p>
+   <table><tr><th>World</th><th>g (m·s⁻²)</th><th>Hover thrust for 2.0 kg</th></tr>
+   <tr><td>Earth</td><td>9.80</td><td>19.60 N</td></tr><tr><td>Mars</td><td>3.71</td><td>7.42 N</td></tr><tr><td>the Moon</td><td>1.61</td><td>3.22 N</td></tr></table>
+   <p style="font-size:13px;color:var(--mute)">g = GM/R² from NASA's planetary fact sheet (masses and diameters) and G = 6.67 × 10⁻¹¹ N·m²·kg⁻²; Earth's value from the CAPS data sheet.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">The controller, one line</h3>
+   <p style="text-align:center;font-size:20px"><b>T = mg + kp × (target − h) − kd × v</b></p>
+   <table><tr><th>Term</th><th>Job</th></tr>
+   <tr><td><b>mg</b></td><td>holds the weight (worked out, not guessed)</td></tr>
+   <tr><td><b>kp × error</b></td><td>pushes back towards the target: the further away, the harder (P-control)</td></tr>
+   <tr><td><b>− kd × v</b></td><td>works against the climb rate v, so the bounce dies away (damping)</td></tr></table>
+   <p>kp and kd are <b>gains</b>: numbers you choose and tune.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="words"><div class="wrap">
+ <h2>Words you will use</h2>
+ <p>New words for this lesson. The <b>📘 Code words</b> panel under every task explains each part of the code; tap it when you need it.</p>
+ <div class="terms">TERMS</div>
+</div></section>
+
+<section class="band alt" id="story"><div class="wrap">
+ <h2>Ingenuity: a helicopter that had to fly itself</h2>
+ <div class="credit">
+  <p>On 19 April 2021, NASA's Ingenuity helicopter rose 3 m above Jezero Crater on Mars, held a stable hover for 30 seconds and landed: <b>39.1 seconds</b> in all, the first powered, controlled flight on another planet. Over nearly three years it flew <b>72 times</b>.</p>
+  <p>Nobody could steer it. Radio signals take minutes to cross between Earth and Mars, so Ingenuity could not be flown with a joystick, and the team could not even watch the flight live. Its own guidance, navigation and control software flew it: a feedback loop like yours, measuring and correcting many times a second. Mars made it harder: gravity about a third of Earth's, but air only about 1 % as dense, so the rotors had very little air to push on.</p>
+ </div>
+ <p style="font-size:13px;color:var(--mute)">Sources: NASA JPL, "NASA's Ingenuity Mars Helicopter Succeeds in Historic First Flight" (19-04-2021); NASA Science, Ingenuity Mars Helicopter mission page (72 flights; last flight 18-01-2024).</p>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+ <h2>Sivi's hover drone: commands and sensors</h2>
+ <div class="grid2">
+  <div>
+   <p>This week Sivi flies a <b>hover drone</b> in a hall with a roof at 4 m. The picture on the left of each world is the drone seen from the side, with its <b>thrust</b> (green) and <b>weight</b> (red) arrows to scale; the graph on the right is altitude against time. The gold band is the target, 2.00 ± 0.05 m.</p>
+   <p><b>Model values:</b> the drone's mass is 2.0 kg (Sivi's mass); the rotors give 0 to 30 N and cannot pull down. On the Moon there is no air, so a real Moon hopper would use small rocket thrusters instead of rotors; the physics of thrust against weight is the same.</p>
+   <p><b>Python this week:</b> <code>6.67e-11</code> is 6.67 × 10⁻¹¹; <code>while clock() &lt; 15:</code> repeats until 15 s have passed.</p>
+  </div>
+  <table class="parts">
+   <tr><th>Command or sensor</th><th>What it does</th></tr>
+   <tr><td><code>fly(T)</code></td><td>rotor thrust T newtons for one time step of 0.1 s</td></tr>
+   <tr><td><code>altitude()</code></td><td>height sensor: metres above the floor</td></tr>
+   <tr><td><code>climb_rate()</code></td><td>velocity, m/s, up positive</td></tr>
+   <tr><td><code>gravity()</code></td><td>g where the drone is, m/s²</td></tr>
+   <tr><td><code>mass()</code>, <code>clock()</code>, <code>place()</code></td><td>2.0 kg; seconds since the start; Earth, the Moon or Mars</td></tr>
+  </table>
+ </div>
+</div></section>
+
+<section class="band alt" id="tasks"><div class="wrap">
+ <h2>Tasks</h2>
+ <p>Do them in order. <b>Predict</b> before you run. Watch the graph: the shape of the curve tells you what the controller is doing.</p>
+</div><div class="wrap" id="taskbox"></div></section>
+
+<section class="band" id="mission"><div class="wrap">
+ <h2>Mission: Hover Pilot</h2>
+ <p>Three worlds, three different g, one gust each. One program must take off, climb to 2.00 m and hold it from 10 s to 15 s everywhere. Work out the weight, don't type it in; then let the feedback do the steering.</p>
+</div><div class="wrap" id="missionbox"></div><div class="wrap"><div class="bonuscard"><p>🎁 <b>Bonus worlds</b> (Sivi Playground, optional): after Lesson 5 you can already play <b>Drone Drop</b>, <b>Fire Line</b>, <b>Signal Hunt</b> and <b>Mirror Relay</b>. Medals there are extras: they do not count toward your badges.</p><a class="btn" href="../sivi-playground/drone-drop/">Play Drone Drop ▶</a><a class="btn" href="../sivi-playground/">All bonus worlds</a></div></div></section>
+
+<section class="band alt" id="check"><div class="wrap">
+ <h2>Check yourself</h2>
+ <ol class="checks">CHECKS</ol>
+</div></section>
+
+<section class="band" id="real"><div class="wrap">
+ <h2>Build it for real (optional)</h2>
+ <div class="grid2">
+  <div class="box">
+   <h3 style="margin-top:0">This week: P-control to stop 20 cm from a wall (free, online)</h3>
+   <p>In <a href="https://wokwi.com" target="_blank" rel="noopener">Wokwi</a>, start an <b>Arduino Uno</b> project with an <b>HC-SR04</b> (as in Lesson 5: TRIG pin 9, ECHO pin 10) and an <b>LED</b> with a 220 Ω resistor on pin 6, standing in for the motor. The motor command is proportional to the error: far from the wall, full speed; at 20 cm, stop.</p>
+<pre class="out">const float TARGET = 20.0;   // cm
+const float KP = 8.0;        // PWM units per cm of error
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT); pinMode(10, INPUT); pinMode(6, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(9, LOW);  delayMicroseconds(2);
+  digitalWrite(9, HIGH); delayMicroseconds(10);
+  digitalWrite(9, LOW);
+  float d = pulseIn(10, HIGH) * 0.0343 / 2;   // distance in cm
+  float error = d - TARGET;                   // how far from the stop point
+  int pwm = constrain(KP * error, 0, 255);    // P-control, limited to the motor's range
+  analogWrite(6, pwm);                        // LED brightness = motor speed
+  Serial.print(d); Serial.print(" cm  pwm "); Serial.println(pwm);
+  delay(100);
+}</pre>
+   <p>Slide the sensor's distance: the LED dims as the "robot" gets closer and goes out at 20 cm. <code>constrain</code> keeps the command between 0 and 255, the range <code>analogWrite</code> accepts.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">On a real robot</h3>
+   <p>The parts list is in <a href="../sivi-l01/#real">Lesson 1</a>. Send <code>pwm</code> to the L298N's speed pin instead of the LED. A real car rolls on after the motors stop, just like the drone overshooting: if it bumps the wall, lower KP or add damping, using how fast d is changing between readings.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="caps"><div class="wrap">
+ <h2>How this links to CAPS</h2>
+ <table>
+  <tr><th>Part of this lesson</th><th>CAPS link</th></tr>
+  <tr><td>g = GM/R² for the Moon and Mars; weight w = mg on each world</td><td>Physical Sciences Gr 11 T1 · Newton's law of universal gravitation, weight (taught in Week 7: this lesson is a preview)</td></tr>
+  <tr><td>Hovering: thrust = weight, zero net force, constant velocity; the gust that never stops</td><td>Physical Sciences Gr 11 T1 · Newton's first law</td></tr>
+  <tr><td>Net force T − mg gives the acceleration each step</td><td>Physical Sciences Gr 11 T1 · Newton's second law, F<sub>net</sub> = ma</td></tr>
+  <tr><td>Scientific notation 6.67 × 10⁻¹¹ and powers R²</td><td>Mathematics Gr 10–11 · exponents (revision)</td></tr>
+  <tr><td>Open and closed loops, P-control, damping, gains; the Arduino P-controller</td><td><b>Extension: not CAPS content.</b> Robotics &amp; Coding enrichment by SVD STEM Institute.</td></tr>
+ </table>
+</div></section>
+
+<footer class="band alt"><div class="wrap foot">
+ <img class="flogo" src="../../lib/sivi/svd_logo_light.png" alt="SVD STEM Institute" width="200">
+ <p><b>Launchpad with Sivi</b> · Lesson 6 of 9 · CAPS Revealed · SVD STEM Institute, Teaching and Training Division · presented by Dr Sonwabile Ngcezu · page v01, 29-12-2026.</p>
+ <p>Sivi is inspired by <i>Karel the Robot</i>, created by Richard E. Pattis at Stanford University (book, 1981). Sivi's world, drawings and code are original work of SVD STEM Institute; the code on this page is free to use in class.</p>
+</div></footer>
+
+<script src="../../lib/sivi/sivi-engine.js?v=20261229h"></script>
+<script>
+const LESSON = LESSON_JSON;
+SIVI.init(LESSON);
+</script>
+</body>
+</html>
