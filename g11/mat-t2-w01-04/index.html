@@ -116,7 +116,7 @@ a{color:var(--blue)}
   <p>Watched a video? Now do the work. Every line you write is checked, with the reason the memo wants. New numbers every time, so you can practise until it is automatic.</p>
   <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
 </div></header>
-<nav class="bar"><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#later">Weeks 3–4</a><a href="#explorer">Chord bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<nav class="bar"><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#w3">Week 3</a><a href="#later">Week 4</a><a href="#explorer">Chord bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
 <main class="band"><div class="wrap">
 <section id="watch">
 <h2><span class="tag">1</span>Watch</h2>
@@ -139,8 +139,10 @@ a{color:var(--blue)}
 <div id="items-w1"></div>
 <h2 id="w2" style="font-size:22px">Week 2 · The angle at the centre and its corollaries</h2>
 <div id="items-w2"></div>
-<h2 id="later" style="font-size:22px">Weeks 3–4 · Cyclic quadrilaterals, tangents</h2>
-<p class="sub">Items for the cyclic quadrilateral and the tangent theorems are added to this page with their videos.</p>
+<h2 id="w3" style="font-size:22px">Week 3 · Cyclic quadrilaterals, the converses and tangents</h2>
+<div id="items-w3"></div>
+<h2 id="later" style="font-size:22px">Week 4 · The tan-chord theorem</h2>
+<p class="sub">Items for the tan-chord theorem are added to this page with its videos.</p>
 </section>
 
 <section id="explorer">
@@ -182,11 +184,11 @@ a{color:var(--blue)}
 
 <section id="prove">
 <h2><span class="tag">4</span>Prove: mastery check</h2>
-<p class="sub">Five questions: three from this week, two from Term 1. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<p class="sub">Five questions: three from Week 3, two recall questions from Weeks 1 and 2. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
 <div class="card" id="mastery"></div>
 </section>
 
-<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 28-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v02, 30-12-2026 (Week 3 items added). No sign-in, no tracking, nothing is sent anywhere.</p></footer>
 </div></main>
 <script>
 
@@ -370,6 +372,63 @@ mount({ id: 'i13', w: 'w2', v: 'W2 V3', title: 'Rider with x: same segment, then
   return { q: `A and D are on the same side of chord BC; O is the centre, on the same side as A. BÂC = x and BD̂C = 2x − ${k}°. Calculate x, then BÔC.`,
     steps: [{ label: 'x (degrees)', ans: k, hint: '∠s in the same seg: 2x − ' + k + ' = x.', errs: [{ v: k / 3, m: 'The two angles are equal (same segment): 2x − ' + k + ' = x.' }], miss: 'Not this number. Set 2x − ' + k + ' = x.' },
       { label: 'BÔC (degrees)', ans: 2 * k, hint: '∠ at centre = 2 × ∠ at circumference.', errs: [{ v: k / 2, m: 'You halved. The centre angle is double.' }], miss: 'Not this number. Double the angle at the circle.' }] }; } });
+// ---------- Week 3 items ----------
+function cqSvg(o) { // cyclic quad, o: {lab:{A,B,C,D,E}, ext, cen}
+  const O = [170, 115], R = 95, P = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] - R * Math.sin(d * Math.PI / 180)], A = P(120), B = P(215), C = P(300), D = P(20);
+  const L = (p, q, col = 'currentColor', w = 2) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}"/>`;
+  const T = (p, s, dx = 0, dy = 0, col = 'currentColor') => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="15" font-weight="700" text-anchor="middle">${s}</text>`;
+  const lb = o.lab || {}, E = [C[0] + (C[0] - B[0]) * 0.45, C[1] + (C[1] - B[1]) * 0.45];
+  let s = `<svg viewBox="0 0 340 230" width="340" role="img" aria-label="Cyclic quadrilateral ABCD">` + `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="currentColor" stroke-width="2"/>` + L(A, B) + L(B, C) + L(C, D) + L(D, A) +
+    T(A, 'A', -8, -8) + T(B, 'B', -12, 10) + T(C, 'C', 4, 18) + T(D, 'D', 12, -4);
+  if (o.cen) s += L(O, B, '#7b4fc4') + L(O, D, '#7b4fc4') + `<circle cx="${O[0]}" cy="${O[1]}" r="3.5" fill="currentColor"/>` + T(O, 'O', -12, -6);
+  if (o.ext) s += L(C, E) + T(E, 'E', 10, 14);
+  if (lb.A) s += T(A, lb.A, 10, 26, '#c0392b'); if (lb.B) s += T(B, lb.B, 26, -8, '#1f6fb2'); if (lb.C) s += T(C, lb.C, -6, -16, '#1d8a4e'); if (lb.D) s += T(D, lb.D, -30, 10, '#7b4fc4'); if (lb.E) s += T(C, lb.E, 40, 0, '#b07a00');
+  return s + '</svg>'; }
+function tanSvg(o) { // tangents PA, PB from P; o: {lab:{P, OA, OP, PA}}
+  const O = [110, 115], R = 70, P = [O[0] + R / Math.sin(25 * Math.PI / 180), 115], A = [O[0] + R * Math.cos(65 * Math.PI / 180), O[1] - R * Math.sin(65 * Math.PI / 180)], B = [A[0], O[1] + R * Math.sin(65 * Math.PI / 180)];
+  const L = (p, q, col = 'currentColor', w = 2, da = '') => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const T = (p, s, dx = 0, dy = 0, col = 'currentColor') => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="15" font-weight="700" text-anchor="middle">${s}</text>`;
+  const lb = o.lab || {};
+  return `<svg viewBox="0 0 340 230" width="340" role="img" aria-label="Circle with centre O and tangents PA and PB">` + `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="currentColor" stroke-width="2"/>` + L(A, P) + L(B, P) + L(O, A, '#1f6fb2') + L(O, B, '#1f6fb2') + (lb.OP ? L(O, P, '#7b4fc4', 2, '5 4') : '') +
+    `<circle cx="${O[0]}" cy="${O[1]}" r="3" fill="currentColor"/>` + T(O, 'O', -12, 4) + T(A, 'A', 0, -8) + T(B, 'B', 0, 20) + T(P, 'P', 12, 5) + (lb.P ? T(P, lb.P, -34, 5, '#c0392b') : '') + (lb.OA ? T([(O[0] + A[0]) / 2, (O[1] + A[1]) / 2], lb.OA, -12, 0, '#1f6fb2') : '') + (lb.OP ? T([(O[0] + P[0]) / 2, O[1]], lb.OP, 0, 18, '#7b4fc4') : '') + (lb.PA ? T([(A[0] + P[0]) / 2, (A[1] + P[1]) / 2], lb.PA, 8, -8, '#c0392b') : '') + '</svg>'; }
+mount({ id: 'i14', w: 'w3', v: 'W3 V1', title: 'Build the proof: opposite angles of a cyclic quad', gen() {
+  const P = { gmsg: 'Not yet: first the two angles at the centre, each with its reason.', zmsg: 'The conclusion comes last, after ∠s round a point.',
+    cards: [{ t: 'Construction: join OB and OD', r: '', k: 'c' }, { t: 'Ô₁ = 2Â', r: '∠ at centre = 2 × ∠ at circumference', k: 'f' }, { t: 'Ô₂ = 2Ĉ', r: '∠ at centre = 2 × ∠ at circumference', k: 'f' },
+      { t: 'Ô₁ + Ô₂ = 360°, so 2Â + 2Ĉ = 360°', r: '∠s round a pt', k: 'g' }, { t: 'Â + Ĉ = 180°', r: '', k: 'z' }],
+    decoy: { t: 'Â + Ĉ = 180°', r: 'opp ∠s of cyclic quad', m: 'That is the theorem you are proving: you may not use it as a reason here.' } };
+  return { fig: cqSvg({ cen: 1 }), q: '<b>The opposite angles of a cyclic quadrilateral are supplementary.</b><br>Given: cyclic quad ABCD, centre O. Required to prove: Â + Ĉ = 180°.<br>Click the lines in the order you would write them.', custom: proofItem(P) }; } });
+mount({ id: 'i15', w: 'w3', v: 'W3 V1', title: 'Opposite angles and the exterior angle', gen() {
+  const k = ri(0, 2);
+  if (k === 0) { const a = ri(55, 125); return { fig: cqSvg({ lab: { A: a + '°', C: '?' } }), q: `ABCD is a cyclic quadrilateral. Â = ${a}°. Calculate Ĉ.`,
+    steps: [{ label: 'Ĉ (degrees)', ans: 180 - a, hint: 'opp ∠s of cyclic quad: Â + Ĉ = 180°.', errs: [{ v: a, m: 'Opposite angles of a cyclic quad are supplementary, not equal (NSC Diagnostic Reports 2022 Q8, 2024 Q9).' }, { v: 360 - a, m: '360° is for angles round a point. Opposite angles add up to 180°.' }], miss: 'Not this number. Use Â + Ĉ = 180°.' }] }; }
+  if (k === 1) { const e = ri(60, 120); return { fig: cqSvg({ ext: 1, lab: { E: e + '°', A: '?' } }), q: `ABCD is cyclic and BC is produced to E. DĈE = ${e}°. Calculate Â.`,
+    steps: [{ label: 'Â (degrees)', ans: e, hint: 'ext ∠ of cyclic quad: the exterior angle equals the interior opposite angle.', errs: [{ v: 180 - e, m: 'That is DĈB, the interior angle next to it. The exterior angle equals the interior OPPOSITE angle, Â.' }], miss: 'Not this number. Exterior angle = interior opposite angle.' }] }; }
+  const x = ri(25, 45), p = ri(2, 4), q = ri(5, 20), r = ri(1, 3), sum = p * x - q + r * x, c = 180 - sum + 0; // choose C = r x + c2 so total 180
+  const c2 = 180 - (p * x - q) - r * x; if (c2 < -30 || c2 > 60 || p * x - q < 30 || r * x + c2 < 30) return this.gen();
+  const sC = c2 >= 0 ? `${r === 1 ? '' : r}x + ${c2}°` : `${r === 1 ? '' : r}x − ${-c2}°`;
+  return { fig: cqSvg({ lab: { A: `${p}x − ${q}°`, C: sC } }), q: `ABCD is cyclic. Â = ${p}x − ${q}° and Ĉ = ${sC}. Calculate x, then Â.`,
+    steps: [{ label: 'x', ans: x, hint: `opp ∠s of cyclic quad: ${p}x − ${q} + ${sC.replace('°', '')} = 180.`, errs: [{ v: (q + c2) / (p - r || 1e9), m: 'You set the angles equal. Opposite angles add up to 180°.' }], miss: 'Not this number. Add the two angles and set the sum to 180.' },
+      { label: 'Â (degrees)', ans: p * x - q, hint: `Substitute x = ${x} into ${p}x − ${q}.`, miss: 'Not this number. Substitute x.' }] }; } });
+mount({ id: 'i16', w: 'w3', v: 'W3 V2', title: 'Is it cyclic? The converse reasons', gen() {
+  const a = ri(70, 110), d = [0, 0, 2, 3, -2][ri(0, 4)], b = 180 - a + d, e = ri(70, 110);
+  return { q: 'Choose the correct answer for each.', custom: mcqItem([
+    { q: `In quadrilateral PQRS, P̂ = ${a}° and R̂ = ${b}°. Is PQRS cyclic?`, a: d === 0 ? ['Yes: converse opp ∠s of cyclic quad', 'No: they are not equal', 'Yes: opp ∠s of cyclic quad'] : [`No: ${a} + ${b} = ${a + b}°, not 180°`, 'Yes: they are close to 180°', 'Yes: converse opp ∠s of cyclic quad'], c: 0,
+      m: 'Correct.', w: d === 0 ? 'Opposite angles must add to 180°, and the reason is the CONVERSE: you are proving the circle is there.' : 'The sum must be exactly 180°.' },
+    { q: `In quadrilateral ABCD, BC is produced to E, DĈE = ${e}° and Â = ${e}°. Which reason proves ABCD cyclic?`, a: ['converse ext ∠ of cyclic quad', 'ext ∠ of cyclic quad', 'opp ∠s of cyclic quad', 'alt ∠s'], c: 0, m: 'Correct: a converse, because the circle is not yet proved.', w: 'You are proving it is cyclic: use the converse (NSC Diagnostic Report 2023, Q10).' },
+    { q: 'C and D are on the SAME side of AB and AĈB = AD̂B. Which reason proves A, B, C, D concyclic?', a: ['converse ∠s in the same seg', '∠s in the same seg', 'equal chords; equal ∠s', 'given'], c: 0, m: 'Correct.', w: '"∠s in the same seg" assumes the circle. Proving it: the converse.' },
+    { q: 'You must prove ABCD is cyclic. May you write "Â + Ĉ = 180°, opp ∠s of cyclic quad"?', a: ['No: that reason assumes the quad is cyclic', 'Yes', 'Only if O is given'], c: 0, m: 'Correct.', w: 'That reason uses the circle before it is proved.' },
+    { q: 'BE ⊥ AC and CF ⊥ AB in ΔABC. BF̂C = BÊC = 90°, with F and E on the same side of BC. So BCEF is cyclic. Reason?', a: ['converse ∠s in the same seg', 'converse opp ∠s of cyclic quad', '∠s in semi-circle'], c: 0, m: 'Correct: BC subtends equal angles at F and E, same side.', w: 'F and E are not opposite corners of BCEF here: BC subtends equal angles at both.' }], 4) }; } });
+mount({ id: 'i17', w: 'w3', v: 'W3 V3', title: 'Tangent ⊥ radius, with Pythagoras', gen() {
+  const T = [[5, 13, 12], [8, 17, 15], [7, 25, 24], [20, 29, 21], [9, 41, 40], [6, 10, 8]][ri(0, 5)], m = Math.random() < 0.3 ? 1.5 : 1, r = T[0] * m, d = T[1] * m, pa = T[2] * m;
+  return { fig: tanSvg({ lab: { OA: r, OP: d, PA: '?' } }), q: `PA is a tangent to the circle with centre O at A. OA = ${f1(r)} cm and OP = ${f1(d)} cm. Calculate PA.`,
+    steps: [{ label: 'OÂP (degrees)', ans: 90, hint: 'tan ⊥ radius.', miss: 'The tangent is perpendicular to the radius at the point of contact.' },
+      { label: 'PA (cm)', ans: pa, hint: `Pythagoras: PA² = OP² − OA² = ${f1(d * d)} − ${f1(r * r)}.`, errs: [{ v: Math.sqrt(d * d + r * r), m: 'OP is the hypotenuse (opposite the right angle at A): subtract, do not add.' }, { v: d - r, m: 'Pythagoras works with squares: PA² = OP² − OA².' }], miss: 'Not this number. PA² = OP² − OA².' },
+      { label: 'PB, the other tangent from P (cm)', ans: pa, hint: 'Tans from common pt.', miss: 'Two tangents from the same point are equal.' }] }; } });
+mount({ id: 'i18', w: 'w3', v: 'W3 V3', title: 'The tangent kite', gen() {
+  const p = 2 * ri(15, 50);
+  return { fig: tanSvg({ lab: { P: p + '°' } }), q: `PA and PB are tangents from P to the circle with centre O. AP̂B = ${p}°. Calculate PÂB, then AÔB.`,
+    steps: [{ label: 'PÂB (degrees)', ans: (180 - p) / 2, hint: 'PA = PB (Tans from common pt), so PÂB = PB̂A (∠s opp equal sides): (180° − ' + p + '°) ÷ 2.', errs: [{ v: p, m: 'PÂB is a base angle of isosceles ΔPAB: (180° − AP̂B) ÷ 2.' }, { v: 180 - p, m: 'Halve it: two equal base angles share 180° − ' + p + '°.' }], miss: 'Not this number. (180° − AP̂B) ÷ 2.' },
+      { label: 'AÔB (degrees)', ans: 180 - p, hint: 'OÂP = OB̂P = 90° (tan ⊥ radius); angles of quad OAPB add to 360°.', errs: [{ v: 2 * p, m: 'Not the angle at the centre theorem here: use the quad OAPB, 360° − 90° − 90° − ' + p + '°.' }, { v: 360 - p, m: 'Subtract both right angles too: 360° − 90° − 90° − ' + p + '°.' }], miss: 'Not this number. 360° − 90° − 90° − AP̂B.' }] }; } });
 // ---------- chord bench ----------
 const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { r: 13, a: 205, b: 335, a2: 70, b2: 140, cen: false, drag: null };
 function geo() { const W = cv.width, H = cv.height, O = [W / 2, H / 2], R = Math.min(W, H) * 0.4, P = t => [O[0] + R * Math.cos(t * RAD), O[1] - R * Math.sin(t * RAD)]; return { W, H, O, R, P }; }
@@ -419,11 +478,11 @@ Start by asking which question I am working on.`;
 $('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
 // ---------- mastery check ----------
 const MQ = [
-  () => { const [a, b, r] = pick([[5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25]]); return { t: `T2 W1 · Radius ${r} cm, chord ${2 * b} cm. How far is the chord from the centre (cm)?`, ans: a }; },
-  () => { const om = ri(2, 6), q = ri(2, 4), sq = pick([2, 3, 5, 7]); return { t: `T2 W1 · OM ⊥ AB, OM = ${om}, MB = ${q}√${sq}. Calculate OB to two decimals.`, ans: Math.sqrt(om * om + q * q * sq) }; },
-  () => { const [a, b, r] = pick([[7, 24, 25], [9, 12, 15], [12, 16, 20]]); return { t: `T2 W1 · Chord AB = ${2 * a} and OM ⊥ AB with OM = ${b}. Calculate the radius.`, ans: r }; },
-  () => { const a = ri(1, 3), b = pick([-7, -5, -4, 3, 5, 6]), cc = ri(-6, 4); return { t: `T1 · Calculate the discriminant of ${a}x² ${b < 0 ? '− ' + (-b) : '+ ' + b}x ${cc < 0 ? '− ' + (-cc) : '+ ' + cc} = 0.`, ans: b * b - 4 * a * cc }; },
-  () => { const p = pick([0.6, 0.8, 0.5]); return { t: `T1 · sin 20° = ${p} in this question. Write sin 200° in terms of the given value (as a number).`, ans: -p }; }];
+  () => { const a = ri(55, 125); return { t: `T2 W3 · ABCD is a cyclic quadrilateral and Â = ${a}°. Calculate Ĉ (degrees).`, ans: 180 - a }; },
+  () => { const e = ri(60, 120); return { t: `T2 W3 · ABCD is cyclic; BC is produced to E and DĈE = ${e}°. Calculate Â (degrees).`, ans: e }; },
+  () => { const p = 2 * ri(15, 50); return { t: `T2 W3 · PA and PB are tangents from P; AP̂B = ${p}°. Calculate PÂB (degrees).`, ans: (180 - p) / 2 }; },
+  () => { const x = 2 * ri(20, 80); return { t: `T2 W2 recall · O is the centre; AÔB = ${x}° and P is on the circle on the same side as O. Calculate AP̂B (degrees).`, ans: x / 2 }; },
+  () => { const [a, b, r] = pick([[5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25]]); return { t: `T2 W1 recall · Radius ${r} cm, chord ${2 * b} cm. How far is the chord from the centre (cm)?`, ans: a }; }];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g11-mat-t2-w01-04') || ''; } catch (e) { }
   box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') +
@@ -431,7 +490,7 @@ function mastery() {
   $('#retry').onclick = mastery;
   $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), fb = d.querySelector('.fb');
       if (!isNaN(x) && near(x, Q.ans)) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = `Answer: ${f1(Q.ans)}. Practise the matching item above.`; } });
-    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 1 circle geometry mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 3 circle geometry mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
     if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g11-mat-t2-w01-04', t); } catch (e) { } } };
   box.__Qs = Qs;
 }
