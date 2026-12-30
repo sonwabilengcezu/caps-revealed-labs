@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weeks 2–3 practice: electromagnetism, flux and Faraday's law</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 2 Weeks 2-3 practice page: magnetic field of a straight wire, a loop and a solenoid (right-hand rules), magnetic flux, Faraday's law and the direction of the induced current. Step-checked items, a field bench, a flux bench, a hints-only tutor card and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}@media (max-width:700px){.bench:not(.max) .stage{aspect-ratio:4/3}}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
+</style>
+
+<link rel="stylesheet" href="../../lib/bench-ux.css">
+<style>
+.bench .rs{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.bench .rs select{padding:4px 6px;font-size:14px}
+.fig{max-width:340px}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 2 · Weeks 2–3</div>
+  <h1>Electromagnetism: fields around currents, flux and Faraday's law</h1>
+  <p>Watched a video? Now do the work. Directions are checked with the right-hand rule, and every calculation step is checked: the number and the unit. Convert cm and cm² on their own line. Measure θ from the <b>normal</b> to the loop.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v21">W2 Video 1</a><a href="#v22">W2 Video 2</a><a href="#v23">W2 Video 3</a><a href="#v31">W3 Video 1</a><a href="#v32">W3 Video 2</a><a href="#fieldbench">Field bench</a><a href="#fluxbench">Flux bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The five videos for Weeks 2 and 3. Links are added here when the videos are released.</p>
+<ul>
+<li><b>Week 2, Video 1</b> · The magnetic field of a straight wire</li>
+<li><b>Week 2, Video 2</b> · Loops and solenoids</li>
+<li><b>Week 2, Video 3</b> · On the bench, and under the power lines</li>
+<li><b>Week 3, Video 1</b> · Magnetic flux and Faraday's law</li>
+<li><b>Week 3, Video 2</b> · Which way does the current flow?</li>
+</ul>
+<div class="warn"><b>House rules:</b> conventional current flows from + to −. <b>Straight wire:</b> thumb along the current, curled fingers give the field. <b>Solenoid or loop:</b> fingers curl with the current, thumb points to the north end. <b>•</b> means out of the page, <b>×</b> means into the page. <b>Flux:</b> Φ = BA cos θ with θ between B and the <b>normal</b>; coil perpendicular to the field means θ = 0°.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then answer. <b>Check</b> marks one step. <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v21" style="font-size:22px">Week 2 · Video 1 · The magnetic field of a straight wire</h2>
+<div id="items-v21"></div>
+<h2 id="v22" style="font-size:22px">Week 2 · Video 2 · Loops and solenoids</h2>
+<div id="items-v22"></div>
+<h2 id="v23" style="font-size:22px">Week 2 · Video 3 · On the bench, and under the power lines</h2>
+<div id="items-v23"></div>
+<h2 id="v31" style="font-size:22px">Week 3 · Video 1 · Magnetic flux and Faraday's law</h2>
+<div id="items-v31"></div>
+<h2 id="v32" style="font-size:22px">Week 3 · Video 2 · Which way does the current flow?</h2>
+<div id="items-v32"></div>
+</section>
+
+<section id="fieldbench">
+<h2>Field bench</h2>
+<p class="sub">The field of a straight wire, a loop and a solenoid, cut along the middle so that you see the currents as • and ×. Compasses show the direction of the field; brighter needles mean a stronger field. Switch Earth's field on to see why a compass only swings near the wire.</p>
+<div class="bench" id="fb">
+ <div class="bhead"><b>Field bench <small>· Week 2</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp"><select id="fbCfg" aria-label="Set-up"><option value="wire">Straight wire, end-on</option><option value="side">Straight wire, in the page</option><option value="loop">Single loop (cut through)</option><option value="sol">Solenoid (cut through)</option></select></div>
+  <div class="grp"><button class="sm" id="fbFlip">Reverse the current</button></div>
+  <div class="grp"><button class="tg on" id="fbLines" aria-pressed="true">Field lines</button><button class="tg on" id="fbComp" aria-pressed="true">Compasses</button><button class="tg" id="fbEarth" aria-pressed="false">Earth's field</button></div>
+ </div>
+ <div class="stage"><canvas id="fbCv" role="img" aria-label="Field bench: currents, field lines and compass needles"></canvas>
+  <div class="vbtn"><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div></div>
+ <div class="read" id="fbOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="fluxbench">
+<h2>Flux bench</h2>
+<p class="sub">A coil in a uniform field, seen from the side. The dashed arrow is the <b>normal</b> to the coil; θ is the angle between the normal and B. Change B, the area or the angle over a time Δt and read Φ, ΔΦ and ε line by line. Or push a magnet into a coil and watch the galvanometer.</p>
+<div class="bench" id="xb">
+ <div class="bhead"><b>Flux bench <small>· Week 3</small></b><button class="bx" data-close aria-label="Close the bench">✕</button></div>
+ <div class="tools">
+  <div class="grp"><select id="xMode" aria-label="What changes"><option value="rot">Rotate the coil</option><option value="out">Pull the coil out of the field</option><option value="b">Change the field B</option><option value="mag">Magnet and coil (direction)</option></select></div>
+  <div class="grp num"><label class="rs">B <select id="xB"></select> T</label><label class="rs" id="xBfL">B<sub>f</sub> <select id="xBf"></select> T</label></div>
+  <div class="grp num"><label class="rs"><select id="xShape"><option value="c">circle r</option><option value="s">square side</option></select> <select id="xR"></select> cm</label><label class="rs">N <select id="xN"></select></label></div>
+  <div class="grp num"><label class="rs">θ<sub>i</sub> <select id="xTi"></select>°</label><label class="rs" id="xTfL">θ<sub>f</sub> <select id="xTf"></select>°</label><label class="rs">Δt <select id="xDt"></select> s</label></div>
+  <div class="grp mag"><select id="xPole"><option value="N">N pole faces the coil</option><option value="S">S pole faces the coil</option></select><select id="xMove"><option value="in">push in</option><option value="out">pull out</option></select><select id="xSp"><option value="1">slowly</option><option value="2">fast</option></select></div>
+  <div class="grp"><button class="go sm" id="xGo">▶ Play the change</button></div>
+ </div>
+ <div class="stage"><canvas id="xCv" role="img" aria-label="Flux bench"></canvas>
+  <div class="vbtn"><button class="open" data-open aria-label="Open the bench full screen">⤢ Open bench</button></div></div>
+ <div class="read" id="xOut" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a direction question, say in one sentence which change the induced current is opposing. If you can't, you are not done.</p>
+</div>
+<div class="card" id="home">
+<h3>Home lab: the compass and the wire (Week 2)</h3>
+<p>You need a small compass (or a phone compass app), one 1.5 V cell, about 50 cm of insulated wire with bare ends, and tape.</p>
+<div class="warn"><b>Safety:</b> use one 1.5 V cell only, and connect it for a few seconds at a time: a short circuit heats the wire and drains the cell. Never use a wall socket.</div>
+<ol>
+<li>Lay the compass flat and let it settle (it points north). Tape a straight piece of the wire across the top of the compass, along the needle.</li>
+<li>Touch the wire ends to the cell for two seconds. Which way does the needle swing? Swap the ends of the cell and repeat.</li>
+<li>Move the wire 5 cm away from the compass and repeat. What changes?</li>
+</ol>
+<p><b>Questions</b> (answers at the end of the page):</p>
+<ol>
+<li>Why does the needle swing only while the current flows?</li>
+<li>Why does it swing the other way when you swap the cell around?</li>
+<li>Why is the swing smaller when the wire is 5 cm away?</li>
+</ol>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: three from these two weeks, two from Term 1 (Weeks 8 and 10). Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations and sources</h2>
+<ul>
+<li>The field bench and the flux bench on this page. Both open full screen on a phone.</li>
+<li>Go further: <a href="https://phet.colorado.edu/en/simulations/faradays-law" target="_blank" rel="noopener">Faraday's Law</a> (push a magnet through a coil and light a bulb) and <a href="https://phet.colorado.edu/en/simulations/magnet-and-compass" target="_blank" rel="noopener">Magnet and Compass</a>. <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>Field values under power lines: WHO Fact sheet 322, <i>Electromagnetic fields and public health: exposure to extremely low frequency fields</i> (2007). Birds and power lines: the Eskom–Endangered Wildlife Trust Strategic Partnership (since 1996).</li>
+</ul>
+<h3 style="margin-top:1.4em">Home lab answers</h3>
+<ol>
+<li>A current in a wire sets up a magnetic field around it. No current, no field from the wire, so only Earth's field acts on the needle.</li>
+<li>The field around the wire reverses when the current reverses (right-hand rule: the thumb now points the other way, so the fingers curl the other way).</li>
+<li>The field of a wire gets weaker further from the wire (the field lines are further apart), so it turns the needle less against Earth's field.</li>
+</ol>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 30-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    if (P.steps) P.steps.forEach(s => { s.errs = (s.errs || []).filter(e => !(s.tol ? Math.abs(e.v - s.ans) <= s.tol : near(e.v, s.ans))); });
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${d.__nm || (d.__nm = Math.random().toString(36).slice(2))}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 2) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+
+// ================= Weeks 2-3: electromagnetism =================
+UNITS.length = 0; ['', 'T', 'm²', 'Wb', 'V', 'A', 's', 'Ω', '°', 'N', 'N·C⁻¹', 'no unit'].forEach(u => UNITS.push(u));
+const K = 9.0e9;
+const NC = 'N·C⁻¹';
+const deg = d => d * Math.PI / 180;
+const cosd = d => { const c = Math.cos(deg(d)); return Math.abs(c) < 1e-12 ? 0 : c; };
+const f3 = x => (+x.toPrecision(3)).toString();
+const sciF = x => sci(x, 2);
+const FONT = 'font-family="Inter,system-ui,sans-serif"';
+
+// ---------- small SVG figures ----------
+function endOn(dot, pts) {   // wire seen end-on; pts: [{dx,dy,lab}] compass points (dy up)
+  let s = `<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff"/>`;
+  s += `<text x="150" y="16" text-anchor="middle" font-size="12" fill="#5b667a" ${FONT}>top of the page = north</text>`;
+  s += `<circle cx="150" cy="115" r="16" fill="#fff" stroke="#13203a" stroke-width="2.5"/>`;
+  s += dot ? `<circle cx="150" cy="115" r="4.5" fill="#13203a"/>` : `<path d="M140 105 L160 125 M160 105 L140 125" stroke="#13203a" stroke-width="2.5"/>`;
+  (pts || []).forEach(p => { const x = 150 + p.dx * 70, y = 115 - p.dy * 70; s += `<circle cx="${x}" cy="${y}" r="13" fill="#fff6dc" stroke="#8a5a00" stroke-width="1.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#8a5a00" ${FONT}>${p.lab}</text>`; });
+  return s + `<text x="150" y="210" text-anchor="middle" font-size="13" fill="#13203a" ${FONT}>current ${dot ? 'out of' : 'into'} the page</text></svg>`;
+}
+function inPlane(u, side) {   // wire in the page; u: 'up','down','left','right'; side: point P position
+  const V = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[u];
+  const vert = u === 'up' || u === 'down';
+  let s = `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#fff"/>`;
+  s += vert ? `<line x1="150" y1="20" x2="150" y2="180" stroke="#13203a" stroke-width="5"/>` : `<line x1="30" y1="100" x2="270" y2="100" stroke="#13203a" stroke-width="5"/>`;
+  const ax = 150 + V[0] * 40, ay = 100 + V[1] * 40;
+  s += `<path d="M${150 - V[0] * 10} ${100 - V[1] * 10} L${ax} ${ay}" stroke="#c0392b" stroke-width="4"/><path d="M${ax} ${ay} l${-V[0] * 12 - V[1] * 8} ${-V[1] * 12 - V[0] * 8} M${ax} ${ay} l${-V[0] * 12 + V[1] * 8} ${-V[1] * 12 + V[0] * 8}" stroke="#c0392b" stroke-width="4" fill="none"/>`;
+  s += `<text x="${vert ? 175 : 150}" y="${vert ? 40 : 125}" font-size="13" font-weight="700" fill="#c0392b" ${FONT}>I</text>`;
+  const P = { left: [80, 100], right: [220, 100], above: [150, 50], below: [150, 150] }[side];
+  s += `<circle cx="${P[0]}" cy="${P[1]}" r="6" fill="#7a4cc4"/><text x="${P[0]}" y="${P[1] - 12}" text-anchor="middle" font-size="15" font-weight="800" fill="#7a4cc4" ${FONT}>P</text>`;
+  return s + '</svg>';
+}
+function solFig(frontUp, loopView) {   // solenoid side view: arrows on the front of each turn
+  let s = `<svg viewBox="0 0 320 170"><rect width="320" height="170" fill="#fff"/>`;
+  for (let i = 0; i < 7; i++) { const x = 70 + i * 30; s += `<ellipse cx="${x}" cy="85" rx="10" ry="45" fill="none" stroke="#b07a2a" stroke-width="3"/>`;
+    const y1 = frontUp ? 105 : 65, y2 = frontUp ? 70 : 100; s += `<path d="M${x + 10} ${y1} L${x + 10} ${y2}" stroke="#c0392b" stroke-width="2.5"/><path d="M${x + 10} ${y2} l-5 ${frontUp ? 8 : -8} M${x + 10} ${y2} l5 ${frontUp ? 8 : -8}" stroke="#c0392b" stroke-width="2.5" fill="none"/>`; }
+  s += `<text x="40" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#13203a" ${FONT}>X</text><text x="280" y="90" text-anchor="middle" font-size="16" font-weight="800" fill="#13203a" ${FONT}>Y</text>`;
+  return s + `<text x="160" y="160" text-anchor="middle" font-size="12" fill="#5b667a" ${FONT}>arrows: current in the front of each turn</text></svg>`;
+}
+function loopFig(acw) {
+  let s = `<svg viewBox="0 0 220 200"><rect width="220" height="200" fill="#fff"/><circle cx="110" cy="100" r="60" fill="none" stroke="#b07a2a" stroke-width="5"/>`;
+  [0, 90, 180, 270].forEach(a => { const t = deg(a), x = 110 + 60 * Math.cos(t), y = 100 - 60 * Math.sin(t), tx = acw ? -Math.sin(t) : Math.sin(t), ty = acw ? -Math.cos(t) : Math.cos(t);
+    s += `<path d="M${x - tx * 8} ${y - ty * 8} L${x + tx * 8} ${y + ty * 8} M${x + tx * 8} ${y + ty * 8} l${-tx * 9 - ty * 6} ${-ty * 9 + tx * 6} M${x + tx * 8} ${y + ty * 8} l${-tx * 9 + ty * 6} ${-ty * 9 - tx * 6}" stroke="#c0392b" stroke-width="3" fill="none"/>`; });
+  return s + `<text x="110" y="190" text-anchor="middle" font-size="12" fill="#5b667a" ${FONT}>the loop as you see it</text></svg>`;
+}
+function genMcq(Qs) {   // Qs: [{q, a:[..], c, m, w, fig}]
+  const c = document.createElement('div'); c.className = 'mcq'; const nm = Math.random().toString(36).slice(2);
+  Qs.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `${Q.fig ? `<div class="fig" style="max-width:330px">${Q.fig}</div>` : ''}<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="g${nm}_${qi}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Use your right hand, slowly.'; } });
+    c.appendChild(d); });
+  return c;
+}
+// ---------- physics helpers ----------
+// end-on wire, current out (+1) or in (-1); point at (dx,dy), y up = north. B ∝ I(−dy, dx)
+const compassDir = (I, dx, dy) => { const bx = -I * dy, by = I * dx; return Math.abs(bx) > Math.abs(by) ? (bx > 0 ? 'east' : 'west') : (by > 0 ? 'north' : 'south'); };
+// wire in the page: B_z sign = (u × r)_z with page coordinates y up
+const inPlaneSide = (u, side) => { const U = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] }[u], R = { left: [-1, 0], right: [1, 0], above: [0, 1], below: [0, -1] }[side];
+  return U[0] * R[1] - U[1] * R[0] > 0 ? 'out of the page (•)' : 'into the page (×)'; };
+
+// ================= Week 2 Video 1 =================
+mount({ id: 'a1', v: 'V21', title: 'Right-hand rule: a wire seen end-on', gen() {
+  const dot = Math.random() < 0.5, I = dot ? 1 : -1;
+  const spots = [{ dx: 0, dy: 1, w: 'north of' }, { dx: 0, dy: -1, w: 'south of' }, { dx: 1, dy: 0, w: 'east of' }, { dx: -1, dy: 0, w: 'west of' }].sort(() => Math.random() - .5).slice(0, 2);
+  const pts = spots.map((p, i) => ({ dx: p.dx, dy: p.dy, lab: 'AB'[i] }));
+  const Qs = [{ q: 'Which way do the magnetic field lines around this wire go, as you look at the page?', a: ['anticlockwise', 'clockwise', 'straight out from the wire, like spokes'], c: dot ? 0 : 1,
+      m: `Point your right thumb ${dot ? 'out of the page, at your face' : 'into the page'}: your fingers curl ${dot ? 'anticlockwise' : 'clockwise'}. Field lines around a wire are circles, never spokes.`, w: 'Thumb along the current (• = towards you, × = away from you). Which way do the fingers curl?' }];
+  spots.forEach((p, i) => { const d = compassDir(I, p.dx, p.dy); Qs.push({ q: `A small compass is placed at ${'AB'[i]}, ${p.w} the wire, close to it. Ignore Earth's field. Its north end points…`, a: ['north', 'south', 'east', 'west'], c: ['north', 'south', 'east', 'west'].indexOf(d),
+      m: `The compass needle lines up along the field line through ${'AB'[i]}, pointing the way the field goes: ${d}. The field is a tangent to the circle, not along the radius.`, w: 'Draw the circle through the compass, with its arrow. The needle points along the circle, in the arrow\'s direction.' }); });
+  return { fig: endOn(dot, pts), q: 'The wire carries a conventional current. Answer each question with your right hand first.', custom: genMcq(Qs) };
+} });
+mount({ id: 'a2', v: 'V21', title: 'A wire in the page: • or ×?', gen() {
+  const u = pick(['up', 'down', 'left', 'right']), vert = u === 'up' || u === 'down', side = vert ? pick(['left', 'right']) : pick(['above', 'below']), ans = inPlaneSide(u, side);
+  const Qs = [{ q: `The current flows ${u === 'up' ? 'up the page' : u === 'down' ? 'down the page' : 'to the ' + u}. At P, the magnetic field of the wire points…`, a: ['out of the page (•)', 'into the page (×)', 'along the wire'], c: ans.startsWith('out') ? 0 : 1,
+    m: `Thumb along the current. Your fingers come ${ans.startsWith('out') ? 'up out of the page' : 'down into the page'} on the side where P is. On the other side the field points the opposite way.`, w: 'Grab the wire with your right hand, thumb along I. On P\'s side, are your fingertips coming towards you or going away?' },
+    { q: 'P is moved twice as far from the wire. The field at P…', a: ['is weaker, in the same direction', 'is stronger', 'reverses'], c: 0, m: 'The field of a wire weakens with distance: the field lines are further apart. Its direction on that side stays the same.', w: 'Field lines further apart means…' }];
+  return { fig: inPlane(u, side), q: 'A long straight wire lies in the plane of the page.', custom: genMcq(Qs) };
+} });
+mount({ id: 'a3', v: 'V21', title: 'Spot the error', gen() { return { q: 'Choose the best answer.', custom: genMcq([
+  { q: 'A learner draws the field of a straight wire as straight lines going out from the wire. What is wrong?', a: ['The field lines are circles around the wire, centred on it', 'Nothing', 'The lines should point into the wire'], c: 0, m: 'Oersted\'s compass turns sideways to the wire: the field goes around the wire in circles.' },
+  { q: 'The field lines around a wire are drawn closer together near the wire because…', a: ['the field is stronger near the wire', 'the current is larger near the wire', 'the wire attracts the lines'], c: 0, m: 'Closer field lines mean a stronger field. The current is the same everywhere in the wire.' },
+  { q: 'Which current is used in the right-hand rule?', a: ['conventional current, from + to −', 'electron flow, from − to +', 'either: they give the same answer'], c: 0, m: 'CAPS uses conventional current. Electron flow is the opposite direction and would give the opposite field.' },
+  { q: 'The current in a wire is reversed. The magnetic field…', a: ['reverses direction', 'stays the same', 'disappears'], c: 0, m: 'Thumb the other way, fingers curl the other way.' }].sort(() => Math.random() - .5).slice(0, 3)) }; } });
+
+// ================= Week 2 Video 2 =================
+mount({ id: 'b1', v: 'V22', title: 'Which end is north?', gen() {
+  const up = Math.random() < 0.5, acw = Math.random() < 0.5;
+  return { q: 'Use the right-hand rule for a coil: fingers curl with the current, the thumb points to the north end.', custom: genMcq([
+    { fig: solFig(up), q: 'In this solenoid, which end is the north pole?', a: ['end X', 'end Y', 'there is no north pole'], c: up ? 0 : 1,
+      m: `Curl your fingers the way the current goes around the turns (${up ? 'up' : 'down'} at the front). Your thumb points to end ${up ? 'X' : 'Y'}: that is the north pole; the field inside runs from ${up ? 'Y to X' : 'X to Y'}.`, w: 'Hold the coil with your right hand so your fingers follow the red arrows at the front. Where does your thumb point?' },
+    { fig: loopFig(acw), q: 'The current in this loop flows as shown. The face of the loop towards you is…', a: ['a north pole', 'a south pole', 'neither'], c: acw ? 0 : 1,
+      m: `Fingers ${acw ? 'anticlockwise' : 'clockwise'}: your thumb points ${acw ? 'out of the page, towards you' : 'into the page'}. The field comes out of the north face, so the face towards you is ${acw ? 'north' : 'south'}.`, w: 'Curl your fingers the way the arrows go. Does your thumb point at you?' }]) };
+} });
+mount({ id: 'b2', v: 'V22', title: 'Solenoids and electromagnets', gen() { return { q: 'Choose the best answer.', custom: genMcq([
+  { q: 'Outside a solenoid the field pattern looks like the field of…', a: ['a bar magnet', 'a single straight wire', 'a point charge'], c: 0, m: 'Field lines leave the north end, loop round outside and enter the south end, as for a bar magnet.' },
+  { q: 'Inside a long solenoid, away from the ends, the field lines are…', a: ['parallel and evenly spaced: the field is uniform', 'circles around each turn only', 'zero'], c: 0, m: 'The fields of all the turns add up inside: strong, straight and uniform.' },
+  { q: 'Which change does NOT make an electromagnet stronger?', a: ['reversing the current', 'more turns', 'a larger current', 'an iron core'], c: 0, m: 'Reversing the current swaps the poles but keeps the strength.' },
+  { q: 'Inside a single current loop the fields of the two sides of the loop…', a: ['point the same way and add up', 'cancel out', 'are both zero'], c: 0, m: 'Use the wire rule on each side of the loop: inside the loop both fields point the same way.' }].sort(() => Math.random() - .5).slice(0, 3)) }; } });
+
+// ================= Week 2 Video 3 =================
+mount({ id: 'c1', v: 'V23', title: 'The bench and the power lines', gen() { return { q: 'Choose the best answer.', custom: genMcq([
+  { q: 'On the bench, a compass under a wire swings when the switch is closed. This shows that…', a: ['a current sets up a magnetic field around the wire', 'the wire is magnetised by the compass', 'electric charge attracts the needle'], c: 0, m: 'This is Oersted\'s observation (1820): an electric current produces a magnetic field.' },
+  { q: 'The compass is moved further from the wire, same current. The needle…', a: ['swings less: the wire\'s field is weaker there, so Earth\'s field wins more', 'swings more', 'does not move at all'], c: 0, m: 'The field of a wire weakens with distance, so Earth\'s field matters more.' },
+  { q: 'Mains power lines carry alternating current (50 Hz). A compass held under a power line…', a: ['hardly moves: the field reverses 100 times a second, too fast for the needle to follow', 'points along the wire', 'spins quickly'], c: 0, m: 'The field changes direction with the current, 100 times a second. The needle cannot follow, so it stays with Earth\'s field.' },
+  { q: 'WHO (Fact sheet 322) gives the magnetic field directly under power lines as about…', a: ['20 µT', '20 T', '0.02 µT'], c: 0, m: 'About 20 µT under the line, falling quickly with distance. Average fields in homes are about 0.07 to 0.11 µT.' },
+  { q: 'Which of these is a documented environmental impact of overhead power lines in South Africa?', a: ['large birds colliding with the lines, and electrocution on pylons', 'lightning caused by the lines', 'the lines pulling iron objects towards them'], c: 0, m: 'Collisions and electrocutions of birds such as cranes, bustards and vultures; the Eskom–Endangered Wildlife Trust partnership (since 1996) marks lines with "flappers" and changes pylon designs.' },
+  { q: 'Health and magnetic fields from power lines: what does the evidence say?', a: ['Health effects at everyday levels are not established; IARC lists ELF magnetic fields as "possibly carcinogenic" (Group 2B) because of a weak statistical link with childhood leukaemia', 'Living near power lines is proven to cause cancer', 'Magnetic fields have no effect on the body at any strength'], c: 0, m: 'WHO (2007): the link is weak and a cause is not established; precaution is reasonable. Very strong fields do affect the body, but those are far above what is found under power lines.' }].sort(() => Math.random() - .5).slice(0, 4)) }; } });
+
+// ================= Week 3 Video 1 =================
+const areaTxt = (sh, cm) => sh === 'c' ? `a circular coil of radius <b>${cm} cm</b>` : `a square coil of side <b>${cm} cm</b>`;
+const areaOf = (sh, cm) => sh === 'c' ? Math.PI * (cm / 100) ** 2 : (cm / 100) ** 2;
+const stepA = (sh, cm) => ({ label: 'A in square metres =', ans: areaOf(sh, cm), unit: 'm²', fmt: sciF, tol: areaOf(sh, cm) * 0.012,
+  errs: [{ v: sh === 'c' ? Math.PI * cm * cm : cm * cm, m: 'Convert first: the radius (or side) in metres, then square. 1 cm = 0.01 m, so 1 cm² = 1 × 10⁻⁴ m².' }, { v: sh === 'c' ? 2 * Math.PI * cm / 100 : 4 * cm / 100, m: 'That is the perimeter. The area of a circle is πr²; of a square, side².' }, { v: sh === 'c' ? Math.PI * cm / 100 : cm / 100, m: 'Square it.' }],
+  hint: sh === 'c' ? `A = πr² with r = ${f2(cm / 100)} m.` : `A = (side)² with side = ${f2(cm / 100)} m.` });
+mount({ id: 'f1', v: 'V31', title: 'Magnetic flux: Φ = BA cos θ', gen() {
+  const sh = pick(['c', 's']), cm = rnd(2, 15), B = pick([0.2, 0.25, 0.4, 0.5, 0.8, 1.2, 1.5]), how = pick(['perp', 'norm', 'plane']);
+  const th = how === 'perp' ? 0 : how === 'norm' ? pick([30, 40, 50, 60]) : 90 - pick([20, 30, 40, 50]), al = 90 - th;
+  const A = areaOf(sh, cm), phi = B * A * cosd((th));
+  const words = how === 'perp' ? 'The plane of the coil is <b>perpendicular</b> to the field.' : how === 'norm' ? `The normal to the coil makes an angle of <b>${th}°</b> with the field.` : `The plane of the coil makes an angle of <b>${al}°</b> with the field lines.`;
+  return { q: `A uniform magnetic field of <b>${B} T</b> passes through ${areaTxt(sh, cm)}. ${words} Calculate the magnetic flux through the coil.`,
+    steps: [stepA(sh, cm),
+      { label: 'θ (between B and the normal) in degrees =', ans: th, unit: '°', tol: 0.01, fmt: x => String(x), errs: how === 'perp' ? [{ v: 90, m: 'Perpendicular plane means the normal is <b>parallel</b> to B: θ = 0°.' }] : how === 'plane' ? [{ v: al, m: `${al}° is measured from the <b>plane</b> of the coil. The normal is 90° from the plane, so θ = 90° − ${al}°.` }] : [], hint: 'θ is measured from the normal (the line at 90° to the coil), not from the coil itself.' },
+      { label: 'Φ = BA cos θ =', ans: phi, unit: 'Wb', fmt: sciF, tol: Math.abs(phi) * 0.012, errs: [{ v: B * A * Math.sin(deg(th)), m: 'You used sin. Flux uses cos θ, with θ from the normal.' }, { v: B * A, m: 'Include cos θ.' }], hint: 'Multiply B (in T) by A (in m²) by cos θ. The unit: T·m² = weber (Wb).' }] };
+} });
+mount({ id: 'f2', v: 'V31', title: "Faraday's law: the coil is pulled out", gen() {
+  const sh = pick(['c', 's']), cm = rnd(3, 10), B = pick([0.4, 0.5, 0.8, 1.2, 2.5, 5.2]), N = pick([50, 100, 150, 200, 250, 350]), dt = pick([0.1, 0.2, 0.25, 0.3, 0.5]);
+  const A = areaOf(sh, cm), phi = B * A, eps = N * phi / dt;
+  return { q: `${areaTxt(sh, cm).replace(/^a/, 'A')} with <b>${N} turns</b> lies perpendicular to a uniform field of <b>${B} T</b>. It is pulled completely out of the field in <b>${dt} s</b>. Calculate the magnitude of the induced emf.`,
+    steps: [stepA(sh, cm),
+      { label: 'Φ_i = BA cos 0° =', ans: phi, unit: 'Wb', fmt: sciF, tol: phi * 0.012, errs: [], hint: 'Perpendicular coil: θ = 0°, cos 0° = 1.' },
+      { label: 'ΔΦ = Φ_f − Φ_i =', ans: -phi, unit: 'Wb', fmt: sciF, tol: phi * 0.012, errs: [{ v: phi, m: 'Final minus initial: Φ_f = 0 (out of the field), so ΔΦ = 0 − Φ_i is negative.' }], hint: 'Out of the field, the flux is 0. ΔΦ = Φ_f − Φ_i.' },
+      { label: '|ε| = N|ΔΦ|/Δt =', ans: eps, unit: 'V', fmt: sciF, tol: eps * 0.012, errs: [{ v: phi / dt, m: 'Multiply by the number of turns N: every turn adds its own emf.' }, { v: N * phi * dt, m: 'Divide by Δt: emf is a <b>rate</b> of change of flux.' }], hint: `ε = −N ΔΦ/Δt = −(${N})(ΔΦ)/(${dt}). The minus sign tells the direction (it opposes the change); give the magnitude.` }] };
+} });
+mount({ id: 'f3', v: 'V31', title: "Faraday's law: the coil is rotated", gen() {
+  const r = pick([3, 4, 5, 6]), B = pick([0.5, 1.2, 2.0, 3.2]), N = pick([100, 150, 200, 250]), tf = pick([25, 30, 45, 60, 90]), dt = pick([0.05, 0.1, 0.15, 0.2]);
+  const A = Math.PI * (r / 100) ** 2, pi = B * A, pf = B * A * cosd((tf)), eps = N * Math.abs(pf - pi) / dt;
+  return { q: `A circular coil of <b>${N} turns</b> and radius <b>${r} cm</b> starts perpendicular to a uniform field of <b>${B} T</b>. In <b>${dt} s</b> it turns until its normal makes <b>${tf}°</b> with the field. Calculate the magnitude of the average induced emf. <small>(Pattern of EC Nov 2024 P1 Q8.)</small>`,
+    steps: [stepA('c', r),
+      { label: 'Φ_i (θ = 0°) =', ans: pi, unit: 'Wb', fmt: sciF, tol: pi * 0.012, errs: [], hint: 'Φ = BA cos 0°.' },
+      { label: `Φ_f (θ = ${tf}°) =`, ans: pf, unit: 'Wb', fmt: sciF, tol: Math.max(Math.abs(pf) * 0.012, 1e-9), errs: [{ v: B * A * Math.sin(deg(tf)), m: 'cos, not sin: θ is from the normal.' }], hint: `Φ = BA cos ${tf}°.` },
+      { label: '|ε| = N|Φ_f − Φ_i|/Δt =', ans: eps, unit: 'V', fmt: sciF, tol: eps * 0.012, errs: [{ v: N * pf / dt, m: 'Use the change in flux, Φ_f − Φ_i, not the final flux.' }, { v: Math.abs(pf - pi) / dt, m: 'Multiply by N.' }], hint: 'ε = −N(Φ_f − Φ_i)/Δt. Give the size.' }] };
+} });
+mount({ id: 'f4', v: 'V31', title: 'The field changes', gen() {
+  const cm = pick([4, 5, 8, 10]), B1 = pick([0.2, 0.5, 0.8]), B2 = pick([0, 1.0, 1.4]), N = pick([20, 40, 60, 80]), dt = pick([0.2, 0.4, 0.5]);
+  const A = (cm / 100) ** 2, d = (B2 - B1) * A, eps = N * Math.abs(d) / dt;
+  return { q: `A square coil of side <b>${cm} cm</b> with <b>${N} turns</b> is held perpendicular to a magnetic field. The field changes from <b>${B1} T</b> to <b>${B2} T</b> in <b>${dt} s</b>. Calculate the magnitude of the induced emf.`,
+    steps: [stepA('s', cm),
+      { label: 'ΔΦ = (B_f − B_i)A =', ans: d, unit: 'Wb', fmt: sciF, tol: Math.abs(d) * 0.012, errs: [{ v: -d, m: 'Final minus initial.' }, { v: (B1 + B2) * A, m: 'Subtract: the emf comes from the <b>change</b> in B.' }], hint: 'The area and angle stay the same, so ΔΦ = (B_f − B_i)A.' },
+      { label: '|ε| =', ans: eps, unit: 'V', fmt: sciF, tol: eps * 0.012, errs: [{ v: Math.abs(d) / dt, m: 'Multiply by N.' }], hint: 'ε = −N ΔΦ/Δt; give the size.' }] };
+} });
+
+// ================= Week 3 Video 2 =================
+function magFig(pole, move) {
+  let s = `<svg viewBox="0 0 340 150"><rect width="340" height="150" fill="#fff"/>`;
+  for (let i = 0; i < 6; i++) s += `<ellipse cx="${60 + i * 22}" cy="70" rx="8" ry="36" fill="none" stroke="#b07a2a" stroke-width="3"/>`;
+  s += `<text x="40" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#13203a" ${FONT}>X</text><text x="196" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#13203a" ${FONT}>Y</text>`;
+  const far = pole === 'N' ? 'S' : 'N';
+  s += `<rect x="220" y="55" width="50" height="30" fill="${pole === 'N' ? '#c0392b' : '#1f6fb2'}"/><rect x="270" y="55" width="50" height="30" fill="${pole === 'N' ? '#1f6fb2' : '#c0392b'}"/><text x="245" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" ${FONT}>${pole}</text><text x="295" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" ${FONT}>${far}</text>`;
+  const ax = move === 'in' ? 230 : 300, dx = move === 'in' ? -1 : 1;
+  s += `<path d="M${ax + (move === 'in' ? 50 : -50)} 115 L${ax} 115" stroke="#13203a" stroke-width="3"/><path d="M${ax} 115 l${-dx * 10} -6 M${ax} 115 l${-dx * 10} 6" stroke="#13203a" stroke-width="3" fill="none"/>`;
+  s += `<text x="265" y="138" text-anchor="middle" font-size="12" fill="#13203a" ${FONT}>${move === 'in' ? 'pushed in' : 'pulled out'}</text>`;
+  return s + `<path d="M60 34 C60 10 170 10 170 34" stroke="#5b667a" fill="none" stroke-width="2"/><circle cx="115" cy="14" r="10" fill="#fff" stroke="#5b667a" stroke-width="2"/><text x="115" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#5b667a" ${FONT}>G</text></svg>`;
+}
+mount({ id: 'g1', v: 'V32', title: 'Which way does the induced current flow?', gen() {
+  const pole = pick(['N', 'S']), move = pick(['in', 'out']);
+  const nearPole = move === 'in' ? pole : (pole === 'N' ? 'S' : 'N'), acw = nearPole === 'N';
+  return { q: 'A bar magnet moves along the axis of a coil connected to a galvanometer G.', custom: genMcq([
+    { fig: magFig(pole, move), q: 'While the magnet moves, end Y of the coil becomes…', a: ['a north pole', 'a south pole', 'nothing: the coil is not magnetic'], c: nearPole === 'N' ? 0 : 1,
+      m: move === 'in' ? `The flux through the coil increases. The induced current opposes the change: Y becomes ${pole}, which pushes back on the ${pole} pole coming in.` : `The flux through the coil decreases. The induced current opposes the change: Y becomes ${nearPole}, which pulls back on the ${pole} pole leaving.`,
+      w: move === 'in' ? 'Pushing in: the coil fights the approach. Like poles repel.' : 'Pulling out: the coil tries to hold on. Unlike poles attract.' },
+    { q: 'Seen from the magnet\'s side (looking at end Y), the induced current flows…', a: ['anticlockwise', 'clockwise', 'there is no current'], c: acw ? 0 : 1,
+      m: `Y is a ${nearPole} pole. Right-hand rule for a coil: thumb towards the north end. Seen from a north face the current is anticlockwise, from a south face clockwise. So: ${acw ? 'anticlockwise' : 'clockwise'}.`, w: 'Decide which pole Y is first. Then point your thumb out of a north face and look at your fingers.' },
+    { q: 'The magnet is held still inside the coil. The galvanometer reads…', a: ['zero: the flux is not changing', 'a steady current', 'a current that keeps growing'], c: 0, m: 'No change in flux, no induced emf. Faraday\'s law is about the rate of change.' }]) };
+} });
+mount({ id: 'g2', v: 'V32', title: 'From emf to current', gen() {
+  const N = pick([100, 200, 300]), dphi = pick([2, 3, 4, 6]) * 1e-3, dt = pick([0.1, 0.2, 0.3]), R = pick([2, 4, 5, 8, 10]), eps = N * dphi / dt, I = eps / R;
+  return { q: `The flux through each turn of a <b>${N}-turn</b> coil changes by <b>${sci(dphi)} Wb</b> in <b>${dt} s</b>. The coil is connected to a resistor; the total resistance of the circuit is <b>${R} Ω</b>. Calculate the induced current.`,
+    steps: [{ label: '|ε| = N|ΔΦ|/Δt =', ans: eps, unit: 'V', fmt: f2x, tol: eps * 0.012, errs: [{ v: dphi / dt, m: 'Multiply by N.' }], hint: 'Faraday\'s law first.' },
+      { label: 'I = ε/R =', ans: I, unit: 'A', fmt: f2x, tol: I * 0.012, errs: [{ v: eps * R, m: 'I = V/R: divide by the resistance.' }], hint: 'Ohm\'s law for the whole circuit: I = ε/R.' }] };
+} });
+function f2x(x) { return Math.abs(x) >= 0.01 ? f2(x) : sci(x); }
+mount({ id: 'g3', v: 'V32', title: "Faraday's law in words", gen() { return { q: 'Choose the best answer.', custom: genMcq([
+  { q: 'Which statement of Faraday\'s law earns both marks?', a: ['The magnitude of the induced emf across the ends of a conductor is directly proportional to the rate of change in the magnetic flux linkage with the conductor.', 'The induced emf is equal to the magnetic flux through the conductor.', 'A current is induced when a magnet is near a coil.'], c: 0, m: 'Key words: magnitude, induced emf, directly proportional, <b>rate of change</b>, magnetic flux linkage.' },
+  { q: 'Which change does NOT increase the induced emf?', a: ['using a weaker magnet', 'moving the magnet faster', 'more turns on the coil', 'a coil with a larger area'], c: 0, m: 'A weaker magnet gives a smaller change in flux. The other three increase ε = N ΔΦ/Δt.' },
+  { q: 'What does the minus sign in ε = −N ΔΦ/Δt tell you?', a: ['the induced emf opposes the change in flux (direction)', 'the emf is always negative', 'you must subtract N'], c: 0, m: 'The sign gives the direction: the induced current opposes the change. Calculate the magnitude.' },
+  { q: 'The unit of magnetic flux, the weber, is equal to…', a: ['T·m²', 'T·m⁻²', 'V·s⁻¹'], c: 0, m: 'Φ = BA: tesla times square metre. (Also 1 Wb = 1 V·s.)' }].sort(() => Math.random() - .5).slice(0, 3)) }; } });
+
+// ================= FIELD BENCH =================
+(function fieldBench() {
+  const cv = $('#fbCv'), out = $('#fbOut'); let cfg = 'wire', dir = 1, lines = true, comp = true, earth = false;
+  const wires = () => cfg === 'wire' ? [{ x: 0, y: 0, I: dir }] : cfg === 'loop' ? [{ x: 0, y: 3, I: dir }, { x: 0, y: -3, I: -dir }] : cfg === 'sol' ? [...Array(9)].flatMap((_, k) => [{ x: -8 + 2 * k, y: 3, I: dir }, { x: -8 + 2 * k, y: -3, I: -dir }]) : [];
+  const EARTH = 0.012;
+  function B(x, y, W) { let bx = 0, by = 0; for (const w of W) { const dx = x - w.x, dy = y - w.y, r2 = dx * dx + dy * dy + 0.05; bx += -w.I * dy / r2; by += w.I * dx / r2; } if (earth) by += EARTH; return [bx, by]; }
+  function draw() {
+    const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    const sc = Math.min(W / 26, H / 16), X = x => W / 2 + x * sc, Y = y => H / 2 - y * sc, Wr = wires();
+    g.fillStyle = '#5b667a'; g.font = '600 12px Inter,system-ui,sans-serif'; g.fillText('north ↑ (top of the page)', 8, 16);
+    if (cfg === 'side') { drawSide(g, W, H, sc); return; }
+    if (cfg === 'sol') { g.fillStyle = 'rgba(176,122,42,.10)'; g.fillRect(X(-9), Y(3.6), 18 * sc, 7.2 * sc); }
+    if (lines) {
+      g.lineWidth = 1.6; g.strokeStyle = 'rgba(31,111,178,.75)';
+      const seeds = cfg === 'wire' ? [1.5, 3, 4.5, 6].map(r => [r, 0]) : cfg === 'loop' ? [-2.2, -1.4, -0.7, 0, 0.7, 1.4, 2.2].map(y => [0, y]) : [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8].map(y => [0, y]);
+      seeds.forEach(([sx, sy]) => { for (const sgn of [1, -1]) { let x = sx, y = sy; g.beginPath(); g.moveTo(X(x), Y(y)); let len = 0, mid = null;
+        for (let i = 0; i < 4000; i++) { const [bx, by] = B(x, y, Wr), m = Math.hypot(bx, by) || 1, h = 0.05 * sgn; const x2 = x + h * bx / m / 2, y2 = y + h * by / m / 2; const [cx, cy] = B(x2, y2, Wr), mm = Math.hypot(cx, cy) || 1; x += h * cx / mm; y += h * cy / mm; len += 0.05; g.lineTo(X(x), Y(y));
+          if (len > 3 && !mid) mid = [x, y, cx / mm * sgn, cy / mm * sgn];
+          if (Math.abs(x) > 14 || Math.abs(y) > 9 || (len > 1 && Math.hypot(x - sx, y - sy) < 0.04) || Wr.some(w => Math.hypot(x - w.x, y - w.y) < 0.35)) break; }
+        g.stroke(); if (mid && sgn > 0) arrow(g, X(mid[0]), Y(mid[1]), mid[2], -mid[3], '#1f6fb2'); if (cfg === 'wire') break; } });
+    }
+    if (comp) { for (let gx = -12; gx <= 12; gx += 2) for (let gy = -7; gy <= 7; gy += 2) { if (Wr.some(w => Math.hypot(gx - w.x, gy - w.y) < 0.9)) continue; const [bx, by] = B(gx, gy, Wr), m = Math.hypot(bx, by); if (!m) continue; const a = Math.min(1, 0.25 + 0.75 * Math.min(1, m / 0.25)); needle(g, X(gx), Y(gy), bx / m, -by / m, a, sc * 0.42); } }
+    Wr.forEach(w => { g.fillStyle = '#fff'; g.strokeStyle = '#13203a'; g.lineWidth = 2.5; g.beginPath(); g.arc(X(w.x), Y(w.y), sc * 0.45, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#13203a';
+      if (w.I > 0) { g.beginPath(); g.arc(X(w.x), Y(w.y), sc * 0.13, 0, 7); g.fill(); } else { const r = sc * 0.28; g.beginPath(); g.moveTo(X(w.x) - r, Y(w.y) - r); g.lineTo(X(w.x) + r, Y(w.y) + r); g.moveTo(X(w.x) + r, Y(w.y) - r); g.lineTo(X(w.x) - r, Y(w.y) + r); g.stroke(); } });
+    if (cfg === 'sol' || cfg === 'loop') { const nR = dir > 0, xe = cfg === 'sol' ? 10.4 : 1.6; g.font = '800 22px Inter,system-ui,sans-serif'; g.textAlign = 'center';
+      g.fillStyle = nR ? '#c0392b' : '#1f6fb2'; g.fillText(nR ? 'N' : 'S', X(xe), Y(0) + 8); g.fillStyle = nR ? '#1f6fb2' : '#c0392b'; g.fillText(nR ? 'S' : 'N', X(-xe), Y(0) + 8); g.textAlign = 'left'; }
+    const t = { wire: `Current ${dir > 0 ? 'out of the page (•)' : 'into the page (×)'}. Thumb ${dir > 0 ? 'towards you' : 'away from you'}: the field lines are circles going <b>${dir > 0 ? 'anticlockwise' : 'clockwise'}</b>. The needles lie along the circles, not towards the wire.`,
+      loop: `A loop cut through its middle: top ${dir > 0 ? '•' : '×'}, bottom ${dir > 0 ? '×' : '•'}. Inside the loop both fields point to the <b>${dir > 0 ? 'right' : 'left'}</b>, so the ${dir > 0 ? 'right' : 'left'} face is a north pole.`,
+      sol: `A solenoid cut along its axis: top row ${dir > 0 ? '•' : '×'}, bottom row ${dir > 0 ? '×' : '•'}. Inside, the field is strong, straight and uniform, pointing <b>${dir > 0 ? 'right' : 'left'}</b>; outside it looks like a bar magnet's. North end: <b>${dir > 0 ? 'right' : 'left'}</b>.` }[cfg];
+    out.innerHTML = t + (earth ? ' <small>Earth\'s field is on (pointing north): far from the wire the needles point north; close to the wire the wire\'s field wins.</small>' : '');
+  }
+  function drawSide(g, W, H, sc) {
+    const X = x => W / 2 + x * sc, Y = y => H / 2 - y * sc; g.strokeStyle = '#13203a'; g.lineWidth = 5; g.beginPath(); g.moveTo(X(0), Y(7.5)); g.lineTo(X(0), Y(-7.5)); g.stroke();
+    arrow(g, X(0), Y(dir > 0 ? 3 : -3), 0, dir > 0 ? -1 : 1, '#c0392b', 16); g.fillStyle = '#c0392b'; g.font = '800 16px Inter,system-ui,sans-serif'; g.fillText('I', X(0.5), Y(dir > 0 ? 3.5 : -2.5));
+    for (const side of [-1, 1]) { const outP = (dir > 0 ? -side : side) > 0; for (let k = 1; k <= 5; k++) { const x = side * (0.8 + k * 1.9), s = sc * 0.36 / Math.sqrt(k * 0.7); for (let yy = -6; yy <= 6; yy += 2) { const cx = X(x), cy = Y(yy); g.strokeStyle = g.fillStyle = 'rgba(31,111,178,' + Math.max(0.25, 1 - k * 0.15) + ')'; g.lineWidth = 2;
+      if (outP) { g.beginPath(); g.arc(cx, cy, s * 0.35, 0, 7); g.fill(); } else { g.beginPath(); g.moveTo(cx - s / 2, cy - s / 2); g.lineTo(cx + s / 2, cy + s / 2); g.moveTo(cx + s / 2, cy - s / 2); g.lineTo(cx - s / 2, cy + s / 2); g.stroke(); } } } }
+    out.innerHTML = `Current flowing <b>${dir > 0 ? 'up' : 'down'}</b> the page. Grip the wire with your right hand, thumb ${dir > 0 ? 'up' : 'down'}: on the left the field comes <b>${dir > 0 ? 'out of the page (•)' : 'into the page (×)'}</b>, on the right it goes <b>${dir > 0 ? 'into the page (×)' : 'out of the page (•)'}</b>. Smaller, fainter symbols further out: the field gets weaker with distance.`;
+  }
+  function arrow(g, x, y, ux, uy, col, s = 9) { const m = Math.hypot(ux, uy) || 1; ux /= m; uy /= m; g.fillStyle = col; g.beginPath(); g.moveTo(x + ux * s, y + uy * s); g.lineTo(x - ux * s * 0.6 - uy * s * 0.6, y - uy * s * 0.6 + ux * s * 0.6); g.lineTo(x - ux * s * 0.6 + uy * s * 0.6, y - uy * s * 0.6 - ux * s * 0.6); g.closePath(); g.fill(); }
+  function needle(g, x, y, ux, uy, a, L) { g.save(); g.globalAlpha = a; g.lineWidth = 3; g.strokeStyle = '#c0392b'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + ux * L, y + uy * L); g.stroke(); g.strokeStyle = '#7d8796'; g.beginPath(); g.moveTo(x, y); g.lineTo(x - ux * L, y - uy * L); g.stroke(); g.fillStyle = '#13203a'; g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); g.restore(); }
+  $('#fbCfg').onchange = e => { cfg = e.target.value; draw(); };
+  $('#fbFlip').onclick = () => { dir = -dir; draw(); };
+  const tg = (id, f) => { const b = $(id); b.onclick = () => { const v = !b.classList.contains('on'); b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); f(v); draw(); }; };
+  tg('#fbLines', v => lines = v); tg('#fbComp', v => comp = v); tg('#fbEarth', v => earth = v);
+  new ResizeObserver(draw).observe(cv); draw();
+  window.__fb = { B: (x, y) => B(x, y, wires()), set: (c, d) => { cfg = c; dir = d; draw(); } };
+})();
+
+// ================= FLUX BENCH =================
+(function fluxBench() {
+  const cv = $('#xCv'), out = $('#xOut'), sel = (id, vals, v0) => { const s = $(id); s.innerHTML = vals.map(v => `<option value="${v}"${v === v0 ? ' selected' : ''}>${v}</option>`).join(''); return s; };
+  sel('#xB', [0.1, 0.2, 0.4, 0.5, 0.8, 1.2, 2, 3.2], 0.4); sel('#xBf', [0, 0.1, 0.2, 0.4, 0.8, 1.2, 2], 0); sel('#xR', [2, 3, 4, 5, 6, 8, 10, 15], 5); sel('#xN', [1, 10, 50, 100, 200, 250, 350], 200);
+  sel('#xTi', [0, 30, 45, 60, 90], 0); sel('#xTf', [0, 25, 30, 45, 60, 90, 180], 90); sel('#xDt', [0.05, 0.1, 0.2, 0.3, 0.5, 1], 0.2);
+  let anim = 0, t0 = 0;
+  const v = () => ({ mode: $('#xMode').value, B: +$('#xB').value, Bf: +$('#xBf').value, sh: $('#xShape').value, cm: +$('#xR').value, N: +$('#xN').value, ti: +$('#xTi').value, tf: +$('#xTf').value, dt: +$('#xDt').value, pole: $('#xPole').value, move: $('#xMove').value, sp: +$('#xSp').value });
+  function readout(p) {
+    const A = areaOf(p.sh, p.cm), Bi = p.B, Bf = p.mode === 'b' ? p.Bf : p.B, thf = p.mode === 'rot' ? p.tf : p.ti;
+    const Pi = Bi * A * cosd((p.ti)), Pf = p.mode === 'out' ? 0 : Bf * A * cosd((thf)), dP = Pf - Pi, e = -p.N * dP / p.dt;
+    const L = [`A = ${p.sh === 'c' ? `π(${f2(p.cm / 100)} m)²` : `(${f2(p.cm / 100)} m)²`} = ${sci(A)} m²`,
+      `Φ<sub>i</sub> = BA cos θ<sub>i</sub> = (${Bi})(${sci(A)})cos ${p.ti}° = ${sci(Pi)} Wb`,
+      p.mode === 'out' ? 'Φ<sub>f</sub> = 0 (out of the field)' : `Φ<sub>f</sub> = (${Bf})(${sci(A)})cos ${thf}° = ${sci(Pf)} Wb`,
+      `ΔΦ = Φ<sub>f</sub> − Φ<sub>i</sub> = ${sci(dP)} Wb`, `ε = −NΔΦ/Δt = −(${p.N})(${sci(dP)})/(${p.dt}) = <b>${sci(e)} V</b>` + (Math.abs(e) < 1e-12 ? ' (no change in flux, no emf)' : '')];
+    out.innerHTML = L.join('<br>');
+  }
+  function draw(now) {
+    const p = v(), dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    document.querySelectorAll('#xb .num').forEach(e => e.style.display = p.mode === 'mag' ? 'none' : ''); document.querySelector('#xb .mag').style.display = p.mode === 'mag' ? '' : 'none';
+    $('#xTfL').style.display = p.mode === 'rot' ? '' : 'none'; $('#xBfL').style.display = p.mode === 'b' ? '' : 'none';
+    let s = anim ? Math.min(1, (now - t0) / 1800) : 0; if (anim && s >= 1) { anim = 0; }
+    if (p.mode === 'mag') { drawMag(g, W, H, p, s); return; }
+    const Bn = p.mode === 'b' ? p.B + (p.Bf - p.B) * s : p.B, th = p.mode === 'rot' ? p.ti + (p.tf - p.ti) * s : p.ti, shift = p.mode === 'out' ? s * W * 0.55 : 0;
+    const nl = Math.max(0, Math.round(Bn / 3.2 * 12) + (Bn > 0 ? 3 : 0)); g.strokeStyle = '#1f6fb2'; g.lineWidth = 1.5;
+    for (let i = 0; i < nl; i++) { const y = H * 0.12 + i * (H * 0.76) / Math.max(1, nl - 1); g.beginPath(); g.moveTo(W * 0.05, y); g.lineTo(W * 0.62, y); g.stroke(); g.fillStyle = '#1f6fb2'; g.beginPath(); g.moveTo(W * 0.62 + 8, y); g.lineTo(W * 0.62 - 2, y - 5); g.lineTo(W * 0.62 - 2, y + 5); g.fill(); }
+    g.fillStyle = '#1f6fb2'; g.font = '700 14px Inter,system-ui,sans-serif'; g.fillText(`B = ${f2(Bn)} T`, W * 0.05, H * 0.07); if (p.mode === 'out') g.fillText('field ends here', W * 0.6, H * 0.97);
+    const cx = W * 0.33 + shift, cy = H / 2, half = Math.min(H * 0.33, 40 + p.cm * 6), t = deg(th);
+    // coil seen edge-on: plane is perpendicular to its normal; normal at angle th from +x (B)
+    const nx = Math.cos(t), ny = -Math.sin(t), px = -ny, py = nx;
+    g.strokeStyle = '#b07a2a'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx - px * half, cy - py * half); g.lineTo(cx + px * half, cy + py * half); g.stroke();
+    g.setLineDash([6, 5]); g.strokeStyle = '#7a4cc4'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + nx * 90, cy + ny * 90); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#7a4cc4'; g.beginPath(); g.moveTo(cx + nx * 100, cy + ny * 100); g.lineTo(cx + nx * 86 - ny * 6, cy + ny * 86 + nx * 6); g.lineTo(cx + nx * 86 + ny * 6, cy + ny * 86 - nx * 6); g.fill(); g.fillText('normal', cx + nx * 104 + 4, cy + ny * 104 - 10);
+    if (th > 0.5) { g.strokeStyle = '#c0392b'; g.lineWidth = 2.5; g.beginPath(); g.arc(cx, cy, 46, -t, 0); g.stroke(); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 70, cy); g.strokeStyle = 'rgba(192,57,43,.6)'; g.stroke(); g.fillStyle = '#c0392b'; g.fillText(`θ = ${Math.round(th)}°`, cx + 52 * Math.cos(t / 2) + 6, cy - 52 * Math.sin(t / 2)); }
+    g.fillStyle = '#13203a'; g.fillText('coil (seen edge-on)', cx - half * 0.3, cy + half + 22 > H - 4 ? H - 6 : cy + half + 22);
+    const A = areaOf(p.sh, p.cm), inF = p.mode !== 'out' || s < 0.5 ? 1 : 0, Pnow = Bn * A * Math.cos(t) * inF;
+    g.fillStyle = '#13203a'; g.font = '800 16px Inter,system-ui,sans-serif'; g.fillText(`Φ = ${sci(Pnow)} Wb`, W * 0.68, H * 0.18); g.font = '600 13px Inter,system-ui,sans-serif'; g.fillText(`N = ${p.N}, Δt = ${p.dt} s`, W * 0.68, H * 0.27);
+    readout(p); if (anim) requestAnimationFrame(draw);
+  }
+  function drawMag(g, W, H, p, s) {
+    const cy = H * 0.5, x0 = W * 0.12, n = 8, gap = W * 0.045, ry = H * 0.2;
+    const nearPole = p.move === 'in' ? p.pole : (p.pole === 'N' ? 'S' : 'N'), acw = nearPole === 'N', moving = anim && s < 1;
+    for (let i = 0; i < n; i++) { const x = x0 + i * gap; g.strokeStyle = '#b07a2a'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, cy, 7, ry, 0, 0, 7); g.stroke();
+      if (moving) { const up = !acw; g.strokeStyle = '#c0392b'; g.lineWidth = 2.5; const y1 = up ? cy + 14 : cy - 14, y2 = up ? cy - 14 : cy + 14; g.beginPath(); g.moveTo(x + 7, y1); g.lineTo(x + 7, y2); g.stroke(); g.beginPath(); g.moveTo(x + 7, y2); g.lineTo(x + 2, y2 + (up ? 7 : -7)); g.moveTo(x + 7, y2); g.lineTo(x + 12, y2 + (up ? 7 : -7)); g.stroke(); } }
+    const xe = x0 + (n - 1) * gap + 20; g.font = '800 22px Inter,system-ui,sans-serif'; g.textAlign = 'center';
+    if (moving) { g.fillStyle = nearPole === 'N' ? '#c0392b' : '#1f6fb2'; g.fillText(nearPole, xe + 4, cy - ry - 10); g.fillStyle = nearPole === 'N' ? '#1f6fb2' : '#c0392b'; g.fillText(nearPole === 'N' ? 'S' : 'N', x0 - 22, cy - ry - 10); }
+    const dist = p.move === 'in' ? 1 - s : s, mx = xe + 30 + dist * W * 0.25, mw = W * 0.2;
+    g.fillStyle = p.pole === 'N' ? '#c0392b' : '#1f6fb2'; g.fillRect(mx, cy - 18, mw / 2, 36); g.fillStyle = p.pole === 'N' ? '#1f6fb2' : '#c0392b'; g.fillRect(mx + mw / 2, cy - 18, mw / 2, 36);
+    g.fillStyle = '#fff'; g.font = '800 18px Inter,system-ui,sans-serif'; g.fillText(p.pole, mx + mw / 4, cy + 7); g.fillText(p.pole === 'N' ? 'S' : 'N', mx + 3 * mw / 4, cy + 7);
+    // galvanometer
+    const gx = x0 + (n - 1) * gap / 2, gy = H * 0.12, gr = H * 0.1; g.strokeStyle = '#5b667a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, cy - ry); g.lineTo(x0, gy); g.lineTo(gx - gr, gy); g.moveTo(gx + gr, gy); g.lineTo(xe - 20, gy); g.lineTo(xe - 20, cy - ry); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(gx, gy + gr * 0.3, gr, Math.PI, 0); g.fill(); g.stroke(); const defl = moving ? (acw ? 1 : -1) * 0.45 * p.sp : 0; g.strokeStyle = '#13203a'; g.lineWidth = 3; g.beginPath(); g.moveTo(gx, gy + gr * 0.3); g.lineTo(gx + Math.sin(defl) * gr * 0.95, gy + gr * 0.3 - Math.cos(defl) * gr * 0.95); g.stroke();
+    g.fillStyle = '#13203a'; g.font = '700 13px Inter,system-ui,sans-serif'; g.fillText('G', gx, gy + gr * 0.3 + 16); g.textAlign = 'left';
+    // inset: the coil as seen from the magnet
+    const ix = W * 0.84, iy = H * 0.78, ir = H * 0.12; g.strokeStyle = '#b07a2a'; g.lineWidth = 4; g.beginPath(); g.arc(ix, iy, ir, 0, 7); g.stroke(); g.fillStyle = '#5b667a'; g.font = '600 12px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('seen from the magnet', ix, iy + ir + 18); g.textAlign = 'left';
+    if (moving) { g.strokeStyle = '#c0392b'; g.lineWidth = 3; g.beginPath(); const a0 = acw ? 0.3 : -0.3; g.arc(ix, iy, ir * 0.7, acw ? -2.6 : -0.6, acw ? -0.6 : -2.6, acw); g.stroke(); const ea = acw ? -0.6 : -2.6, ex = ix + ir * 0.7 * Math.cos(ea), ey = iy + ir * 0.7 * Math.sin(ea), tx = acw ? Math.sin(ea) : -Math.sin(ea), ty = acw ? -Math.cos(ea) : Math.cos(ea); g.fillStyle = '#c0392b'; g.beginPath(); g.moveTo(ex + tx * 10, ey + ty * 10); g.lineTo(ex - ty * 7, ey + tx * 7); g.lineTo(ex + ty * 7, ey - tx * 7); g.fill(); }
+    out.innerHTML = moving ? `The ${p.pole} pole is ${p.move === 'in' ? 'pushed in' : 'pulled out'}: the flux through the coil ${p.move === 'in' ? 'increases' : 'decreases'}. The induced current opposes the change, so the end facing the magnet becomes <b>${nearPole}</b> (${p.move === 'in' ? 'like poles repel the approaching magnet' : 'unlike poles pull on the leaving magnet'}). Seen from the magnet the current is <b>${acw ? 'anticlockwise' : 'clockwise'}</b>. ${p.sp > 1 ? 'Faster motion: larger deflection (larger ΔΦ/Δt).' : ''}` : 'Press <b>Play the change</b>. While the magnet is still, the flux does not change and the galvanometer reads zero.';
+    if (anim) requestAnimationFrame(draw);
+  }
+  ['#xMode', '#xB', '#xBf', '#xShape', '#xR', '#xN', '#xTi', '#xTf', '#xDt', '#xPole', '#xMove', '#xSp'].forEach(id => $(id).onchange = () => { anim = 0; draw(performance.now()); });
+  $('#xGo').onclick = () => { anim = 1; t0 = performance.now(); requestAnimationFrame(draw); };
+  new ResizeObserver(() => draw(performance.now())).observe(cv); draw(0);
+  window.__xb = { readout: () => out.innerHTML };
+})();
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 2 Weeks 2-3: the magnetic field of a straight wire, a loop and a solenoid (right-hand rules), magnetic flux, Faraday's law and the direction of the induced current.
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Directions: use conventional current. Straight wire: thumb along the current, fingers curl with the field. Coil or solenoid: fingers curl with the current, thumb points to the north end. A dot means out of the page, a cross into the page. Before I answer, make me say which way my thumb points.
+Induced current: make me say first whether the flux through the coil increases or decreases, then which pole the near end must become to oppose the change, then the current direction.
+Calculations: make me convert cm to m (and cm² to m²) on their own line. Flux is BA cos θ with θ between B and the NORMAL to the coil; a coil perpendicular to the field has θ = 0°. Emf: ε = -N ΔΦ/Δt with ΔΦ = Φ_final - Φ_initial; the minus sign shows direction, give the magnitude. Check every unit: T, m², Wb, V, A.
+Faraday's law in words (2 marks): The magnitude of the induced emf across the ends of a conductor is directly proportional to the rate of change in the magnetic flux linkage with the conductor.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. Circular coil, r = 5 cm, perpendicular to B = 0.4 T: A = 7.85 × 10^-3 m², Φ = 3.14 × 10^-3 Wb.
+2. The same coil with 200 turns is pulled out of the field in 0.2 s: ΔΦ = -3.14 × 10^-3 Wb, ε = 3.14 V.
+3. 250 turns, r = 0.04 m, B = 3.2 T, starts perpendicular: Φ = 0.016 Wb. Turned until the normal makes 25° with B, average emf 2.8 V: Δt = 0.13 s.
+4. Rectangle 10 cm × 6 cm, B = 0.5 T, plane of the coil at 30° to the field: θ = 60°, Φ = 1.5 × 10^-3 Wb.
+5. N pole pushed into a coil: the near end becomes N; seen from the magnet the current is anticlockwise. N pole pulled out: near end S, clockwise.
+6. Wire seen end-on, current out of the page: field lines anticlockwise; a compass north of the wire points west.
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+
+// ---------- mastery check ----------
+const MQ = [
+  () => { const r = rnd(2, 9), B = pick([0.2, 0.4, 0.5, 0.8, 1.2]); return { t: `W3 · A circular coil of radius ${r} cm is perpendicular to a uniform magnetic field of ${B} T. Calculate the magnetic flux through the coil.`, ans: B * Math.PI * (r / 100) ** 2, unit: 'Wb' }; },
+  () => { const s = rnd(4, 12), B = pick([0.4, 0.5, 0.8, 1.2]), N = pick([100, 200, 300]), dt = pick([0.1, 0.2, 0.5]); return { t: `W3 · A square coil of side ${s} cm and ${N} turns is perpendicular to a ${B} T field. It is pulled out of the field in ${dt} s. Calculate the magnitude of the induced emf.`, ans: N * B * (s / 100) ** 2 / dt, unit: 'V' }; },
+  () => { const r = pick([3, 4, 5]), B = pick([0.8, 1.2, 2]), N = pick([50, 100, 150]), tf = pick([30, 60, 90]), dt = pick([0.1, 0.2]); const A = Math.PI * (r / 100) ** 2; return { t: `W3 · A ${N}-turn circular coil (radius ${r} cm) starts perpendicular to a ${B} T field and turns in ${dt} s until its normal makes ${tf}° with the field. Calculate the magnitude of the average induced emf.`, ans: N * B * A * (1 - cosd((tf))) / dt, unit: 'V' }; },
+  () => { const q = rnd(1, 9), r = rnd(5, 40); return { t: `T1 W10 · Calculate the magnitude of the electric field ${r} cm from a −${q} µC point charge.`, ans: K * q * 1e-6 / (r * r / 1e4), unit: NC }; },
+  () => { const a = rnd(1, 9), b = rnd(1, 9), r = pick([0.1, 0.2, 0.3, 0.5]); return { t: `T1 W08 · Point charges of +${a} µC and −${b} µC are ${r} m apart. Calculate the magnitude of the electrostatic force between them.`, ans: K * a * b * 1e-12 / (r * r), unit: 'N' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g11-phy-t2-w02-03') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number"><select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && Math.abs(x - Q.ans) <= Math.abs(Q.ans) * 0.012, oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Weeks 2–3 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g11-phy-t2-w02-03', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, MQ, parseSci, sci, compassDir, inPlaneSide, areaOf };
+
+</script>
+<script src="../../lib/bench-ux.js" defer></script>
+</body>
+</html>
