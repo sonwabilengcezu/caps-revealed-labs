@@ -116,17 +116,20 @@ a{color:var(--blue)}
   <p>Watched a video? Now do the work. Every line you write is checked. New numbers every time, so you can practise until it is automatic.</p>
   <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
 </div></header>
-<nav class="bar"><a href="#w3">Week 3</a><a href="#explorer">Grid bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<nav class="bar"><a href="#w3">Week 3</a><a href="#w4">Week 4</a><a href="#explorer">Grid bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
 <main class="band"><div class="wrap">
 <section id="watch">
 <h2><span class="tag">1</span>Watch</h2>
-<p class="sub">The videos for these weeks. Links are added here when the videos are released. Week 4 (the tangent to a circle) is added with its videos.</p>
+<p class="sub">The videos for these weeks. Links are added here when the videos are released.</p>
 <ul>
 <li><b>Week 3 · Video 1</b> · The line toolkit on one diagram</li>
 <li><b>Week 3 · Video 2</b> · Equations of lines and inclination</li>
 <li><b>Week 3 · Video 3</b> · The equation of a circle</li>
+<li><b>Week 4 · Video 1</b> · The tangent to a circle</li>
+<li><b>Week 4 · Video 2</b> · Where a line meets a circle</li>
+<li><b>Week 4 · Video 3</b> · Tangent length and touching circles</li>
 </ul>
-<div class="warn"><b>House rules:</b> label your points (x₁ ; y₁) and (x₂ ; y₂) before you substitute, and keep the same order on top and bottom of the gradient. Never assume a fact from the diagram (a midpoint, a right angle, a diameter): prove it with a calculation. A negative gradient gives an <b>obtuse</b> inclination: θ = 180° + (calculator value). The right-hand side of a circle equation is <b>r²</b>, not r.</div>
+<div class="warn"><b>House rules:</b> label your points (x₁ ; y₁) and (x₂ ; y₂) before you substitute, and keep the same order on top and bottom of the gradient. Never assume a fact from the diagram (a midpoint, a right angle, a diameter): prove it with a calculation. A negative gradient gives an <b>obtuse</b> inclination: θ = 180° + (calculator value). The right-hand side of a circle equation is <b>r²</b>, not r. The tangent is <b>perpendicular to the radius</b> at the point of contact: m<sub>tangent</sub> × m<sub>radius</sub> = −1. To find where a line meets a circle, substitute into the <b>circle</b>.</div>
 </section>
 
 <section id="do">
@@ -134,15 +137,17 @@ a{color:var(--blue)}
 <p class="sub">Work on paper first, then enter each answer (a decimal comma is fine). <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
 <h2 id="w3" style="font-size:22px">Week 3 · Lines and the circle</h2>
 <div id="items-w3"></div>
+<h2 id="w4" style="font-size:22px">Week 4 · Tangents, lines and touching circles</h2>
+<div id="items-w4"></div>
 </section>
 
 <section id="explorer">
 <h2>Grid bench</h2>
-<p class="sub">Predict first: if you drag B so that the line falls to the right, is the inclination more or less than 90°? Drag A and B (they snap to whole numbers). The bench shows the distance, midpoint, gradient, inclination and the equation of AB. Switch on the circle: centre A, through B.</p>
+<p class="sub">Predict first: if you drag B so that the line falls to the right, is the inclination more or less than 90°? Drag A and B (they snap to whole numbers). The bench shows the distance, midpoint, gradient, inclination and the equation of AB. Switch on the circle: centre A, through B. Then switch on the tangent at B: it is perpendicular to the radius AB.</p>
 <div class="bench" id="bench">
  <div class="bhead"><b>Grid bench <small>· Term 2 Weeks 3–4</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
  <div class="tools" id="bTools">
-  <div class="grp"><button class="tg" id="gCirc" aria-pressed="false">Circle: centre A, through B</button><button class="tg" id="gPerp" aria-pressed="false">Perpendicular through M</button></div>
+  <div class="grp"><button class="tg" id="gCirc" aria-pressed="false">Circle: centre A, through B</button><button class="tg" id="gPerp" aria-pressed="false">Perpendicular through M</button><button class="tg" id="gTan" aria-pressed="false">Tangent at B</button></div>
   <div class="grp"><button class="sm" id="gReset">↺ Reset</button></div>
  </div>
  <div class="stage" id="bStage" tabindex="0" aria-label="Grid bench">
@@ -150,11 +155,12 @@ a{color:var(--blue)}
   <div class="vbtn"><button id="bMax" class="open" aria-label="Open the bench full screen">⤢ Open bench</button></div>
  </div>
  <div class="read" id="bOut" aria-live="polite"></div>
- <details class="try"><summary>Try this: 3 challenges</summary>
+ <details class="try"><summary>Try this: 4 challenges</summary>
   <ol>
    <li><b>Obtuse.</b> Make the gradient negative. The calculator gives tan⁻¹(m) as a negative angle. Check that the bench's θ is 180° plus that value.</li>
    <li><b>Perpendicular.</b> Switch on the perpendicular through M. Multiply the two gradients. What do you always get? What happens when AB is horizontal?</li>
    <li><b>On, inside, outside.</b> Switch on the circle. Pick a grid point and work out (x − a)² + (y − b)² for it. Compare with r². Is the point on, inside or outside?</li>
+   <li><b>Tangent.</b> Switch on the circle and the tangent at B. Predict the tangent's gradient from the gradient of AB, then check the bench. Drag B round the circle: does the product stay −1?</li>
   </ol>
  </details>
 </div>
@@ -272,8 +278,42 @@ mount({ id: 'i6', w: 'w3', v: 'W3 V3', title: 'On, inside or outside the circle?
   return { q: `Circle: (x ${a ? sgn(-a) : ''})² + (y ${b ? sgn(-b) : ''})² = ${r * r}. Point P${pt(P[0], P[1])}.`.replace('(x )', '(x)').replace('(y )', '(y)'),
     steps: [{ label: 'the value of (x − a)² + (y − b)² at P', ans: v, hint: `Substitute x = ${c(P[0])} and y = ${c(P[1])} into the left-hand side.` }],
     custom: mcqItem([{ q: 'So P is', a: ['on the circle', 'inside the circle', 'outside the circle'], c: kind === 'on' ? 0 : kind === 'in' ? 1 : 2, m: `Correct: ${v} ${v === r * r ? '=' : v < r * r ? '<' : '>'} ${r * r} = r².`, w: 'Compare your value with r² (the number on the right), not with r.' }], 1) }; } });
+// ---------- Week 4 items ----------
+const eqc = (a, b) => `(x ${a ? sgn(-a) : ''})² + (y ${b ? sgn(-b) : ''})²`.replace('(x )', 'x').replace('(y )', 'y').replace('x²', 'x²');
+const FRm = (n, d) => { const g = (p, q) => q ? g(q, p % q) : Math.abs(p); const k = g(n, d) * Math.sign(d); n /= k; d /= k; return d === 1 ? c(n) : (n < 0 ? '−' : '') + fr(Math.abs(n), d); };
+mount({ id: 'i7', w: 'w4', v: 'W4 V1', title: 'The equation of a tangent', gen() {
+  const a = ri(-4, 4), b = ri(-4, 4), [p0, q0] = pick([[3, 4], [4, 3], [1, 2], [2, 1], [1, 3], [3, 1], [2, 4]]), p = pick([1, -1]) * p0, q = pick([1, -1]) * q0, r2 = p * p + q * q, tx = a + p, ty = b + q;
+  const mr = q / p, mt = -p / q, cc = ty - mt * tx;
+  return { q: `The circle ${eqc(a, b)} = ${r2} has centre ${pt(a, b)}. T${pt(tx, ty)} lies on it. Find the equation y = mx + c of the tangent at T.`,
+    steps: [{ label: 'gradient of the radius CT', ans: mr, hint: 'm = (y₂ − y₁)/(x₂ − x₁) from the centre to T.' },
+      { label: 'gradient of the tangent', ans: mt, hint: 'tan ⊥ radius: m_tangent × m_radius = −1.', errs: [{ v: mr, m: 'That is the radius gradient. The tangent is perpendicular to the radius: m_tan = −1 ÷ m_radius.' }, { v: 1 / mr, m: 'Flip AND change the sign: the product of the two gradients must be −1.' }, { v: -mr, m: 'Changing only the sign is not enough: flip it as well.' }] },
+      { label: 'c (the y-intercept)', ans: cc, hint: `y − y₁ = m(x − x₁) with T${pt(tx, ty)}, then simplify to y = mx + c.` }] }; } });
+mount({ id: 'i8', w: 'w4', v: 'W4 V2', title: 'Where a line meets a circle', gen() {
+  const [u, v] = pick([[3, 4], [4, 3], [0, 5], [5, 0]]), r2 = 25, pts = [[u, v], [-u, v], [u, -v], [-u, -v], [v, u], [-v, u], [v, -u], [-v, -u], [0, 5], [0, -5], [5, 0], [-5, 0]];
+  let A, B; do { A = pick(pts); B = pick(pts); } while (A[0] === B[0] || A[1] === B[1] || (A[1] - B[1]) % (A[0] - B[0]) !== 0);
+  const m = (B[1] - A[1]) / (B[0] - A[0]), cc = A[1] - m * A[0], lo = Math.min(A[0], B[0]), hi = Math.max(A[0], B[0]);
+  return { q: `The circle x² + y² = 25 and the line y = ${m === 1 ? '' : m === -1 ? '−' : c(m)}x ${cc ? sgn(cc) : ''}. Substitute the line into the circle and find the x-coordinates of the points where they meet.`,
+    steps: [{ label: 'the smaller x-value', ans: lo, hint: `x² + (${m === 1 ? '' : c(m)}x ${cc ? sgn(cc) : ''})² = 25. Expand, collect everything on one side, factorise.` },
+      { label: 'the larger x-value', ans: hi, hint: 'A secant cuts the circle twice: give the other root.', errs: [{ v: lo, m: 'That is the first point. A secant cuts twice: give the other root.' }] },
+      { label: 'the y-value at the larger x', ans: hi === A[0] ? A[1] : B[1], hint: 'Substitute the x-value into the line (or the circle, then choose the sign that fits the line).', errs: [{ v: -(hi === A[0] ? A[1] : B[1]), m: 'The circle gives ± two y-values. Choose the one that lies on the line: substitute into the line.' }] }] }; } });
+mount({ id: 'i9', w: 'w4', v: 'W4 V3', title: 'The length of a tangent', gen() {
+  const a = ri(-3, 3), b = ri(-3, 3), [r, pt0, d] = pick([[5, 12, 13], [3, 4, 5], [6, 8, 10], [8, 15, 17], [5, 0, 0], [4, 0, 0]]);
+  let R2 = r, PT, dx, dy; if (pt0) { PT = pt0; [dx, dy] = pick([[d, 0], [0, d], [-d, 0], [0, -d]]); if (d === 10) [dx, dy] = pick([[6, 8], [8, 6], [-6, 8], [10, 0]]); if (d === 5) [dx, dy] = pick([[3, 4], [4, -3], [5, 0], [0, 5]]); if (d === 13) [dx, dy] = pick([[5, 12], [12, -5], [13, 0]]); if (d === 17) [dx, dy] = pick([[8, 15], [-15, 8], [17, 0]]); }
+  else { [dx, dy] = pick([[6, 3], [4, 5], [7, 2], [5, 5]]); PT = Math.sqrt(dx * dx + dy * dy - r * r); }
+  const Px = a + dx, Py = b + dy, PC2 = dx * dx + dy * dy;
+  return { q: `A circle has centre C${pt(a, b)} and radius ${r}. From P${pt(Px, Py)}, outside the circle, a tangent touches the circle at T. Calculate PT${Number.isInteger(PT) ? '' : ' (to two decimals)'}.`,
+    steps: [{ label: 'PC²', ans: PC2, hint: 'PC² = (x₂ − x₁)² + (y₂ − y₁)² from P to the centre.' },
+      { label: 'PT', ans: PT, hint: 'CT ⊥ PT (tan ⊥ radius), so ΔPTC has a right angle at T: PT² = PC² − CT².', errs: [{ v: Math.sqrt(PC2), m: 'That is PC, the distance to the centre. The tangent length uses PT² = PC² − r².' }, { v: PT * PT, m: 'That is PT². Take the square root.' }, { v: Math.sqrt(PC2 + r * r), m: 'PC is the hypotenuse (opposite the right angle at T): subtract r², do not add it.' }] }] }; } });
+mount({ id: 'i10', w: 'w4', v: 'W4 V3', title: 'Do the circles touch?', gen() {
+  const kind = pick(['ext', 'int', 'cross', 'apart']), r1 = pick([2, 3, 5]), [ux, uy, ul] = pick([[3, 4, 5], [4, 3, 5], [5, 0, 5], [0, 5, 5]]);
+  const r2 = kind === 'int' ? r1 + 5 : kind === 'ext' ? 5 - r1 + 5 : r1 + 4; // choose so that d = 5k
+  let d, R2; if (kind === 'ext') { R2 = 10 - r1; d = 10; } else if (kind === 'int') { R2 = r1 + 5; d = 5; } else if (kind === 'cross') { R2 = r1 + 3; d = 5; } else { R2 = 2; d = 15; }
+  const k = d / 5, cx = ux * k, cy = uy * k;
+  return { q: `Circle 1: x² + y² = ${r1 * r1}. Circle 2: ${eqc(cx, cy)} = ${R2 * R2}. Find the distance between the centres, then decide.`,
+    steps: [{ label: 'distance between the centres', ans: d, hint: 'Centres (0 ; 0) and the centre of circle 2: use the distance formula.' }],
+    custom: mcqItem([{ q: 'The circles', a: ['touch externally', 'touch internally', 'cut in two points', 'do not meet'], c: { ext: 0, int: 1, cross: 2, apart: 3 }[kind], m: `Correct: d = ${d}, r₁ + r₂ = ${r1 + R2}, |r₁ − r₂| = ${Math.abs(R2 - r1)}.`, w: 'Compare d with r₁ + r₂ (touch externally) and with |r₁ − r₂| (touch internally). Between the two: they cut. Outside that range: they do not meet.' }], 1) }; } });
 // ---------- grid bench ----------
-const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { A: [-3, 5], B: [5, -1], circ: false, perp: false, drag: null };
+const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { A: [-3, 5], B: [5, -1], circ: false, perp: false, tan: false, drag: null };
 const R = 10;
 function tf() { const W = cv.width, H = cv.height, u = Math.min(W, H) / (2 * R + 2), ox = W / 2, oy = H / 2; return { W, H, u, P: (x, y) => [ox + x * u, oy - y * u], inv: (px, py) => [(px - ox) / u, (oy - py) / u] }; }
 function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
@@ -285,6 +325,7 @@ function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixel
   X.save(); X.beginPath(); X.rect(...P(-R, R), 2 * R * u, 2 * R * u); X.clip();
   if (d > 0) { const [p, q] = ext(S.A, dx / d, dy / d); ln(p, q, '#1f6fb2', 3); }
   if (S.perp && d > 0) { const [p, q] = ext(M, -dy / d, dx / d); ln(p, q, '#c0392b', 2.5, [10 * s, 8 * s]); }
+  if (S.tan && d > 0) { const [p, q] = ext(S.B, -dy / d, dx / d); ln(p, q, '#d35400', 3); }
   if (S.circ) { X.strokeStyle = '#1d8a4e'; X.lineWidth = 3 * s; X.beginPath(); X.arc(...P(ax, ay), d * u, 0, 7); X.stroke(); }
   X.restore();
   const dot = (p, col, rad) => { X.fillStyle = col; X.beginPath(); X.arc(...P(...p), rad * s, 0, 7); X.fill(); };
@@ -295,6 +336,7 @@ function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixel
   if (dx === 0) out += ' · AB is vertical: gradient undefined, θ = 90°';
   else { const m = dy / dx, cc = ay - m * ax, t = Math.atan(m) * 180 / Math.PI; out += ` · m = ${f1(m)} · θ = ${f1(incl(m))}°${m < 0 ? ` (calculator: ${f1(t)}°, + 180°)` : ''}<br>AB: y = ${f1(m)}x ${cc < 0 ? '− ' + f1(-cc) : '+ ' + f1(cc)}`;
     if (S.perp) out += m === 0 ? ' · perpendicular through M is vertical' : ` · ⊥ gradient = ${f1(-1 / m)}; m × m⊥ = −1`; }
+  if (S.tan) out += dy === 0 ? '<br>Tangent at B: vertical (the radius AB is horizontal)' : dx === 0 ? `<br>Tangent at B: y = ${f1(by)} (the radius AB is vertical)` : `<br>Tangent at B: m = −1 ÷ ${f1(dy / dx)} = ${f1(-dx / dy)}; y = ${f1(-dx / dy)}x ${by + dx / dy * bx < 0 ? '− ' + f1(-(by + dx / dy * bx)) : '+ ' + f1(by + dx / dy * bx)}`;
   if (S.circ) out += `<br>Circle: (x ${ax ? sgn(-ax) : ''})² + (y ${ay ? sgn(-ay) : ''})² = ${f1(d * d)}`;
   $('#bOut').innerHTML = out.replace('(x )', '(x)').replace('(y )', '(y)'); }
 function hit(e) { const r = cv.getBoundingClientRect(), k = cv.width / r.width, { u, P } = tf(), p = [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
@@ -304,16 +346,16 @@ cv.addEventListener('pointermove', e => { if (!S.drag) return; const r = cv.getB
   const nx = Math.max(-R, Math.min(R, Math.round(q[0]))), ny = Math.max(-R, Math.min(R, Math.round(q[1]))); const o = S.drag === 'A' ? S.B : S.A; if (nx === o[0] && ny === o[1]) return; S[S.drag] = [nx, ny]; draw(); });
 cv.addEventListener('pointerup', () => S.drag = null); cv.style.touchAction = 'none';
 const tog = (id, key) => { $(id).onclick = e => { S[key] = !S[key]; e.target.classList.toggle('on', S[key]); e.target.setAttribute('aria-pressed', String(S[key])); draw(); }; };
-tog('#gCirc', 'circ'); tog('#gPerp', 'perp');
+tog('#gCirc', 'circ'); tog('#gPerp', 'perp'); tog('#gTan', 'tan');
 $('#gReset').onclick = () => { S.A = [-3, 5]; S.B = [5, -1]; draw(); };
 function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.documentElement.classList.add('benchopen'); try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(draw); }
 function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.documentElement.classList.remove('benchopen'); if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(draw); }
 $('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false); window.addEventListener('popstate', () => bShut(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
 new ResizeObserver(() => draw()).observe($('#bStage')); draw();
 // ---------- tutor card ----------
-$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 2 Weeks 3-4: analytical geometry (distance, midpoint, gradient, collinearity, equations of lines, parallel and perpendicular lines, inclination m = tan(theta) with 0 <= theta <= 180 degrees, the equation of a circle (x - a)^2 + (y - b)^2 = r^2, completing the square, points on, inside and outside a circle).
+$('#tutorText').textContent = `You are my Grade 12 Mathematics tutor for CAPS Revealed Term 2 Weeks 3-4: analytical geometry (distance, midpoint, gradient, collinearity, equations of lines, parallel and perpendicular lines, inclination m = tan(theta) with 0 <= theta <= 180 degrees, the equation of a circle (x - a)^2 + (y - b)^2 = r^2, completing the square, points on, inside and outside a circle; the tangent at a point of a circle; where a line meets a circle; the length of a tangent; circles touching).
 Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
-Make me label (x1 ; y1) and (x2 ; y2) and keep the same order on top and bottom of the gradient. Never assume a fact from a diagram: prove a midpoint, a right angle or a diameter with a calculation. A negative gradient gives an obtuse inclination: theta = 180 degrees + the calculator value. The right-hand side of a circle equation is r squared. Perpendicular lines: m1 x m2 = -1; parallel lines: m1 = m2. Answers to two decimals.
+Make me label (x1 ; y1) and (x2 ; y2) and keep the same order on top and bottom of the gradient. Never assume a fact from a diagram: prove a midpoint, a right angle or a diameter with a calculation. A negative gradient gives an obtuse inclination: theta = 180 degrees + the calculator value. The right-hand side of a circle equation is r squared. Perpendicular lines: m1 x m2 = -1; parallel lines: m1 = m2. The tangent is perpendicular to the radius at the point of contact (tan ⊥ radius): m_tangent x m_radius = -1. To find where a line meets a circle, substitute the line into the circle, not into a tangent. Tangent length: PT^2 = PC^2 - r^2. Circles touch externally when the distance between the centres is r1 + r2 and internally when it is |r1 - r2|. Never prove a right angle by assuming it (circular reasoning). Answers to two decimals.
 If my answer differs from the verified solutions below, trust the solutions, not yourself.
 Verified solutions:
 1. A(-3 ; 5), B(5 ; -1): AB = 10, midpoint M(1 ; 2), gradient -0.75.
@@ -321,15 +363,20 @@ Verified solutions:
 3. Line AB: y = -0.75x + 2.75. Perpendicular through (2 ; 7): y = (4/3)x + 13/3.
 4. Inclination of AB: 143.13 degrees (calculator -36.87, add 180). A line with gradient 2: 63.43 degrees. Angle between them: 79.70 degrees.
 5. Centre (2 ; -3), radius 5: (x - 2)^2 + (y + 3)^2 = 25, or x^2 + y^2 - 4x + 6y - 12 = 0. (5 ; 1) and (6 ; 0) are on it; (1 ; 1) is inside (17 < 25).
+6. Tangent to (x - 2)^2 + (y + 3)^2 = 25 at (5 ; 1): radius gradient 4/3, tangent gradient -3/4, y = -(3/4)x + 19/4.
+7. x^2 + y^2 = 25 and y = x + 1 meet at (3 ; 4) and (-4 ; -3). The line y = -(3/4)x + k is a tangent to x^2 + y^2 = 25 when k = 25/4 or k = -25/4.
+8. From P(10 ; 3) to the circle with centre (2 ; -3) and radius 5: PC = 10, PT = square root of 75 = 8.66.
+9. x^2 + y^2 = 25 and (x - 9)^2 + (y - 12)^2 = 100: centres 15 apart = 5 + 10, they touch externally at (3 ; 4).
 Start by asking which question I am working on.`;
 $('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
 // ---------- mastery check ----------
 const MQ = [
-  () => { const [dx, dy] = pick(PY), x1 = ri(-5, 2), y1 = ri(-4, 4); return { t: `T2 W3 · A${pt(x1, y1)}, B${pt(x1 + dx, y1 - dy)}. Calculate AB.`, ans: Math.hypot(dx, dy) }; },
+  () => { const a = ri(-3, 3), b = ri(-3, 3), [p, q] = pick([[3, 4], [4, 3], [1, 2], [2, 1]]), s = pick([1, -1]); const tx = a + s * p, ty = b + q; return { t: `T2 W4 · Circle centre ${pt(a, b)} through T${pt(tx, ty)}. Calculate the gradient of the tangent at T.`, ans: -(s * p) / q }; },
+  () => { const [r, t, d] = pick([[5, 12, 13], [3, 4, 5], [6, 8, 10], [8, 15, 17]]); return { t: `T2 W4 · A circle with radius ${r}. P is ${d} units from the centre. Calculate the length of the tangent from P.`, ans: t }; },
+  () => { const k = pick([1, -1]); return { t: `T2 W4 · x² + y² = 25 and y = x ${k > 0 ? '+' : '−'} 1. Calculate the larger x-value where they meet.`, ans: k > 0 ? 3 : 4 }; },
   () => { const dx = ri(1, 6), dy = -ri(1, 7); return { t: `T2 W3 · A line through (0 ; 0) and ${pt(dx, dy)}. Calculate its inclination θ (0° ≤ θ ≤ 180°), in degrees.`, ans: incl(dy / dx) }; },
-  () => { const a = ri(-5, 5), b = ri(-5, 5), r = pick([3, 4, 5, 6]), D = -2 * a, E = -2 * b, F = a * a + b * b - r * r; return { t: `T2 W3 · x² + y² ${D ? sgn(D) + 'x ' : ''}${E ? sgn(E) + 'y ' : ''}${F ? sgn(F) + ' ' : ''}= 0. Calculate the radius.`, ans: r }; },
-  () => { const ad = ri(2, 8), db = ri(2, 8), s = pick([2, 3]); return { t: `T2 W1 · DE ∥ BC in ΔABC, AD = ${ad}, DB = ${db}, AE = ${ad * s}. Calculate EC.`, ans: db * s }; },
-  () => { const [bd, dc] = pick([[4, 9], [1, 4], [2, 8], [9, 16]]); return { t: `T2 W2 · ∠BAC = 90°, AD ⊥ BC, BD = ${bd}, DC = ${dc}. Calculate AD.`, ans: Math.sqrt(bd * dc) }; }];
+  () => { const a = ri(-5, 5), b = ri(-5, 5), r = pick([3, 4, 5, 6]), D = -2 * a, E = -2 * b, F = a * a + b * b - r * r; return { t: `T2 W3 · x² + y² ${D ? sgn(D) + 'x ' : ''}${E ? sgn(E) + 'y ' : ''}${F ? sgn(F) + ' ' : ''}= 0. Calculate the radius.`, ans: r }; }
+];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g12-mat-t2-w03-04') || ''; } catch (e) { }
   box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') +
@@ -337,7 +384,7 @@ function mastery() {
   $('#retry').onclick = mastery;
   $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), fb = d.querySelector('.fb');
       if (!isNaN(x) && near(x, Q.ans)) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = `Answer: ${f1(Q.ans)}. Practise the matching item above.`; } });
-    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Lines and the circle mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Lines, circles and tangents mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
     if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g12-mat-t2-w03-04', t); } catch (e) { } } };
   box.__Qs = Qs;
 }
