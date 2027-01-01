@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weeks 4–6 practice: electric circuits, Ohm's law, series and parallel</title>
+<meta name="description" content="CAPS Revealed Grade 11 Physical Sciences Term 2 Weeks 4-6 practice page: Ohm's law, ohmic and non-ohmic conductors, series and parallel resistors, combination circuits with up to four resistors. Step-checked items with units, a circuit bench with live meters, a hints-only tutor card and a mastery check.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#13203a,#e8ecf4);--mute:light-dark(#5b667a,#9aa6bb);--navy:#13203a;--gold:#f2b632;--red:#c0392b;--blue:#1f6fb2;--green:#1d8a4e;--purple:#7a4cc4;--card:light-dark(#f6f7fa,#161d2c);--line:light-dark(#dfe3ea,#2a3346);--ok:light-dark(#e7f6ee,#12301f);--bad:light-dark(#fdecea,#3a1714);--hint:light-dark(#fff6dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header.band{background:var(--navy);color:#fff}
+.brand{font-weight:600;color:var(--gold);font-size:15px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:.25em 0 .3em}
+header p{color:#d6deeb;margin:.4em 0;max-width:64ch}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.loop a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.loop a b{color:var(--gold);margin-right:6px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav.bar a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);margin:1.6em 0 .3em;letter-spacing:-.01em}
+h2 .tag{font-size:14px;color:var(--gold);background:var(--navy);border-radius:6px;padding:2px 8px;vertical-align:middle;margin-right:8px}
+h3{font-size:20px;margin:0 0 .3em}
+.sub{color:var(--mute);margin:.2em 0 1em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+.item .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.vchip{font-size:13px;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:999px;padding:1px 9px}
+.q{font-size:17px;margin:.4em 0 .8em}
+.q b{color:var(--blue)}
+.fig{background:#fff;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;max-width:520px}
+.fig svg{display:block;width:100%;height:auto}
+.step{border-top:1px dashed var(--line);padding:10px 0}
+.step .lab{font-weight:600;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input.num{width:9em}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button.small{font-size:14px;padding:5px 10px}
+.fb{margin-top:6px;border-radius:8px;padding:7px 10px;display:none}
+.fb.ok{display:block;background:var(--ok)}
+.fb.bad{display:block;background:var(--bad)}
+.fb.hint{display:block;background:var(--hint)}
+.fb.ok::before{content:"✓ ";font-weight:800;color:var(--green)}
+.fb.bad::before{content:"✗ ";font-weight:800;color:var(--red)}
+.done{color:var(--green);font-weight:700;display:none}
+.mcq label{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--bg)}
+.palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.palette button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px);margin:16px 0}
+pre.tutor{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto}
+.warn{border-left:5px solid var(--gold);padding:8px 12px;background:var(--hint);border-radius:6px;margin:10px 0}
+.score{font-size:22px;font-weight:800}
+.pass{color:var(--green)}
+ol li,ul li{margin:.3em 0}
+footer{color:var(--mute);font-size:14px}
+a{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig{background:#f4f6fa}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:#fff;color:#13203a}
+.opts label.sel{border-color:var(--blue)}
+.opts svg{display:block;width:100%;height:auto}
+/* ---------- charge bench ---------- */
+.bench{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.bench .bhead{display:none}
+.bench>.bhead,.bench>.tools,.bench>.read,.bench>.try{flex-shrink:0}
+.bench.max{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:var(--bg)}
+.bench.max .bhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bhead b{font-size:18px}.bhead small{color:var(--mute);font-weight:600}
+.bx{min-width:40px;min-height:40px;font-size:18px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.grp{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}
+.grp .lbl{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}
+.tools select{padding:6px 8px;font-size:15px;max-width:11.5em}
+.chip{width:40px;height:40px;border-radius:50%;padding:0;font-size:24px;line-height:1;font-weight:800;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip.pos{background:#c0392b;border-color:#c0392b}.chip.neg{background:#1f6fb2;border-color:#1f6fb2}
+.chip.tst{background:#1d8a4e;border-color:#1d8a4e;width:auto;border-radius:999px;font-size:14px;padding:0 12px}
+.seg button,.tools .tg,.tools .sm{padding:6px 10px;font-size:14px;min-height:36px}
+.seg button.on,.tools .tg.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:5/3;max-height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.bench.max{overflow:auto}@media (max-width:700px){.bench:not(.max) .stage{aspect-ratio:4/3}}.bench.max .stage{flex:1 0 auto;aspect-ratio:auto;max-height:none;min-height:min(420px,55vh)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage.drop{outline:3px dashed var(--gold);outline-offset:-3px}
+.vbtn{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.vbtn button{background:rgba(255,255,255,.94);color:#13203a;border-color:#cfd5df;padding:4px 9px;min-width:36px;min-height:36px;font-size:17px;line-height:1}
+.vbtn button.open{font-size:14px;background:#13203a;color:#fff;border-color:#13203a}
+.bench.max .vbtn button.open{display:none}
+.scale{position:absolute;left:6px;bottom:6px;font:600 12px/1.2 Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#13203a;background:rgba(255,255,255,.9);padding:3px 6px;border-radius:6px;pointer-events:none}
+.scale i{display:block;height:5px;border:2px solid #13203a;border-top:0;margin-bottom:2px}
+.bin{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);border:2px dashed #b8c0cc;pointer-events:none}
+.bin.hot{background:#fdecea;border-color:#c0392b}
+.read{font-size:16px;line-height:1.45;min-height:2.9em}
+.read small{color:var(--mute)}
+.try{border-top:1px dashed var(--line);padding-top:6px}
+.try summary{font-weight:700;cursor:pointer}
+.try ol{margin:6px 0 0;padding-left:1.3em;max-height:34vh;overflow:auto}
+.try li{margin:.45em 0}
+.try .ok{color:var(--green);font-weight:800}
+.guide{display:none;gap:4px;align-items:center}.guide button{min-width:40px;min-height:36px;padding:4px 8px;font-size:16px}.guide span{font-size:14px;font-weight:700;color:var(--mute);margin-left:4px}
+.bench.guided .guide{display:flex}.bench.guided .tools .fp{display:none}
+.gcap{display:none;background:var(--hint);border-left:5px solid var(--gold);border-radius:6px;padding:7px 10px;font-size:16px;line-height:1.4}.bench.guided .gcap{display:block}
+.vbtn .pan{display:none;gap:4px}.bench.max .vbtn .pan{display:flex}
+.stage:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.ghost{position:fixed;z-index:70;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+@media (max-width:700px){.bench.max .try ol{max-height:24vh}.bench.max .tools{order:3}.bench.max .read{order:2;font-size:15px;min-height:2.6em}.bench.max .try{order:4}.bench.max .stage{order:1}.bench.max .gcap{order:1}.bench.max .bhead{order:0}}
+/* QA 27-12-2026: anchors clear the sticky bar; touch targets at least 42 px on touch screens */
+html{scroll-padding-top:76px}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}.seg button,.tools .tg,.tools .sm,.vbtn button,.guide button{min-height:42px;min-width:42px}nav.bar a,.loop a{min-height:42px;min-width:42px;display:inline-flex;align-items:center;justify-content:center}}
+</style>
+
+<link rel="stylesheet" href="../../lib/bench-ux.css">
+<style>
+.bench .rs{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.bench .rs select{padding:4px 6px;font-size:14px}
+.fig{max-width:340px}
+</style>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">CAPS Revealed · Grade 11 Physical Sciences · Term 2 · Weeks 4–6</div>
+  <h1>Electric circuits: Ohm's law, series and parallel</h1>
+  <p>Watched a video? Now do the work. Every step is checked: the number and the unit. Write the formula first, substitute with units, then the answer with its unit. Check that the currents and the potential differences add up.</p>
+  <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
+</div></header>
+<nav class="bar"><a href="#v41">W4 Video 1</a><a href="#v42">W4 Video 2</a><a href="#v43">W4 Video 3</a><a href="#bench">Circuit bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<main class="band"><div class="wrap">
+
+<section id="watch">
+<h2><span class="tag">1</span>Watch</h2>
+<p class="sub">The Week 4 videos. Links are added here when the videos are released. Weeks 5 (the Ohm's law practical) and 6 (power and energy) are added with their videos.</p>
+<ul>
+<li><b>Week 4, Video 1</b> · Ohm's law</li>
+<li><b>Week 4, Video 2</b> · Series and parallel</li>
+<li><b>Week 4, Video 3</b> · Combination circuits</li>
+</ul>
+<div class="warn"><b>House rules:</b> <b>Ohm's law:</b> the potential difference across a conductor is directly proportional to the current in the conductor at constant temperature. <b>Series:</b> the same current; the potential differences add; R<sub>s</sub> = R₁ + R₂ + … <b>Parallel:</b> the same potential difference; the currents add; 1/R<sub>p</sub> = 1/R₁ + 1/R₂ + … (R<sub>p</sub> is smaller than the smallest branch). Resistors are in parallel when they connect to the <b>same two junctions</b>, however they are drawn. Ammeter in series, voltmeter in parallel.</div>
+</section>
+
+<section id="do">
+<h2><span class="tag">2</span>Do</h2>
+<p class="sub">Work on paper first, then enter each answer with its unit (a decimal comma is fine). <b>Hint</b> gives the next idea, not the answer. The answer appears only after two tries at a step.</p>
+<h2 id="v41" style="font-size:22px">Week 4 · Video 1 · Ohm's law</h2>
+<div id="items-w4v1"></div>
+<h2 id="v42" style="font-size:22px">Week 4 · Video 2 · Series and parallel</h2>
+<div id="items-w4v2"></div>
+<h2 id="v43" style="font-size:22px">Week 4 · Video 3 · Combination circuits</h2>
+<div id="items-w4v3"></div>
+</section>
+
+<section id="benchsec">
+<h2>Circuit bench</h2>
+<p class="sub">Predict every meter reading before you read it. Choose a circuit, set the emf and the resistors, and open or close switch S in the R₃ branch. Then switch to the V–I plot and compare a resistor with a bulb.</p>
+<div class="bench" id="bench">
+ <div class="bhead"><b>Circuit bench <small>· Term 2 Week 4</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
+ <div class="tools" id="bTools">
+  <div class="grp"><button class="tg on" data-m="series" aria-pressed="true">Series R₁ + R₂</button><button class="tg" data-m="parallel" aria-pressed="false">Parallel R₂ ∥ R₃</button><button class="tg" data-m="combo" aria-pressed="false">R₁ + (R₂ ∥ R₃)</button><button class="tg" data-m="vi" aria-pressed="false">V–I plot</button></div>
+  <div class="grp"><button class="tg on" id="bSw" aria-pressed="true">Switch S: closed</button></div>
+  <div class="grp" id="bCtl"></div>
+ </div>
+ <div class="stage" id="bStage" tabindex="0" aria-label="Circuit bench">
+  <canvas id="bCv" role="img" aria-label="A circuit with a cell, resistors, switch S, ammeters and voltmeters showing their readings"></canvas>
+  <div class="vbtn"><button id="bMax" class="open" aria-label="Open the bench full screen">⤢ Open bench</button></div>
+ </div>
+ <div class="read" id="bOut" aria-live="polite"></div>
+ <details class="try"><summary>Try this: 4 challenges</summary>
+  <ol>
+   <li><b>Series.</b> Set 12 V, R₁ = 4 Ω, R₂ = 8 Ω. Predict the current and both voltmeter readings, then check. Which resistor takes the bigger share of the 12 V?</li>
+   <li><b>Parallel.</b> Set R₂ = 6 Ω, R₃ = 3 Ω. Predict R<sub>p</sub> and every ammeter. Do the branch currents add up to the supply current?</li>
+   <li><b>The switch.</b> In R₁ + (R₂ ∥ R₃), open switch S. Predict first: which readings rise, which fall? Explain with total resistance, then total current, then the potential differences.</li>
+   <li><b>Ohmic?</b> In the V–I plot, compare the resistor and the bulb. Where do they have the same resistance?</li>
+  </ol>
+ </details>
+</div>
+</section>
+
+<section id="explain">
+<h2><span class="tag">3</span>Explain</h2>
+<div class="card" id="tutor">
+<h3>Tutor card: a hints-only tutor in any free AI chat</h3>
+<p>Copy this, paste it into ChatGPT, Claude, Gemini or Meta AI on WhatsApp, then tell it which question you are working on. It is set to ask you questions and give one hint at a time, never the answer first.</p>
+<div class="warn">AI can be wrong. The verified solutions in the card win. Never use AI in a test. If it gives you the answer, you lose the practice: ask it for a hint instead.</div>
+<div class="row" style="margin:8px 0"><button class="go" id="copyTutor">Copy the tutor card</button><span id="copied" class="done">Copied</span></div>
+<pre class="tutor" id="tutorText"></pre>
+<p><b>Then explain it back.</b> When you finish a switch question, say it in one chain: total resistance, then total current, then the potential difference you were asked about. If you can't, you are not done.</p>
+</div>
+</section>
+
+<section id="prove">
+<h2><span class="tag">4</span>Prove: mastery check</h2>
+<p class="sub">Five questions: four from Week 4, one from Week 3 (flux). Give the number and the unit. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<div class="card" id="mastery"></div>
+</section>
+
+<section id="media">
+<h2>Simulations and sources</h2>
+<ul>
+<li>The circuit bench on this page. It opens full screen on a phone.</li>
+<li>Go further: <a href="https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener">Circuit Construction Kit: DC</a> (build series and parallel circuits with meters). <small>PhET Interactive Simulations, University of Colorado Boulder, CC-BY 4.0.</small></li>
+<li>Ohm's law wording: DBE Physical Sciences Examination Guidelines Grade 12 (2021), Electric circuits. Content: CAPS Grade 11, Electric circuits (maximum of four resistors).</li>
+</ul>
+</section>
+
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 01-01-2027. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+</div></main>
+<script>
+const G = 9.8;
+function parseSci(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => m.split('').map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[×xX*·]10\^?/, 'e').replace(/^10\^(-?\d+)$/, '1e$1').replace(/−/g, '-'); return s === '' ? NaN : Number(s); }
+const $ = (s, r = document) => r.querySelector(s);
+const rnd = (a, b, st = 1) => a + st * Math.floor(Math.random() * (Math.floor((b - a) / st) + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rad = d => d * Math.PI / 180;
+const f1 = x => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const f2 = x => (Math.round(x * 100) / 100).toFixed(2);
+const UNITS = ['', 'N', 'kg', 'm·s⁻²', 'm·s⁻¹', 'm', 'kg⁻¹', 's', 'no unit'];
+const DIRS = ['', 'downwards', 'upwards', 'forwards (direction of motion)', 'backwards (opposite to motion)', 'down the slope', 'up the slope', 'into the slope', 'perpendicular to the slope, outwards'];
+const near = (x, a) => Math.abs(x - a) <= Math.max(0.012 * Math.abs(a), Math.abs(a) >= 0.5 ? 0.006 : 0);
+
+// ---------- step-checked item engine ----------
+function stepRow(st, n) {
+  const d = document.createElement('div'); d.className = 'step';
+  d.innerHTML = `<div class="lab">${n}. ${st.label}</div><div class="row">
+    <input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number">
+    <select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select>
+    ${st.dir ? `<select class="d" aria-label="direction">${DIRS.map(u => `<option value="${u}">${u || 'direction…'}</option>`).join('')}</select>` : ''}
+    <button class="go small chk">Check</button><button class="small hnt">Hint</button></div><div class="fb"></div>`;
+  let tries = 0;
+  const fb = d.querySelector('.fb');
+  const say = (cls, msg) => { fb.className = 'fb ' + cls; fb.innerHTML = msg; };
+  d.querySelector('.hnt').onclick = () => say('hint', st.hint);
+  d.querySelector('.chk').onclick = () => {
+    const raw = d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-').trim(), x = parseSci(raw);
+    const u = d.querySelector('.u').value, dir = st.dir ? d.querySelector('.d').value : null;
+    const r = judge(st, x, u, dir);
+    if (r.ok) { say('ok', r.msg || 'Correct: ' + show(st)); d.dataset.ok = 1; checkDone(d.closest('.item')); return; }
+    tries++;
+    say('bad', r.msg + (tries >= 2 && r.numWrong ? `<br><b>Answer:</b> ${show(st)}. Now redo the line on paper.` : ''));
+  };
+  d.__fill = (num, u, dir) => { d.querySelector('.num').value = num; d.querySelector('.u').value = u; if (st.dir) d.querySelector('.d').value = dir; };
+  return d;
+}
+function show(st) { return `${st.fmt ? st.fmt(st.ans) : f1(st.ans)}${st.unit && st.unit !== 'no unit' ? ' ' + st.unit : ''}${st.dir ? ', ' + st.dir : ''}`; }
+function judge(st, x, u, dir) {
+  if (isNaN(x)) return { ok: false, msg: 'Enter a number first.', numWrong: true };
+  if (st.tol ? Math.abs(x - st.ans) > st.tol : !near(x, st.ans)) {
+    for (const e of st.errs || []) if (near(x, e.v)) return { ok: false, msg: e.m, numWrong: true };
+    return { ok: false, msg: 'Not this number. Check your substitution line by line, with units.', numWrong: true };
+  }
+  if (u === '') return { ok: false, msg: 'Number right, <b>unit missing</b>. Every number gets its unit at every step.' };
+  if (u !== st.unit) return { ok: false, msg: `Number right, <b>unit wrong</b>: ${st.unit === 'no unit' ? 'a factor is a ratio of two forces (N ÷ N), so it has no unit' : 'this quantity is measured in ' + st.unit}.` };
+  if (st.dir && dir !== st.dir) return { ok: false, msg: dir === '' ? 'Number and unit right, <b>direction missing</b>. A force is a vector: give its direction.' : 'Number and unit right, <b>direction wrong</b>. Look at your diagram again.' };
+  return { ok: true };
+}
+function checkDone(item) { const all = [...item.querySelectorAll('.step')]; if (all.length && all.every(s => s.dataset.ok)) item.querySelector('.done').style.display = 'inline'; }
+
+const ITEMS = [];
+function mount(def) {
+  const box = document.createElement('div'); box.className = 'item'; box.id = def.id;
+  const build = () => {
+    const P = def.gen();
+    if (P.steps) P.steps.forEach(s => { s.errs = (s.errs || []).filter(e => !(s.tol ? Math.abs(e.v - s.ans) <= s.tol : near(e.v, s.ans))); });
+    box.innerHTML = `<div class="head"><h3>${def.title}</h3><span class="vchip">${def.v}</span></div>${P.fig ? `<div class="fig">${P.fig}</div>` : ''}<p class="q">${P.q}</p>`;
+    if (P.steps) P.steps.forEach((s, i) => box.appendChild(stepRow(s, i + 1)));
+    if (P.custom) box.appendChild(P.custom);
+    const bar = document.createElement('div'); bar.className = 'row'; bar.style.marginTop = '10px';
+    bar.innerHTML = `<button class="small newn">New numbers</button><span class="done">Item complete. Try new numbers until it feels automatic.</span>`;
+    bar.querySelector('.newn').onclick = build; box.appendChild(bar);
+    box.__P = P;
+  };
+  build(); $('#items-' + def.v.toLowerCase().replace(' ', '')).appendChild(box); ITEMS.push({ def, box });
+}
+
+function mcqItem(bank, n) { const set = [...bank].sort(() => Math.random() - .5).slice(0, n); const c = document.createElement('div'); c.className = 'mcq';
+  set.forEach((Q, qi) => { const order = Q.a.map((t, i) => i).sort(() => Math.random() - .5); const d = document.createElement('div'); d.className = 'step';
+    d.innerHTML = `<div class="lab">${qi + 1}. ${Q.q}</div>${order.map(i => `<label><input type="radio" name="m${qi}_${d.__nm || (d.__nm = Math.random().toString(36).slice(2))}" value="${i}"> ${Q.a[i]}</label>`).join('')}<div class="fb"></div>`;
+    d.querySelectorAll('input').forEach(r => r.onchange = () => { const fb = d.querySelector('.fb'); if (+r.value === Q.c) { fb.className = 'fb ok'; fb.innerHTML = Q.m; d.dataset.ok = 1; checkDone(d.closest('.item')); } else { fb.className = 'fb bad'; fb.innerHTML = Q.w || 'Not that one. Go back to what the net force is, and which way it points.'; } });
+    c.appendChild(d); });
+  return c; }
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = e => String(e).split('').map(c => c === '-' ? '⁻' : SUPD[+c]).join('');
+function sci(x, d = 2) { if (x === 0) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+m.toFixed(d) >= 10) { m /= 10; e++; } return (e >= -2 && e <= 2) ? (Math.abs(x) >= 1 ? (Math.round(x * 100) / 100).toString() : (+x.toPrecision(3)).toString()) : `${m.toFixed(d)} × 10${supN(e)}`; }
+
+
+// ================= Week 4: Ohm's law, series, parallel, combinations =================
+UNITS.length = 0; ['', 'Ω', 'A', 'V', 'W', 'Wb', 'T', 'm²', 's', 'no unit'].forEach(u => UNITS.push(u));
+const c2 = x => String(Math.round(x * 100) / 100).replace('.', ',');
+const par = (...r) => 1 / r.reduce((s, x) => s + 1 / x, 0);
+const fmt2 = x => c2(x);
+// ---------- W4 V1: Ohm's law ----------
+mount({ id: 'i1', v: 'W4 V1', title: 'Resistance from a V–I table', gen() {
+  const R = pick([5, 8, 10, 12, 15, 20, 25, 40]), Is = pick([[0.1, 0.2, 0.3, 0.4], [0.05, 0.1, 0.15, 0.2], [0.2, 0.4, 0.6, 0.8]]), Vs = Is.map(i => +(i * R).toFixed(2));
+  return { q: `A resistor at constant temperature. V (V): ${Vs.map(c2).join('; ')}. I (A): ${Is.map(c2).join('; ')}. Calculate R from one reading, then from the gradient of the V–I graph (V on the y-axis) using the first and last readings.`,
+    steps: [{ label: 'R from the second reading', ans: Vs[1] / Is[1], unit: 'Ω', fmt: c2, hint: 'R = V/I: divide the potential difference by the current.', errs: [{ v: Is[1] / Vs[1], m: 'Upside down: R = V/I, volts over amperes.' }] },
+      { label: 'gradient = ΔV/ΔI', ans: (Vs[3] - Vs[0]) / (Is[3] - Is[0]), unit: 'Ω', fmt: c2, hint: `ΔV/ΔI = (${c2(Vs[3])} − ${c2(Vs[0])}) ÷ (${c2(Is[3])} − ${c2(Is[0])}). The gradient of V against I is R.` }] }; } });
+mount({ id: 'i2', v: 'W4 V1', title: 'R = V/I, rearranged', gen() {
+  const R = pick([4, 5, 10, 12, 20, 24, 30, 50]), I = pick([0.2, 0.25, 0.4, 0.5, 0.6, 1.5, 2]), V = R * I, ask = pick(['I', 'V']);
+  return ask === 'I' ? { q: `A ${R} Ω resistor has a potential difference of ${c2(V)} V across it. Calculate the current in it.`, steps: [{ label: 'I', ans: I, unit: 'A', fmt: c2, hint: 'R = V/I, so I = V/R.', errs: [{ v: V * R, m: 'I = V ÷ R, not V × R.' }, { v: R / V, m: 'Upside down: I = V/R.' }] }] }
+    : { q: `The current in a ${R} Ω resistor is ${c2(I)} A. Calculate the potential difference across it.`, steps: [{ label: 'V', ans: V, unit: 'V', fmt: c2, hint: 'R = V/I, so V = IR.', errs: [{ v: I / R, m: 'V = I × R, not I ÷ R.' }, { v: R / I, m: 'V = I × R.' }] }] }; } });
+mount({ id: 'i3', v: 'W4 V1', title: 'Ohmic or non-ohmic?', gen() {
+  return { q: 'Choose the correct statement each time.', custom: mcqItem([
+    { q: 'A V–I graph is a straight line through the origin. The conductor is', a: ['ohmic: R stays the same', 'non-ohmic: R changes', 'impossible to tell'], c: 0, m: 'Correct: V ∝ I, so V/I is constant.', w: 'A straight line through the origin means V is directly proportional to I.' },
+    { q: 'A filament bulb: at 2 V, 0,20 A; at 6 V, 0,40 A. Its resistance', a: ['increases as it heats up: non-ohmic', 'stays 10 Ω: ohmic', 'decreases: ohmic'], c: 0, m: 'Correct: 10 Ω, then 15 Ω. The temperature rises, so R rises.', w: 'Work out V/I at each reading: 2/0,20 and 6/0,40.' },
+    { q: 'Ohm\'s law holds only', a: ['at constant temperature', 'for bulbs', 'in parallel circuits'], c: 0, m: 'Correct: "at constant temperature" is part of the statement (2 marks).', w: 'Read the statement again: what must stay constant?' }], 3) }; } });
+// ---------- W4 V2: series and parallel ----------
+mount({ id: 'i4', v: 'W4 V2', title: 'Two resistors in series', gen() {
+  const R1 = pick([2, 3, 4, 5, 6]), R2 = pick([4, 6, 8, 10, 12]), I = pick([0.5, 1, 1.5, 2]), E = I * (R1 + R2);
+  return { q: `R₁ = ${R1} Ω and R₂ = ${R2} Ω are in series with a ${c2(E)} V battery (no internal resistance). Calculate the total resistance, the current and the potential difference across R₁.`,
+    steps: [{ label: 'Rs', ans: R1 + R2, unit: 'Ω', fmt: c2, hint: 'Rs = R₁ + R₂.', errs: [{ v: par(R1, R2), m: 'That is the parallel formula. In series, add: Rs = R₁ + R₂.' }] },
+      { label: 'I', ans: I, unit: 'A', fmt: c2, hint: 'I = V/R with the total resistance.' },
+      { label: 'V across R₁', ans: I * R1, unit: 'V', fmt: c2, hint: 'V₁ = I R₁: the same current flows through both.', errs: [{ v: E, m: 'The full emf is shared: V₁ = I R₁.' }] }] }; } });
+mount({ id: 'i5', v: 'W4 V2', title: 'Resistors in parallel', gen() {
+  const set = pick([[6, 3], [12, 4], [6, 12, 4], [10, 15], [20, 20], [8, 24], [6, 6, 3]]), V = pick([6, 12, 24]), Rp = par(...set);
+  return { q: `${set.map(r => r + ' Ω').join(', ')} in parallel across ${V} V. Calculate R<sub>p</sub>, the total current and the current in the ${set[0]} Ω resistor.`,
+    steps: [{ label: 'Rp', ans: Rp, unit: 'Ω', fmt: c2, hint: '1/Rp = 1/R₁ + 1/R₂ (+ 1/R₃), then invert.', errs: [{ v: set.reduce((a, b) => a + b, 0), m: 'That is the series formula. Parallel: 1/Rp = 1/R₁ + 1/R₂.' }, { v: 1 / Rp, m: 'That is 1/Rp. Invert it.' }] },
+      { label: 'total current', ans: V / Rp, unit: 'A', fmt: c2, hint: 'I = V/Rp.' },
+      { label: `I in ${set[0]} Ω`, ans: V / set[0], unit: 'A', fmt: c2, hint: `Each branch has the full ${V} V: I = V/R.` }] }; } });
+mount({ id: 'i6', v: 'W4 V2', title: 'Which are in parallel?', gen() {
+  return { q: 'Choose the correct statement each time.', custom: mcqItem([
+    { q: 'Two resistors are in parallel when', a: ['they connect to the same two junctions', 'they are drawn side by side', 'the same current flows through both'], c: 0, m: 'Correct. The drawing can be at any angle (2022 report: a misconception "for many years").', w: 'Look at the junctions, not the way the lines are drawn.' },
+    { q: 'Adding a third resistor in parallel makes the total resistance', a: ['smaller', 'bigger', 'unchanged'], c: 0, m: 'Correct: another path, so more current for the same p.d.', w: 'Rp is always smaller than the smallest branch.' },
+    { q: 'A voltmeter is connected', a: ['in parallel across the component', 'in series with the component', 'anywhere'], c: 0, m: 'Correct. The ammeter goes in series.', w: 'A voltmeter compares two points: it goes across the component.' }], 3) }; } });
+// ---------- W4 V3: combination circuits ----------
+mount({ id: 'i7', v: 'W4 V3', title: 'R₁ + (R₂ ∥ R₃)', gen() {
+  const [R2, R3] = pick([[6, 3], [12, 4], [4, 4], [12, 6], [10, 15], [20, 5]]), Rp = par(R2, R3), R1 = pick([2, 3, 4, 5, 6]), I = pick([1, 1.5, 2, 3]), E = I * (R1 + Rp), Vp = I * Rp;
+  return { q: `R₁ = ${R1} Ω is in series with a parallel group R₂ = ${R2} Ω ∥ R₃ = ${R3} Ω. The battery emf is ${c2(E)} V (no internal resistance). Calculate the total resistance, the supply current, the potential difference across the group and the current in R₂.`,
+    steps: [{ label: 'total R', ans: R1 + Rp, unit: 'Ω', fmt: c2, hint: 'Reduce the parallel group first (1/Rp = 1/R₂ + 1/R₃), then add R₁.', errs: [{ v: R1 + R2 + R3, m: 'R₂ and R₃ are in parallel: reduce them first.' }] },
+      { label: 'supply I', ans: I, unit: 'A', fmt: c2, hint: 'I = emf ÷ total R.' },
+      { label: 'V across the group', ans: Vp, unit: 'V', fmt: c2, hint: 'V_group = I × Rp, or emf − I R₁.', errs: [{ v: E, m: 'The group gets what R₁ leaves: emf − I R₁.' }, { v: I * R1, m: 'That is the p.d. across R₁. The group gets the rest.' }] },
+      { label: 'I in R₂', ans: Vp / R2, unit: 'A', fmt: c2, hint: 'I₂ = V_group ÷ R₂.', errs: [{ v: E / R2, m: 'Only the group p.d. is across R₂, not the full emf.' }] }] }; } });
+mount({ id: 'i8', v: 'W4 V3', title: 'Four resistors', gen() {
+  const Ra = pick([1, 2, 3]), Rb = pick([2, 3, 6]), R6 = (Ra + Rb === 3 ? 6 : pick([6, 12])), Rs = pick([2, 4]), low = Ra + Rb, Rp = par(R6, low), E = pick([12, 18, 24]), R = Rs + Rp, I = E / R, Vg = I * Rp;
+  return { q: `A ${Rs} Ω resistor is in series with a parallel group: a ${R6} Ω branch, and a branch of ${Ra} Ω + ${Rb} Ω in series. Emf ${E} V, no internal resistance. Calculate the total resistance, the supply current and the current in the ${Ra} Ω + ${Rb} Ω branch.`,
+    steps: [{ label: 'total R', ans: R, unit: 'Ω', fmt: c2, hint: `Inside out: the lower branch is ${Ra} + ${Rb} = ${low} Ω. Then ${R6} Ω ∥ ${low} Ω, then add ${Rs} Ω.`, errs: [{ v: Rs + par(R6, Ra, Rb), m: `${Ra} Ω and ${Rb} Ω are in series in one branch: add them first. R in 1/Rp is the whole branch.` }] },
+      { label: 'supply I', ans: I, unit: 'A', fmt: c2, hint: 'I = emf ÷ total R.' },
+      { label: 'I in the lower branch', ans: Vg / low, unit: 'A', fmt: c2, hint: `The group p.d. is emf − I × ${Rs} Ω. Divide it by the branch resistance, ${low} Ω.` }] }; } });
+mount({ id: 'i9', v: 'W4 V3', title: 'The switch opens', gen() {
+  return { q: 'R₁ is in series with R₂ ∥ R₃. A switch in the R₃ branch is opened. Choose the correct chain each time.', custom: mcqItem([
+    { q: 'The total resistance of the circuit', a: ['increases', 'decreases', 'stays the same'], c: 0, m: 'Correct: one parallel path is gone, so the group resistance rises.', w: 'Fewer parallel paths means more resistance.' },
+    { q: 'So the supply current', a: ['decreases', 'increases', 'stays the same'], c: 0, m: 'Correct: same emf, more resistance, less current (I = V/R).', w: 'I = emf ÷ total R.' },
+    { q: 'The reading across R₂', a: ['increases', 'decreases', 'stays the same'], c: 0, m: 'Correct: less current means less p.d. across R₁ (V = IR₁), so more of the emf is left for R₂.', w: 'Start with the p.d. across R₁ (V = I R₁), then what is left for the group.' }], 3) }; } });
+
+// ---------- circuit bench ----------
+const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d');
+const S = { m: 'series', sw: true, E: 12, R1: 4, R2: 6, R3: 3, R4: 0 };
+const CTL = [['E', 'emf (V)', 1, 24], ['R1', 'R₁ (Ω)', 1, 20], ['R2', 'R₂ (Ω)', 1, 20], ['R3', 'R₃ (Ω)', 1, 20], ['R4', 'R₄ with R₃ (Ω)', 0, 20]];
+$('#bCtl').innerHTML = CTL.map(([k, l, a, b]) => `<label class="rs">${l} <select data-k="${k}">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(v => `<option${v === S[k] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>`).join('');
+$('#bCtl').querySelectorAll('select').forEach(s => s.onchange = () => { S[s.dataset.k] = +s.value; draw(); });
+bench.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m = b.dataset.m; bench.querySelectorAll('[data-m]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); draw(); });
+$('#bSw').onclick = () => { S.sw = !S.sw; $('#bSw').classList.toggle('on', S.sw); $('#bSw').setAttribute('aria-pressed', String(S.sw)); $('#bSw').textContent = 'Switch S: ' + (S.sw ? 'closed' : 'open'); draw(); };
+function solve() { const R3b = S.R3 + S.R4, E = S.E;
+  if (S.m === 'series') { const R = S.R1 + S.R2, I = E / R; return { R, I, rows: [['R₁', I, I * S.R1], ['R₂', I, I * S.R2]] }; }
+  if (S.m === 'parallel') { const I2 = E / S.R2, I3 = S.sw ? E / R3b : 0, R = S.sw ? par(S.R2, R3b) : S.R2; return { R, I: I2 + I3, rows: [['R₂', I2, E], ['R₃' + (S.R4 ? ' + R₄' : ''), I3, S.sw ? E : 0]] }; }
+  const Rp = S.sw ? par(S.R2, R3b) : S.R2, R = S.R1 + Rp, I = E / R, Vp = I * Rp; return { R, I, rows: [['R₁', I, I * S.R1], ['R₂', Vp / S.R2, Vp], ['R₃' + (S.R4 ? ' + R₄' : ''), S.sw ? Vp / R3b : 0, S.sw ? Vp : 0]] }; }
+function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const W = cv.width, H = cv.height, k = Math.min(W / 700, H / 400), ink = getComputedStyle(document.body).color; X.setTransform(k, 0, 0, k, (W - 700 * k) / 2, (H - 400 * k) / 2); X.clearRect(-1e3, -1e3, 3e3, 3e3);
+  X.lineWidth = 3; X.strokeStyle = ink; X.fillStyle = ink; X.font = '700 15px Inter,system-ui,sans-serif'; X.textAlign = 'center';
+  const L = (pts) => { X.beginPath(); X.moveTo(...pts[0]); pts.slice(1).forEach(p => X.lineTo(...p)); X.stroke(); };
+  const res = (x, y, lab, vert) => { X.save(); X.fillStyle = '#fff'; if (vert) { X.fillRect(x - 12, y - 30, 24, 60); X.strokeRect(x - 12, y - 30, 24, 60); } else { X.fillRect(x - 30, y - 12, 60, 24); X.strokeRect(x - 30, y - 12, 60, 24); } X.restore(); X.fillText(lab, vert ? x + 44 : x, vert ? y + 5 : y - 20); };
+  const meter = (x, y, t, val, u) => { X.save(); X.fillStyle = t === 'A' ? '#fdf3e3' : '#e9f2fb'; X.beginPath(); X.arc(x, y, 15, 0, 7); X.fill(); X.stroke(); X.fillStyle = ink; X.fillText(t, x, y + 5); X.fillStyle = t === 'A' ? '#b5651d' : '#1f6fb2'; X.fillText(c2(val) + ' ' + u, x, y + 36); X.restore(); };
+  if (S.m === 'vi') { X.textAlign = 'left'; const ox = 80, oy = 340, sx = 480 / 0.5, sy = 280 / 8; L([[ox, 40], [ox, oy], [ox + 520, oy]]); X.fillText('V (V)', ox - 60, 50); X.fillText('I (A)', ox + 500, oy + 30);
+    for (let v = 0; v <= 8; v += 2) { X.fillText(String(v), ox - 28, oy - v * sy + 5); } for (let i = 0; i <= 0.5; i += 0.1) X.fillText(c2(+i.toFixed(1)), ox + i * sx - 10, oy + 22);
+    X.strokeStyle = '#1f6fb2'; L([[ox, oy], [ox + 0.5333 * sx, oy - 8 * sy]]); X.fillStyle = '#1f6fb2'; X.fillText('resistor 15 Ω: straight through the origin (ohmic)', ox + 120, 60);
+    const B = [[0, 0], [1, 0.12], [2, 0.20], [4, 0.31], [6, 0.40], [7, 0.44]]; X.strokeStyle = '#c0392b'; X.beginPath(); B.forEach(([v, i], n) => n ? X.lineTo(ox + i * sx, oy - v * sy) : X.moveTo(ox + i * sx, oy - v * sy)); X.stroke();
+    X.fillStyle = '#c0392b'; X.fillText('bulb: curves (non-ohmic)', ox + 330, 300); X.fillText('at 6 V, 0,40 A → 15 Ω', ox + 330, 322); $('#bOut').innerHTML = 'Resistor: V/I = 15 Ω at every point. Bulb: 1 V/0,12 A = 8,3 Ω; 2 V/0,20 A = 10 Ω; 6 V/0,40 A = 15 Ω: R rises as the filament heats.'; return; }
+  const s = solve(), top = 70, bot = 330; X.textAlign = 'center';
+  // cell on the left
+  L([[60, top], [60, 170]]); L([[60, 230], [60, bot]]); X.lineWidth = 4; L([[40, 185], [80, 185]]); L([[50, 215], [70, 215]]); X.lineWidth = 3; X.fillText(c2(S.E) + ' V', 105, 205);
+  meter(150, top, 'A', s.I, 'A');
+  if (S.m === 'series') { L([[60, top], [135, top]]); L([[165, top], [250, top]]); L([[310, top], [450, top]]); L([[510, top], [640, top], [640, bot], [60, bot]]); res(280, top, 'R₁ = ' + S.R1 + ' Ω'); res(480, top, 'R₂ = ' + S.R2 + ' Ω');
+    [[280, 0], [480, 1]].forEach(([x, i]) => { L([[x - 30, top], [x - 30, 160], [x - 15, 160]]); L([[x + 30, top], [x + 30, 160], [x + 15, 160]]); meter(x, 160, 'V', s.rows[i][2], 'V'); }); }
+  else { const gx0 = S.m === 'combo' ? 380 : 240, gx1 = 640, R2y = 140, R3y = 270, i2 = S.m === 'combo' ? 1 : 0;
+    L([[60, top], [135, top]]); L([[165, top], [gx0, top], [gx0, R3y]]); L([[gx1, R2y], [gx1, bot], [60, bot]]);
+    if (S.m === 'combo') { res(270, top, 'R₁ = ' + S.R1 + ' Ω'); meter(270, 140, 'V', s.rows[0][2], 'V'); L([[240, top], [240, 140], [255, 140]]); L([[300, top], [300, 140], [285, 140]]); }
+    res(gx0 + 80, R2y, 'R₂ = ' + S.R2 + ' Ω'); L([[gx0, R2y], [gx0 + 50, R2y]]); L([[gx0 + 110, R2y], [gx1 - 75, R2y]]); L([[gx1 - 45, R2y], [gx1, R2y]]); meter(gx1 - 60, R2y, 'A', s.rows[i2][1], 'A');
+    const x3 = gx0 + 45, x4 = gx0 + 115, sx = gx1 - 110; res(x3, R3y, 'R₃ = ' + S.R3 + ' Ω'); L([[gx0, R3y], [x3 - 30, R3y]]);
+    if (S.R4) { res(x4, R3y, 'R₄ = ' + S.R4 + ' Ω'); L([[x3 + 30, R3y], [x4 - 30, R3y]]); L([[x4 + 30, R3y], [sx, R3y]]); } else L([[x3 + 30, R3y], [sx, R3y]]);
+    X.beginPath(); X.moveTo(sx, R3y); X.lineTo(sx + 30, R3y - (S.sw ? 0 : 18)); X.stroke(); [sx, sx + 30].forEach(q => { X.beginPath(); X.arc(q, R3y, 4, 0, 7); X.fill(); }); X.fillText('S', sx + 15, R3y + 28); L([[sx + 30, R3y], [gx1 - 55, R3y]]); L([[gx1 - 25, R3y], [gx1, R3y]]); meter(gx1 - 40, R3y, 'A', s.rows[i2 + 1][1], 'A');
+    const vx = (gx0 + gx1) / 2; L([[gx0, 205], [vx - 15, 205]]); L([[vx + 15, 205], [gx1, 205]]); meter(vx, 205, 'V', s.rows[i2][2], 'V'); }
+  $('#bOut').innerHTML = `Total resistance ${c2(s.R)} Ω · supply current ${c2(s.I)} A<br>` + s.rows.map(([n, i, v]) => `${n}: ${c2(i)} A, ${c2(v)} V`).join(' · ') + (S.m !== 'series' ? ` · check: ${s.rows.slice(S.m === 'combo' ? 1 : 0).map(r => c2(r[1])).join(' + ')} = ${c2(s.I)} A` : ` · check: ${c2(s.rows[0][2])} + ${c2(s.rows[1][2])} = ${c2(S.E)} V`); }
+function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.documentElement.classList.add('benchopen'); try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(draw); }
+function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.documentElement.classList.remove('benchopen'); if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(draw); }
+$('#bMax').onclick = bOpen; $('#bClose').onclick = () => bShut(false); window.addEventListener('popstate', () => bShut(true)); document.addEventListener('keydown', e => { if (e.key === 'Escape') bShut(false); });
+new ResizeObserver(() => draw()).observe($('#bStage')); draw();
+
+// ---------- tutor card ----------
+$('#tutorText').textContent = `You are my Grade 11 Physical Sciences tutor for CAPS Revealed Term 2 Week 4: Ohm's law, ohmic and non-ohmic conductors, resistors in series and in parallel, and combination circuits with up to four resistors (no internal resistance).
+Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
+Make me write the formula first, substitute with units, and give the answer with its unit. Ohm's law: the potential difference across a conductor is directly proportional to the current in the conductor at constant temperature. Series: same current, potential differences add, Rs = R1 + R2. Parallel: same potential difference, currents add, 1/Rp = 1/R1 + 1/R2 (Rp is smaller than the smallest branch). Resistors are in parallel when they join the same two junctions, however they are drawn. For a switch question, explain in order: total resistance, then total current, then the potential difference asked for. Answers to two decimals.
+If my answer differs from the verified solutions below, trust the solutions, not yourself.
+Verified solutions:
+1. V-I table 1.5; 3.0; 4.5; 6.0 V and 0.10; 0.20; 0.30; 0.40 A: R = 15 ohm (every reading and the gradient).
+2. 4 ohm + 8 ohm in series on 12 V: I = 1.0 A; 4 V and 8 V.
+3. 6 ohm parallel 3 ohm: Rp = 2 ohm; on 12 V: 2 A and 4 A, total 6 A.
+4. 4 ohm + (6 ohm parallel 3 ohm) on 12 V: R = 6 ohm, I = 2.0 A, 8 V across 4 ohm, 4 V across the group, 0.67 A and 1.33 A.
+5. 2 ohm + (6 ohm parallel (1 ohm + 2 ohm)) on 12 V: R = 4 ohm, I = 3.0 A, 6 V and 6 V, 1.0 A and 2.0 A.
+6. Opening the switch in the 3 ohm branch of 4: R = 10 ohm, I = 1.2 A, 4.8 V across 4 ohm (falls), 7.2 V across 6 ohm (rises).
+Start by asking which question I am working on.`;
+$('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#tutorText')); getSelection().removeAllRanges(); getSelection().addRange(r); } };
+
+// ---------- mastery check ----------
+const MQ = [
+  () => { const R = pick([5, 10, 12, 15, 20]), I = pick([0.2, 0.4, 0.5, 1.5]); return { t: `W4 · A ${R} Ω resistor carries ${c2(I)} A. Calculate the potential difference across it.`, ans: R * I, unit: 'V' }; },
+  () => { const [a, b] = pick([[6, 3], [12, 4], [10, 15], [20, 5]]); return { t: `W4 · Calculate the equivalent resistance of ${a} Ω and ${b} Ω in parallel.`, ans: par(a, b), unit: 'Ω' }; },
+  () => { const R1 = pick([2, 4, 6]), R2 = pick([4, 8, 10]), I = pick([0.5, 1, 2]); return { t: `W4 · ${R1} Ω and ${R2} Ω in series with a ${c2(I * (R1 + R2))} V battery. Calculate the potential difference across the ${R2} Ω resistor.`, ans: I * R2, unit: 'V' }; },
+  () => { const [R2, R3] = pick([[6, 3], [12, 4], [12, 6]]), R1 = pick([2, 4, 6]), I = pick([1, 2]); const Rp = par(R2, R3); return { t: `W4 · ${R1} Ω in series with ${R2} Ω ∥ ${R3} Ω on a ${c2(I * (R1 + Rp))} V battery. Calculate the current in the ${R2} Ω resistor.`, ans: I * Rp / R2, unit: 'A' }; },
+  () => { const r = rnd(2, 9), B = pick([0.2, 0.4, 0.5, 0.8, 1.2]); return { t: `W3 · A circular coil of radius ${r} cm is perpendicular to a uniform magnetic field of ${B} T. Calculate the magnetic flux through the coil.`, ans: B * Math.PI * (r / 100) ** 2, unit: 'Wb' }; }];
+function mastery() {
+  const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g11-phy-t2-w04-06') || ''; } catch (e) { }
+  box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number" aria-label="number"><select class="u" aria-label="unit">${UNITS.map(u => `<option value="${u}">${u || 'unit…'}</option>`).join('')}</select></div><div class="fb"></div></div>`).join('') +
+    `<div class="row" style="margin-top:12px"><button class="go" id="mark">Mark my answers</button><button id="retry">New questions</button></div><p class="score" id="score"></p>`;
+  $('#retry').onclick = mastery;
+  $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseSci(d.querySelector('.num').value), u = d.querySelector('.u').value, fb = d.querySelector('.fb');
+      const okn = !isNaN(x) && Math.abs(x - Q.ans) <= Math.max(Math.abs(Q.ans) * 0.012, 0.006), oku = u === Q.unit; if (okn && oku) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = okn ? 'Number right, unit ' + (u ? 'wrong' : 'missing') + `: ${Q.unit}.` : `Answer: ${sci(Q.ans)} ${Q.unit}. Go back to the matching item above and practise it.`; } });
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 4 mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g11-phy-t2-w04-06', t); } catch (e) { } } };
+  box.__Qs = Qs;
+}
+mastery();
+window.__test = { ITEMS, judge, near, MQ, parseSci, sci, par, solve, S, draw };
+</script>
+<script src="../../lib/bench-ux.js" defer></script>
+</body>
+</html>
