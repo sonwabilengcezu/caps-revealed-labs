@@ -136,7 +136,7 @@ a{color:var(--blue)}
 <h2 id="w4" style="font-size:22px">Week 4 · The Doppler effect and the equation</h2>
 <div id="items-w4"></div>
 <h2 id="w5" style="font-size:22px">Week 5 · Ultrasound, uses and red shift</h2>
-<div id="items-w5"><p class="sub">The Week 5 items are added with the Week 5 videos.</p></div>
+<div id="items-w5"></div>
 </section>
 
 <section id="explorer">
@@ -196,7 +196,7 @@ a{color:var(--blue)}
 </ul>
 </section>
 
-<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v01, 31-12-2026. No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v02, 02-01-2027 (Week 5 items). No sign-in, no tracking, nothing is sent anywhere.</p></footer>
 </div></main>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
@@ -320,6 +320,43 @@ mount({ id: 'd9', w: 'w4', v: 'W4 V3', title: 'The gradient of an f<sub>L</sub> 
     steps: [{ label: `Gradient = ${fr('f<sub>L</sub>', 'f<sub>s</sub>')} = ${fr('340', '340 − v<sub>s</sub>')}, so 340 − v<sub>s</sub> =`, ans: v / +g.toFixed(3), unit: 'm·s⁻¹', hint: '340 − v<sub>s</sub> = 340 ÷ gradient (2022 report: the gradient is the ratio f<sub>L</sub>/f<sub>s</sub>).' },
       { label: 'v<sub>s</sub> =', ans: v - v / +g.toFixed(3), unit: 'm·s⁻¹', hint: 'Subtract from 340.' }] };
 } });
+// ---------- Week 5 ----------
+const MCQ5a = [
+  { q: 'Ultrasound is sound with a frequency…', a: ['above 20 kHz, too high for humans to hear', 'below 20 Hz, too low for humans to hear', 'equal to the speed of light'], c: 0, m: 'Humans hear from about 20 Hz to 20 kHz. Ultrasound is above 20 kHz.' },
+  { q: 'State ONE medical application of the Doppler effect.', a: ['A Doppler flow meter measures how fast blood flows through arteries and veins.', 'An X-ray photograph of a broken bone.', 'A light meter measures brightness.'], c: 0, m: 'DBE study guide memo: "Blood flow meter" and "Measuring the heartbeat of a foetus".' },
+  { q: 'How does a Doppler ultrasound probe detect a foetal heartbeat?', a: ['The moving heart wall reflects the ultrasound with a changed frequency; the change shows the motion.', 'The heart sends out its own ultrasound.', 'The ultrasound speeds up when it passes the heart.'], c: 0, m: 'Reflection from a moving surface shifts the frequency; the probe measures the shift.' },
+  { q: 'Which ONE is an application of the Doppler effect?', a: ['Measuring the speed of an approaching car using radar', 'A light meter', 'A magnifying glass'], c: 0, m: 'DBE study guide 1.6: radar speed measurement.' },
+  { q: 'Why can ultrasound be used safely on an unborn baby?', a: ['It is sound, not ionising radiation like X-rays.', 'It cannot pass through the body.', 'It travels at the speed of light.'], c: 0, m: 'Ultrasound is a mechanical (sound) wave: no ionising radiation.' }];
+mount({ id: 'd10', w: 'w5', v: 'W5 V1', title: 'Ultrasound and its uses', gen() { return { q: 'Choose the best answer. Say the reason to yourself before you click.', custom: mcqItem(MCQ5a, 3) }; } });
+mount({ id: 'd11', w: 'w5', v: 'W5 V1', title: 'A bat flying towards a moth', gen() {
+  const v = 340, fs = rnd(30000, 60000, 5000), vs = rnd(4, 12, 1), fL = dop(v, 0, -vs, fs);
+  return { fig: roadFig(1, 'bat (source) flying towards a moth (listener)'), q: `A bat sends out ultrasound of <b>${fs.toLocaleString('en-ZA').replace(/,/g, ' ')} Hz</b> while it flies at <b>${vs} m·s⁻¹</b> towards a moth that is hovering in one place. The speed of sound is <b>340 m·s⁻¹</b>. Calculate the frequency the moth receives.`,
+    steps: [{ label: `f<sub>L</sub> = ${fr('v ± v<sub>L</sub>', 'v ± v<sub>s</sub>')} f<sub>s</sub> =`, ans: fL, unit: 'Hz', errs: [{ v: dop(v, 0, vs, fs), m: 'Source <b>towards</b> the listener: − at the bottom, so f<sub>L</sub> &gt; f<sub>s</sub>.' }, SWAP(fs, fL)], hint: `${fr('340 + 0', '340 − ' + vs)} (${fs})` }] };
+} });
+mount({ id: 'd12', w: 'w5', v: 'W5 V1', title: 'A moving ultrasound source, moving away', gen() {
+  const v = 340, fs = rnd(25000, 45000, 5000), vs = rnd(2, 10, 1), fL = dop(v, 0, vs, fs);
+  return { fig: roadFig(-1, 'ultrasound source moving away from a detector'), q: `A toy robot carries an ultrasound beeper of <b>${fs.toLocaleString('en-ZA').replace(/,/g, ' ')} Hz</b> and drives away from a stationary detector at <b>${vs} m·s⁻¹</b>. The speed of sound is <b>340 m·s⁻¹</b>. Calculate the frequency the detector measures.`,
+    steps: [{ label: `f<sub>L</sub> = ${fr('v ± v<sub>L</sub>', 'v ± v<sub>s</sub>')} f<sub>s</sub> =`, ans: fL, unit: 'Hz', errs: [{ v: dop(v, 0, -vs, fs), m: 'Source <b>away</b>: + at the bottom, so f<sub>L</sub> &lt; f<sub>s</sub>.' }], hint: `${fr('340 + 0', '340 + ' + vs)} (${fs})` }] };
+} });
+const MCQ5b = [
+  { q: 'A star\u2019s spectrum, observed from Earth, is red shifted. Which statement is correct?', a: ['The wavelength of each spectral line has increased.', 'The frequency of each spectral line has increased.', 'The star is moving towards Earth.', 'The speed of light is increasing.'], c: 0, m: 'NSC Nov 2025 Q1.6: D. Red shift: longer wavelength, lower frequency, moving away.' },
+  { q: 'What is a red shift?', a: ['The spectral lines of a source moving away are shifted towards the red end (longer wavelength, lower frequency).', 'The source turns red.', 'The spectral lines move towards the blue end.'], c: 0, m: 'The colour of the star does not turn red: its lines shift towards the red end.' },
+  { q: 'Almost all distant galaxies show a red shift. What do we conclude?', a: ['The galaxies are moving away from us: the universe is expanding.', 'The galaxies are getting hotter.', 'The galaxies are moving towards us.'], c: 0, m: 'DBE study guide p. 24: red shift → moving away → the universe is expanding.' },
+  { q: 'Does the speed of light change when a galaxy moves away?', a: ['No: the speed of light stays the same; the wavelength and frequency change.', 'Yes, it becomes slower.', 'Yes, it becomes faster.'], c: 0, m: 'v = fλ with constant speed: a longer λ means a lower f.' },
+  { q: 'Which is NOT asked in the NSC for light?', a: ['A Doppler calculation with light', 'Explaining red shift', 'Using red shift to explain why the universe is expanding'], c: 0, m: 'Light is explained only: no calculations (Examination Guidelines; NSC 2023 report).' }];
+function specSvg(shift) { // shift in nm (+ red, − blue); hydrogen Balmer lines
+  const L = [410.2, 434.0, 486.1, 656.3], x = nm => 20 + (nm - 380) / (720 - 380) * 480;
+  const band = id => `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#7b2cbf"/><stop offset=".25" stop-color="#2b6cff"/><stop offset=".45" stop-color="#19b34a"/><stop offset=".62" stop-color="#f2d022"/><stop offset=".8" stop-color="#f28a1c"/><stop offset="1" stop-color="#d62828"/></linearGradient></defs>`;
+  const row = (y, s, lab) => `<rect x="20" y="${y}" width="480" height="38" fill="url(#g${lab})"/>${L.map(n => `<line x1="${x(n + s)}" y1="${y}" x2="${x(n + s)}" y2="${y + 38}" stroke="#000" stroke-width="3"/>`).join('')}<text x="20" y="${y - 6}" font-size="14" font-family="Inter" fill="#13203a">${lab === 'a' ? 'Laboratory (source at rest)' : 'Distant galaxy'}</text>`;
+  return `<svg viewBox="0 0 520 160">${band('ga')}${band('gb')}${row(28, 0, 'a')}${row(100, shift, 'b')}<text x="20" y="156" font-size="12" font-family="Inter" fill="#555">violet (short λ)</text><text x="500" y="156" font-size="12" font-family="Inter" fill="#555" text-anchor="end">red (long λ)</text></svg>`; }
+mount({ id: 'd13', w: 'w5', v: 'W5 V2', title: 'Red shift: read the spectrum', gen() {
+  const sh = pick([14, 20, 26]);
+  const box = document.createElement('div'); box.innerHTML = specSvg(sh); box.appendChild(mcqItem([
+    { q: 'Compared with the laboratory lines, the galaxy\u2019s lines have shifted…', a: ['towards the red end: longer wavelength, lower frequency', 'towards the violet end: shorter wavelength, higher frequency', 'nowhere: the same lines'], c: 0, m: 'Each black line sits further to the right, towards red.' },
+    { q: 'From this spectrum, the galaxy is…', a: ['moving away from Earth', 'moving towards Earth', 'at rest'], c: 0, m: 'A source moving away: the waves reaching us are stretched (like a siren moving away).' }], 2));
+  return { q: 'The same hydrogen lines, measured in a laboratory and in the light of a distant galaxy.', custom: box };
+} });
+mount({ id: 'd14', w: 'w5', v: 'W5 V2', title: 'Red shift and the expanding universe', gen() { return { q: 'Choose the best answer. Then say the full chain out loud: lines shift → wavelength longer → moving away → universe expanding.', custom: mcqItem(MCQ5b, 3) }; } });
 // ---------- Doppler bench ----------
 const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d');
 const S = { fs: 500, vs: 30, v: 340, vL: 0, t: 0, play: false, guide: false, step: 0 };
@@ -371,6 +408,8 @@ Verified solutions (v = 340 m/s unless stated):
 4. 600 Hz train hooter heard at 640 Hz while approaching: v_s = 21.25 m/s.
 5. Heard 520 Hz approaching and 480 Hz moving away: v_s = 13.60 m/s, f_s = 499.20 Hz.
 6. v = 343 m/s, wavelength 0.70 m at rest and 0.75 m moving away: f_s = 490.00 Hz, f_L = 457.33 Hz, v_s = 24.50 m/s.
+7. Bat sending 40 000 Hz flies at 8 m/s towards a hovering moth: f_L = 40 963.86 Hz.
+8. Red shift (no calculation): spectral lines shift to the red end, longer wavelength and lower frequency, so the galaxy moves away from Earth; almost all galaxies show red shift, so the universe is expanding.
 Start by asking which question I am working on.`;
 $('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
 // ---------- mastery check ----------
@@ -378,7 +417,7 @@ const G = 9.8;
 const MQ = [
   () => { const fs = rnd(400, 1000, 50), vs = rnd(10, 40, 5); return { t: `T2 W4 · A ${fs} Hz siren approaches a stationary listener at ${vs} m·s⁻¹. The speed of sound is 340 m·s⁻¹. Calculate the frequency the listener hears.`, ans: dop(340, 0, -vs, fs), unit: 'Hz' }; },
   () => { const fs = rnd(400, 1000, 50), vs = rnd(10, 40, 5); return { t: `T2 W4 · A ${fs} Hz siren moves away from a stationary listener at ${vs} m·s⁻¹. The speed of sound is 340 m·s⁻¹. Calculate the frequency the listener hears.`, ans: dop(340, 0, vs, fs), unit: 'Hz' }; },
-  () => { const fs = rnd(300, 900, 50), vL = rnd(5, 30, 5); return { t: `T2 W4 · A listener moves at ${vL} m·s⁻¹ towards a stationary ${fs} Hz source. The speed of sound is 343 m·s⁻¹. Calculate the frequency heard.`, ans: dop(343, vL, 0, fs), unit: 'Hz' }; },
+  () => { const fs = rnd(30000, 60000, 5000), vs = rnd(4, 12, 1); return { t: `T2 W5 · A bat sends out ${fs} Hz ultrasound while flying at ${vs} m·s⁻¹ towards a hovering moth. The speed of sound is 340 m·s⁻¹. Calculate the frequency the moth receives.`, ans: dop(340, 0, -vs, fs), unit: 'Hz' }; },
   () => { const m = rnd(100, 500, 50), h = rnd(5, 20), t = pick([60, 120]); return { t: `T2 W3 · A pump lifts ${m} kg of water through ${h} m in ${t} s. Calculate its minimum power.`, ans: m * G * h / t, unit: 'W' }; },
   () => { const m = rnd(1, 8), h = rnd(1, 5, 0.5); return { t: `T2 W2 · A ${m} kg ball is released from rest on a frictionless track and drops ${c(h)} m vertically. Calculate its speed at the bottom.`, ans: Math.sqrt(2 * G * h), unit: 'm·s⁻¹' }; }];
 const MU = ['', 'Hz', 'W', 'm·s⁻¹', 'm', 'J'];
