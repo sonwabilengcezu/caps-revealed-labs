@@ -116,11 +116,11 @@ a{color:var(--blue)}
   <p>Watched a video? Now do the work. Every line you write is checked, with the reason the memo wants. New numbers every time, so you can practise until it is automatic.</p>
   <div class="loop"><a href="#watch"><b>1</b>Watch</a><a href="#do"><b>2</b>Do</a><a href="#explain"><b>3</b>Explain</a><a href="#prove"><b>4</b>Prove</a></div>
 </div></header>
-<nav class="bar"><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#w3">Week 3</a><a href="#later">Week 4</a><a href="#explorer">Chord bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
+<nav class="bar"><a href="#w1">Week 1</a><a href="#w2">Week 2</a><a href="#w3">Week 3</a><a href="#w4">Week 4</a><a href="#explorer">Chord bench</a><a href="#tutor">Tutor card</a><a href="#prove">Mastery check</a></nav>
 <main class="band"><div class="wrap">
 <section id="watch">
 <h2><span class="tag">1</span>Watch</h2>
-<p class="sub">The Week 1 videos. Links are added here when the videos are released. Weeks 2–4 are added as they are made.</p>
+<p class="sub">The videos of Weeks 1–4. Links are added here when the videos are released.</p>
 <ul>
 <li><b>Week 1 · Video 1</b> · The language of circles and how geometry is marked</li>
 <li><b>Week 1 · Video 2</b> · Proofs: the centre and the chord</li>
@@ -128,6 +128,12 @@ a{color:var(--blue)}
 <li><b>Week 2 · Video 1</b> · Proof: the angle at the centre</li>
 <li><b>Week 2 · Video 2</b> · Corollaries: semicircle, same segment, equal chords</li>
 <li><b>Week 2 · Video 3</b> · Riders I: angle chasing with reasons</li>
+<li><b>Week 3 · Video 1</b> · Proof: opposite angles of a cyclic quadrilateral</li>
+<li><b>Week 3 · Video 2</b> · Converses: proving four points concyclic</li>
+<li><b>Week 3 · Video 3</b> · Tangents: perpendicular to the radius, equal from a point</li>
+<li><b>Week 4 · Video 1</b> · Proof: the tan-chord theorem</li>
+<li><b>Week 4 · Video 2</b> · The converse: proving a line is a tangent</li>
+<li><b>Week 4 · Video 3</b> · Riders: tangents, chords and cyclic quads together</li>
 </ul>
 <div class="warn"><b>House rules:</b> every statement gets a reason from the Acceptable Reasons list (Examination Guidelines). Never assume a fact from the diagram: a diameter, a tangent, parallel lines, a right angle or a midpoint must be given or proved. Never draw extra lines on a given diagram unless the question asks for a construction. Name angles fully: Ô<sub>1</sub>, not Ô, when there is more than one angle at O. In Pythagoras, square the whole term: (3√5)² = 45.</div>
 </section>
@@ -141,19 +147,19 @@ a{color:var(--blue)}
 <div id="items-w2"></div>
 <h2 id="w3" style="font-size:22px">Week 3 · Cyclic quadrilaterals, the converses and tangents</h2>
 <div id="items-w3"></div>
-<h2 id="later" style="font-size:22px">Week 4 · The tan-chord theorem</h2>
-<p class="sub">Items for the tan-chord theorem are added to this page with its videos.</p>
+<h2 id="w4" style="font-size:22px">Week 4 · The tan-chord theorem, its converse and riders</h2>
+<div id="items-w4"></div>
 </section>
 
 <section id="explorer">
 <h2>Chord bench</h2>
-<p class="sub">Predict first: if you slide a chord closer to the centre, does it get longer or shorter? Drag A or B around the circle. The bench drops the perpendicular from O to the chord and checks Pythagoras live. Switch on <b>Find the centre</b> to draw the perpendicular bisectors of two chords.</p>
+<p class="sub">Predict first: if you slide a chord closer to the centre, does it get longer or shorter? Drag A or B around the circle. The bench drops the perpendicular from O to the chord and checks Pythagoras live. Switch on <b>Find the centre</b> to draw the perpendicular bisectors of two chords. Week 4: switch on <b>Tan-chord</b>, then drag C round the circle and watch the angle between the tangent and the chord.</p>
 <div class="bench" id="bench">
  <div class="bhead"><b>Chord bench <small>· Term 2 Week 1</small></b><button class="bx" id="bClose" aria-label="Close the bench">✕</button></div>
  <div class="tools" id="bTools">
   <div class="grp"><span class="lbl">radius</span><input type="range" id="pR" min="5" max="15" step="1" value="13" aria-label="Radius"></div>
   <div class="grp"><button class="sm" id="pDia">Diameter</button><button class="sm" id="pReset">↺ Reset</button></div>
-  <div class="grp"><button class="tg" id="pCen" aria-pressed="false">Find the centre</button></div>
+  <div class="grp"><button class="tg" id="pCen" aria-pressed="false">Find the centre</button><button class="tg" id="pTc" aria-pressed="false">Tan-chord</button></div>
  </div>
  <div class="stage" id="bStage" tabindex="0" aria-label="Chord bench">
   <canvas id="bCv" role="img" aria-label="Circle with centre O, a chord AB and the perpendicular from O to AB"></canvas>
@@ -165,6 +171,13 @@ a{color:var(--blue)}
    <li><b>Radius 13.</b> Make AB = 24. How far is the chord from O? Check with Pythagoras on paper: 13² = 12² + OM².</li>
    <li><b>The diameter.</b> Press Diameter. Where is M now, and what is OM? A chord through the centre is the longest chord.</li>
    <li><b>Find the centre.</b> Switch it on. The two perpendicular bisectors meet at one point. Which theorem says why?</li>
+  </ol>
+ </details>
+ <details class="try"><summary>Try this (Week 4): 3 challenges with Tan-chord on</summary>
+  <ol>
+   <li><b>Alternate segment.</b> Drag C round the big arc. Does AĈB change? Compare it with the angle between the tangent and AB on the other side of the chord.</li>
+   <li><b>Wrong segment.</b> Drag C across the chord AB, onto the small arc. What is AĈB now? Check: it is 180° minus the tangent–chord angle (opp ∠s of cyclic quad).</li>
+   <li><b>The diameter.</b> Drag B until AB passes through O. What is the tangent–chord angle, and which theorem gives AĈB = 90°?</li>
   </ol>
  </details>
 </div>
@@ -184,11 +197,11 @@ a{color:var(--blue)}
 
 <section id="prove">
 <h2><span class="tag">4</span>Prove: mastery check</h2>
-<p class="sub">Five questions: three from Week 3, two recall questions from Weeks 1 and 2. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
+<p class="sub">Five questions: three from Week 4, two recall questions from Weeks 2 and 3. Pass mark 4 out of 5. Retry gives new numbers. Your result stays only on this device.</p>
 <div class="card" id="mastery"></div>
 </section>
 
-<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v02, 30-12-2026 (Week 3 items added). No sign-in, no tracking, nothing is sent anywhere.</p></footer>
+<footer><p>CAPS Revealed: STEM Skills, Strong Minds, Brighter Lives. · Dr Sonwabile Ngcezu · SVD STEM Institute, Teaching and Training Division · Practice page v03, 02-01-2027 (Week 4 items and the Tan-chord bench mode added). No sign-in, no tracking, nothing is sent anywhere.</p></footer>
 </div></main>
 <script>
 
@@ -429,11 +442,81 @@ mount({ id: 'i18', w: 'w3', v: 'W3 V3', title: 'The tangent kite', gen() {
   return { fig: tanSvg({ lab: { P: p + '°' } }), q: `PA and PB are tangents from P to the circle with centre O. AP̂B = ${p}°. Calculate PÂB, then AÔB.`,
     steps: [{ label: 'PÂB (degrees)', ans: (180 - p) / 2, hint: 'PA = PB (Tans from common pt), so PÂB = PB̂A (∠s opp equal sides): (180° − ' + p + '°) ÷ 2.', errs: [{ v: p, m: 'PÂB is a base angle of isosceles ΔPAB: (180° − AP̂B) ÷ 2.' }, { v: 180 - p, m: 'Halve it: two equal base angles share 180° − ' + p + '°.' }], miss: 'Not this number. (180° − AP̂B) ÷ 2.' },
       { label: 'AÔB (degrees)', ans: 180 - p, hint: 'OÂP = OB̂P = 90° (tan ⊥ radius); angles of quad OAPB add to 360°.', errs: [{ v: 2 * p, m: 'Not the angle at the centre theorem here: use the quad OAPB, 360° − 90° − 90° − ' + p + '°.' }, { v: 360 - p, m: 'Subtract both right angles too: 360° − 90° − 90° − ' + p + '°.' }], miss: 'Not this number. 360° − 90° − 90° − AP̂B.' }] }; } });
+
+// ---------- Week 4 items ----------
+function tcSvg(o) { // tangent at A (bottom), chord AB, C in the alternate segment; o: {x: tangent-chord angle, proof, cen, E, lab:{x, C, E, O, OAB}, tn: right end name}
+  const O = [170, 110], R = 84, x = o.x || 55, P = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] - R * Math.sin(d * Math.PI / 180)];
+  const A = P(270), B = P(270 + 2 * x), C = P(150), F = P(90), E = P(270 + x), Tr = [A[0] + 130, A[1]], Tl = [A[0] - 130, A[1]];
+  const L = (p, q, col = 'currentColor', w = 2, da = '') => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const T = (p, t, dx = 0, dy = 0, col = 'currentColor', fs = 15) => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="${fs}" font-weight="700" text-anchor="middle">${t}</text>`;
+  const out = (p, t, k = 14, col) => { const u = [p[0] - O[0], p[1] - O[1]], n = Math.hypot(...u); return T(p, t, k * u[0] / n, k * u[1] / n + 5, col); };
+  const arc = (V, p, q, r, col) => { const a1 = Math.atan2(p[1] - V[1], p[0] - V[0]), a2 = Math.atan2(q[1] - V[1], q[0] - V[0]); let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const s0 = [V[0] + r * Math.cos(a1), V[1] + r * Math.sin(a1)], s1 = [V[0] + r * Math.cos(a1 + d), V[1] + r * Math.sin(a1 + d)], m = a1 + d / 2;
+    return { path: `<path d="M${s0[0]} ${s0[1]} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${s1[0]} ${s1[1]}" fill="none" stroke="${col}" stroke-width="2"/>`, lp: [V[0] + (r + 14) * Math.cos(m), V[1] + (r + 14) * Math.sin(m) + 5] }; };
+  const lb = o.lab || {};
+  let s = `<svg viewBox="0 0 340 230" width="340" role="img" aria-label="Circle with a tangent at A, chord AB and a point C in the alternate segment"><circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="currentColor" stroke-width="2"/>` +
+    L(Tl, Tr, '#c0392b', 2.5) + L(A, B, '#1f6fb2', 2.5) + L(C, A) + L(C, B) + out(A, 'A', 14) + out(B, 'B') + out(C, 'C') + T(Tr, o.tn || 'T', -4, 18, '#c0392b') + T(Tl, o.ln || '', 4, 18, '#c0392b');
+  if (o.proof) s += L(A, F, '#7b4fc4', 2, '5 4') + L(F, C, '#7b4fc4', 2) + L(F, B, '#7b4fc4', 1.5) + out(F, 'F', 14, '#7b4fc4') + `<circle cx="${O[0]}" cy="${O[1]}" r="3" fill="currentColor"/>` + T(O, 'O', 12, -4);
+  if (o.cen) s += L(O, A, '#7b4fc4', 2) + L(O, B, '#7b4fc4', 2) + `<circle cx="${O[0]}" cy="${O[1]}" r="3" fill="currentColor"/>` + T(O, 'O', -12, -4);
+  if (o.E) s += L(E, A, '#b07a00') + L(E, B, '#b07a00') + out(E, 'E', 16, '#b07a00');
+  if (lb.x) { const a = arc(A, Tr, B, 26, '#c0392b'); s += a.path + T([A[0] + 62, A[1] - 6], lb.x, 0, 0, '#c0392b', 13); }
+  if (lb.C) { const a = arc(C, A, B, 22, '#1d8a4e'); s += a.path + T(a.lp, lb.C, 0, 0, '#1d8a4e', 13); }
+  
+  if (lb.O) { const a = arc(O, A, B, 16, '#7b4fc4'); s += a.path + T(a.lp, lb.O, 0, 0, '#7b4fc4', 13); }
+  return s + '</svg>'; }
+mount({ id: 'i19', w: 'w4', v: 'W4 V1', title: 'Which segment? The tan-chord theorem', gen() {
+  const x = ri(35, 75);
+  return { fig: tcSvg({ x, E: 1, lab: { x: x + '°', C: '?' } }), q: `TA is a tangent at A and TÂB = ${x}°. Choose the correct answer for each.`, custom: mcqItem([
+    { q: `C is in the alternate segment. AĈB = ?`, a: [`${x}°`, `${180 - x}°`, `${2 * x}°`, `${90 - x}°`], c: 0, m: 'Correct: the angle in the alternate segment equals the tangent–chord angle.', w: 'The alternate segment is on the other side of AB from the angle: the angle there is equal, not doubled or supplementary.' },
+    { q: `E is on the small arc AB, on the same side as the ${x}° angle. AÊB = ?`, a: [`${180 - x}°`, `${x}°`, `${2 * x}°`, `${90 + x}°`], c: 0, m: 'Correct: ACBE is a cyclic quad, so AÊB = 180° − AĈB (opp ∠s of cyclic quad).', w: 'E is NOT in the alternate segment. AĈB and AÊB are opposite angles of the cyclic quad ACBE.' },
+    { q: 'TA is a tangent at A. So TÂB = AĈB. Reason?', a: ['tan chord theorem', '∠s in the same seg', 'tan ⊥ radius', 'alt ∠s'], c: 0, m: 'Correct.', w: 'The Acceptable Reason is "tan chord theorem" (Examination Guidelines 2021, p. 11).' },
+    { q: 'Where is the alternate segment for the angle between the tangent TA and the chord AB?', a: ['On the other side of AB from that angle', 'On the same side of AB as that angle', 'Inside ΔOAB', 'Anywhere on the circle'], c: 0, m: 'Correct.', w: 'Alternate means the other side of the chord.' },
+    { q: 'You must PROVE the tan-chord theorem. May you write "tan chord theorem" as a reason in the proof?', a: ['No: that is the theorem being proved', 'Yes, in every line', 'Only in the last line'], c: 0, m: 'Correct.', w: 'A theorem cannot be used to prove itself (EC Nov 2023 P2 Q8.1 memo).' }], 4) }; } });
+mount({ id: 'i20', w: 'w4', v: 'W4 V1', title: 'Build the proof: the tan-chord theorem', gen() {
+  const P = { gmsg: 'Not yet: first the three statements, each with its reason.', zmsg: 'The conclusion comes last.',
+    cards: [{ t: 'Construction: draw diameter AF and join FC', r: '', k: 'c' }, { t: 'Let Â₁ = x. Â₂ = 90° − x', r: 'tan ⊥ radius', k: 'f' }, { t: 'FĈA = 90°', r: '∠ in semi-circle', k: 'f' },
+      { t: 'Ĉ₂ = Â₂ = 90° − x', r: '∠s in the same seg', k: 'f' }, { t: 'Ĉ₁ = 90° − (90° − x) = x', r: '', k: 'g' }, { t: 'Ĉ₁ = Â₁: DÂB = BĈA', r: '', k: 'z' }],
+    decoy: { t: 'DÂB = BĈA', r: 'tan chord theorem', m: 'That is the theorem you are proving: you may not use it as a reason here (EC Nov 2023 P2 Q8.1).' } };
+  return { fig: tcSvg({ x: 55, proof: 1, tn: 'D' }), q: '<b>The angle between the tangent to a circle and the chord drawn from the point of contact is equal to the angle in the alternate segment.</b><br>Given: DA is a tangent at A; B and C are on the circle. Â₁ = DÂB, Â₂ = BÂF, Ĉ₁ = BĈA, Ĉ₂ = FĈB. Required to prove: DÂB = BĈA.<br>Click the lines in the order you would write them.', custom: proofItem(P) }; } });
+mount({ id: 'i21', w: 'w4', v: 'W4 V1', title: 'Tangent, chord and the centre', gen() {
+  const x = ri(35, 72);
+  return { fig: tcSvg({ x, cen: 1, lab: { x: x + '°', C: '?' } }), q: `TA is a tangent at A, O is the centre and TÂB = ${x}°. C is in the alternate segment. Calculate AĈB, AÔB and OÂB.`,
+    steps: [{ label: 'AĈB (degrees)', ans: x, hint: 'tan chord theorem: the angle in the alternate segment.', errs: [{ v: 180 - x, m: 'That would be the angle on the same side of AB. C is in the alternate segment: equal.' }, { v: 2 * x, m: 'Doubling is for the angle at the centre. AĈB is at the circle.' }], miss: 'Not this number. AĈB equals the tangent–chord angle.' },
+      { label: 'AÔB (degrees)', ans: 2 * x, hint: '∠ at centre = 2 × ∠ at circumference.', errs: [{ v: x / 2, m: 'The angle at the centre is the double one.' }], miss: 'Not this number. Double AĈB.' },
+      { label: 'OÂB (degrees)', ans: 90 - x, hint: `OA = OB (radii), so OÂB = ½(180° − ${2 * x}°). Look back: OÂB + TÂB = 90° (tan ⊥ radius).`, errs: [{ v: 90 + x, m: 'Subtract: OÂT = 90°, so OÂB = 90° − TÂB.' }, { v: 180 - 2 * x, m: 'Halve it: two equal base angles share 180° − AÔB.' }], miss: 'Not this number. ½(180° − AÔB).' }] }; } });
+function tgFig(c, b, adb) { // triangle ABC in a circle (ACB = c, ABC = b), D on CB produced with ADB = adb, line DA
+  const O = [150, 100], R = 78, P = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] - R * Math.sin(d * Math.PI / 180)];
+  const A = P(90), B = P(90 + 2 * c), C = P(90 + 2 * c + 2 * (180 - b - c));
+  const L = (p, q, col = 'currentColor', w = 2) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${w}"/>`;
+  const T = (p, t, dx = 0, dy = 0, col = 'currentColor') => `<text x="${p[0] + dx}" y="${p[1] + dy}" fill="${col}" font-size="15" font-weight="700" text-anchor="middle">${t}</text>`;
+  const u = [B[0] - C[0], B[1] - C[1]], n = Math.hypot(...u), e = [u[0] / n, u[1] / n];
+  const angD = t => { const D = [B[0] + e[0] * t, B[1] + e[1] * t], p = [A[0] - D[0], A[1] - D[1]], q = [B[0] - D[0], B[1] - D[1]]; return Math.acos((p[0] * q[0] + p[1] * q[1]) / Math.hypot(...p) / Math.hypot(...q)) * 180 / Math.PI; };
+  let lo = 1, hi = 4000; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (angD(m) > adb) lo = m; else hi = m; } // angle at D falls as D moves out
+  const D = [B[0] + e[0] * lo, B[1] + e[1] * lo];
+  const x0 = Math.min(O[0] - R, D[0]) - 24, x1 = Math.max(O[0] + R, D[0]) + 24, y0 = Math.min(O[1] - R, D[1]) - 24, y1 = Math.max(O[1] + R, D[1]) + 24;
+  let w = x1 - x0, h = y1 - y0; if (w / h < 340 / 230) w = h * 340 / 230; else h = w * 230 / 340; const k = w / 340;
+  const Lk = (p, q, col = 'currentColor', sw = 2) => L(p, q, col, sw * k), Tk = (p, t, dx, dy) => `<text x="${p[0] + dx * k}" y="${p[1] + dy * k}" fill="currentColor" font-size="${15 * k}" font-weight="700" text-anchor="middle">${t}</text>`;
+  return `<svg viewBox="${x0} ${y0} ${w} ${h}" width="340" role="img" aria-label="Triangle ABC in a circle; CB produced to D; line DA"><circle cx="${O[0]}" cy="${O[1]}" r="${R}" fill="none" stroke="currentColor" stroke-width="${2 * k}"/>` +
+    Lk(A, B, '#1f6fb2', 2.5) + Lk(B, C) + Lk(C, A) + Lk(B, D) + Lk(A, D, '#c0392b', 2.5) + Tk(A, 'A', 0, -8) + Tk(B, 'B', -14, 4) + Tk(C, 'C', 12, 12) + Tk(D, 'D', -12, 4) + '</svg>'; }
+mount({ id: 'i22', w: 'w4', v: 'W4 V2', title: 'Is DA a tangent? The converse', gen() {
+  const c = ri(32, 55), b = ri(c + 20, 85), off = pick([0, 0, 0, pick([-5, -4, -3, 3, 4, 5])]), adb = b - c + off, dab = b - adb, yes = off === 0;
+  const chk = mcqItem([{ q: `DÂB = ${dab}° and AĈB = ${c}°. Is DA a tangent to the circle?`, a: yes ? ['Yes: converse tan chord theorem', 'Yes: tan chord theorem', `No: DÂB ≠ AĈB`] : [`No: ${dab}° ≠ ${c}°, so the converse does not apply`, 'Yes: converse tan chord theorem', 'Yes: tan chord theorem'], c: 0,
+    m: yes ? 'Correct: the angle between the line and the chord equals the angle in the alternate segment.' : 'Correct: never assume a tangent (NSC Diagnostic Report 2024, Q9).', w: yes ? 'You are proving it is a tangent: the reason is the CONVERSE (or "∠ between line and chord").' : 'The angles are not equal, so no tangent can be claimed.' }], 1);
+  return { fig: tgFig(c, b, adb), q: `A, B and C are on the circle. AĈB = ${c}° and AB̂C = ${b}°. CB is produced to D and AD̂B = ${adb}°. Calculate AB̂D and DÂB, then decide.`,
+    steps: [{ label: 'AB̂D (degrees)', ans: 180 - b, hint: '∠s on a str line: AB̂D + AB̂C = 180°.', miss: 'Not this number. 180° − AB̂C.' },
+      { label: 'DÂB (degrees)', ans: dab, hint: `sum of ∠s in Δ ABD: 180° − ${180 - b}° − ${adb}°.`, errs: [{ v: c, m: 'That is what you want to test, not what you calculated. Use the angles of ΔABD.' }], miss: 'Not this number. The three angles of ΔABD add to 180°.' }], custom: chk }; } });
+mount({ id: 'i23', w: 'w4', v: 'W4 V3', title: 'Rider: two tangents and the alternate segment', gen() {
+  const p = 2 * ri(15, 50);
+  const f = tanSvg({ lab: { P: p + '°' } }).replace('</svg>', '<line x1="40" y1="115" x2="139.6" y2="51.6" stroke="currentColor" stroke-width="2"/><line x1="40" y1="115" x2="139.6" y2="178.4" stroke="currentColor" stroke-width="2"/><line x1="139.6" y1="51.6" x2="139.6" y2="178.4" stroke="currentColor" stroke-width="2"/><text x="28" y="120" fill="currentColor" font-size="15" font-weight="700" text-anchor="middle">C</text></svg>');
+  return { fig: f, q: `PA and PB are tangents to the circle with centre O. AP̂B = ${p}° and C is on the major arc AB. Calculate PÂB, AĈB and AÔB.`,
+    steps: [{ label: 'PÂB (degrees)', ans: (180 - p) / 2, hint: 'PA = PB (Tans from common pt), then ∠s opp equal sides.', errs: [{ v: 180 - p, m: 'Halve it: two equal base angles share 180° − AP̂B.' }], miss: 'Not this number. ½(180° − AP̂B).' },
+      { label: 'AĈB (degrees)', ans: (180 - p) / 2, hint: 'tan chord theorem: PA is a tangent and AB a chord from the point of contact.', errs: [{ v: p, m: 'AP̂B is at P, outside the circle. The tangent PA and chord AB give the angle in the alternate segment.' }, { v: 180 - p, m: 'That is AÔB, at the centre. AĈB is half of it.' }], miss: 'Not this number. AĈB = PÂB.' },
+      { label: 'AÔB (degrees)', ans: 180 - p, hint: '∠ at centre = 2 × ∠ at circumference. Look back: AÔB + AP̂B = 180° (the tangent kite).', errs: [{ v: (180 - p) / 2, m: 'The centre angle is the double one.' }], miss: 'Not this number. Double AĈB.' }] }; } });
 // ---------- chord bench ----------
-const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { r: 13, a: 205, b: 335, a2: 70, b2: 140, cen: false, drag: null };
+const bench = $('#bench'), cv = $('#bCv'), X = cv.getContext('2d'); const S = { r: 13, a: 205, b: 335, a2: 70, b2: 140, cen: false, tc: false, tcA: 270, tcB: 30, tcC: 150, drag: null };
 function geo() { const W = cv.width, H = cv.height, O = [W / 2, H / 2], R = Math.min(W, H) * 0.4, P = t => [O[0] + R * Math.cos(t * RAD), O[1] - R * Math.sin(t * RAD)]; return { W, H, O, R, P }; }
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; if (r.width < 10) return; if (S.tc) return drawTc(dpr, r); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   const { W, O, R, P } = geo(), s = W / 700, ink = '#13203a'; X.lineCap = 'round'; X.clearRect(0, 0, cv.width, cv.height);
   const ln = (p, q, col, w, da) => { X.setLineDash(da ? [8 * s, 6 * s] : []); X.strokeStyle = col; X.lineWidth = w * s; X.beginPath(); X.moveTo(...p); X.lineTo(...q); X.stroke(); X.setLineDash([]); };
   const lab = (p, t, dx, dy, col) => { X.fillStyle = col || ink; X.font = `700 ${19 * s}px Inter,system-ui,sans-serif`; X.textAlign = 'center'; X.fillText(t, p[0] + dx * s, p[1] + dy * s); };
@@ -450,14 +533,42 @@ function draw() { const r = cv.getBoundingClientRect(), dpr = window.devicePixel
   dot(O, ink, 4); lab(O, 'O', -14, -8); dot(A, '#c0392b'); dot(B, '#c0392b'); lab(A, 'A', A[0] < O[0] ? -16 : 16, 6); lab(B, 'B', B[0] < O[0] ? -16 : 16, 6); lab(M, 'M', 0, 24, '#c0392b');
   const g = v => f1(v / u), r2 = S.r * S.r, o2 = (om / u) ** 2, m2 = (mb / u) ** 2;
   $('#bOut').innerHTML = `radius OB = ${S.r} · AB = ${g(2 * mb)} · MB = ${g(mb)} · OM = ${g(om)}<br>OM ⊥ AB, so AM = MB (line from centre ⊥ to chord) · Pythagoras: OB² = ${r2}, OM² + MB² = ${f1(o2)} + ${f1(m2)} = <b>${f1(o2 + m2)}</b>` + (S.cen ? '<br>Both perpendicular bisectors pass through O (perp bisector of chord): two chords locate the centre.' : ''); }
+
+// ---------- Week 4: tan-chord mode of the bench ----------
+function drawTc(dpr, r) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const { W, O, R, P } = geo(), s = W / 700, ink = '#13203a'; X.lineCap = 'round'; X.clearRect(0, 0, cv.width, cv.height);
+  const ln = (p, q, col, w, da) => { X.setLineDash(da ? [8 * s, 6 * s] : []); X.strokeStyle = col; X.lineWidth = w * s; X.beginPath(); X.moveTo(...p); X.lineTo(...q); X.stroke(); X.setLineDash([]); };
+  const lab = (p, t, dx, dy, col) => { X.fillStyle = col || ink; X.font = `700 ${19 * s}px Inter,system-ui,sans-serif`; X.textAlign = 'center'; X.fillText(t, p[0] + dx * s, p[1] + dy * s); };
+  const dot = (p, col, rr = 8) => { X.fillStyle = col; X.beginPath(); X.arc(p[0], p[1], rr * s, 0, 7); X.fill(); };
+  const A = P(S.tcA), B = P(S.tcB), C = P(S.tcC), th = S.tcA * RAD, tv = [-Math.sin(th), -Math.cos(th)];
+  const cr = (u, v) => u[0] * v[1] - u[1] * v[0], AB = [B[0] - A[0], B[1] - A[1]], AC = [C[0] - A[0], C[1] - A[1]];
+  const sideC = Math.sign(cr(AB, AC)), tRay = Math.sign(cr(AB, tv)) === sideC ? [-tv[0], -tv[1]] : tv; // tangent ray on the other side of AB from C
+  const ang = (V, p, q) => { const u = [p[0] - V[0], p[1] - V[1]], w = [q[0] - V[0], q[1] - V[1]]; return Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)))) / RAD; };
+  const arcV = (V, p, q, rr, col) => { let a1 = Math.atan2(p[1] - V[1], p[0] - V[0]), a2 = Math.atan2(q[1] - V[1], q[0] - V[0]), d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    X.strokeStyle = col; X.lineWidth = 3.5 * s; X.beginPath(); X.arc(V[0], V[1], rr * s, a1, a1 + d, d < 0); X.stroke(); const m = a1 + d / 2; return [V[0] + (rr + 26) * s * Math.cos(m), V[1] + (rr + 26) * s * Math.sin(m) + 7 * s]; };
+  // shade the segment that holds C
+  const a1 = Math.atan2(A[1] - O[1], A[0] - O[0]), a2 = Math.atan2(B[1] - O[1], B[0] - O[0]); X.save(); X.beginPath(); X.moveTo(...A);
+  const mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], cw = cr([A[0] - O[0], A[1] - O[1]], [C[0] - O[0], C[1] - O[1]]) > 0; X.arc(O[0], O[1], R, a1, a2, !cw); X.closePath();
+  X.fillStyle = 'rgba(31,111,178,.10)'; X.fill(); X.restore();
+  X.strokeStyle = ink; X.lineWidth = 2.5 * s; X.beginPath(); X.arc(O[0], O[1], R, 0, 7); X.stroke();
+  const Lt = 0.9 * R; ln([A[0] - tv[0] * Lt, A[1] - tv[1] * Lt], [A[0] + tv[0] * Lt, A[1] + tv[1] * Lt], '#c0392b', 3.5);
+  ln(A, B, '#1f6fb2', 4); ln(C, A, '#1d8a4e', 3); ln(C, B, '#1d8a4e', 3);
+  const x = ang(A, [A[0] + tRay[0], A[1] + tRay[1]], B), c = ang(C, A, B);
+  const pL = arcV(A, [A[0] + tRay[0], A[1] + tRay[1]], B, 44, '#c0392b'); lab(pL, Math.round(x) + '°', 0, 0, '#c0392b');
+  const pC = arcV(C, A, B, 38, '#1d8a4e'); lab(pC, Math.round(c) + '°', 0, 0, '#1d8a4e');
+  dot(O, ink, 4); lab(O, 'O', -14, -8); [[A, 'A'], [B, 'B'], [C, 'C']].forEach(([p, t]) => { dot(p, '#c0392b'); const u = [p[0] - O[0], p[1] - O[1]], n = Math.hypot(...u); lab(p, t, 30 * u[0] / n, 30 * u[1] / n + 6); });
+  lab([A[0] + tRay[0] * Lt, A[1] + tRay[1] * Lt], 'T', 0, 24, '#c0392b');
+  $('#bOut').innerHTML = `TA is the tangent at A. Angle between the tangent and chord AB, on the other side of AB from C: <b>${Math.round(x)}°</b> · AĈB = <b>${Math.round(c)}°</b><br>` +
+    `C is in the alternate segment (shaded), so AĈB = TÂB: tan chord theorem. The tangent angle on C's own side is 180° − ${Math.round(x)}° = ${180 - Math.round(x)}°: that one is not equal to AĈB.`; }
 function hit(e) { const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr], { W, P } = geo();
-  const pts = [['a', P(S.a)], ['b', P(S.b)]].concat(S.cen ? [['a2', P(S.a2)], ['b2', P(S.b2)]] : []); for (const [k, q] of pts) if (dist(p, q) < 0.06 * W) return k; return null; }
+  const pts = S.tc ? [['tcA', P(S.tcA)], ['tcB', P(S.tcB)], ['tcC', P(S.tcC)]] : [['a', P(S.a)], ['b', P(S.b)]].concat(S.cen ? [['a2', P(S.a2)], ['b2', P(S.b2)]] : []); for (const [k, q] of pts) if (dist(p, q) < 0.06 * W) return k; return null; }
 cv.addEventListener('pointerdown', e => { S.drag = hit(e); if (S.drag) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
 cv.addEventListener('pointermove', e => { if (!S.drag) return; const r = cv.getBoundingClientRect(), dpr = cv.width / r.width, p = [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr], { O } = geo();
   S[S.drag] = (Math.atan2(-(p[1] - O[1]), p[0] - O[0]) / RAD + 360) % 360; draw(); });
 cv.addEventListener('pointerup', () => S.drag = null); cv.style.touchAction = 'none';
-$('#pR').oninput = e => { S.r = +e.target.value; draw(); }; $('#pDia').onclick = () => { S.b = (S.a + 180) % 360; draw(); };
-$('#pReset').onclick = () => { Object.assign(S, { r: 13, a: 205, b: 335, a2: 70, b2: 140 }); $('#pR').value = 13; draw(); };
+$('#pR').oninput = e => { S.r = +e.target.value; draw(); }; $('#pDia').onclick = () => { if (S.tc) S.tcB = (S.tcA + 180) % 360; else S.b = (S.a + 180) % 360; draw(); };
+$('#pReset').onclick = () => { Object.assign(S, { r: 13, a: 205, b: 335, a2: 70, b2: 140, tcA: 270, tcB: 30, tcC: 150 }); $('#pR').value = 13; draw(); };
+$('#pTc').onclick = e => { S.tc = !S.tc; e.target.classList.toggle('on', S.tc); e.target.setAttribute('aria-pressed', String(S.tc)); draw(); };
 $('#pCen').onclick = e => { S.cen = !S.cen; e.target.classList.toggle('on', S.cen); e.target.setAttribute('aria-pressed', String(S.cen)); draw(); };
 function bOpen() { if (bench.classList.contains('max')) return; bench.classList.add('max'); document.documentElement.classList.add('benchopen'); try { history.pushState({ bench: 1 }, ''); } catch (e) { } $('#bClose').focus(); requestAnimationFrame(draw); }
 function bShut(fromPop) { if (!bench.classList.contains('max')) return; bench.classList.remove('max'); document.documentElement.classList.remove('benchopen'); if (!fromPop && history.state && history.state.bench) history.back(); requestAnimationFrame(draw); }
@@ -466,7 +577,7 @@ new ResizeObserver(() => draw()).observe($('#bStage')); draw();
 // ---------- tutor card ----------
 $('#tutorText').textContent = `You are my Grade 11 Mathematics tutor for CAPS Revealed Term 2 Weeks 1-4: Euclidean geometry of circles (circle words, the chord theorems and their proofs, chord calculations, the angle at the centre, angles in the same segment, cyclic quadrilaterals, tangents, riders).
 Rules: Never give me the final answer or the next step first. Ask me what I would do, then give one hint at a time.
-Every statement needs a reason from the Examination Guidelines list, for example: "radii", "angles opp equal sides", "line from centre perp to chord", "line from centre to midpt of chord", "perp bisector of chord", "tan perp radius", "Pythagoras". "Isosceles triangle" and "right-angled triangle" are not reasons. Never assume a fact from a diagram (a diameter, a tangent, a right angle, a midpoint, parallel lines). A bookwork proof starts with its construction, written and drawn. Name angles fully (O1, not O, when there is more than one angle at O). In Pythagoras square the whole term: (3 root 5) squared = 45.
+Every statement needs a reason from the Examination Guidelines list, for example: "tan chord theorem", "converse tan chord theorem", "radii", "angles opp equal sides", "line from centre perp to chord", "line from centre to midpt of chord", "perp bisector of chord", "tan perp radius", "Pythagoras". "Isosceles triangle" and "right-angled triangle" are not reasons. Never assume a fact from a diagram (a diameter, a tangent, a right angle, a midpoint, parallel lines). A bookwork proof starts with its construction, written and drawn. Name angles fully (O1, not O, when there is more than one angle at O). In Pythagoras square the whole term: (3 root 5) squared = 45.
 If my answer differs from the verified solutions below, trust the solutions, not yourself.
 Verified solutions:
 1. Radius 13 cm, chord 24 cm: distance from the centre 5 cm.
@@ -474,15 +585,20 @@ Verified solutions:
 3. Chord 24 cm, OU perp AB, OU = 3x, radius 4x: 7x squared = 144, x = 12/root 7 = 4.54 cm.
 4. Diameter 14, chord 12: distance from the centre root 13 = 3.61.
 5. OM = 4, MB = 3 root 5, OM perp AB: OB = root 61 = 7.81 (not root 31).
+6. Tangent at A makes 64 degrees with chord AB: the angle in the alternate segment is 64 degrees; an angle on the same side of AB is 116 degrees.
+7. TA tangent, TAB = 58 degrees, O the centre: ACB = 58, AOB = 116, OAB = 32 degrees (58 + 32 = 90, tan perp radius).
+8. ACB = 40, ABC = 75, CB produced to D, ADB = 35 degrees: ABD = 105, DAB = 40 = ACB, so DA is a tangent (converse tan chord theorem). With ADB = 30 degrees, DAB = 45: not a tangent.
+9. Tangents PA and PB, APB = 40 degrees, C on the major arc: PAB = 70, ACB = 70 (tan chord theorem), AOB = 140 degrees.
+The alternate segment is on the other side of the chord from the tangent-chord angle. To prove a line is a tangent use the converse; never assume a tangent from the diagram.
 Start by asking which question I am working on.`;
 $('#copyTutor').onclick = async () => { try { await navigator.clipboard.writeText($('#tutorText').textContent); $('#copied').style.display = 'inline'; } catch (e) { } };
 // ---------- mastery check ----------
 const MQ = [
-  () => { const a = ri(55, 125); return { t: `T2 W3 · ABCD is a cyclic quadrilateral and Â = ${a}°. Calculate Ĉ (degrees).`, ans: 180 - a }; },
-  () => { const e = ri(60, 120); return { t: `T2 W3 · ABCD is cyclic; BC is produced to E and DĈE = ${e}°. Calculate Â (degrees).`, ans: e }; },
-  () => { const p = 2 * ri(15, 50); return { t: `T2 W3 · PA and PB are tangents from P; AP̂B = ${p}°. Calculate PÂB (degrees).`, ans: (180 - p) / 2 }; },
-  () => { const x = 2 * ri(20, 80); return { t: `T2 W2 recall · O is the centre; AÔB = ${x}° and P is on the circle on the same side as O. Calculate AP̂B (degrees).`, ans: x / 2 }; },
-  () => { const [a, b, r] = pick([[5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25]]); return { t: `T2 W1 recall · Radius ${r} cm, chord ${2 * b} cm. How far is the chord from the centre (cm)?`, ans: a }; }];
+  () => { const x = ri(35, 75); return { t: `T2 W4 · The tangent at A makes ${x}° with chord AB. C is in the alternate segment. Calculate AĈB (degrees).`, ans: x }; },
+  () => { const x = ri(35, 75); return { t: `T2 W4 · The tangent at A makes ${x}° with chord AB. E is on the circle on the SAME side of AB as that angle. Calculate AÊB (degrees).`, ans: 180 - x }; },
+  () => { const p = 2 * ri(15, 50); return { t: `T2 W4 · PA and PB are tangents from P; AP̂B = ${p}°. C is on the major arc AB. Calculate AĈB (degrees).`, ans: (180 - p) / 2 }; },
+  () => { const a = ri(55, 125); return { t: `T2 W3 recall · ABCD is a cyclic quadrilateral and Â = ${a}°. Calculate Ĉ (degrees).`, ans: 180 - a }; },
+  () => { const x = 2 * ri(20, 80); return { t: `T2 W2 recall · O is the centre; AÔB = ${x}° and P is on the circle on the same side as O. Calculate AP̂B (degrees).`, ans: x / 2 }; }];
 function mastery() {
   const box = $('#mastery'); const Qs = MQ.map(f => f()); let prev = ''; try { prev = localStorage.getItem('capsrev-g11-mat-t2-w01-04') || ''; } catch (e) { }
   box.innerHTML = (prev ? `<p class="pass">Mastered on this device: ${prev}</p>` : '') + Qs.map((Q, i) => `<div class="step"><div class="lab">${i + 1}. ${Q.t}</div><div class="row"><input class="num" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="number"></div><div class="fb"></div></div>`).join('') +
@@ -490,7 +606,7 @@ function mastery() {
   $('#retry').onclick = mastery;
   $('#mark').onclick = () => { let s = 0; box.querySelectorAll('.step').forEach((d, i) => { const Q = Qs[i], x = parseFloat(d.querySelector('.num').value.replace(',', '.').replace(/[−–]/g, '-')), fb = d.querySelector('.fb');
       if (!isNaN(x) && near(x, Q.ans)) { s++; fb.className = 'fb ok'; fb.textContent = 'Correct.'; } else { fb.className = 'fb bad'; fb.innerHTML = `Answer: ${f1(Q.ans)}. Practise the matching item above.`; } });
-    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 3 circle geometry mastered.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
+    const pass = s >= 4; $('#score').innerHTML = `${s} / 5 · ${pass ? '<span class="pass">Week 4 circle geometry mastered: the circle block is done.</span>' : 'Not yet: practise the items you missed, then press New questions.'}`;
     if (pass) { const d = new Date(), t = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; try { localStorage.setItem('capsrev-g11-mat-t2-w01-04', t); } catch (e) { } } };
   box.__Qs = Qs;
 }
